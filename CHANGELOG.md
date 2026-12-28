@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0 · 2026-12-28
+
+- Find all 101 Bay Area cities and towns, 121 additional communities and 302 ZIP areas. Show local verification tools when there are no sample rentals.
+- Preserve California street names, padded ordinals, unit numbers and known ZIP constraints. Show a notice and require a choice if the county omits a requested ZIP.
+- Recognize San Francisco block and lot numbers and wait for the current query before accepting a pasted address. Use the same street matching rules for rentals and county records.
+
 ## 0.7.0 · 2026-12-28
 
 - Add **Fit districts** to view the property's school tax districts for the selected grades. Show grade spans directly on the map and use a leader for labels that don’t fit inside small districts.

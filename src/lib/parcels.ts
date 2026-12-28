@@ -61,22 +61,33 @@ const substitutions: Record<string, string> = {
   east: "e",
   west: "w",
   highway: "hwy",
-  california: "ca",
   crescent: "cres",
   heights: "hts",
   hts: "hts",
   mount: "mt",
 };
 export function key(text: string): string {
-  return text
+  const words = text
     .normalize("NFKD")
     .replace(/\p{M}/gu, "")
     .toLowerCase()
+    .replace(/,\s*(?:united states(?: of america)?|usa)\s*$/, "")
+    .replace(/\b(\d{5})-\d{4}\s*$/, "$1")
     .replace(/['’]/g, "")
     .split(/[^0-9a-z]+/)
-    .filter(
-      (w) => !!w && !/^(?:apt|apartment|unit|suite|ste|ca|california)$/.test(w),
-    )
+    .filter(Boolean);
+  // Only remove a trailing state designator. California Street and
+  // California Avenue are real situs names in multiple Bay Area counties.
+  const last = words.length - 1;
+  const state = last - Number(/^\d{5}$/.test(words[last]));
+  if (
+    state > 0 &&
+    /^(ca|california)$/.test(words[state]) &&
+    !/^\d+[a-z]?$/.test(words[state - 1])
+  )
+    words.splice(state, 1);
+  return words
+    .filter((w) => !/^(?:apt|apartment|unit|suite|ste)$/.test(w))
     .map((w) =>
       Object.hasOwn(substitutions, w)
         ? substitutions[w]
@@ -101,7 +112,7 @@ const expanded: Record<string, string> = {
   Ex: "Expy",
 };
 export function streetName(text: string) {
-  return title(text).replace(
+  return title(text.replace(/\b0+(\d+(?:ST|ND|RD|TH))\b/gi, "$1")).replace(
     /\b(?:Av|Bl|Wy|Py|Cl|Ex)(?= #|$)/g,
     (w) => expanded[w],
   );
@@ -126,7 +137,85 @@ export type Parcel = ReturnType<typeof asParcel>;
 export const compactId = (text: string) =>
   text.toUpperCase().replace(/[^A-Z0-9]/g, "");
 export const parcelNumber = (text: string) =>
-  compactId(text.replace(/^\s*apn\s*:?\s*/i, ""));
+  compactId(text.replace(/^\s*apn\s*[:#]?\s*/i, ""));
+
+export function isParcelQuery(input: string) {
+  const q = input.trim();
+  return (
+    /^apn\b/i.test(q) ||
+    /^\d{4}[a-z]?\s+\d{3}[a-z]?$/i.test(q) ||
+    (/^\d[0-9A-Za-z-]{4,}$/.test(q) && (q.includes("-") || q.length >= 6))
+  );
+}
+
+export function addressQuery(input: string) {
+  const words = key(input);
+  const raw = input
+    .trim()
+    .replace(/,\s*(?:united states(?: of america)?|usa)\s*$/i, "");
+  const zip = raw.match(/[\s,](\d{5})(?:-\d{4})?$/)?.[1];
+  const unit = raw.match(
+    /(?:#|\b(?:apt|apartment|unit|suite|ste)\b\.?\s*#?)\s*([a-z\d-]+)/i,
+  )?.[1];
+  return {
+    words,
+    number: parseInt(raw, 10),
+    zip: unit === zip ? undefined : zip,
+    unit: unit ? key(unit) : undefined,
+  };
+}
+
+export type AddressMatch = "complete" | "street" | "postalGap" | "suggestion";
+
+// Normalize suggestions only. A selectable result keeps its exact APN,
+// street, unit and city. No edit distances or nearest-number matches.
+export function addressMatch(
+  query: ReturnType<typeof addressQuery>,
+  street: string,
+  city: string,
+  zip: string,
+): AddressMatch | undefined {
+  if (parseInt(street, 10) !== query.number) return;
+  const address = key(street);
+  const [building, unit] = street.split("#");
+  if (query.unit && (!unit || query.unit !== key(unit.trim().split(/\s+/)[0])))
+    return;
+  const location = key(city);
+  const full = address + " " + location;
+  const q = query.words;
+  const withoutUnit = unit && !query.unit ? key(building) : undefined;
+  if (query.zip) {
+    if (zip && zip !== query.zip) return;
+    const withoutZip = q.replace(/ \d{5}$/, "");
+    if (!zip) {
+      // A postal code absent from the county source cannot be checked.
+      // Require the complete street AND city and an explicit selection.
+      if (
+        withoutZip === full ||
+        (withoutUnit && withoutZip === withoutUnit + " " + location)
+      )
+        return "postalGap";
+      return;
+    }
+    if (withoutZip === full || withoutZip === address) return "complete";
+    if (
+      withoutUnit &&
+      (withoutZip === withoutUnit ||
+        withoutZip === withoutUnit + " " + location)
+    )
+      return "suggestion";
+    return;
+  }
+  if (full === q) return "complete";
+  if (address === q) return "street";
+  const variants = [full + " " + zip, address + " " + zip];
+  if (withoutUnit)
+    variants.push(
+      withoutUnit + " " + location + " " + zip,
+      withoutUnit + " " + zip,
+    );
+  if (variants.some((v) => v.startsWith(q))) return "suggestion";
+}
 
 export type ReadFile = <T>(path: string) => Promise<T>;
 const cached = new Map<string, Promise<unknown>>();
@@ -156,33 +245,15 @@ export function addressShard(text: string) {
 export async function findAddress(query: string, load: ReadFile = read) {
   const n = addressShard(query);
   if (n === undefined) return [];
-  const q = key(query);
+  const parsed = addressQuery(query);
   const sets = await Promise.all(
     groups.map((group) => load<ParcelRow[]>(group + "/" + n + ".gz")),
   );
   const results: { row: ParcelRow; score: number }[] = [];
+  const ranks = { complete: 0, street: 1, postalGap: 2, suggestion: 3 };
   for (const row of sets.flat()) {
-    if (parseInt(row[3]) !== parseInt(query)) continue;
-    const street = key(row[3]),
-      city = key(row[4]);
-    const variants = [
-      street + " " + city + " " + row[5],
-      street + " " + row[5],
-    ];
-    // Let a building search surface its individual condo records. Return
-    // the candidates verbatim and leave disambiguation to the user.
-    if (row[3].includes("#"))
-      variants.push(key(row[3].split("#")[0]) + " " + city + " " + row[5]);
-    if (variants.some((v) => v.startsWith(q)))
-      results.push({
-        row,
-        score:
-          street === q ||
-          street + " " + city === q ||
-          variants.some((v) => v.trim() === q)
-            ? 0
-            : 1,
-      });
+    const match = addressMatch(parsed, row[3], row[4], row[5]);
+    if (match) results.push({ row, score: ranks[match] });
   }
   return results
     .sort(
@@ -194,6 +265,8 @@ export async function findAddress(query: string, load: ReadFile = read) {
 }
 
 export async function findAPN(query: string, load: ReadFile = read) {
+  if (!/^[\da-z -]+$/i.test(query.replace(/^\s*apn\s*[:#]?\s*/i, "")))
+    return [];
   const q = parcelNumber(query);
   if (q.length < 3 || q.length > 24) return [];
   const results = await Promise.all(

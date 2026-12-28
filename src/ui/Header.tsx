@@ -14,7 +14,7 @@ import {
   Bookmark,
   BookOpenText,
 } from "lucide-react";
-import { counties, districts, type District } from "../lib/districts.ts";
+import { counties, districtOptions, type District } from "../lib/districts.ts";
 import {
   countyArea,
   extentOf,
@@ -24,9 +24,18 @@ import {
   type SearchArea,
   type Detail,
 } from "../lib/homes.ts";
-import { key, findAddress, findAPN, type Parcel } from "../lib/parcels.ts";
+import {
+  key,
+  findAddress,
+  findAPN,
+  isParcelQuery,
+  addressMatch,
+  addressQuery,
+  type Parcel,
+} from "../lib/parcels.ts";
 import { authorityHint } from "../lib/enrollment.ts";
-import { education } from "../lib/sources.ts";
+import { zipArea } from "../lib/navigation.ts";
+import { agency, education } from "../lib/sources.ts";
 import { Link } from "./Records.tsx";
 
 export interface Navigation {
@@ -41,33 +50,42 @@ interface Option {
   detail: string;
   icon: ReactNode;
   action: () => void;
+  complete?: boolean;
+  postalGap?: boolean;
 }
+interface Lookup {
+  query: string;
+  status: "ready" | "error";
+  rows: Parcel[];
+}
+const empty: Parcel[] = [];
 function Search({ name, go }: { name: string; go: Navigation }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(-1);
-  const [matches, setMatches] = useState<Parcel[]>([]);
+  const [result, setResult] = useState<Lookup | null>(null);
+  const submitted = useRef("");
   const [limit, setLimit] = useState(8);
-  const [status, setStatus] = useState<"loading" | "ready" | "error">("ready");
   const [retry, setRetry] = useState(0);
   const container = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const q = query.trim(),
     word = key(q);
-  const byId =
-    /^apn\b/i.test(q) ||
-    (/^\d[0-9A-Za-z -]{4,}$/.test(q) &&
-      !q.includes(" ") &&
-      (/-/.test(q) || q.length >= 6));
-  const byAddress = /^\d{1,7}\S*\s+\S/.test(q);
+  const byId = isParcelQuery(q);
+  const byAddress = !byId && /^\d{1,7}\S*\s+\S/.test(q);
   const byZip = /^\d{5}$/.test(q);
-  const hint = byAddress && !byId ? authorityHint(q) : undefined;
+  const hint = byAddress ? authorityHint(q) : undefined;
+  const current = result?.query === q ? result : null;
+  const status = byAddress || byId ? (current?.status ?? "loading") : "ready";
+  const matches = current?.rows ?? empty;
+  const parsed = useMemo(() => addressQuery(q), [q]);
 
   function close() {
     setOpen(false);
     setQuery("");
     setIndex(-1);
-    setMatches([]);
+    submitted.current = "";
+    setResult(null);
     setLimit(8);
   }
   useEffect(() => {
@@ -79,24 +97,16 @@ function Search({ name, go }: { name: string; go: Navigation }) {
     return () => document.removeEventListener("pointerdown", outside);
   }, [open]);
   useEffect(() => {
-    setMatches([]);
     setLimit(8);
-    if (!open || (!byId && !byAddress)) {
-      setStatus("ready");
-      return;
-    }
-    setStatus("loading");
+    if (!open || (!byId && !byAddress)) return;
     let current = true;
     const timer = setTimeout(() => {
       (byId ? findAPN(q) : findAddress(q))
         .then((rows) => {
-          if (current) {
-            setMatches(rows);
-            setStatus("ready");
-          }
+          if (current) setResult({ query: q, status: "ready", rows });
         })
         .catch(() => {
-          if (current) setStatus("error");
+          if (current) setResult({ query: q, status: "error", rows: [] });
         });
     }, 160);
     return () => {
@@ -117,7 +127,8 @@ function Search({ name, go }: { name: string; go: Navigation }) {
     function addArea(
       a: SearchArea,
       icon: ReactNode = <MapPin />,
-      type = "City",
+      type = (a.kind ?? "City") +
+        (a.county ? " · " + counties[a.county].name + " County" : ""),
     ) {
       list.push({
         id: a.label,
@@ -128,17 +139,14 @@ function Search({ name, go }: { name: string; go: Navigation }) {
       });
     }
     if (!q) {
-      for (const a of places.slice(0, 5))
-        addArea(
-          a,
-          <MapPin />,
-          a.label.includes("Bay Area") ? "Region" : "City",
-        );
+      for (const a of places.slice(0, 5)) addArea(a);
       return list;
     }
     if (byZip) {
+      const area = zipArea(q);
       const points = homes.filter((h) => h.zip === q).map((h) => h.point);
-      if (points.length)
+      if (area) addArea(area, <Hash />, "ZIP area · map view");
+      else if (points.length)
         addArea(
           {
             label: q,
@@ -151,33 +159,38 @@ function Search({ name, go }: { name: string; go: Navigation }) {
     }
     if (!byId) {
       if (word && !/^\d/.test(q)) {
-        const placesFound = places.filter((a) => key(a.label).includes(word));
-        for (const a of placesFound.slice(0, 5))
-          addArea(
-            a,
-            <MapPin />,
-            a.label.includes("Bay Area") ? "Region" : "City",
+        const placesFound = places
+          .filter((a) => key(a.label).includes(word))
+          .sort(
+            (a, b) =>
+              Number(key(b.label) === word) - Number(key(a.label) === word) ||
+              Number(key(b.label).startsWith(word)) -
+                Number(key(a.label).startsWith(word)),
           );
+        for (const a of placesFound.slice(0, 5)) addArea(a);
         for (const [c, v] of Object.entries(counties))
           if (key(v.name + " County").includes(word))
             addArea(countyArea(c), <Building2 />, "County");
-        for (const d of Object.values(districts)) {
+        for (const { district: d, countyNames } of districtOptions) {
           if (!key(d.name + " school district").includes(word)) continue;
           list.push({
             id: d.code,
             label: d.name,
-            detail: "School district · " + counties[d.county].name + " County",
+            detail: "School district · " + countyNames,
             icon: <GraduationCap />,
             action: () => go.district(d),
           });
         }
       }
-      if (word.length > 2) {
+      if (word.length > 2 && (byAddress || byZip || !/^\d/.test(q))) {
         for (const h of homes
-          .filter(
-            (h) =>
-              key(h.street + " " + h.location).includes(word) ||
-              key(h.name || "").includes(word),
+          .filter((h) =>
+            byAddress
+              ? !!addressMatch(parsed, h.street, h.city, h.zip)
+              : byZip
+                ? h.zip === q
+                : key(h.street + " " + h.location).includes(word) ||
+                  key(h.name || "").includes(word),
           )
           .slice(0, 3)) {
           list.push({
@@ -191,16 +204,21 @@ function Search({ name, go }: { name: string; go: Navigation }) {
       }
     }
     for (const p of matches) {
+      const match = byId
+        ? "complete"
+        : addressMatch(parsed, p.situs.street, p.situs.city, p.zip);
       list.push({
         id: p.id,
-        label: p.street + ", " + p.city,
+        label: p.street + ", " + p.city + (p.zip ? " " + p.zip : ""),
         icon: <MapPin />,
         detail: counties[p.county].name + " County · APN " + p.apn,
+        complete: match === "complete",
+        postalGap: match === "postalGap",
         action: () => go.inspect({ parcel: p }),
       });
     }
     return list;
-  }, [go, open, q, word, byZip, byId, matches]);
+  }, [go, open, q, word, byZip, byId, byAddress, parsed, matches]);
   function select(option: Option) {
     option.action();
     close();
@@ -211,6 +229,22 @@ function Search({ name, go }: { name: string; go: Navigation }) {
     go.modal({ kind: "area", county: hint?.county });
   }
   const visible = options.slice(0, limit);
+  function submitLookup() {
+    if (status === "loading") {
+      submitted.current = q;
+      return;
+    }
+    if (options.length === 1 && options[0].complete && status === "ready")
+      select(options[0]);
+    else if (visible.length) setIndex(0);
+  }
+  // A quick Enter after pasting an address must use the new county response.
+  useEffect(() => {
+    if (open && q && submitted.current === q && status !== "loading") {
+      submitted.current = "";
+      submitLookup();
+    }
+  });
   return (
     <div
       className={"search" + (open ? " searching" : "")}
@@ -237,6 +271,8 @@ function Search({ name, go }: { name: string; go: Navigation }) {
           onFocus={() => setOpen(true)}
           onClick={() => setOpen(true)}
           onChange={(e) => {
+            submitted.current = "";
+            if (e.target.value.trim() !== q) setResult(null);
             setQuery(e.target.value);
             setIndex(-1);
             setOpen(true);
@@ -248,22 +284,18 @@ function Search({ name, go }: { name: string; go: Navigation }) {
               close();
             }
             if (e.key === "Enter") {
-              const chosen =
-                index >= 0
-                  ? visible[index]
-                  : visible.length === 1 || (!byId && !byAddress)
-                    ? visible[0]
-                    : null;
-              if (chosen) {
-                e.preventDefault();
-                select(chosen);
-              } else if (visible.length) setIndex(0);
+              if (e.nativeEvent.isComposing) return;
+              e.preventDefault();
+              if (index >= 0 && visible[index]) select(visible[index]);
+              else if (byAddress || byId) submitLookup();
+              else if (visible[0]) select(visible[0]);
             }
             if (
               (e.key === "ArrowDown" || e.key === "ArrowUp") &&
               visible.length
             ) {
               e.preventDefault();
+              submitted.current = "";
               const count = visible.length;
               setIndex((i) =>
                 e.key === "ArrowDown"
@@ -285,6 +317,8 @@ function Search({ name, go }: { name: string; go: Navigation }) {
               close();
               input.current?.blur();
             } else {
+              submitted.current = "";
+              setResult(null);
               setQuery("");
               setIndex(-1);
               setOpen(true);
@@ -322,6 +356,9 @@ function Search({ name, go }: { name: string; go: Navigation }) {
                 <span>
                   <strong>{item.label}</strong>
                   <small>{item.detail}</small>
+                  {item.postalGap && (
+                    <small>ZIP unavailable in county record</small>
+                  )}
                 </span>
               </button>
             ))}
@@ -343,7 +380,10 @@ function Search({ name, go }: { name: string; go: Navigation }) {
                 County records didn’t load.{" "}
                 <button
                   className="text-link"
-                  onClick={() => setRetry((n) => n + 1)}
+                  onClick={() => {
+                    setResult(null);
+                    setRetry((n) => n + 1);
+                  }}
                 >
                   Try again
                 </button>
@@ -368,6 +408,9 @@ function Search({ name, go }: { name: string; go: Navigation }) {
                       <Link url={education[hint.county].url}>
                         {education[hint.county].office}
                       </Link>
+                      <Link url={agency[hint.county].url}>
+                        County property records
+                      </Link>
                       {hint.guide && (
                         <Link url={hint.guide.url}>{hint.guide.label}</Link>
                       )}
@@ -379,6 +422,11 @@ function Search({ name, go }: { name: string; go: Navigation }) {
                       </p>
                     )}
                   </>
+                ) : byAddress && parsed.unit ? (
+                  <p>
+                    Some parcels cover a whole building. Check the building
+                    address and confirm the parcel number with the county.
+                  </p>
                 ) : (
                   <p>
                     Try a street number and street name, or an assessor’s parcel
@@ -449,8 +497,7 @@ export function Header({
           onClick={() => go.modal({ kind: "saved" })}
         >
           <Heart size={19} />
-          <span>Saved</span>{" "}
-          {count > 0 && <b>{count}</b>}
+          <span>Saved</span> {count > 0 && <b>{count}</b>}
         </button>
         <button
           className="nav-sources"

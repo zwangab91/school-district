@@ -102,6 +102,8 @@ export const education: Record<string, Authority> = {
   },
 };
 export const officials = {
+  gazetteer:
+    "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html",
   educationCode:
     "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=2600.&lawCode=EDC",
   taxAreas: "https://www.boe.ca.gov/proptaxes/sprdcont.htm",

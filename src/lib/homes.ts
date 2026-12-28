@@ -1,6 +1,7 @@
 import inventory from "../data/rentals.json" with { type: "json" };
 import records from "../data/listing-parcels.json" with { type: "json" };
 import { asParcel, type ParcelRow } from "./parcels.ts";
+import { localities } from "./navigation.ts";
 import {
   activeLevels,
   allLevels,
@@ -54,6 +55,8 @@ export interface SearchArea {
   label: string;
   title: string;
   target: Target;
+  county?: string;
+  kind?: string;
 }
 export type Mode = "rent" | "districts";
 export type Sort =
@@ -176,6 +179,7 @@ export function countyArea(code: string): SearchArea {
   const name = counties[code].name + " County";
   return {
     label: name,
+    county: code,
     title: name + " rentals",
     target: { bounds: countyExtents[code] },
   };
@@ -183,17 +187,20 @@ export function countyArea(code: string): SearchArea {
 
 export const initialArea: SearchArea = {
   label: "Campbell, CA",
+  county: "43",
+  kind: "City",
   title: "Rentals near Campbell",
   target: { bounds: [-122.002, 37.244, -121.9, 37.319], phoneZoom: 13.05 },
 };
 export const bayArea: SearchArea = {
   label: "San Francisco Bay Area",
+  kind: "Region",
   title: "Bay Area rentals",
   target: { bounds: [-122.98, 37.0, -121.42, 38.58] },
 };
 
 // Camera positions for browsing only. Never used to resolve an address.
-const cities: Record<string, [number, number, number]> = {
+const preferred: Record<string, [number, number, number]> = {
   "San Francisco": [-122.434, 37.772, 12.4],
   "San Jose": [-121.896, 37.312, 11.8],
   Oakland: [-122.246, 37.811, 12.4],
@@ -250,14 +257,34 @@ const cities: Record<string, [number, number, number]> = {
   Petaluma: [-122.637, 38.235, 12.3],
   Healdsburg: [-122.87, 38.612, 12.4],
 };
+const favorites = Object.keys(preferred);
 export const places: SearchArea[] = [
   initialArea,
   bayArea,
-  ...Object.entries(cities).map(([name, [lng, lat, zoom]]) => ({
-    label: name + ", CA",
-    title: "Rentals near " + name,
-    target: { center: [lng, lat] as Point, zoom },
-  })),
+  ...localities
+    .filter(([name]) => name !== "Campbell")
+    .map(([name, county, kind, x, y, z]) => {
+      const duplicate =
+        kind === "Community" &&
+        localities.some(([n, c]) => n === name && c !== county);
+      const [lng, lat, zoom] = (!duplicate && preferred[name]) || [x, y, z];
+      const label = duplicate
+        ? name + ", " + counties[county].name + " County"
+        : name + ", CA";
+      return {
+        label,
+        county,
+        kind,
+        title: "Rentals near " + (duplicate ? label : name),
+        target: { center: [lng, lat] as Point, zoom },
+        rank:
+          !duplicate && preferred[name]
+            ? favorites.indexOf(name)
+            : favorites.length + Number(kind === "Community"),
+      };
+    })
+    .sort((a, b) => a.rank - b.rank)
+    .map(({ rank, ...area }) => area),
 ];
 
 export interface SearchState {

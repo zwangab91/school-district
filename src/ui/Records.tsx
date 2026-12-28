@@ -635,9 +635,11 @@ export function Sources({
         <Link url="https://www.openstreetmap.org/copyright">
           © OpenStreetMap contributors
         </Link>
-        . <Link url={officials.sonomaTerms}>County of Sonoma</Link> records
-        adapted under <Link url={officials.sonomaLicense}>CC BY-SA 3.0 US</Link>
-        .
+        . Place names and ZIP areas from the{" "}
+        <Link url={officials.gazetteer}>Census Gazetteer</Link> help position
+        the map only. <Link url={officials.sonomaTerms}>County of Sonoma</Link>{" "}
+        records adapted under{" "}
+        <Link url={officials.sonomaLicense}>CC BY-SA 3.0 US</Link>.
       </p>
     </div>
   );

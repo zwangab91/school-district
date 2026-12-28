@@ -35,6 +35,9 @@ import {
 } from "../lib/homes.ts";
 import { districtColor } from "../map/areas.ts";
 import { conflict, type Checks } from "./RecordCheck.tsx";
+import { education } from "../lib/sources.ts";
+import { rolls } from "../lib/parcels.ts";
+import { Link } from "./Records.tsx";
 
 export interface HomeActions {
   checks: Checks;
@@ -340,6 +343,7 @@ interface ResultsProps {
   onSort: (s: Sort) => void;
   onReset: () => void;
   onShowAll: () => void;
+  onShowDistricts: () => void;
   onAllLevels: () => void;
 }
 export function Empty({
@@ -370,8 +374,16 @@ export function Results({
   onSort,
   onReset,
   onShowAll,
+  onShowDistricts,
   onAllLevels,
 }: ResultsProps) {
+  const { county } = search.area;
+  const resource = county && !rolls[county] ? education[county] : undefined;
+  const office = resource && (
+    <Link url={resource.tool?.url ?? resource.url}>
+      {resource.tool?.label ?? resource.office}
+    </Link>
+  );
   if (search.mode === "districts") {
     const visible = (districtView?.districts ?? []).filter(
       (d) =>
@@ -382,8 +394,22 @@ export function Results({
       <div className="results district-list">
         <h1 tabIndex={-1}>School districts</h1>
         <p className="muted">
-          School tax areas in view. Search an address to check its parcel.
+          School tax areas in view.{" "}
+          {resource
+            ? "Verify an address with the county."
+            : "Search an address to check its parcel."}
         </p>
+        {office && (
+          <div className="area-help">
+            {office}
+            <button
+              className="text-link"
+              onClick={() => actions.modal({ kind: "area", county })}
+            >
+              Look up a tax rate area
+            </button>
+          </div>
+        )}
         {(!districtView || districtView.pending) && (
           <p role="status">Loading district boundaries…</p>
         )}
@@ -424,13 +450,15 @@ export function Results({
             key={d.code}
           />
         ))}
-        <button
-          className="text-link"
-          onClick={() => actions.modal({ kind: "area" })}
-        >
-          Look up a tax rate area
-          <ChevronRight size={16} />
-        </button>
+        {!office && (
+          <button
+            className="text-link"
+            onClick={() => actions.modal({ kind: "area", county })}
+          >
+            Look up a tax rate area
+            <ChevronRight size={16} />
+          </button>
+        )}
       </div>
     );
   }
@@ -460,18 +488,29 @@ export function Results({
           message={
             filtered
               ? "Try removing filters or moving the map."
-              : "This snapshot covers selected rentals. You can still check a property by address or explore districts on the map."
+              : resource
+                ? "Explore the school tax district outlines here. For a property, check the local authority or enter a county tax rate area."
+                : "This snapshot covers selected rentals. You can still check a property by address or explore districts on the map."
           }
         >
-          <button className="solid" onClick={filtered ? onReset : onShowAll}>
-            {filtered ? "Clear filters" : "View Bay Area rentals"}
+          <button
+            className="solid"
+            onClick={filtered ? onReset : onShowDistricts}
+          >
+            {filtered ? "Clear filters" : "Explore school districts"}
           </button>
+          {office}
           <button
             className="text-link"
-            onClick={() => actions.modal({ kind: "area" })}
+            onClick={() => actions.modal({ kind: "area", county })}
           >
             Look up a tax rate area
           </button>
+          {!filtered && (
+            <button className="text-link" onClick={onShowAll}>
+              View Bay Area rentals
+            </button>
+          )}
         </Empty>
       )}
       <div className="results-note">
@@ -481,7 +520,7 @@ export function Results({
         </p>
         <button
           className="text-link"
-          onClick={() => actions.modal({ kind: "sources" })}
+          onClick={() => actions.modal({ kind: "sources", county })}
         >
           <ShieldCheck size={16} />
           District sources and coverage

@@ -17,6 +17,7 @@ import {
 import {
   homes,
   homesById,
+  hasFilters,
   initialState,
   initialFilters,
   inside,
@@ -366,12 +367,6 @@ export function App() {
       ),
     [view, filtered, search.sort],
   );
-  const go: Navigation = {
-    area: goArea,
-    inspect,
-    district: goDistrict,
-    modal: setPopup,
-  };
   const actions: HomeActions = {
     checks,
     saved,
@@ -384,7 +379,17 @@ export function App() {
   function showAll() {
     start({ ...initialState, mode, area: bayArea });
   }
+  function showDistricts() {
+    setSearch({
+      ...search,
+      mode: "districts",
+      levels: levels.length ? levels : allLevels,
+    });
+    setList(true);
+    scroller.current?.scrollTo(0, 0);
+  }
   const first = visible[0];
+  const emptyMap = !detail && mode === "rent" && !first && !hasFilters(filters);
   const moved =
     view &&
     !filters.district &&
@@ -405,9 +410,26 @@ export function App() {
   const current = moved
     ? {
         ...search,
-        area: { ...area, label: "Map area", title: "Rentals in map area" },
+        area: {
+          ...area,
+          county: undefined,
+          label: "Map area",
+          title: "Rentals in map area",
+        },
       }
     : search;
+  const suggestedCounty = detail?.parcel.county ?? current.area.county;
+  const go: Navigation = {
+    area: goArea,
+    inspect,
+    district: goDistrict,
+    modal: (m) =>
+      setPopup(
+        (m.kind === "area" || m.kind === "sources") && !m.county
+          ? { ...m, county: suggestedCounty }
+          : m,
+      ),
+  };
   return (
     <div className={"app" + (detail ? " inspecting" : "")}>
       <button
@@ -461,7 +483,7 @@ export function App() {
           }
         }}
         onDistrict={goDistrict}
-        onArea={() => setPopup({ kind: "area" })}
+        onArea={() => setPopup({ kind: "area", county: suggestedCounty })}
       />
       <main
         className={
@@ -507,6 +529,7 @@ export function App() {
               actions={actions}
               onReset={clear}
               onShowAll={showAll}
+              onShowDistricts={showDistricts}
               onAllLevels={() => setSearch({ ...search, levels: allLevels })}
               onSort={(sort) => setSearch({ ...search, sort })}
             />
@@ -560,11 +583,14 @@ export function App() {
                 {mode === "rent" ? "No rentals here" : "School districts"}
               </span>
             )}
-            <button className="solid" onClick={() => setList(true)}>
+            <button
+              className="solid"
+              onClick={emptyMap ? showDistricts : () => setList(true)}
+            >
               <List size={17} />
               {detail
                 ? "Details"
-                : mode === "rent"
+                : mode === "rent" && !emptyMap
                   ? "List (" + visible.length + ")"
                   : "Districts"}
             </button>

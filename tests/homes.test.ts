@@ -8,9 +8,41 @@ import {
   homeTypes,
   inside,
   initialArea,
+  places,
 } from "../src/lib/homes.ts";
+import cameras from "../src/data/navigation.json" with { type: "json" };
+import { zipArea } from "../src/lib/navigation.ts";
 import { parcelRecord, stateRecord } from "../src/lib/sources.ts";
 import { rolls } from "../src/lib/parcels.ts";
+
+test("cities, towns, communities and postal navigation have distinct search labels", () => {
+  assert.equal(places.length, 223);
+  assert.equal(new Set(places.map((p) => p.label)).size, places.length);
+  assert.equal(
+    places.filter((p) => p.kind === "City" || p.kind === "Town").length,
+    101,
+  );
+  assert.equal(places.filter((p) => p.kind === "Community").length, 121);
+  assert.equal(new Set(places.map((p) => p.county).filter(Boolean)).size, 9);
+  assert.equal(
+    places.find((p) => p.label === "Mountain View, CA")?.county,
+    "43",
+  );
+  assert.equal(
+    places.find((p) => p.label === "Mountain View, Contra Costa County")
+      ?.county,
+    "07",
+  );
+  assert.equal(Object.keys(cameras.zips).length, 302);
+  for (const zip of Object.keys(cameras.zips)) {
+    const area = zipArea(zip);
+    assert(area && !("county" in area));
+    assert(inside(area.target.center, [-123.67, 36.83, -121.17, 38.96]));
+  }
+  assert.equal(zipArea("94025")?.label, "94025");
+  for (const q of ["00000", "9402", "94025x", "__proto__"])
+    assert.equal(zipArea(q), undefined);
+});
 
 test("every rental has an identifiable source and district records independent of listing claims", () => {
   assert.equal(homes.length, 130);

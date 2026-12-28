@@ -157,6 +157,58 @@ test("address or APN lookup resolves a county record, never a nearby match", asy
   await expect(page.locator("dialog select")).toHaveValue("41");
 });
 
+test("a pasted query waits for its own result and discloses an unavailable ZIP", async ({
+  page,
+}) => {
+  await search(page, "31 Gale Dr, Campbell");
+  await expect(page.getByText("No matching records")).toBeVisible();
+  await expect(page.getByRole("option")).toHaveCount(0);
+  await search(page, "APN 30539002");
+  await expect(
+    page.getByRole("option").filter({ hasText: "200 Hollis Ave" }),
+  ).toBeVisible();
+  await search(page, "1969 California Street, San Francisco, CA 94109");
+  await page.keyboard.press("Enter");
+  const candidate = page.getByRole("option").filter({ hasText: "0649016" });
+  await expect(candidate).toHaveAttribute("aria-selected", "true");
+  await expect(candidate).toContainText("ZIP unavailable in county record");
+  await expect(page).toHaveURL(/\/$/);
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/county=38&apn=0649016/);
+  await search(page, "APN 30539002");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/county=43&apn=30539002/);
+  await search(page, "0649 016");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/county=38&apn=0649016/);
+});
+
+test("a city with no rental samples leads to the local authority and a postal search only moves the map", async ({
+  page,
+}) => {
+  await search(page, "San Mateo");
+  await page
+    .getByRole("option")
+    .filter({ hasText: "San Mateo, CA" })
+    .first()
+    .click();
+  await expect(
+    page.getByRole("link", { name: /School district locator/ }),
+  ).toHaveAttribute("href", /smcoe-cla\.maps\.arcgis/);
+  await button(page, "Explore school districts").click();
+  await expect(page.locator(".district-list")).toContainText("San Mateo");
+  await button(page, "Look up a tax rate area").click();
+  await expect(page.locator("dialog select")).toHaveValue("41");
+  await page.keyboard.press("Escape");
+  await search(page, "94025");
+  await page.getByRole("option").filter({ hasText: "ZIP area" }).click();
+  await expect(
+    page.getByRole("combobox", { name: /Search address/ }),
+  ).toHaveValue("94025");
+  await expect(page.locator(".property-pin")).toHaveCount(0);
+  await expect(page.locator(".parcel-info")).toHaveCount(0);
+});
+
 test("county coverage, manual TRA and split middle grades", async ({
   page,
 }) => {

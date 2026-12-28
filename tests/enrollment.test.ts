@@ -61,6 +61,8 @@ test("city hints route to authorities without returning districts or prefilling 
     authorityHint("123 Main Street, South San Francisco")?.county,
     "41",
   );
-  assert.equal(authorityHint("123 Main Street, San Francisco"), undefined);
+  assert.equal(authorityHint("123 Main Street, San Francisco")?.county, "38");
+  assert.equal(authorityHint("123 Main Street, Mountain View"), undefined);
+  assert.equal(authorityHint("123 Main Street, American Canyon")?.county, "28");
   assert.equal(authorityHint("Daly City"), undefined);
 });

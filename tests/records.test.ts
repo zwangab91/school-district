@@ -13,9 +13,12 @@ import {
 } from "../src/lib/districts.ts";
 import { unpackData } from "../src/lib/data.ts";
 import {
+  addressMatch,
+  addressQuery,
   addressShard,
   findAddress,
   findAPN,
+  isParcelQuery,
   key,
   parcelCount,
   rolls,
@@ -56,7 +59,7 @@ test("the exact TRA determines district membership, including unified and unreco
   assert.deepEqual(assignments("00", "010025"), []);
 });
 
-test("a middle grade band can span two legal districts", () => {
+test("a middle grade band can span two school tax districts", () => {
   const area = Object.keys(areas["49"]).find((a) =>
     assignments("49", a).some((r) => r.district.code === "490059"),
   )!;
@@ -127,6 +130,68 @@ test("public shards allow full address and exact APN lookup, with an audit link 
     (await findAddress("100 Union Ave, Campbell", local))[0].apn,
     "41212026",
   );
+});
+
+test("a property suggestion retains house numbers, California streets, units and postal constraints", async () => {
+  assert.equal(
+    addressMatch(
+      addressQuery("1 Stewart Drive, San Jose"),
+      "1 STEWART DR",
+      "SAN JOSE",
+      "95101",
+    ),
+    "complete",
+  );
+  for (const [q, result] of [
+    ["1 Stewart Dr #2 San Jose", "complete"],
+    ["1 Stewart Dr Apt. 02, San José, California", "complete"],
+    ["1 Stewart Dr #2", "street"],
+    ["1 Stewart Dr", "suggestion"],
+    ["1 Stewart Dr Unit 21", undefined],
+    ["1 Stewart Dr #A San Jose", undefined],
+    ["11 Stewart Dr #2 San Jose", undefined],
+    ["1 Stewart Dr 95008", undefined],
+  ] as const) {
+    assert.equal(
+      addressMatch(addressQuery(q), "1 STEWART DR #2", "SAN JOSE", "95101"),
+      result,
+      q,
+    );
+  }
+  assert.equal(
+    addressMatch(
+      addressQuery("1 Stewart Dr #2"),
+      "1 STEWART DR #21",
+      "SAN JOSE",
+      "95101",
+    ),
+    undefined,
+  );
+  assert.equal(streetName("70 02ND ST"), "70 2nd St");
+  assert.equal(isParcelQuery("0649 016"), true);
+  assert.equal(isParcelQuery("0649 16th St"), false);
+  const sf = await findAPN("0649 016", local);
+  assert.equal(sf[0].apn, "0649016");
+  const q = "1969 California St, San Francisco, CA 94109";
+  assert.deepEqual(await findAddress(q, local), sf);
+  assert.equal(
+    addressMatch(addressQuery(q), sf[0].street, sf[0].city, sf[0].zip),
+    "postalGap",
+  );
+  assert.deepEqual(await findAddress("1969 California St 94109", local), []);
+  for (const [query, apn] of [
+    ["70 2nd Street, San Francisco, CA 94105", "3707009"],
+    ["2180 15th St Apt 1, San Francisco, CA 94114", "3541097"],
+    ["3235 California Street, Berkeley CA 94703", "52-1521-21"],
+    ["831 Gale Dr, Campbell, CA 95008-1293, United States", "30740036"],
+  ])
+    assert.equal((await findAddress(query, local))[0].apn, apn);
+  for (const query of [
+    "31 Gale Dr, Campbell",
+    "831 Gale Drive #101 Campbell CA 95008",
+    "3235 California Street, Berkeley CA 94702",
+  ])
+    assert.deepEqual(await findAddress(query, local), []);
 });
 
 test("directory links and county maps are agency records", () => {

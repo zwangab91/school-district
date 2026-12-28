@@ -1,7 +1,8 @@
 import enrollment from "../data/enrollment.json" with { type: "json" };
 import locators from "../data/locators.json" with { type: "json" };
 import pages from "../data/guide-pages.json" with { type: "json" };
-import type { District } from "./districts.ts";
+import { localities } from "./navigation.ts";
+import { counties, type District } from "./districts.ts";
 import { key, type Parcel } from "./parcels.ts";
 
 interface SchoolTool {
@@ -17,75 +18,22 @@ const guides: Record<string, Record<string, number>> = pages;
 
 // Localities only route people to an agency when there is no parcel match.
 // They never yield an APN, a TRA, a district or a campus.
-const resources: Record<string, string[]> = {
-  "07": [
-    "Antioch",
-    "Brentwood",
-    "Clayton",
-    "Concord",
-    "Danville",
-    "El Cerrito",
-    "Hercules",
-    "Lafayette",
-    "Martinez",
-    "Moraga",
-    "Oakley",
-    "Orinda",
-    "Pinole",
-    "Pittsburg",
-    "Pleasant Hill",
-    "Richmond",
-    "San Pablo",
-    "San Ramon",
-    "Walnut Creek",
-    "Alamo",
-    "El Sobrante",
-    "Contra Costa County",
-  ],
-  "21": [
-    "Belvedere",
-    "Corte Madera",
-    "Fairfax",
-    "Larkspur",
-    "Mill Valley",
-    "Novato",
-    "Ross",
-    "San Anselmo",
-    "San Rafael",
-    "Sausalito",
-    "Tiburon",
-    "Kentfield",
-    "Marin County",
-  ],
-  "41": [
-    "Atherton",
-    "Belmont",
-    "Brisbane",
-    "Burlingame",
-    "Colma",
-    "Daly City",
-    "East Palo Alto",
-    "Foster City",
-    "Half Moon Bay",
-    "Hillsborough",
-    "Menlo Park",
-    "Millbrae",
-    "Pacifica",
-    "Portola Valley",
-    "Redwood City",
-    "San Bruno",
-    "San Carlos",
-    "San Mateo",
-    "South San Francisco",
-    "Woodside",
-    "San Mateo County",
-  ],
-};
-const byCity = Object.entries(resources)
-  .flatMap(([county, localities]) =>
-    localities.map((name) => ({ county, name, token: key(name) })),
-  )
-  .sort((a, b) => b.token.length - a.token.length);
+const tokens = localities.map(([name]) => key(name));
+const uniqueLocalities = localities.filter(
+  (_, i) => tokens.indexOf(tokens[i]) === tokens.lastIndexOf(tokens[i]),
+);
+const byCity = [
+  ...uniqueLocalities.map(([name, county]) => ({
+    county,
+    name,
+    token: key(name),
+  })),
+  ...Object.entries(counties).map(([county, data]) => ({
+    county,
+    name: data.name + " County",
+    token: key(data.name + " County"),
+  })),
+].sort((a, b) => b.token.length - a.token.length);
 const jefferson = new Map(
   Object.entries(guides["4168916"]).map(([street, page]) => [
     key(street),
