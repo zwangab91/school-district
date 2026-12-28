@@ -1,0 +1,144 @@
+import { counties, year, type District } from "./districts.ts";
+import { rolls, type Parcel } from "./parcels.ts";
+
+// Links to the agencies' own interfaces, alongside the exact rows in their
+// public databases. The three counties without a parcel feed have a lookup
+// for users who can supply the TRA from their own county records.
+export const agency: Record<string, { name: string; url: string }> = {
+  "01": {
+    name: "Alameda County",
+    url: "https://data.acgov.org/datasets/2b026350b5dd40b18ed7a321fdcdba81_0/about",
+  },
+  "07": {
+    name: "Contra Costa County Assessor",
+    url: "https://www.contracosta.ca.gov/552/Maps-Property-Information",
+  },
+  "21": {
+    name: "Marin County Tax Collector",
+    url: "https://apps.marincounty.gov/TaxRollSearch/",
+  },
+  "28": {
+    name: "Napa County Assessor & GIS",
+    url: "https://www.arcgis.com/home/item.html?id=eef5363332e04774a6f52dfd40a04062",
+  },
+  "38": {
+    name: "San Francisco Assessor-Recorder",
+    url: "https://data.sf.gov/Housing-and-Buildings/Assessor-Historical-Secured-Property-Tax-Rolls/wv5m-vpq2",
+  },
+  "41": {
+    name: "San Mateo County Assessor",
+    url: "https://smcacre.gov/assessor/property-tax-look",
+  },
+  "43": {
+    name: "Santa Clara County Assessor",
+    url: "https://asr.santaclaracounty.gov/online-services/property-search/search-by-map",
+  },
+  "48": {
+    name: "Solano County",
+    url: "https://www.arcgis.com/home/item.html?id=4edbdc0200684ec7b851bebb26ae40cb",
+  },
+  "49": {
+    name: "Sonoma County Clerk-Recorder-Assessor",
+    url: "https://socogis.sonomacounty.ca.gov/map/rest/services/CRAPublic/ParcelsPublic/MapServer/0",
+  },
+};
+export const officials = {
+  districtGuide:
+    "https://www.sccoe.org/resources/families/Pages/School-District-Locator.aspx",
+  directory: "https://www.cde.ca.gov/ds/si/ds/pubschls.asp",
+  state: "https://www.boe.ca.gov/maps/",
+  sonomaTerms:
+    "https://socogis.sonomacounty.ca.gov/map/rest/services/CRAPublic/ParcelsPublic/MapServer/info/iteminfo",
+  sonomaLicense: "https://creativecommons.org/licenses/by-sa/3.0/us/",
+};
+
+const fields: Record<string, string> = {
+  "01": "APN,TRAPrimary,TRASecondary,SitusStreetNumber,SitusStreetName,SitusUnit,SitusCity,SitusZip",
+  "28": "ASMT,TRA,StreetAddr,FullSitusAddress1,Zip",
+  "43": "APN,TRA,HOUSE_NUM,HOUSE_SUFF,ST_DIR,ST_NAME,ST_TYP,UNIT_NUM,CITY,SITUS_ZIP",
+  "48": "parcelid,p_address,sitecity,rollyear,tac,d_school",
+  "49": "APN,TaxRateArea,SitusFormatted1,SitusFormatted2,Value601RollYear",
+};
+export const taxField: Record<string, string> = {
+  "01": "TRAPrimary + TRASecondary",
+  "28": "TRA",
+  "43": "TRA",
+  "48": "tac",
+  "49": "TaxRateArea",
+  "38": "tax_rate_area_code",
+};
+
+function query(url: string, where: string, outFields: string) {
+  return (
+    url +
+    "/query?" +
+    new URLSearchParams({
+      where,
+      outFields,
+      returnGeometry: "false",
+      f: "pjson",
+    })
+  );
+}
+
+export function parcelRecord({ county, apn }: Pick<Parcel, "county" | "apn">) {
+  if (!rolls[county] || !/^[0-9A-Za-z -]{1,36}$/.test(apn))
+    throw new Error("Invalid parcel");
+  const { url, year } = rolls[county];
+  if (county === "38")
+    return (
+      url +
+      "?" +
+      new URLSearchParams({
+        parcel_number: apn,
+        closed_roll_year: String(year),
+        $select:
+          "closed_roll_year,parcel_number,property_location,tax_rate_area_code",
+      })
+    );
+  const id = fields[county].split(",")[0];
+  return query(url, id + "='" + apn + "'", fields[county]);
+}
+export function countyPortal({ county, apn }: Pick<Parcel, "county" | "apn">) {
+  return county === "43"
+    ? "https://asr.santaclaracounty.gov/online-services/property-search/real-property?apnvalue=" +
+        encodeURIComponent(apn)
+    : agency[county].url;
+}
+export function stateMap(county: string) {
+  return "https://www.arcgis.com/home/item.html?id=" + counties[county].item;
+}
+export function stateRecord(county: string, area: string, roll = year) {
+  if (
+    !counties[county] ||
+    !/^\d{6}$/.test(area) ||
+    (roll !== year && !(county === "38" && roll === rolls["38"].year))
+  )
+    throw new Error("Invalid tax area");
+  const url = counties[county].source.replace(
+    "_" + year + "_",
+    "_" + roll + "_",
+  );
+  return query(
+    url + "/2",
+    "TRA='" + area + "' AND DIST_TYPE IN ('02','03','04') AND PARENT='True'",
+    "CO,TRA,DISTRICT,DIST_CAT,D_CODE,PARENT",
+  );
+}
+
+export function directoryRecord({ cds }: District) {
+  return (
+    "https://sd.cde.ca.gov/SchoolDirectory/details?cdscode=" + cds + "0000000"
+  );
+}
+export function districtSite({ website }: District) {
+  return website.startsWith("http") ? website : "https://" + website;
+}
+
+export function countyMap(county: string) {
+  return (
+    "https://www.boe.ca.gov/maps/" +
+    counties[county].name.replaceAll(" ", "").toLowerCase() +
+    "co.htm"
+  );
+}

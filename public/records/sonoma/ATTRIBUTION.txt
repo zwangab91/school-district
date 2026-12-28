@@ -1,0 +1,21 @@
+Parcels Public
+© County of Sonoma, Clerk Recorder Assessor (CRA)
+Steward: County of Sonoma, ISD-GIS Central
+
+Source and terms
+https://socogis.sonomacounty.ca.gov/map/rest/services/CRAPublic/ParcelsPublic/MapServer/info/iteminfo
+
+The files in this directory are an adaptation distributed under
+Creative Commons Attribution-ShareAlike 3.0 United States.
+https://creativecommons.org/licenses/by-sa/3.0/us/legalcode
+
+The adaptation selects active 2026 records, removes fields, formats
+addresses and tax rate areas, derives a point from each parcel, filters
+incomplete records and creates compressed address and parcel indexes.
+
+No warranties are given. County of Sonoma does not endorse this application.
+
+EXCEPT TO THE EXTENT REQUIRED BY APPLICABLE LAW, IN NO EVENT WILL LICENSOR BE
+LIABLE TO YOU ON ANY LEGAL THEORY FOR ANY SPECIAL, INCIDENTAL, CONSEQUENTIAL,
+PUNITIVE OR EXEMPLARY DAMAGES ARISING OUT OF THIS LICENSE OR THE USE OF THE
+DATA, EVEN IF LICENSOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.

@@ -1,0 +1,41 @@
+{
+  "name": "nestline",
+  "description": "Explore Bay Area properties and trace school districts to public records",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --test --experimental-strip-types tests/*.test.ts",
+    "test:e2e": "playwright test",
+    "audit:sources": "node --experimental-strip-types scripts/check-sources.ts",
+    "check:records": "python3 -m unittest discover -s scripts/records"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "6.0.1",
+    "@fontsource-variable/manrope": "6.0.0",
+    "@protomaps/basemaps": "5.7.2",
+    "leaflet": "1.9.4",
+    "lucide-react": "1.96.0",
+    "pmtiles": "3.2.1",
+    "protomaps-leaflet": "5.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/leaflet": "1.9.23",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "vite": "8.4.6"
+  }
+}

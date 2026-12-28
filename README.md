@@ -25,3 +25,36 @@ python3 -m venv .venv
 ```
 
 Reassess identifiers, coverage exceptions and grade ranges before changing roll years. Sources are live government services and can change after a release.
+
+## Parcel records
+
+The [parcel manifest](src/data/parcels.json) lists the publishers, database versions, retrieval dates and accepted record counts. The [source links](src/lib/sources.ts) are generated from the exact APN, county, roll year and TRA for each result. Visitors can repeat the check in the [state's county maps](https://www.boe.ca.gov/maps/) using the six-digit TRA.
+
+| County publication | Field for the state join |
+| --- | --- |
+| [Alameda County parcel boundaries](https://data.acgov.org/datasets/2b026350b5dd40b18ed7a321fdcdba81_0/about) | TRAPrimary and TRASecondary, each padded to three digits |
+| [Napa County public parcels](https://www.arcgis.com/home/item.html?id=eef5363332e04774a6f52dfd40a04062) | TRA for active assessments |
+| [San Francisco Assessor-Recorder](https://data.sf.gov/Housing-and-Buildings/Assessor-Historical-Secured-Property-Tax-Rolls/wv5m-vpq2) | tax_rate_area_code, closed 2025 roll |
+| [Santa Clara County Assessor](https://asr.santaclaracounty.gov/online-services/property-search/search-by-map) | TRA from the assessor’s current roll layer, pinned to AIMS_PCLSRY2026 |
+| [Solano County parcels](https://www.arcgis.com/home/item.html?id=4edbdc0200684ec7b851bebb26ae40cb) | tac of active situs parcels, checked against d_school |
+| [County of Sonoma, Clerk Recorder Assessor](https://socogis.sonomacounty.ca.gov/map/rest/services/CRAPublic/ParcelsPublic/MapServer/0) | TaxRateArea of active 2026 assessments |
+
+Alameda and Napa publish current snapshots without a parcel-level year column. We join those December snapshots to the 2026 BOE table. We require the 2025 and 2026 BOE entries to agree before displaying a San Francisco closed-roll result. A parcel may have changed since a release. Check with the county for any discrepancy. Taxing jurisdiction and school enrollment are distinct questions.
+
+Address results are suggestions. Select the exact parcel, including the correct unit and APN. A street range is retained as a range. We skip conflicting records, missing addresses and unavailable district associations. Search runs locally against compressed subsets. Neither owner names nor owner mailing addresses belong in the index.
+
+No automatic address assignment is made for [Contra Costa](https://www.contracosta.ca.gov/552/Maps-Property-Information), [Marin](https://apps.marincounty.gov/TaxRollSearch/) or [San Mateo](https://smcacre.gov/assessor/property-tax-look). Their state maps and TRA records are included. A TRA entered by hand establishes only the districts in that area.
+
+The [Sonoma data adaptation](public/records/sonoma/ATTRIBUTION.txt) is © County of Sonoma, distributed separately under [CC BY-SA 3.0 US](https://creativecommons.org/licenses/by-sa/3.0/us/). We selected, formatted and indexed a subset and derived parcel display points. No warranties or agency endorsement. Napa publishes its layer under [PDDL 1.0](https://opendatacommons.org/licenses/pddl/1-0/).
+
+After the boundary build, use the following to refresh the address index. The first command downloads all six agency datasets and can take some time. The last command checks a sample against live government records and requires network access.
+
+```sh
+.venv/bin/python scripts/records/counties.py
+.venv/bin/python scripts/records/parcels.py
+.venv/bin/python scripts/records/audit_index.py
+.venv/bin/python -m unittest discover -s scripts/records
+npm ci
+npm test
+npm run audit:sources
+```
