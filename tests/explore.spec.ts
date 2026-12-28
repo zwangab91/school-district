@@ -1,0 +1,252 @@
+import { test, expect, type Page } from "@playwright/test";
+
+function button(page: Page, name: string) {
+  return page.getByRole("button", { name, exact: true });
+}
+
+async function search(page: Page, q: string) {
+  const box = page.getByRole("combobox", { name: /Search address/ });
+  await box.click();
+  await box.fill(q);
+}
+
+test.beforeEach(async ({ page }) => {
+  // Even with the property manager CDNs unavailable all records, map streets,
+  // filters and saved items should work from the production build.
+  await page.route("https://**", (request) => request.abort());
+  page.on("pageerror", (e) => {
+    throw e;
+  });
+  await page.goto("/");
+  await expect(page.locator(".map-label").first()).toBeVisible();
+});
+
+test("compare independently selectable grades on the same map", async ({
+  page,
+}) => {
+  const level = page.locator(".level-toggle");
+  await expect(level).toHaveCount(3);
+  await expect(page.locator('.level-toggle[aria-pressed="true"]')).toHaveCount(
+    3,
+  );
+  await expect(
+    page.locator(".map-label").filter({ hasText: "Moreland" }),
+  ).toBeVisible();
+  expect(await page.locator(".map-label.upper").count()).toBeGreaterThan(0);
+  const pins = await page.locator(".price-pin").count();
+  await level.nth(2).click();
+  await expect(page.locator(".map-label.upper")).toHaveCount(0);
+  await level.nth(0).click();
+  await expect(
+    page.locator(".map-label").filter({ hasText: "Moreland" }),
+  ).toBeVisible();
+  await level.nth(1).click();
+  await expect(page.locator(".map-label")).toHaveCount(0);
+  await expect(page.locator(".price-pin")).toHaveCount(pins);
+  await level.nth(2).click();
+  await expect(
+    page.locator(".map-label").filter({ hasText: "Moreland" }),
+  ).toHaveCount(0);
+  await expect(
+    page.locator(".map-label").filter({ hasText: /Campbell.*High/ }),
+  ).toBeVisible();
+  await button(page, "Map key").click();
+  await button(page, "Show all grade levels").click();
+  await expect(page.locator('.level-toggle[aria-pressed="true"]')).toHaveCount(
+    3,
+  );
+});
+
+test("a price pin, property details, direct records and stable back navigation", async ({
+  page,
+}) => {
+  const before = await page.locator(".price-pin").count();
+  await page.locator(".price-pin[data-home=west]").click();
+  await expect(page).toHaveURL(/home=west/);
+  await expect(page.getByRole("heading", { name: /831 Gale/ })).toBeVisible();
+  await expect(page.locator(".property-pin")).toHaveCount(1);
+  await expect(page.locator(".price-pin")).toHaveCount(0);
+  await expect(page.locator(".detail .grade-name")).toHaveText([
+    "Moreland",
+    "Moreland",
+    "Campbell Union High",
+  ]);
+  await button(page, "Verify records").click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("30740036");
+  const county = new URL(
+    (await dialog
+      .getByRole("link", { name: /County parcel row/ })
+      .getAttribute("href"))!,
+  );
+  expect(county.searchParams.get("where")).toBe("APN='30740036'");
+  const state = new URL(
+    (await dialog
+      .getByRole("link", { name: /State district rows/ })
+      .getAttribute("href"))!,
+  );
+  expect(state.searchParams.get("where")).toContain("TRA='010003'");
+  await expect(dialog.locator(".grade-name").first()).toHaveAttribute(
+    "href",
+    /cde\.ca\.gov.*4369575/,
+  );
+  await expect(dialog.locator(".contact-row a").first()).toHaveAttribute(
+    "href",
+    /moreland\.org/,
+  );
+  await page.keyboard.press("Escape");
+  await button(page, "Back to results").click();
+  await expect(page.locator(".price-pin")).toHaveCount(before);
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test("address or APN lookup resolves a county record, never a nearby match", async ({
+  page,
+}) => {
+  await search(page, "831 Gale Drive, Campbell CA 95008");
+  await page.getByRole("option").filter({ hasText: "30740036" }).click();
+  await expect(page.locator(".parcel-info")).toContainText("010-003");
+  await expect(page).toHaveURL(/county=43&apn=30740036/);
+  await page.reload();
+  await expect(page.locator(".detail .grade-name")).toHaveText([
+    "Moreland",
+    "Moreland",
+    "Campbell Union High",
+  ]);
+  await search(page, "APN 305-39-002");
+  await page.getByRole("option").filter({ hasText: "200 Hollis Ave" }).click();
+  await expect(page.locator(".parcel-info")).toContainText("30539002");
+  await search(page, "831 Not A Known Street, San Mateo");
+  await expect(page.getByText("No matching records")).toBeVisible();
+  await expect(page.getByRole("option")).toHaveCount(0);
+});
+
+test("county coverage, manual TRA and split middle grades", async ({
+  page,
+}) => {
+  await button(page, "Data sources").click();
+  const dialog = page.getByRole("dialog");
+  await dialog
+    .getByRole("combobox", { name: "County", exact: true })
+    .selectOption("41");
+  await expect(dialog).toContainText("Address search is unavailable");
+  await dialog.getByRole("button", { name: "Look up a tax rate area" }).click();
+  await dialog.getByLabel("Tax rate area", { exact: true }).fill("001-001");
+  await button(page, "Find districts").click();
+  await expect(dialog).toContainText("Menlo Park City Elementary");
+  await expect(dialog).toContainText("Sequoia Union High");
+  await dialog
+    .getByRole("combobox", { name: "County", exact: true })
+    .selectOption("49");
+  await dialog.getByLabel("Tax rate area", { exact: true }).fill("138000");
+  await button(page, "Find districts").click();
+  await expect(dialog.locator(".grade-row").nth(1).locator("a")).toHaveText([
+    "6 · Petaluma City Elementary",
+    "7–8 · Petaluma Joint Union High",
+  ]);
+  await dialog.getByLabel("Tax rate area", { exact: true }).fill("999999");
+  await button(page, "Find districts").click();
+  await expect(dialog.getByRole("alert")).toBeVisible();
+  await expect(dialog.locator(".grade-rows")).toHaveCount(0);
+});
+
+test("filters, saved searches, saved homes and sorting persist as intended", async ({
+  page,
+}) => {
+  await page.locator(".home-card .save-heart").first().click();
+  await button(page, "Price").click();
+  await page.getByPlaceholder("No max").fill("3500");
+  await button(page, "Apply").click();
+  const prices = () =>
+    page
+      .locator(".card-open")
+      .evaluateAll((es) =>
+        es.map((e) => Number(e.textContent?.replace(/\D/g, ""))),
+      );
+  expect((await prices()).every((n) => n <= 3500)).toBeTruthy();
+  await button(page, "Sort by Top picks").click();
+  await button(page, "Price (high to low)").click();
+  const numbers = await prices();
+  expect(numbers.length).toBeGreaterThan(2);
+  expect(numbers).toEqual([...numbers].sort((a, b) => b - a));
+  await button(page, "Save search").click();
+  await page.getByLabel("Search name").fill("Campbell shortlist");
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Save search" })
+    .click();
+  await page.reload();
+  await button(page, "Saved homes and searches").click();
+  await expect(page.locator(".saved-home")).toHaveCount(1);
+  await button(page, "Searches (1)").click();
+  await page
+    .getByRole("button", { name: /Campbell shortlist/ })
+    .first()
+    .click();
+  await expect(button(page, "Up to $3,500")).toBeVisible();
+  await expect.poll(prices).toEqual(numbers);
+  await button(page, "Beds & baths").click();
+  await button(page, "5+").click();
+  await button(page, "Apply").click();
+  await expect(page.getByText("No matching rentals")).toBeVisible();
+  await button(page, "Clear filters").click();
+  await button(page, "Home type").click();
+  await page.getByLabel("House", { exact: true }).check();
+  await button(page, "Apply").click();
+  await expect(page.locator(".card-open").first()).toContainText("$11,000");
+});
+
+test("location change, district-only mode and map controls", async ({
+  page,
+}) => {
+  await search(page, "San Francisco");
+  await page
+    .getByRole("option")
+    .filter({ hasText: "San Francisco, CA" })
+    .first()
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Rentals near San Francisco" }),
+  ).toBeVisible();
+  await expect(page.locator(".card-district").first()).toContainText(
+    "San Francisco Unified",
+  );
+  await button(page, "For rent").click();
+  await page.getByRole("button", { name: /Districts only/ }).click();
+  await expect(page.locator(".price-pin")).toHaveCount(0);
+  await page
+    .locator(".district-option")
+    .filter({ hasText: "San Francisco Unified" })
+    .click();
+  await expect(page.getByRole("dialog")).toContainText("San Francisco Unified");
+  await button(page, "Show district on map").click();
+  await button(page, "Expand map").click();
+  await expect(page.locator(".side")).toBeHidden();
+  await button(page, "Zoom in").click();
+  await button(page, "Zoom out").click();
+  await button(page, "Recenter map").click();
+  await button(page, "Exit expanded map").click();
+  await expect(page.locator(".side")).toBeVisible();
+});
+
+test("phone map, list, selected property and gallery", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+  await expect(page.locator(".layer-control")).toBeVisible();
+  await page.getByRole("button", { name: /List \(/ }).click();
+  await page.locator(".card-open").first().click();
+  await expect(page.locator(".grade-rows")).toBeVisible();
+  await button(page, "Open photo gallery").click();
+  await expect(page.locator("dialog")).toContainText("1 of 8");
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("dialog")).toContainText("2 of 8");
+  await button(page, "Close dialog").click();
+  await button(page, "Map").click();
+  await expect(page.locator(".property-pin")).toBeVisible();
+  await button(page, "Details").click();
+  await button(page, "Back to results").click();
+  await expect(page.locator(".grid")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    390,
+  );
+});

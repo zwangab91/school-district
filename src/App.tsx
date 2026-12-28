@@ -1,0 +1,494 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Check, List, Map as MapIcon, X } from "lucide-react";
+import { DistrictMap } from "./map/DistrictMap.tsx";
+import { Header, type Navigation } from "./ui/Header.tsx";
+import { FiltersBar } from "./ui/Filters.tsx";
+import { Results, Photo, Price, type HomeActions } from "./ui/Results.tsx";
+import { Property } from "./ui/Property.tsx";
+import { Dialogs } from "./ui/Dialogs.tsx";
+import {
+  activeLevels,
+  allLevels,
+  districts,
+  type District,
+} from "./lib/districts.ts";
+import {
+  homes,
+  homesById,
+  initialState,
+  initialFilters,
+  inside,
+  matches,
+  sorted,
+  bayArea,
+  districtArea,
+  type SearchArea,
+  type Detail,
+  type Modal,
+  type SearchState,
+  type View,
+  type SavedSearch,
+  type Target,
+} from "./lib/homes.ts";
+import { findAPN } from "./lib/parcels.ts";
+import "./styles/layout.css";
+import "./styles/records.css";
+import "./styles/mobile.css";
+
+function stored<T>(key: string) {
+  try {
+    const value = JSON.parse(localStorage.getItem("nestline." + key) ?? "[]");
+    return Array.isArray(value) ? (value as T[]) : [];
+  } catch {
+    return [];
+  }
+}
+function store(key: string, value: unknown) {
+  try {
+    localStorage.setItem("nestline." + key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function locationURL(detail: Detail | null) {
+  const url = new URL(window.location.href);
+  url.search = "";
+  if (detail?.home) url.searchParams.set("home", detail.home.id);
+  else if (detail) {
+    url.searchParams.set("county", detail.parcel.county);
+    url.searchParams.set("apn", detail.parcel.apn);
+  }
+  return url;
+}
+const empty: never[] = [];
+
+export function App() {
+  const [search, setSearch] = useState<SearchState>(initialState);
+  const [view, setView] = useState<View>();
+  const [target, setTarget] = useState<Target>(initialState.area.target);
+  const [detail, setDetail] = useState<Detail | null>(null);
+  const [popup, setPopup] = useState<Modal | null>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [list, setList] = useState(false);
+  const [hover, setHover] = useState("");
+  const [saved, setSaved] = useState(() =>
+    stored<string>("homes").filter((id) => homesById.has(id)),
+  );
+  const [searches, setSearches] = useState(() =>
+    stored<SavedSearch>("searches").filter(
+      (s) => s?.area?.target && s.filters && s.levels,
+    ),
+  );
+  const [toast, setToast] = useState("");
+  const returnTo = useRef<{ camera: Target; list: boolean }>({
+    camera: initialState.area.target,
+    list: false,
+  });
+  const scroller = useRef<HTMLDivElement>(null);
+  const noticeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const detailsHeading = useRef<HTMLHeadingElement>(null);
+  const [copied, setCopied] = useState(false);
+  const { area, levels, mode, filters } = search;
+
+  const notify = useCallback((message: string) => {
+    setToast(message);
+    clearTimeout(noticeTimer.current);
+    noticeTimer.current = setTimeout(() => setToast(""), 3000);
+  }, []);
+  useEffect(() => () => clearTimeout(noticeTimer.current), []);
+
+  function resetUI() {
+    setExpanded(false);
+    setList(false);
+    setDetail(null);
+    setPopup(null);
+    setHover("");
+    returnTo.current = { camera: area.target, list: false };
+    if (detail) history.replaceState(null, "", locationURL(null));
+    scroller.current?.scrollTo(0, 0);
+  }
+  function start(s: SearchState, camera?: Target) {
+    resetUI();
+    setSearch(s);
+    setTarget({ ...(camera ?? s.area.target) });
+  }
+  function goArea(a: SearchArea) {
+    start({ ...search, area: a, filters: { ...filters, district: "" } });
+  }
+  function goDistrict(d: District) {
+    start({
+      ...search,
+      area: districtArea(d),
+      filters: { ...filters, district: d.code },
+      levels: activeLevels(d.ranges, levels).length ? levels : allLevels,
+    });
+  }
+  function clear() {
+    start(
+      {
+        ...search,
+        filters: initialFilters,
+        area: filters.district ? bayArea : area,
+      },
+      filters.district ? undefined : view,
+    );
+  }
+  function inspect(d: Detail) {
+    if (!detail) returnTo.current = { camera: view ?? area.target, list };
+    setDetail(d);
+    setExpanded(false);
+    setHover("");
+    setList(true);
+    setPopup(null);
+    setCopied(false);
+    setTarget({
+      center: d.parcel.point,
+      zoom: Math.min(15.8, Math.max(14.1, view?.zoom ?? 14.1)),
+    });
+    history[detail ? "replaceState" : "pushState"](
+      { fromSearch: true },
+      "",
+      locationURL(d),
+    );
+  }
+  function closeDetail() {
+    setDetail(null);
+    setTarget({ ...returnTo.current.camera });
+    setHover("");
+    setList(returnTo.current.list);
+  }
+
+  useEffect(() => {
+    let revision = 0;
+    async function route() {
+      const ticket = ++revision;
+      setPopup(null);
+      const { searchParams: params } = new URL(window.location.href);
+      const h = homesById.get(params.get("home") ?? "");
+      const county = params.get("county"),
+        apn = params.get("apn");
+      let d: Detail | undefined = h ? { home: h, parcel: h.parcel } : undefined;
+      if (!h && apn && county) {
+        try {
+          const found = (await findAPN(apn)).find(
+            (p) => p.county === county && p.apn === apn,
+          );
+          if (found) d = { parcel: found };
+        } catch {
+          if (ticket === revision)
+            notify("Could not load this parcel. Please try again.");
+          return;
+        }
+      }
+      if (ticket !== revision) return;
+      if (d) {
+        setDetail(d);
+        setTarget({ center: d.parcel.point, zoom: 14.5 });
+        setList(true);
+        setCopied(false);
+      } else {
+        if (apn || params.has("home"))
+          notify("This property is outside the current snapshot.");
+        closeDetail();
+      }
+    }
+    void route();
+    window.addEventListener("popstate", route);
+    return () => {
+      revision++;
+      window.removeEventListener("popstate", route);
+    };
+  }, [notify]);
+  useEffect(() => {
+    document.title = detail
+      ? detail.parcel.street + " · Nestline"
+      : "Nestline · Bay Area rentals and school districts";
+    if (detail) detailsHeading.current?.focus({ preventScroll: true });
+  }, [detail]);
+
+  function back() {
+    if (history.state?.fromSearch) history.back();
+    else {
+      history.replaceState(null, "", locationURL(null));
+      closeDetail();
+    }
+  }
+  useEffect(() => {
+    function escape(e: KeyboardEvent) {
+      if (
+        e.key !== "Escape" ||
+        e.defaultPrevented ||
+        popup ||
+        document.querySelector(".filter-menu,.sort-menu,.search-panel")
+      )
+        return;
+      if (expanded) setExpanded(false);
+      else if (detail) back();
+    }
+    document.addEventListener("keydown", escape);
+    return () => document.removeEventListener("keydown", escape);
+  });
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(locationURL(detail).href);
+      setCopied(true);
+      notify("Property link copied");
+    } catch {
+      notify("Copy the property link from your address bar.");
+    }
+  }
+  function toggle(id: string) {
+    const prev = saved.includes(id);
+    const next = prev ? saved.filter((key) => key !== id) : [id, ...saved];
+    setSaved(next);
+    const ok = store("homes", next);
+    notify(
+      ok
+        ? prev
+          ? "Removed from saved homes"
+          : "Home saved"
+        : "Saved for this session only",
+    );
+  }
+  function saveSearch(name: string) {
+    const next = [
+      {
+        ...search,
+        name,
+        id: Date.now().toString(36),
+        camera: detail ? undefined : view,
+      },
+      ...searches,
+    ];
+    setSearches(next);
+    notify(
+      store("searches", next) ? "Search saved" : "Saved for this session only",
+    );
+    setPopup(null);
+  }
+  function removeSearch(id: string) {
+    const next = searches.filter((s) => s.id !== id);
+    setSearches(next);
+    store("searches", next);
+    notify("Search removed");
+  }
+  const onView = useCallback((v: View) => {
+    setView(v);
+    setHover("");
+  }, []);
+  const filtered = useMemo(
+    () => (mode === "rent" ? homes.filter((h) => matches(h, filters)) : empty),
+    [filters, mode],
+  );
+  const visible = useMemo(
+    () =>
+      sorted(
+        view ? filtered.filter((h) => inside(h.point, view.bounds)) : filtered,
+        search.sort,
+      ),
+    [view, filtered, search.sort],
+  );
+  const go: Navigation = {
+    area: goArea,
+    inspect,
+    district: goDistrict,
+    modal: setPopup,
+  };
+  const actions: HomeActions = {
+    saved,
+    toggle,
+    inspect,
+    modal: setPopup,
+    onHover: setHover,
+    hover,
+  };
+  function showAll() {
+    start({ ...initialState, mode, area: bayArea });
+  }
+  const first = visible[0];
+  const moved =
+    view &&
+    !filters.district &&
+    !inside(
+      "center" in area.target
+        ? area.target.center
+        : [
+            (area.target.bounds[0] + area.target.bounds[2]) / 2,
+            (area.target.bounds[1] + area.target.bounds[3]) / 2,
+          ],
+      view.bounds,
+    );
+  const displayName = detail
+    ? detail.parcel.street + ", " + detail.parcel.city
+    : moved
+      ? "Map area"
+      : area.label;
+  const current = moved
+    ? {
+        ...search,
+        area: { ...area, label: "Map area", title: "Rentals in map area" },
+      }
+    : search;
+  return (
+    <div className={"app" + (detail ? " inspecting" : "")}>
+      <Header
+        name={displayName}
+        go={go}
+        count={saved.length}
+        reset={() => start(initialState)}
+      />
+      <FiltersBar
+        search={search}
+        onSave={() => setPopup({ kind: "save" })}
+        mapButton={
+          list && (
+            <button className="view-switch" onClick={() => setList(false)}>
+              <MapIcon size={17} />
+              Map
+            </button>
+          )
+        }
+        onChange={(f) => {
+          if (!f.district && filters.district)
+            start({ ...search, area: bayArea, filters: f });
+          else {
+            if (detail)
+              start({ ...search, filters: f }, returnTo.current.camera);
+            else {
+              setSearch({ ...search, filters: f });
+              scroller.current?.scrollTo(0, 0);
+            }
+          }
+        }}
+        onMode={(m) => {
+          const next = { ...search, mode: m };
+          if (detail) start(next, returnTo.current.camera);
+          else {
+            setSearch(next);
+            scroller.current?.scrollTo(0, 0);
+          }
+        }}
+        onDistrict={goDistrict}
+        onArea={() => setPopup({ kind: "area" })}
+      />
+      <main
+        className={
+          "workspace" +
+          (expanded ? " expanded" : "") +
+          (list ? " list-view" : "")
+        }
+      >
+        <DistrictMap
+          target={target}
+          fallback={area.target}
+          onView={onView}
+          homes={detail ? empty : filtered}
+          levels={levels}
+          onLevels={(levels) => setSearch({ ...search, levels })}
+          detail={detail}
+          district={districts[filters.district]}
+          onHome={(h) => inspect({ home: h, parcel: h.parcel })}
+          hover={hover}
+          saved={saved}
+          onHover={setHover}
+          expanded={expanded}
+          onExpand={() => setExpanded(!expanded)}
+          onDistrict={(district) => setPopup({ kind: "district", district })}
+          onKey={() => setPopup({ kind: "key" })}
+        />
+        <section
+          className="side"
+          aria-label={detail ? "Property details" : "Search results"}
+        >
+          <div className="scroll" ref={scroller} hidden={!!detail}>
+            <Results
+              search={current}
+              homes={visible}
+              camera={view}
+              actions={actions}
+              onReset={clear}
+              onShowAll={showAll}
+              onAllLevels={() => setSearch({ ...search, levels: allLevels })}
+              onSort={(sort) => setSearch({ ...search, sort })}
+            />
+          </div>
+          {detail && (
+            <Property
+              key={detail.home?.id ?? detail.parcel.id}
+              detail={detail}
+              onBack={back}
+              actions={actions}
+              onCopy={copy}
+              copied={copied}
+              heading={detailsHeading}
+            />
+          )}
+        </section>
+        {!list && (
+          <div className="mobile-preview">
+            {detail ? (
+              <button className="preview-card" onClick={() => setList(true)}>
+                {detail.home && <Photo home={detail.home} />}
+                <span>
+                  <strong>{detail.parcel.street}</strong>
+                  <small>View property details</small>
+                </span>
+              </button>
+            ) : mode === "rent" && first ? (
+              <button
+                className="preview-card"
+                onClick={() => inspect({ home: first, parcel: first.parcel })}
+              >
+                <Photo home={first} />
+                <span>
+                  <Price home={first} />
+                  <small>
+                    {first.street}, {first.city}
+                  </small>
+                </span>
+              </button>
+            ) : (
+              <span>
+                {mode === "rent" ? "No rentals here" : "School districts"}
+              </span>
+            )}
+            <button className="solid" onClick={() => setList(true)}>
+              <List size={17} />
+              {detail
+                ? "Details"
+                : mode === "rent"
+                  ? "List (" + visible.length + ")"
+                  : "Districts"}
+            </button>
+          </div>
+        )}
+      </main>
+      {popup && (
+        <Dialogs
+          modal={popup}
+          close={() => setPopup(null)}
+          actions={actions}
+          searches={searches}
+          saveSearch={saveSearch}
+          onRestore={(s) => start({ ...s }, s.camera)}
+          name={detail ? area.label : current.area.label}
+          onRemove={removeSearch}
+          onDistrict={goDistrict}
+          levels={levels}
+          onAllLevels={() => setSearch({ ...search, levels: allLevels })}
+        />
+      )}
+      {toast && (
+        <div className="toast" role="status">
+          <Check size={17} />
+          {toast}
+          <button aria-label="Dismiss" onClick={() => setToast("")}>
+            <X size={16} />
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

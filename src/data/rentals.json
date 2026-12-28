@@ -1,0 +1,2343 @@
+{
+  "captured": "2026-12-28",
+  "items": [
+    {
+      "id": "cielo",
+      "name": "Cielo",
+      "apn": "30539002",
+      "county": "43",
+      "street": "200 HOLLIS AV",
+      "city": "CAMPBELL",
+      "zip": "95008",
+      "type": "Apartment",
+      "price": 2855,
+      "beds": 1,
+      "baths": 1,
+      "sqft": 665,
+      "starting": true,
+      "url": "https://cielo.ws.realpage.com/Floor-plans.aspx",
+      "photos": [
+        "https://capi.myleasestar.com/v2/dimg-crop/174301383/0x1200/174301383.jpg",
+        "https://capi.myleasestar.com/v2/dimg-crop/161732984/0x1200/161732984.jpg",
+        "https://capi.myleasestar.com/v2/dimg-crop/174301379/0x1200/174301379.jpg",
+        "https://capi.myleasestar.com/v2/dimg-crop/145066149/0x1200/145066149.jpg",
+        "https://capi.myleasestar.com/v2/dimg-crop/161733001/0x1200/161733001.jpg",
+        "https://capi.myleasestar.com/v2/dimg-crop/174301394/0x1200/174301394.jpg",
+        "https://capi.myleasestar.com/v2/dimg-crop/161733000/0x1200/161733000.jpg",
+        "https://capi.myleasestar.com/v2/dimg-crop/174301371/0x1200/174301371.jpg"
+      ]
+    },
+    {
+      "id": "west",
+      "name": "Campbell West Apartments",
+      "apn": "30740036",
+      "county": "43",
+      "street": "831 GALE DR",
+      "city": "CAMPBELL",
+      "zip": "95008",
+      "type": "Apartment",
+      "price": 3195,
+      "beds": 1,
+      "baths": 1,
+      "sqft": 700,
+      "starting": true,
+      "url": "https://www.livecampbellwest.com/floorplans",
+      "photos": [
+        "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_510/s3/2/206706/img_7005(1).jpg",
+        "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_510/s3/2/206706/p1703212_campbell%20west_148414445_photo%20gallery.jpg",
+        "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_510/s3/2/206706/pool%20(1%20of%207).jpg",
+        "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_510/s3/2/206706/p1703212_campbell%20west_148414552_photo%20gallery.jpg",
+        "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_510/s3/2/206706/wc%20(9%20of%2078)(1).jpg",
+        "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_510/s3/2/206706/p1703212_campbell%20west_148414446_photo%20gallery.jpg",
+        "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_510/s3/2/206706/p1703212_campbell%20west_148414501_photo%20gallery.jpg"
+      ]
+    },
+    {
+      "id": "510ae261-1",
+      "county": "43",
+      "apn": "40329048",
+      "street": "2162 TAMIE LN",
+      "city": "SAN JOSE",
+      "zip": "95130",
+      "type": "House",
+      "price": 4495,
+      "beds": 3,
+      "baths": 2.0,
+      "sqft": 1153,
+      "url": "https://vmg.appfolio.com/listings/detail/510ae261-195b-4a2f-9452-7d90f496b2fd",
+      "photos": [
+        "https://images.cdn.appfolio.com/vmg/images/79c71075-440f-4e9c-a604-f977b5e55b0b/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/e060c32e-67a6-482b-859f-72c5072a9b8b/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/ba611276-8386-49e0-8bdf-f952918d62a4/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/5df92699-2cf3-4554-8b5d-aa56f3dee852/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/2e0de4bc-69f6-4ca1-bd16-71f6c5c04d4c/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/733f1ce2-d33d-47dc-b136-505edd809b26/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/ecd489e2-8344-4ddb-ba9d-e40c8079738b/large.jpg"
+      ]
+    },
+    {
+      "id": "woodleaf",
+      "name": "Woodleaf Apartments",
+      "apn": "41229002",
+      "county": "43",
+      "street": "325 UNION AV",
+      "city": "CAMPBELL",
+      "zip": "95008",
+      "type": "Apartment",
+      "price": 3495,
+      "beds": 2,
+      "baths": 2,
+      "sqft": 850,
+      "starting": true,
+      "url": "https://www.equityapartments.com/san-francisco-bay/campbell/woodleaf-apartments",
+      "photos": [
+        "https://media.equityapartments.com/images/c_crop,x_0,y_0,w_1920,h_1080/c_fill,w_1920,h_1080/q_auto,f_auto/1725-111/woodleaf-apartments-kitchen-and-living-area",
+        "https://media.equityapartments.com/images/c_crop,x_0,y_0,w_1920,h_1080/c_fill,w_1920,h_1080/q_auto,f_auto/1725-90/woodleaf-apartments-exterior",
+        "https://media.equityapartments.com/images/c_crop,x_0,y_0,w_1920,h_1080/c_fill,w_1920,h_1080/q_auto,f_auto/1725-81/woodleaf-apartments-pool",
+        "https://media.equityapartments.com/images/c_crop,x_0,y_0,w_1920,h_1080/c_fill,w_1920,h_1080/q_auto,f_auto/1725-18/woodleaf-apartments-balcony",
+        "https://media.equityapartments.com/images/c_crop,x_0,y_0,w_1920,h_1080/c_fill,w_1920,h_1080/q_auto,f_auto/1725-112/woodleaf-apartments-bedroom",
+        "https://media.equityapartments.com/images/c_crop,x_0,y_0,w_1920,h_1080/c_fill,w_1920,h_1080/q_auto,f_auto/1725-36/woodleaf-apartments-leasing-office",
+        "https://media.equityapartments.com/images/c_crop,x_0,y_0,w_1920,h_1080/c_fill,w_1920,h_1080/q_auto,f_auto/1725-37/woodleaf-apartments-fitness-center",
+        "https://media.equityapartments.com/images/c_crop,x_0,y_0,w_1920,h_1080/c_fill,w_1920,h_1080/q_auto,f_auto/1725-101/woodleaf-apartments-bathroom"
+      ]
+    },
+    {
+      "id": "73034b4f-8",
+      "county": "43",
+      "apn": "44247050",
+      "street": "2924 MANDA DR",
+      "city": "SAN JOSE",
+      "zip": "95124",
+      "type": "House",
+      "price": 4995,
+      "beds": 3,
+      "baths": 2.0,
+      "sqft": 1320,
+      "url": "https://cornerstone.appfolio.com/listings/detail/73034b4f-89c0-457b-b1df-57b8a1404638",
+      "photos": [
+        "https://images.cdn.appfolio.com/cornerstone/images/5450a78b-c9c8-4c6f-849a-080f75a50c2f/large.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/926c6472-f773-43b0-9ff1-afbbdeed6bbf/large.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/919556c5-eb47-41c7-81fd-ca7b50f53a06/large.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/1f8bd873-2346-49cb-8e9c-28a5fe25f6c2/large.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/ca34cc59-1940-49c1-af2b-cb890c4affbd/large.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/3640b3d4-00da-4e34-a992-cb18f52de4d2/large.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/5d2f4452-6b29-4bd3-8fbd-dfc2efda75a4/large.jpg"
+      ]
+    },
+    {
+      "id": "hamilton",
+      "name": "Hacienda Hamilton",
+      "apn": "30520001",
+      "county": "43",
+      "street": "160 W HAMILTON AV",
+      "city": "CAMPBELL",
+      "zip": "95008",
+      "type": "Apartment",
+      "price": 2795,
+      "beds": 1,
+      "baths": 1,
+      "sqft": 600,
+      "starting": true,
+      "url": "https://www.haciendahamilton.com/campbell/hacienda-hamilton/conventional/",
+      "photos": [
+        "https://medialibrarycfo.entrata.com/16505/MLv3/3/27/2026/02/17/115006/6994b85de4dde9.77836003373.jpg",
+        "https://medialibrarycfo.entrata.com/16505/MLv3/3/27/2026/02/17/115816/6994ba48729982.80652400149.jpg",
+        "https://medialibrarycfo.entrata.com/16505/MLv3/3/27/2026/02/17/115411/6994b9535753e0.55151230778.jpg",
+        "https://medialibrarycfo.entrata.com/16505/MLv3/3/27/2026/08/06/045318/6a75105ebc68b9.02842045874.jpg",
+        "https://medialibrarycfo.entrata.com/16505/MLv3/3/27/2026/04/20/032130/69e698da6d19f2.91611341450.jpg",
+        "https://medialibrarycfo.entrata.com/16505/MLv3/3/27/2026/08/06/045628/6a75111c34e287.60454811948.jpg"
+      ],
+      "waitlist": true
+    },
+    {
+      "id": "ecf48804-5",
+      "county": "43",
+      "apn": "40710008",
+      "street": "573 MORE AV",
+      "city": "LOS GATOS",
+      "zip": "95032",
+      "type": "House",
+      "price": 11000,
+      "beds": 5,
+      "baths": 4.0,
+      "sqft": 4270,
+      "url": "https://referralrealty.appfolio.com/listings/detail/ecf48804-579e-4474-b68c-02036476c2d0",
+      "photos": [
+        "https://images.cdn.appfolio.com/referralrealty/images/39cad7c1-9cbb-4b00-b730-0945f2848082/medium.jpg"
+      ]
+    },
+    {
+      "id": "d8a062af-9",
+      "county": "43",
+      "apn": "30538006",
+      "street": "665 NIDO DR",
+      "city": "CAMPBELL",
+      "zip": "95008",
+      "type": "Apartment",
+      "price": 2350,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 650,
+      "url": "https://calwestern.appfolio.com/listings/detail/d8a062af-9a41-4f10-8567-134492a7f2ee",
+      "photos": [
+        "https://images.cdn.appfolio.com/calwestern/images/e9f4c0bb-20b2-476d-8979-b7f0d224dbde/large.jpg",
+        "https://images.cdn.appfolio.com/calwestern/images/b62f392b-8cc8-4e68-9ca1-e33f571a6d79/large.jpg",
+        "https://images.cdn.appfolio.com/calwestern/images/fdd81b32-b09d-47a8-8351-006f7d794715/large.jpg",
+        "https://images.cdn.appfolio.com/calwestern/images/930d0a7b-5041-4fe0-97a8-6c3e373c9d17/large.jpg",
+        "https://images.cdn.appfolio.com/calwestern/images/58cbe469-152e-4075-aa5a-45d5ee0c86a3/large.jpg"
+      ],
+      "unit": "2"
+    },
+    {
+      "id": "59ab6a4d-5",
+      "county": "43",
+      "apn": "29947018",
+      "street": "1034 POLK LN",
+      "city": "SAN JOSE",
+      "zip": "95117",
+      "type": "Townhouse",
+      "price": 3895,
+      "beds": 3,
+      "baths": 2.5,
+      "sqft": 1388,
+      "url": "https://cornerstone.appfolio.com/listings/detail/59ab6a4d-505d-4181-9acd-10e129b567f3",
+      "photos": [
+        "https://images.cdn.appfolio.com/cornerstone/images/8448751e-2951-48ff-8b0d-49f296ecb56b/medium.jpeg"
+      ]
+    },
+    {
+      "id": "union",
+      "name": "100 Union Ave Apartments",
+      "apn": "41212026",
+      "county": "43",
+      "street": "100 UNION AV",
+      "city": "CAMPBELL",
+      "zip": "95008",
+      "type": "Apartment",
+      "price": 3425,
+      "beds": 2,
+      "baths": 2,
+      "sqft": 1014,
+      "starting": true,
+      "url": "https://www.100unionapts.com/floorplans",
+      "photos": [
+        "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_510/s3/2/2770/kitchen%20grey%20and%20white.jpg",
+        "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_510/s3/2/2770/pictures16%20d.jpg",
+        "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_510/s3/2/2770/pictures%2016g.jpg",
+        "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_510/s3/2/2770/pictures16%20m.jpg",
+        "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_510/s3/2/2770/pictures16%20o.jpg"
+      ]
+    },
+    {
+      "id": "eef5dbdf-1",
+      "county": "43",
+      "apn": "44242033",
+      "street": "1743 FABIAN DR",
+      "city": "SAN JOSE",
+      "zip": "95124",
+      "type": "House",
+      "price": 5200,
+      "beds": 3,
+      "baths": 2.5,
+      "sqft": 2029,
+      "url": "https://calwestern.appfolio.com/listings/detail/eef5dbdf-1325-451d-a3e1-dc2c5f69e4cd",
+      "photos": [
+        "https://images.cdn.appfolio.com/calwestern/images/0f1ec770-e285-42f4-a51b-a1b649f0c6be/medium.jpg"
+      ]
+    },
+    {
+      "id": "83f36589-c",
+      "county": "43",
+      "apn": "29917021",
+      "street": "4004 WILLIAMS RD",
+      "city": "SAN JOSE",
+      "zip": "95117",
+      "type": "Apartment",
+      "price": 2395,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 640,
+      "url": "https://cornerstone.appfolio.com/listings/detail/83f36589-c6f0-4888-86a7-2116739aa5b5",
+      "photos": [
+        "https://images.cdn.appfolio.com/cornerstone/images/9bb1846b-fa7b-4778-bc5b-94e5501a00ea/medium.jpeg"
+      ],
+      "unit": "11"
+    },
+    {
+      "id": "ca3d1d81-f",
+      "county": "43",
+      "apn": "44235060",
+      "street": "2803 LEIGH AV",
+      "city": "SAN JOSE",
+      "zip": "95124",
+      "type": "Duplex",
+      "price": 3200,
+      "beds": 2,
+      "baths": 1.5,
+      "sqft": 1000,
+      "url": "https://cmpm.appfolio.com/listings/detail/ca3d1d81-faf4-4302-903a-9566aae68641",
+      "photos": [
+        "https://images.cdn.appfolio.com/cmpm/images/064735b0-9534-4640-9187-7bb4c405d829/medium.jpeg"
+      ]
+    },
+    {
+      "id": "4239f718-5",
+      "county": "43",
+      "apn": "41933007",
+      "street": "1952 ROSSWOOD DR",
+      "city": "SAN JOSE",
+      "zip": "95124",
+      "type": "House",
+      "price": 4200,
+      "beds": 3,
+      "baths": 2.0,
+      "sqft": 1467,
+      "url": "https://calwestam.appfolio.com/listings/detail/4239f718-572a-4876-8aee-8d24eb4575f2",
+      "photos": [
+        "https://images.cdn.appfolio.com/calwestam/images/7e7788a7-7887-49ff-a99a-7fb8d382410b/medium.jpg"
+      ]
+    },
+    {
+      "id": "3983d15b-6",
+      "county": "43",
+      "apn": "29624068",
+      "street": "4777 LA CRESTA WY",
+      "city": "SAN JOSE",
+      "zip": "95129",
+      "type": "House",
+      "price": 5295,
+      "beds": 3,
+      "baths": 2.5,
+      "sqft": 1496,
+      "url": "https://goldenstate.appfolio.com/listings/detail/3983d15b-69c8-4f13-9426-6531093f55df",
+      "photos": [
+        "https://images.cdn.appfolio.com/goldenstate/images/753c766e-8395-4f24-a97d-599686b30ff8/medium.jpg"
+      ]
+    },
+    {
+      "id": "b7e239e4-4",
+      "county": "43",
+      "apn": "26403039",
+      "street": "1230 PEDRO ST",
+      "city": "SAN JOSE",
+      "zip": "95126",
+      "type": "Apartment",
+      "price": 2295,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 750,
+      "url": "https://goldenstate.appfolio.com/listings/detail/b7e239e4-4e23-4698-b7c8-46860403d073",
+      "photos": [
+        "https://images.cdn.appfolio.com/goldenstate/images/48cf9ba2-63f8-4f6d-b24f-6db6f38a7daf/medium.jpg"
+      ],
+      "unit": "19"
+    },
+    {
+      "id": "30bf2808-6",
+      "county": "43",
+      "apn": "53204087",
+      "street": "16425 W LA CHIQUITA AV",
+      "city": "LOS GATOS",
+      "zip": "95032",
+      "type": "House",
+      "price": 10795,
+      "beds": 4,
+      "baths": 3.0,
+      "sqft": 3300,
+      "url": "https://cmpm.appfolio.com/listings/detail/30bf2808-6192-4272-b5d4-29b372ddf193",
+      "photos": [
+        "https://images.cdn.appfolio.com/cmpm/images/327467de-143a-4f0b-a289-0da8d4df69b8/medium.jpg"
+      ]
+    },
+    {
+      "id": "59000a49-5",
+      "county": "43",
+      "apn": "52731002",
+      "street": "321 BELBLOSSOM WY",
+      "city": "LOS GATOS",
+      "zip": "95032",
+      "type": "House",
+      "price": 6595,
+      "beds": 5,
+      "baths": 3.0,
+      "sqft": 1730,
+      "url": "https://vmg.appfolio.com/listings/detail/59000a49-5e31-4376-8a89-cce044cdd085",
+      "photos": [
+        "https://images.cdn.appfolio.com/vmg/images/859c433b-0fcf-4edf-8bfb-13d70d4cc83b/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/a3382a30-707f-4fdc-bc5d-3034f7446422/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/5194e0ee-4863-4e00-81db-ae29cbd83d5f/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/daaa96ec-5a3b-4bb8-ab1e-cc6612aa4ca5/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/30dc8806-923f-48fd-b365-5a92fdd009c9/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/552c5c36-baf4-4143-8ab6-e560b1349d7c/large.jpg"
+      ]
+    },
+    {
+      "id": "8a1b5a67-6",
+      "county": "43",
+      "apn": "56940050",
+      "street": "4735 CAPAY DR #2",
+      "city": "SAN JOSE",
+      "zip": "95118",
+      "type": "Condo",
+      "price": 3200,
+      "beds": 2,
+      "baths": 1.0,
+      "sqft": 903,
+      "url": "https://vmg.appfolio.com/listings/detail/8a1b5a67-6def-4c0f-8dfb-3b47582d65c2",
+      "photos": [
+        "https://images.cdn.appfolio.com/vmg/images/0470e4ae-0933-4df4-985d-27694e79a6ac/medium.jpg"
+      ]
+    },
+    {
+      "id": "3bcd351b-a",
+      "county": "43",
+      "apn": "45627088",
+      "street": "2136 LINDSEY CT",
+      "city": "SAN JOSE",
+      "zip": "95125",
+      "type": "Condo",
+      "price": 3695,
+      "beds": 2,
+      "baths": 2.0,
+      "sqft": 1340,
+      "url": "https://vmg.appfolio.com/listings/detail/3bcd351b-a50f-4a56-9b51-a0fc6d970bfa",
+      "photos": [
+        "https://images.cdn.appfolio.com/vmg/images/f06f9f9f-1c56-4e59-bdcc-f622d1b22020/medium.jpg"
+      ]
+    },
+    {
+      "id": "8c635385-8",
+      "county": "43",
+      "apn": "29314032",
+      "street": "504 HICKORY PL",
+      "city": "SANTA CLARA",
+      "zip": "95051",
+      "type": "House",
+      "price": 5395,
+      "beds": 3,
+      "baths": 2.0,
+      "sqft": 1302,
+      "url": "https://atlantis.appfolio.com/listings/detail/8c635385-8051-406c-aa66-637dd2354853",
+      "photos": [
+        "https://images.cdn.appfolio.com/atlantis/images/15aac5da-de7b-4996-bec5-b413c94f4130/medium.jpg"
+      ]
+    },
+    {
+      "id": "cbfde5a4-c",
+      "county": "43",
+      "apn": "46759036",
+      "street": "130 E SAN FERNANDO ST #407",
+      "city": "SAN JOSE",
+      "zip": "95112",
+      "type": "Condo",
+      "price": 3695,
+      "beds": 2,
+      "baths": 2.0,
+      "sqft": 1662,
+      "url": "https://cornerstone.appfolio.com/listings/detail/cbfde5a4-c48c-4b32-894f-835e9497680a",
+      "photos": [
+        "https://images.cdn.appfolio.com/cornerstone/images/d5548ffd-17aa-47b2-b9f7-6c22303e29ef/medium.jpg"
+      ]
+    },
+    {
+      "id": "9bbac573-0",
+      "county": "43",
+      "apn": "23045060",
+      "street": "1343 W HEDDING ST",
+      "city": "SAN JOSE",
+      "zip": "95126",
+      "type": "House",
+      "price": 3295,
+      "beds": 2,
+      "baths": 1.0,
+      "sqft": 1104,
+      "url": "https://vmg.appfolio.com/listings/detail/9bbac573-0bef-49c5-bb9d-9b07236153d3",
+      "photos": [
+        "https://images.cdn.appfolio.com/vmg/images/f5970e6a-8d04-44fa-9ef6-cf9d297edce4/medium.jpg"
+      ]
+    },
+    {
+      "id": "327a6e99-d",
+      "county": "43",
+      "apn": "68016022",
+      "street": "5662 COUNTRY CLUB PY",
+      "city": "SAN JOSE",
+      "zip": "95138",
+      "type": "House",
+      "price": 9500,
+      "beds": 4,
+      "baths": 4.0,
+      "sqft": 5000,
+      "url": "https://cornerstone.appfolio.com/listings/detail/327a6e99-d95a-42d9-bb46-f37d6e9fd889",
+      "photos": [
+        "https://images.cdn.appfolio.com/cornerstone/images/fea28ef6-3347-4870-819f-b88d41834e8d/medium.jpg"
+      ]
+    },
+    {
+      "id": "58076159-0",
+      "county": "43",
+      "apn": "68907050",
+      "street": "6164 GLIDER DR",
+      "city": "SAN JOSE",
+      "zip": "95123",
+      "type": "House",
+      "price": 4995,
+      "beds": 4,
+      "baths": 2.0,
+      "sqft": 1926,
+      "url": "https://vmg.appfolio.com/listings/detail/58076159-0b5f-48a4-a60a-f6561744c3c5",
+      "photos": [
+        "https://images.cdn.appfolio.com/vmg/images/afe7ba0c-17ba-4b6b-b64f-64bd346a33a9/medium.jpg"
+      ]
+    },
+    {
+      "id": "7c52bc20-7",
+      "county": "43",
+      "apn": "58349012",
+      "street": "1320 SHELBY CREEK LN",
+      "city": "SAN JOSE",
+      "zip": "95120",
+      "type": "House",
+      "price": 4995,
+      "beds": 3,
+      "baths": 2.5,
+      "sqft": 1502,
+      "url": "https://ccpmgmt.appfolio.com/listings/detail/7c52bc20-7b4d-40d7-8c2a-d437bf30fa9d",
+      "photos": [
+        "https://images.cdn.appfolio.com/ccpmgmt/images/3c5b081f-59f7-429d-8e41-5056bae873a5/medium.jpg"
+      ]
+    },
+    {
+      "id": "a458cd6e-d",
+      "county": "43",
+      "apn": "69430047",
+      "street": "5945 CABRAL AV",
+      "city": "SAN JOSE",
+      "zip": "95123",
+      "type": "House",
+      "price": 4295,
+      "beds": 3,
+      "baths": 2.0,
+      "sqft": 1072,
+      "url": "https://calwestam.appfolio.com/listings/detail/a458cd6e-dce6-4100-9137-109edcca8f55",
+      "photos": [
+        "https://images.cdn.appfolio.com/calwestam/images/01de3738-c4c6-491b-a76c-1665f715785a/medium.jpg"
+      ]
+    },
+    {
+      "id": "60580424-a",
+      "county": "43",
+      "apn": "45635026",
+      "street": "105 ESFAHAN DR",
+      "city": "SAN JOSE",
+      "zip": "95111",
+      "type": "Townhouse",
+      "price": 3895,
+      "beds": 2,
+      "baths": 2.5,
+      "sqft": 1396,
+      "url": "https://cornerstone.appfolio.com/listings/detail/60580424-a533-4ed1-a603-2b88d33aa33d",
+      "photos": [
+        "https://images.cdn.appfolio.com/cornerstone/images/68ce9023-7f05-4638-83fc-6b40cb7e879c/medium.jpg"
+      ]
+    },
+    {
+      "id": "c21184e4-2",
+      "county": "43",
+      "apn": "64916012",
+      "street": "3101 NORWOOD AV",
+      "city": "SAN JOSE",
+      "zip": "95148",
+      "type": "House",
+      "price": 4500,
+      "beds": 3,
+      "baths": 2.0,
+      "sqft": 1475,
+      "url": "https://atlantis.appfolio.com/listings/detail/c21184e4-2eeb-4d53-89e9-46b7d0a79d0f",
+      "photos": [
+        "https://images.cdn.appfolio.com/atlantis/images/64879717-080f-4255-8d86-3755b8eda24d/medium.jpg"
+      ]
+    },
+    {
+      "id": "d3311647-0",
+      "county": "38",
+      "apn": "1806045",
+      "street": "4350 KIRKHAM ST",
+      "city": "SAN FRANCISCO",
+      "zip": "94122",
+      "type": "Apartment",
+      "price": 3650,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 470,
+      "url": "https://twobliving.appfolio.com/listings/detail/d3311647-0ee8-462b-82a1-899fcd2633e1",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/79b7e862-90b6-4b6e-94af-8d6f20e767f6/medium.jpg"
+      ],
+      "unit": "03"
+    },
+    {
+      "id": "dfde1891-6",
+      "county": "38",
+      "apn": "0303001",
+      "street": "825 POST ST",
+      "city": "SAN FRANCISCO",
+      "zip": "94109",
+      "type": "Apartment",
+      "price": 2495,
+      "beds": 0,
+      "baths": 1.0,
+      "sqft": 363,
+      "url": "https://twobliving.appfolio.com/listings/detail/dfde1891-6309-44c6-821c-166431237f9c",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/96de8ee8-a7b8-417c-b10f-3372b076efe7/medium.jpg"
+      ],
+      "unit": "219"
+    },
+    {
+      "id": "0bee7ee1-f",
+      "county": "38",
+      "apn": "0247001",
+      "street": "1155 JONES ST",
+      "city": "SAN FRANCISCO",
+      "zip": "94109",
+      "type": "Apartment",
+      "price": 4000,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 452,
+      "url": "https://hampshire.appfolio.com/listings/detail/0bee7ee1-fdd3-408e-bd0b-c3e3a7b53c13",
+      "photos": [
+        "https://images.cdn.appfolio.com/hampshire/images/652a0375-4eae-456c-88b9-4854995b0f81/medium.jpg"
+      ],
+      "unit": "202"
+    },
+    {
+      "id": "b8c479aa-f",
+      "county": "38",
+      "apn": "0221037",
+      "street": "1225 CLAY ST",
+      "city": "SAN FRANCISCO",
+      "zip": "94108",
+      "type": "Apartment",
+      "price": 6295,
+      "beds": 2,
+      "baths": 1.0,
+      "sqft": 958,
+      "url": "https://twobliving.appfolio.com/listings/detail/b8c479aa-f642-4535-b282-589ea113e5a5",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/f5c44d9f-2fbc-4449-a46d-32f935c24ed9/medium.jpg"
+      ],
+      "unit": "10"
+    },
+    {
+      "id": "8d7a9b42-b",
+      "county": "38",
+      "apn": "6581029",
+      "street": "1811 CASTRO ST",
+      "city": "SAN FRANCISCO",
+      "zip": "94131",
+      "type": "Apartment",
+      "price": 5100,
+      "beds": 2,
+      "baths": 1.0,
+      "sqft": 850,
+      "url": "https://vestaassetmgmt.appfolio.com/listings/detail/8d7a9b42-b55f-41dd-9f88-3cf38ac63ef0",
+      "photos": [
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/afd006d3-aee8-4e4a-a078-007fdf980154/medium.jpg"
+      ],
+      "unit": "6"
+    },
+    {
+      "id": "8d4b5b8d-3",
+      "county": "38",
+      "apn": "5636023",
+      "street": "350 MAYFLOWER ST",
+      "city": "SAN FRANCISCO",
+      "zip": "94110",
+      "type": "House",
+      "price": 9995,
+      "beds": 3,
+      "baths": 2.5,
+      "sqft": 2203,
+      "url": "https://progressivesf.appfolio.com/listings/detail/8d4b5b8d-35c4-4229-bdf2-662f2f6e9eae",
+      "photos": [
+        "https://images.cdn.appfolio.com/progressivesf/images/73ab974c-ef9c-4b29-b2ee-a894a504beed/medium.jpeg"
+      ]
+    },
+    {
+      "id": "8460a679-8",
+      "county": "38",
+      "apn": "0998001",
+      "street": "3201 WASHINGTON ST",
+      "city": "SAN FRANCISCO",
+      "zip": "94115",
+      "type": "Apartment",
+      "price": 5830,
+      "beds": 2,
+      "baths": 1.0,
+      "sqft": 700,
+      "url": "https://hampshire.appfolio.com/listings/detail/8460a679-83ce-4ee1-ac7e-83726e527175",
+      "photos": [
+        "https://images.cdn.appfolio.com/hampshire/images/2ba590de-b285-43ba-afc2-0ebf5b04081a/medium.jpg"
+      ],
+      "unit": "09"
+    },
+    {
+      "id": "80414923-f",
+      "county": "38",
+      "apn": "3518075",
+      "street": "30 DORE ST #410",
+      "city": "SAN FRANCISCO",
+      "zip": "94103",
+      "type": "Condo",
+      "price": 3750,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 483,
+      "url": "https://hampshire.appfolio.com/listings/detail/80414923-f3e0-4181-90a4-7d580ba3b6be",
+      "photos": [
+        "https://images.cdn.appfolio.com/hampshire/images/16088515-58f9-492b-bf47-5dd4c8f07146/medium.jpg"
+      ]
+    },
+    {
+      "id": "010e585b-f",
+      "county": "01",
+      "apn": "77-465-3",
+      "street": "566 ESTUDILLO AVE",
+      "city": "SAN LEANDRO",
+      "zip": "94577",
+      "type": "Apartment",
+      "price": 2695,
+      "beds": 2,
+      "baths": 1.0,
+      "sqft": 900,
+      "url": "https://twobliving.appfolio.com/listings/detail/010e585b-fd6d-4520-8c1a-f6be9b4c5678",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/0d2fcab9-ce5a-467e-8bc7-d8309584fae3/medium.jpg"
+      ],
+      "unit": "04"
+    },
+    {
+      "id": "69ad00aa-b",
+      "county": "01",
+      "apn": "57-2053-5",
+      "street": "2067 UNIVERSITY AVE",
+      "city": "BERKELEY",
+      "zip": "94704",
+      "type": "Apartment",
+      "price": 2935,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 415,
+      "url": "https://sgrealestate.appfolio.com/listings/detail/69ad00aa-b7ef-4133-9a9d-6f9ae29529b0",
+      "photos": [
+        "https://images.cdn.appfolio.com/sgrealestate/images/e8c5cab4-c2af-449e-9ebf-bea13bd447bd/medium.jpg"
+      ],
+      "unit": "402"
+    },
+    {
+      "id": "e65d94e5-5",
+      "county": "01",
+      "apn": "79A-565-26",
+      "street": "2601 MARINA BLVD",
+      "city": "SAN LEANDRO",
+      "zip": "94577",
+      "type": "Apartment",
+      "price": 2695,
+      "beds": 2,
+      "baths": 1.0,
+      "sqft": 864,
+      "url": "https://twobliving.appfolio.com/listings/detail/e65d94e5-50b7-4bcc-814c-e80889f140ad",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/a03695b0-9f2d-4270-9467-d9a323437a1f/medium.jpg"
+      ],
+      "unit": "11"
+    },
+    {
+      "id": "ca7656cf-6",
+      "county": "01",
+      "apn": "59-2255-10",
+      "street": "1534 ARCH ST",
+      "city": "BERKELEY",
+      "zip": "94708",
+      "type": "Apartment",
+      "price": 3695,
+      "beds": 3,
+      "baths": 1.0,
+      "sqft": 1025,
+      "url": "https://twobliving.appfolio.com/listings/detail/ca7656cf-638f-474b-abde-69b4e42d0f03",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/b332eb77-3ad2-4310-9eb1-4f5d5650ebda/medium.jpg"
+      ],
+      "unit": "04"
+    },
+    {
+      "id": "39def81a-b",
+      "county": "01",
+      "apn": "10-789-16-1",
+      "street": "270 PERKINS ST",
+      "city": "OAKLAND",
+      "zip": "94610",
+      "type": "Apartment",
+      "price": 3850,
+      "beds": 2,
+      "baths": 1.0,
+      "sqft": 984,
+      "url": "https://hampshire.appfolio.com/listings/detail/39def81a-b76c-4c70-9859-f2f892994d26",
+      "photos": [
+        "https://images.cdn.appfolio.com/hampshire/images/54349bdc-5830-4223-a22d-819f78f25034/medium.jpg"
+      ],
+      "unit": "103"
+    },
+    {
+      "id": "ae8dde50-2",
+      "county": "01",
+      "apn": "16-1439-3-1",
+      "street": "950 63RD ST",
+      "city": "OAKLAND",
+      "zip": "94608",
+      "type": "Apartment",
+      "price": 3071,
+      "beds": 2,
+      "baths": 2.0,
+      "sqft": 868,
+      "url": "https://twobliving.appfolio.com/listings/detail/ae8dde50-2983-47c1-952b-b4e43ea7c31b",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/3c5d0b3d-13af-40a0-afe5-c33a37041c66/medium.jpg"
+      ],
+      "unit": "205"
+    },
+    {
+      "id": "944b627c-4",
+      "county": "01",
+      "apn": "84A-120-11-3",
+      "street": "20054 ANITA AVE",
+      "city": "CASTRO VALLEY",
+      "zip": "94546",
+      "type": "Apartment",
+      "price": 2600,
+      "beds": 2,
+      "baths": 1.5,
+      "sqft": 1080,
+      "url": "https://twobliving.appfolio.com/listings/detail/944b627c-4f28-417f-987a-920e055d8ab1",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/24e6a195-8f5d-4a0c-b130-502fe1772fb4/medium.png"
+      ],
+      "unit": "04"
+    },
+    {
+      "id": "29c879ee-b",
+      "county": "01",
+      "apn": "75-121-13-4",
+      "street": "1200 DAVIS ST",
+      "city": "SAN LEANDRO",
+      "zip": "94577",
+      "type": "Apartment",
+      "price": 1895,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 650,
+      "url": "https://twobliving.appfolio.com/listings/detail/29c879ee-bad1-4244-a4de-d5f29fb41994",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/e16c48d1-f265-4f47-b070-840a8abce0c0/medium.jpg"
+      ],
+      "unit": "12"
+    },
+    {
+      "id": "58cecab6-a",
+      "county": "49",
+      "apn": "038-162-028",
+      "street": "1224 RUTLEDGE AVE",
+      "city": "SANTA ROSA",
+      "zip": "95404",
+      "type": "House",
+      "price": 3000,
+      "beds": 3,
+      "baths": 2.0,
+      "sqft": 1200,
+      "url": "https://sonoma.appfolio.com/listings/detail/58cecab6-a0f2-4f6c-b956-2a5a0fdce1a8",
+      "photos": [
+        "https://images.cdn.appfolio.com/sonoma/images/bb880cef-7144-4ad0-bf1f-32570f80aabc/medium.jpg"
+      ]
+    },
+    {
+      "id": "98ef09c0-5",
+      "county": "49",
+      "apn": "161-430-065",
+      "street": "1011 VENTANA DR",
+      "city": "WINDSOR",
+      "zip": "95492",
+      "type": "House",
+      "price": 3400,
+      "beds": 3,
+      "baths": 2.0,
+      "sqft": 1100,
+      "url": "https://redwoodrpm.appfolio.com/listings/detail/98ef09c0-5dc9-497b-b670-1fe475caeb88",
+      "photos": [
+        "https://images.cdn.appfolio.com/redwoodrpm/images/68d9f954-4648-467a-8c15-5a8014d97517/medium.jpeg"
+      ]
+    },
+    {
+      "id": "4139ea0b-a",
+      "county": "49",
+      "apn": "183-380-042",
+      "street": "509 OAK LAKE AVE",
+      "city": "SANTA ROSA",
+      "zip": "95409",
+      "type": "House",
+      "price": 3950,
+      "beds": 4,
+      "baths": 2.5,
+      "sqft": 1800,
+      "url": "https://redwoodrpm.appfolio.com/listings/detail/4139ea0b-aa73-4089-bbff-b347f5e5869d",
+      "photos": [
+        "https://images.cdn.appfolio.com/redwoodrpm/images/a4f5550a-5416-4c2a-8727-7fb5c181ef77/medium.jpeg"
+      ]
+    },
+    {
+      "id": "a1d36818-3",
+      "county": "28",
+      "apn": "044370023000",
+      "street": "3080 SOSCOL AVE",
+      "city": "NAPA",
+      "zip": "94558",
+      "type": "Apartment",
+      "price": 3315,
+      "beds": 2,
+      "baths": 2.0,
+      "sqft": 1149,
+      "url": "https://hampshire.appfolio.com/listings/detail/a1d36818-36de-4c57-a76d-510a7a9c56dc",
+      "photos": [
+        "https://images.cdn.appfolio.com/hampshire/images/34b73d80-26e3-4e11-9b65-f85faa9deea0/medium.jpg"
+      ]
+    },
+    {
+      "id": "d29ed496-e",
+      "county": "28",
+      "apn": "044370024000",
+      "street": "3076 SOSCOL AVE",
+      "city": "NAPA",
+      "zip": "94558",
+      "type": "Apartment",
+      "price": 2750,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 777,
+      "url": "https://hampshire.appfolio.com/listings/detail/d29ed496-e88c-4351-9747-13c9ec4b949b",
+      "photos": [
+        "https://images.cdn.appfolio.com/hampshire/images/8a9182bc-44e0-4473-9100-d2410a836228/medium.jpg"
+      ]
+    },
+    {
+      "id": "c271ae97-6",
+      "county": "48",
+      "apn": "0138111130",
+      "street": "567 DATURA DRIVE",
+      "city": "VACAVILLE",
+      "zip": "95687",
+      "type": "House",
+      "price": 3295,
+      "beds": 3,
+      "baths": 3.0,
+      "sqft": 1639,
+      "url": "https://solanopm.appfolio.com/listings/detail/c271ae97-67df-4449-bd71-82efc8c298f1",
+      "photos": [
+        "https://images.cdn.appfolio.com/solanopm/images/46aa94c1-75c0-45df-8d05-77d2fbe34b5b/medium.jpg"
+      ]
+    },
+    {
+      "id": "3fc330fb-7",
+      "county": "48",
+      "apn": "0114242300",
+      "street": "1205 VALLEY GLEN DRIVE",
+      "city": "DIXON",
+      "zip": "95620",
+      "type": "House",
+      "price": 2875,
+      "beds": 3,
+      "baths": 2.5,
+      "sqft": 1700,
+      "url": "https://kappels.appfolio.com/listings/detail/3fc330fb-79bc-4b24-907f-95270e5efb33",
+      "photos": [
+        "https://images.cdn.appfolio.com/kappels/images/59cd59f2-e89e-458f-be91-48041a86648b/medium.jpg"
+      ]
+    },
+    {
+      "id": "7b5d6117-3",
+      "county": "43",
+      "apn": "84103053",
+      "street": "7680 FOREST ST",
+      "city": "GILROY",
+      "zip": "95020",
+      "type": "House",
+      "price": 3050,
+      "beds": 3,
+      "baths": 1.5,
+      "sqft": 1200,
+      "url": "https://referralrealty.appfolio.com/listings/detail/7b5d6117-39e6-439a-86fe-da865c246714",
+      "photos": [
+        "https://images.cdn.appfolio.com/referralrealty/images/862e5d99-2649-4dd8-b774-f9399ddc1e61/medium.jpg"
+      ]
+    },
+    {
+      "id": "d559a23b-f",
+      "county": "43",
+      "apn": "22027010",
+      "street": "1992 BOWERS AV",
+      "city": "SANTA CLARA",
+      "zip": "95051",
+      "type": "House",
+      "price": 5350,
+      "beds": 4,
+      "baths": 2.0,
+      "sqft": 1160,
+      "url": "https://cmpm.appfolio.com/listings/detail/d559a23b-f033-4cc4-a5e8-f9a05c20bec3",
+      "photos": [
+        "https://images.cdn.appfolio.com/cmpm/images/095fa8fe-bafe-4e82-9362-cbcf58b213d7/medium.jpeg"
+      ]
+    },
+    {
+      "id": "ef07452b-c",
+      "county": "43",
+      "apn": "61264001",
+      "street": "3515 FELLER AV",
+      "city": "SAN JOSE",
+      "zip": "95127",
+      "type": "House",
+      "price": 5395,
+      "beds": 4,
+      "baths": 2.5,
+      "sqft": 2912,
+      "url": "https://vmg.appfolio.com/listings/detail/ef07452b-c10e-4038-a442-0f9a84314f2c",
+      "photos": [
+        "https://images.cdn.appfolio.com/vmg/images/f751083d-873f-4133-8de7-3b8df7318c94/medium.jpg"
+      ]
+    },
+    {
+      "id": "59375611-b",
+      "county": "43",
+      "apn": "46717025",
+      "street": "131 N 11TH ST",
+      "city": "SAN JOSE",
+      "zip": "95112",
+      "type": "House",
+      "price": 5395,
+      "beds": 5,
+      "baths": 2.0,
+      "sqft": 1750,
+      "url": "https://vmg.appfolio.com/listings/detail/59375611-b26b-4582-bf08-80251339e467",
+      "photos": [
+        "https://images.cdn.appfolio.com/vmg/images/579a5311-5645-4f3c-8783-cb74828aa406/medium.jpg"
+      ]
+    },
+    {
+      "id": "0e62ed17-2",
+      "county": "43",
+      "apn": "29015052",
+      "street": "2774 WALLACE ST",
+      "city": "SANTA CLARA",
+      "zip": "95051",
+      "type": "House",
+      "price": 4900,
+      "beds": 3,
+      "baths": 2.0,
+      "sqft": 1167,
+      "url": "https://calwestern.appfolio.com/listings/detail/0e62ed17-2403-485c-8e9a-de174fff29af",
+      "photos": [
+        "https://images.cdn.appfolio.com/calwestern/images/b59e9942-459a-4ea6-86a8-1ed153349ac5/medium.jpeg"
+      ]
+    },
+    {
+      "id": "0eb418ff-2",
+      "county": "43",
+      "apn": "23018101",
+      "street": "528 CHAPMAN CT",
+      "city": "SANTA CLARA",
+      "zip": "95050",
+      "type": "House",
+      "price": 5995,
+      "beds": 3,
+      "baths": 1.0,
+      "sqft": 1170,
+      "url": "https://calwestern.appfolio.com/listings/detail/0eb418ff-24ec-418a-a0e7-0835b23eb4ee",
+      "photos": [
+        "https://images.cdn.appfolio.com/calwestern/images/f3f976e0-b30b-4049-8cbe-691d2ce8bcee/medium.jpg"
+      ]
+    },
+    {
+      "id": "0899e5cb-7",
+      "county": "43",
+      "apn": "58707009",
+      "street": "1428 PIEDMONT RD",
+      "city": "SAN JOSE",
+      "zip": "95132",
+      "type": "House",
+      "price": 4499,
+      "beds": 4,
+      "baths": 2.0,
+      "sqft": 1267,
+      "url": "https://calwestern.appfolio.com/listings/detail/0899e5cb-7b25-45c7-a697-b8f27d637cfd",
+      "photos": [
+        "https://images.cdn.appfolio.com/calwestern/images/2948d2ee-cd42-4504-b037-1862af752c61/medium.jpeg"
+      ]
+    },
+    {
+      "id": "8f63d28d-5",
+      "county": "43",
+      "apn": "79945030",
+      "street": "6479 BARRON PL",
+      "city": "GILROY",
+      "zip": "95020",
+      "type": "House",
+      "price": 4695,
+      "beds": 4,
+      "baths": 2.5,
+      "sqft": 2948,
+      "url": "https://calwestam.appfolio.com/listings/detail/8f63d28d-587e-4805-8159-e3dca55ac6b6",
+      "photos": [
+        "https://images.cdn.appfolio.com/calwestam/images/17997fc5-69c1-4240-bf51-8700c20c2b9c/medium.jpg"
+      ]
+    },
+    {
+      "id": "1d9c1534-9",
+      "county": "43",
+      "apn": "80830061",
+      "street": "7451 MILLER AV",
+      "city": "GILROY",
+      "zip": "95020",
+      "type": "House",
+      "price": 5500,
+      "beds": 4,
+      "baths": 2.5,
+      "sqft": 2060,
+      "url": "https://ccpmgmt.appfolio.com/listings/detail/1d9c1534-9d93-4c56-a98f-2e26fa05cec9",
+      "photos": [
+        "https://images.cdn.appfolio.com/ccpmgmt/images/83ef39ad-1a77-484d-a741-bd7c6b55688c/medium.png"
+      ]
+    },
+    {
+      "id": "ca7fa7fa-d",
+      "county": "43",
+      "apn": "81703019",
+      "street": "16265 CHURCH ST",
+      "city": "MORGAN HILL",
+      "zip": "95037",
+      "type": "House",
+      "price": 3995,
+      "beds": 3,
+      "baths": 2.0,
+      "sqft": 1496,
+      "url": "https://atlantis.appfolio.com/listings/detail/ca7fa7fa-d615-4a75-a130-526ab3e46410",
+      "photos": [
+        "https://images.cdn.appfolio.com/atlantis/images/1a8b86f2-7e76-44de-a552-9a27d5ce0307/medium.jpg"
+      ]
+    },
+    {
+      "id": "8b9da81f-1",
+      "county": "48",
+      "apn": "0030312010",
+      "street": "849 OHIO STREET",
+      "city": "FAIRFIELD",
+      "zip": "94533",
+      "type": "House",
+      "price": 2550,
+      "beds": 3,
+      "baths": 2.0,
+      "sqft": 1600,
+      "url": "https://solanopm.appfolio.com/listings/detail/8b9da81f-188f-48b8-bfa0-744ced5acbbd",
+      "photos": [
+        "https://images.cdn.appfolio.com/solanopm/images/ea6da1f4-71f2-4ba9-af48-591cb15f1618/medium.jpeg"
+      ],
+      "unit": "1"
+    },
+    {
+      "id": "819b23ef-6",
+      "county": "48",
+      "apn": "0170071290",
+      "street": "1361 IVES COURT",
+      "city": "FAIRFIELD",
+      "zip": "94533",
+      "type": "House",
+      "price": 2800,
+      "beds": 3,
+      "baths": 2.0,
+      "sqft": 1438,
+      "url": "https://solanopm.appfolio.com/listings/detail/819b23ef-6204-44aa-8282-109a4518ac4c",
+      "photos": [
+        "https://images.cdn.appfolio.com/solanopm/images/49cae964-ac7b-45bd-9b98-b25e69f0b963/medium.jpg"
+      ]
+    },
+    {
+      "id": "dbc33f52-0",
+      "county": "48",
+      "apn": "0169171040",
+      "street": "2101 FALCON DRIVE",
+      "city": "FAIRFIELD",
+      "zip": "94533",
+      "type": "House",
+      "price": 2795,
+      "beds": 4,
+      "baths": 2.0,
+      "sqft": 1584,
+      "url": "https://solanopm.appfolio.com/listings/detail/dbc33f52-01c3-41c1-b1b2-1123e6bed45e",
+      "photos": [
+        "https://images.cdn.appfolio.com/solanopm/images/4b045fb4-7ae0-441c-831c-0ac9f0d011e6/medium.jpeg"
+      ]
+    },
+    {
+      "id": "ff0cb039-7",
+      "county": "48",
+      "apn": "0148523060",
+      "street": "553 REFOSCO COURT",
+      "city": "FAIRFIELD",
+      "zip": "94534",
+      "type": "House",
+      "price": 2800,
+      "beds": 3,
+      "baths": 2.5,
+      "sqft": 1492,
+      "url": "https://solanopm.appfolio.com/listings/detail/ff0cb039-7d1d-4c5a-916d-fdfc3ac3812d",
+      "photos": [
+        "https://images.cdn.appfolio.com/solanopm/images/f2004d46-5543-4859-a759-0508fdc9b562/medium.jpg"
+      ]
+    },
+    {
+      "id": "7fc07dee-6",
+      "county": "43",
+      "apn": "46702061",
+      "street": "344 E JULIAN ST",
+      "city": "SAN JOSE",
+      "zip": "95112",
+      "type": "Apartment",
+      "price": 2600,
+      "beds": 2,
+      "baths": 1.0,
+      "sqft": 600,
+      "url": "https://cmpm.appfolio.com/listings/detail/7fc07dee-6eaf-4427-80e5-b37cb463ca5a",
+      "photos": [
+        "https://images.cdn.appfolio.com/cmpm/images/1c87f555-bcb6-418f-a3c6-59ced97daeb4/medium.jpg"
+      ]
+    },
+    {
+      "id": "550511ca-0",
+      "county": "43",
+      "apn": "22432114",
+      "street": "2339 MONROE ST",
+      "city": "SANTA CLARA",
+      "zip": "95050",
+      "type": "Apartment",
+      "price": 2595,
+      "beds": 2,
+      "baths": 1.0,
+      "sqft": 750,
+      "url": "https://cmpm.appfolio.com/listings/detail/550511ca-0e17-4087-b01d-020b0ea73e02",
+      "photos": [
+        "https://images.cdn.appfolio.com/cmpm/images/18ec59e8-ca79-4983-b67b-a9d3fb328fc6/medium.jpeg"
+      ],
+      "unit": "1"
+    },
+    {
+      "id": "2ff0c306-b",
+      "county": "43",
+      "apn": "46724102",
+      "street": "30 S 8TH ST",
+      "city": "SAN JOSE",
+      "zip": "95112",
+      "type": "Apartment",
+      "price": 1795,
+      "beds": 0,
+      "baths": 1.0,
+      "sqft": 300,
+      "url": "https://vmg.appfolio.com/listings/detail/2ff0c306-b135-4634-a49c-e00b48493686",
+      "photos": [
+        "https://images.cdn.appfolio.com/vmg/images/e4207c11-0675-4c67-8b4f-c01968b54f3f/medium.jpg"
+      ],
+      "unit": "8"
+    },
+    {
+      "id": "a50b9642-4",
+      "county": "43",
+      "apn": "24946066",
+      "street": "330 N 4TH ST",
+      "city": "SAN JOSE",
+      "zip": "95112",
+      "type": "Apartment",
+      "price": 2225,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 585,
+      "url": "https://calwestern.appfolio.com/listings/detail/a50b9642-468b-4e05-905a-28efea4af250",
+      "photos": [
+        "https://images.cdn.appfolio.com/calwestern/images/29e90931-e3f4-4f09-bbd3-d487c267b7a5/medium.jpg"
+      ],
+      "unit": "2"
+    },
+    {
+      "id": "20979862-5",
+      "county": "43",
+      "apn": "76711051",
+      "street": "16800 BARNELL AV",
+      "city": "MORGAN HILL",
+      "zip": "95037",
+      "type": "Apartment",
+      "price": 2695,
+      "beds": 2,
+      "baths": 1.0,
+      "sqft": 900,
+      "url": "https://calwestam.appfolio.com/listings/detail/20979862-563e-46da-b59c-3038f30acb18",
+      "photos": [
+        "https://images.cdn.appfolio.com/calwestam/images/7b14fa8d-e3f9-46d8-83b2-3f7ab2b711e8/medium.jpg"
+      ],
+      "unit": "14"
+    },
+    {
+      "id": "7f682421-f",
+      "county": "43",
+      "apn": "26103054",
+      "street": "790 LENZEN AV",
+      "city": "SAN JOSE",
+      "zip": "95126",
+      "type": "Apartment",
+      "price": 1997,
+      "beds": 0,
+      "baths": 1.0,
+      "sqft": 482,
+      "url": "https://arrowheadpm.appfolio.com/listings/detail/7f682421-f3f8-4cb5-b638-d87bd01f9163",
+      "photos": [
+        "https://images.cdn.appfolio.com/arrowheadpm/images/2e57cdea-74c3-400c-b350-13d23e624bbc/medium.jpg"
+      ]
+    },
+    {
+      "id": "d4cf1c04-0",
+      "county": "43",
+      "apn": "46702067",
+      "street": "247 N 8TH ST",
+      "city": "SAN JOSE",
+      "zip": "95112",
+      "type": "Apartment",
+      "price": 2895,
+      "beds": 3,
+      "baths": 2.0,
+      "sqft": 975,
+      "url": "https://goldenstate.appfolio.com/listings/detail/d4cf1c04-015a-40d9-a944-fdf246da39a7",
+      "photos": [
+        "https://images.cdn.appfolio.com/goldenstate/images/9ed49ebd-88b8-4f42-a59d-d8c1dce52966/medium.jpg"
+      ],
+      "unit": "4"
+    },
+    {
+      "id": "64fdd2a1-a",
+      "county": "43",
+      "apn": "24901050",
+      "street": "85 E TAYLOR ST",
+      "city": "SAN JOSE",
+      "zip": "95112",
+      "type": "Apartment",
+      "price": 1995,
+      "beds": 0,
+      "baths": 1.0,
+      "sqft": 450,
+      "url": "https://atlantis.appfolio.com/listings/detail/64fdd2a1-a698-4b44-9a67-204cba36020e",
+      "photos": [
+        "https://images.cdn.appfolio.com/atlantis/images/770ecf34-b92e-48cf-99a6-c56253779887/medium.jpg"
+      ],
+      "unit": "06"
+    },
+    {
+      "id": "0cde0046-c",
+      "county": "43",
+      "apn": "26948074",
+      "street": "251 WASHINGTON ST",
+      "city": "SANTA CLARA",
+      "zip": "95050",
+      "type": "Apartment",
+      "price": 2995,
+      "beds": 2,
+      "baths": 2.0,
+      "sqft": 900,
+      "url": "https://atlantis.appfolio.com/listings/detail/0cde0046-cf8c-4f4f-9c76-0a8fe20dd2ed",
+      "photos": [
+        "https://images.cdn.appfolio.com/atlantis/images/a18243b4-5296-4d0b-9e1b-55bedce09619/medium.jpg"
+      ],
+      "unit": "04"
+    },
+    {
+      "id": "4f3410f6-0",
+      "county": "43",
+      "apn": "47229098",
+      "street": "555 S 10TH ST",
+      "city": "SAN JOSE",
+      "zip": "95112",
+      "type": "Apartment",
+      "price": 3095,
+      "beds": 2,
+      "baths": 2.0,
+      "sqft": 848,
+      "url": "https://atlantis.appfolio.com/listings/detail/4f3410f6-0b0a-4a51-ba91-ab8f7d1d1523",
+      "photos": [
+        "https://images.cdn.appfolio.com/atlantis/images/e48bb00e-d019-420a-828a-1557623fabec/medium.jpg"
+      ],
+      "unit": "02"
+    },
+    {
+      "id": "5be4be0f-a",
+      "county": "43",
+      "apn": "47232020",
+      "street": "804 JEANNE AV",
+      "city": "SAN JOSE",
+      "zip": "95116",
+      "type": "Apartment",
+      "price": 2345,
+      "beds": 2,
+      "baths": 1.0,
+      "sqft": 748,
+      "url": "https://atlantis.appfolio.com/listings/detail/5be4be0f-abb5-4933-b369-5aa9807435e0",
+      "photos": [
+        "https://images.cdn.appfolio.com/atlantis/images/3f53666c-913a-4bd4-a53d-904f23440eb4/medium.jpg"
+      ],
+      "unit": "02"
+    },
+    {
+      "id": "1ab23871-7",
+      "county": "38",
+      "apn": "0275010",
+      "street": "1035 PINE ST",
+      "city": "SAN FRANCISCO",
+      "zip": "94109",
+      "type": "Apartment",
+      "price": 2695,
+      "beds": 0,
+      "baths": 1.0,
+      "sqft": 400,
+      "url": "https://twobliving.appfolio.com/listings/detail/1ab23871-7579-4eb6-a9b5-fc80542f17c3",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/f322d902-5467-48ed-98b5-e94ab5196745/medium.jpg"
+      ],
+      "unit": "201"
+    },
+    {
+      "id": "c34b517f-5",
+      "county": "38",
+      "apn": "0303001",
+      "street": "825 POST ST",
+      "city": "SAN FRANCISCO",
+      "zip": "94109",
+      "type": "Apartment",
+      "price": 3695,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 592,
+      "url": "https://twobliving.appfolio.com/listings/detail/c34b517f-505f-4c1c-a0f4-7960f4f40563",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/541a203a-7471-4273-9aba-35fb0efb9863/medium.jpeg"
+      ],
+      "unit": "108"
+    },
+    {
+      "id": "ca0e2e69-b",
+      "county": "38",
+      "apn": "0320011",
+      "street": "750 O'FARRELL ST",
+      "city": "SAN FRANCISCO",
+      "zip": "94109",
+      "type": "Apartment",
+      "price": 3195,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 710,
+      "url": "https://twobliving.appfolio.com/listings/detail/ca0e2e69-b0fe-4ba7-bdf7-167000a2a11e",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/46db39b1-707d-43ff-9bed-6dc8f9d98c0d/medium.jpg"
+      ],
+      "unit": "110"
+    },
+    {
+      "id": "5c28ea82-4",
+      "county": "38",
+      "apn": "0303001",
+      "street": "825 POST ST",
+      "city": "SAN FRANCISCO",
+      "zip": "94109",
+      "type": "Apartment",
+      "price": 2395,
+      "beds": 0,
+      "baths": 1.0,
+      "sqft": 253,
+      "url": "https://twobliving.appfolio.com/listings/detail/5c28ea82-4a12-4538-95b0-0534913dbd03",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/cf00f476-f6fc-4e65-bb27-7c118c818027/medium.jpg"
+      ],
+      "unit": "106"
+    },
+    {
+      "id": "b9b54af0-f",
+      "county": "38",
+      "apn": "0301013",
+      "street": "970 POST ST",
+      "city": "SAN FRANCISCO",
+      "zip": "94109",
+      "type": "Apartment",
+      "price": 2395,
+      "beds": 0,
+      "baths": 1.0,
+      "sqft": 377,
+      "url": "https://twobliving.appfolio.com/listings/detail/b9b54af0-f55c-451d-936e-9ce1d6de7c7e",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/2dc33b62-5460-4966-a9ff-eaf75c2033a7/medium.jpg"
+      ],
+      "unit": "26"
+    },
+    {
+      "id": "25ffc10d-1",
+      "county": "38",
+      "apn": "0318015",
+      "street": "536 LEAVENWORTH ST",
+      "city": "SAN FRANCISCO",
+      "zip": "94109",
+      "type": "Apartment",
+      "price": 2395,
+      "beds": 0,
+      "baths": 1.0,
+      "sqft": 398,
+      "url": "https://twobliving.appfolio.com/listings/detail/25ffc10d-1108-472e-9ba9-90f8b30d24ed",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/3a1e0a29-c18c-4fcc-b036-3588b597c841/medium.jpg"
+      ],
+      "unit": "71"
+    },
+    {
+      "id": "a8f8afaa-5",
+      "county": "38",
+      "apn": "0280002",
+      "street": "839 LEAVENWORTH ST",
+      "city": "SAN FRANCISCO",
+      "zip": "94109",
+      "type": "Apartment",
+      "price": 2495,
+      "beds": 0,
+      "baths": 1.0,
+      "sqft": 339,
+      "url": "https://twobliving.appfolio.com/listings/detail/a8f8afaa-58d5-4ee6-9475-816c46ebc7dd",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/fe035286-17cc-4a5f-8b28-c49cb505b39c/medium.jpg"
+      ],
+      "unit": "308"
+    },
+    {
+      "id": "91c1fa4f-8",
+      "county": "38",
+      "apn": "0319003",
+      "street": "535 LEAVENWORTH ST",
+      "city": "SAN FRANCISCO",
+      "zip": "94109",
+      "type": "Apartment",
+      "price": 4295,
+      "beds": 3,
+      "baths": 2.0,
+      "sqft": 910,
+      "url": "https://twobliving.appfolio.com/listings/detail/91c1fa4f-89eb-456b-82c0-2d786af4ab8d",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/09d339ca-692a-42a0-a7fe-e66dc1d70ece/medium.jpg"
+      ],
+      "unit": "01"
+    },
+    {
+      "id": "4db3ebdf-4",
+      "county": "38",
+      "apn": "0858031",
+      "street": "295 BUCHANAN ST",
+      "city": "SAN FRANCISCO",
+      "zip": "94102",
+      "type": "Apartment",
+      "price": 4150,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 555,
+      "url": "https://twobliving.appfolio.com/listings/detail/4db3ebdf-4c68-4bfe-b19c-2d09b2846d84",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/87e75177-14cf-4e37-8241-8a92f0ef5b7d/medium.jpg"
+      ],
+      "unit": "105"
+    },
+    {
+      "id": "d3191915-7",
+      "county": "38",
+      "apn": "0937019",
+      "street": "3146 DIVISADERO ST",
+      "city": "SAN FRANCISCO",
+      "zip": "94123",
+      "type": "Apartment",
+      "price": 3700,
+      "beds": 0,
+      "baths": 1.0,
+      "sqft": 600,
+      "url": "https://vestaassetmgmt.appfolio.com/listings/detail/d3191915-793a-408a-baf3-deb7f79d2d30",
+      "photos": [
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/5ec61c08-cc5a-4fa0-8db2-6cf29f587ce1/medium.jpg"
+      ],
+      "unit": "103"
+    },
+    {
+      "id": "9100eb12-6",
+      "county": "48",
+      "apn": "0030273180",
+      "street": "409 TAYLOR STREET",
+      "city": "FAIRFIELD",
+      "zip": "94533",
+      "type": "Apartment",
+      "price": 1600,
+      "beds": 2,
+      "baths": 1.0,
+      "sqft": 900,
+      "url": "https://solanopm.appfolio.com/listings/detail/9100eb12-6672-4e05-903b-14d5a37bd50d",
+      "photos": [
+        "https://images.cdn.appfolio.com/solanopm/images/6fb9e2d2-e400-4fa6-a9e1-ebe82ec007ca/medium.jpeg"
+      ],
+      "unit": "5"
+    },
+    {
+      "id": "adadb247-5",
+      "county": "48",
+      "apn": "0129010050",
+      "street": "426 VINE STREET",
+      "city": "VACAVILLE",
+      "zip": "95688",
+      "type": "Apartment",
+      "price": 2200,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 740,
+      "url": "https://solanopm.appfolio.com/listings/detail/adadb247-546d-4127-ac44-7085f375e583",
+      "photos": [
+        "https://images.cdn.appfolio.com/solanopm/images/2df237b3-9332-49cc-bc1d-2c3737eb3d5e/medium.jpg"
+      ],
+      "unit": "A"
+    },
+    {
+      "id": "9483f28f-4",
+      "county": "48",
+      "apn": "0129010050",
+      "street": "426 VINE STREET",
+      "city": "VACAVILLE",
+      "zip": "95688",
+      "type": "Apartment",
+      "price": 2700,
+      "beds": 3,
+      "baths": 1.0,
+      "sqft": 1628,
+      "url": "https://solanopm.appfolio.com/listings/detail/9483f28f-4f8b-4001-8e82-a283225715e2",
+      "photos": [
+        "https://images.cdn.appfolio.com/solanopm/images/2c183abf-fa3f-4de3-ab4a-fad793de1649/medium.jpg"
+      ],
+      "unit": "B"
+    },
+    {
+      "id": "1e3b3ca6-1",
+      "county": "48",
+      "apn": "0034107220",
+      "street": "516 PACIFIC AVENUE",
+      "city": "FAIRFIELD",
+      "zip": "94533",
+      "type": "Apartment",
+      "price": 2090,
+      "beds": 2,
+      "baths": 1.5,
+      "sqft": 1100,
+      "url": "https://solanopm.appfolio.com/listings/detail/1e3b3ca6-1b91-4088-b375-f047a2c47dc3",
+      "photos": [
+        "https://images.cdn.appfolio.com/solanopm/images/bcd99b2d-2754-446d-aca1-0f4e225d44b1/medium.jpg"
+      ],
+      "unit": "10"
+    },
+    {
+      "id": "9f71a1b8-d",
+      "county": "48",
+      "apn": "0034110350",
+      "street": "237 ALASKA AVENUE",
+      "city": "FAIRFIELD",
+      "zip": "94533",
+      "type": "Apartment",
+      "price": 1600,
+      "beds": 2,
+      "baths": 1.0,
+      "sqft": 800,
+      "url": "https://solanopm.appfolio.com/listings/detail/9f71a1b8-de86-4418-ba32-29524b019a7f",
+      "photos": [
+        "https://images.cdn.appfolio.com/solanopm/images/ac229fc5-d90f-4f1d-be92-c4c2de793b16/medium.jpg"
+      ],
+      "unit": "6"
+    },
+    {
+      "id": "a6e0d204-9",
+      "county": "48",
+      "apn": "0030301020",
+      "street": "1239 OHIO STREET UNIT A",
+      "city": "FAIRFIELD",
+      "zip": "94533",
+      "type": "Apartment",
+      "price": 1600,
+      "beds": 2,
+      "baths": 1.0,
+      "sqft": 825,
+      "url": "https://solanopm.appfolio.com/listings/detail/a6e0d204-97a0-4cb5-9196-fa25f8bc8d58",
+      "photos": [
+        "https://images.cdn.appfolio.com/solanopm/images/c8661e23-69ba-49e7-82a9-d38ba37a6a2f/medium.jpg"
+      ]
+    },
+    {
+      "id": "f45d6da2-9",
+      "county": "38",
+      "apn": "0273013",
+      "street": "899 PINE ST",
+      "city": "SAN FRANCISCO",
+      "zip": "94108",
+      "type": "Apartment",
+      "price": 5028,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 675,
+      "url": "https://hampshire.appfolio.com/listings/detail/f45d6da2-9af6-40e9-b8ab-db2e0fa6af06",
+      "photos": [
+        "https://images.cdn.appfolio.com/hampshire/images/977f7326-a255-45d3-8599-964797a5b027/medium.jpg"
+      ],
+      "unit": "1209"
+    },
+    {
+      "id": "70743060-6",
+      "county": "28",
+      "apn": "044370015000",
+      "street": "3030 SOSCOL AVE",
+      "city": "NAPA",
+      "zip": "94558",
+      "type": "Apartment",
+      "price": 3335,
+      "beds": 2,
+      "baths": 2.0,
+      "sqft": 1149,
+      "url": "https://hampshire.appfolio.com/listings/detail/70743060-6f1e-4348-be7f-880518f0eb69",
+      "photos": [
+        "https://images.cdn.appfolio.com/hampshire/images/34b73d80-26e3-4e11-9b65-f85faa9deea0/medium.jpg"
+      ]
+    },
+    {
+      "id": "e035f04d-1",
+      "county": "38",
+      "apn": "1222028A",
+      "street": "1555 OAK ST",
+      "city": "SAN FRANCISCO",
+      "zip": "94117",
+      "type": "Apartment",
+      "price": 5495,
+      "beds": 2,
+      "baths": 1.0,
+      "sqft": 603,
+      "url": "https://gaetanirealestate.appfolio.com/listings/detail/e035f04d-1cba-40e6-8f36-25ac84ab505c",
+      "photos": [
+        "https://images.cdn.appfolio.com/gaetanirealestate/images/0051bf3c-9281-4eb0-ab24-afdb0762cd58/medium.jpg"
+      ],
+      "unit": "03"
+    },
+    {
+      "id": "60129a61-8",
+      "county": "49",
+      "apn": "180-810-015",
+      "street": "710 STEWART ST",
+      "city": "SANTA ROSA",
+      "zip": "95404",
+      "type": "Apartment",
+      "price": 1950,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 629,
+      "url": "https://redwoodrpm.appfolio.com/listings/detail/60129a61-8cd7-494c-94a2-6e8b95a3b4cb",
+      "photos": [
+        "https://images.cdn.appfolio.com/redwoodrpm/images/97e2fb67-8aad-40a2-bea5-e61265ad6dd5/medium.jpeg"
+      ]
+    },
+    {
+      "id": "342cf6c8-2",
+      "county": "49",
+      "apn": "041-122-045",
+      "street": "900 EDWARDS AVE",
+      "city": "SANTA ROSA",
+      "zip": "95401",
+      "type": "Apartment",
+      "price": 1700,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 560,
+      "url": "https://redwoodrpm.appfolio.com/listings/detail/342cf6c8-28f0-40ce-ab01-3bdf44bbdff6",
+      "photos": [
+        "https://images.cdn.appfolio.com/redwoodrpm/images/48ea17da-b67d-4e4f-801e-686fea86d4f3/medium.jpeg"
+      ],
+      "unit": "Y"
+    },
+    {
+      "id": "a759b545-1",
+      "county": "01",
+      "apn": "92A-1046-9-9",
+      "street": "6437 BAINE AVE",
+      "city": "NEWARK",
+      "zip": "94560",
+      "type": "Apartment",
+      "price": 2395,
+      "beds": 2,
+      "baths": 1.0,
+      "sqft": 670,
+      "url": "https://orvick.appfolio.com/listings/detail/a759b545-1c78-4671-916f-effccf0ae4fc",
+      "photos": [
+        "https://images.cdn.appfolio.com/orvick/images/d1919411-2c27-4b5b-ad07-ee34923d36b1/medium.png"
+      ],
+      "unit": "F"
+    },
+    {
+      "id": "7b4c2057-5",
+      "county": "01",
+      "apn": "77-451-20",
+      "street": "224 CALLAN AVE",
+      "city": "SAN LEANDRO",
+      "zip": "94577",
+      "type": "Apartment",
+      "price": 1995,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 600,
+      "url": "https://orvick.appfolio.com/listings/detail/7b4c2057-5298-4a02-a3c2-430d2fa68c2b",
+      "photos": [
+        "https://images.cdn.appfolio.com/orvick/images/c4595cf8-f1a1-440c-b777-a6029d4e4428/medium.jpeg"
+      ],
+      "unit": "5"
+    },
+    {
+      "id": "564b6c2d-d",
+      "county": "01",
+      "apn": "98-359-2-4",
+      "street": "1413 PORTOLA AVE",
+      "city": "LIVERMORE",
+      "zip": "94551",
+      "type": "Apartment",
+      "price": 1850,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 529,
+      "url": "https://twobliving.appfolio.com/listings/detail/564b6c2d-db80-413a-a4dc-1f1d77df13c7",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/b166ef58-0804-41b2-b266-3c108a6690d9/medium.png"
+      ],
+      "unit": "06"
+    },
+    {
+      "id": "c7835379-8",
+      "county": "01",
+      "apn": "13-1162-39",
+      "street": "4801 SHATTUCK AVE",
+      "city": "OAKLAND",
+      "zip": "94609",
+      "type": "Apartment",
+      "price": 2100,
+      "beds": 0,
+      "baths": 1.0,
+      "sqft": 472,
+      "url": "https://twobliving.appfolio.com/listings/detail/c7835379-8c13-4155-b880-bd6eb5016d5b",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/b7eeb5a3-2a93-4361-bc0c-ca765d6b6d52/medium.jpeg"
+      ],
+      "unit": "301"
+    },
+    {
+      "id": "33266a17-5",
+      "county": "01",
+      "apn": "75-121-13-4",
+      "street": "1200 DAVIS ST",
+      "city": "SAN LEANDRO",
+      "zip": "94577",
+      "type": "Apartment",
+      "price": 1795,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 650,
+      "url": "https://twobliving.appfolio.com/listings/detail/33266a17-54f9-42cb-9f8c-21bafe673377",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/625e6237-b302-4b82-b9d3-fc3d3f691645/medium.jpg"
+      ],
+      "unit": "49"
+    },
+    {
+      "id": "6cef924c-2",
+      "county": "01",
+      "apn": "425-400-5-2",
+      "street": "25836 HAYWARD BLVD",
+      "city": "HAYWARD",
+      "zip": "94542",
+      "type": "Apartment",
+      "price": 2945,
+      "beds": 3,
+      "baths": 2.0,
+      "sqft": 1122,
+      "url": "https://twobliving.appfolio.com/listings/detail/6cef924c-2f1b-4155-a4ff-283f24f75b46",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/fe0b12aa-6835-4c43-90b6-f9f8ac2f43f9/medium.png"
+      ],
+      "unit": "215"
+    },
+    {
+      "id": "925e5fd0-7",
+      "county": "01",
+      "apn": "84C-726-45-1",
+      "street": "20117 FOREST AVE",
+      "city": "CASTRO VALLEY",
+      "zip": "94546",
+      "type": "Apartment",
+      "price": 2695,
+      "beds": 2,
+      "baths": 1.5,
+      "sqft": 870,
+      "url": "https://twobliving.appfolio.com/listings/detail/925e5fd0-753b-4230-8ce0-1366956e445b",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/1b53afdc-6893-4a54-a581-2b3bf8ca316a/medium.png"
+      ],
+      "unit": "03"
+    },
+    {
+      "id": "0e7e899a-1",
+      "county": "01",
+      "apn": "10-769-10",
+      "street": "149 MONTECITO AVE",
+      "city": "OAKLAND",
+      "zip": "94610",
+      "type": "Apartment",
+      "price": 1795,
+      "beds": 0,
+      "baths": 1.0,
+      "sqft": 400,
+      "url": "https://twobliving.appfolio.com/listings/detail/0e7e899a-1dd5-461f-be6e-c8e2a2eea46f",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/207c95bb-60f5-422e-ade0-62decdc6fed8/medium.jpeg"
+      ],
+      "unit": "102"
+    },
+    {
+      "id": "a25ba4ec-b",
+      "county": "01",
+      "apn": "443-75-31-2",
+      "street": "25355 CYPRESS AVE",
+      "city": "HAYWARD",
+      "zip": "94544",
+      "type": "Apartment",
+      "price": 2695,
+      "beds": 2,
+      "baths": 2.0,
+      "sqft": 916,
+      "url": "https://twobliving.appfolio.com/listings/detail/a25ba4ec-b64f-4447-b47d-88ffeec58212",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/6603dee0-02ed-45e4-bb9f-42848ecc53cc/medium.png"
+      ],
+      "unit": "306"
+    },
+    {
+      "id": "5628fa27-e",
+      "county": "01",
+      "apn": "59-2255-10",
+      "street": "1534 ARCH ST",
+      "city": "BERKELEY",
+      "zip": "94708",
+      "type": "Apartment",
+      "price": 4112,
+      "beds": 4,
+      "baths": 1.0,
+      "sqft": 1025,
+      "url": "https://twobliving.appfolio.com/listings/detail/5628fa27-efae-4372-a3b7-011f60ff4857",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/e358e68a-27b4-41f1-be80-d080fa44bf93/medium.jpg"
+      ],
+      "unit": "05"
+    },
+    {
+      "id": "96f24601-9",
+      "county": "01",
+      "apn": "71-214-20",
+      "street": "2215 SAN JOSE AVE",
+      "city": "ALAMEDA",
+      "zip": "94501",
+      "type": "Apartment",
+      "price": 2195,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 603,
+      "url": "https://sgrealestate.appfolio.com/listings/detail/96f24601-9999-4828-9901-42fbd27d4a08",
+      "photos": [
+        "https://images.cdn.appfolio.com/sgrealestate/images/6060f2a4-9c8e-4f0f-951d-45775f6362dd/medium.jpg"
+      ],
+      "unit": "C"
+    },
+    {
+      "id": "66412634-9",
+      "county": "01",
+      "apn": "53-1627-37-1",
+      "street": "3015 SAN PABLO AVE",
+      "city": "BERKELEY",
+      "zip": "94702",
+      "type": "Apartment",
+      "price": 3095,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 787,
+      "url": "https://sgrealestate.appfolio.com/listings/detail/66412634-9079-4d59-a26f-0797d01ab274",
+      "photos": [
+        "https://images.cdn.appfolio.com/sgrealestate/images/f6f0256e-ed8c-4877-b2f2-14f34133b044/medium.png"
+      ],
+      "unit": "424"
+    },
+    {
+      "id": "99229008-8",
+      "county": "01",
+      "apn": "10-784-6-1",
+      "street": "365 EUCLID AVE",
+      "city": "OAKLAND",
+      "zip": "94610",
+      "type": "Apartment",
+      "price": 3795,
+      "beds": 2,
+      "baths": 2.0,
+      "sqft": 1016,
+      "url": "https://sgrealestate.appfolio.com/listings/detail/99229008-88d5-4467-b92b-8643f6ab1b30",
+      "photos": [
+        "https://images.cdn.appfolio.com/sgrealestate/images/2e6e55c1-c5d8-40dc-8e82-0145a99e299b/medium.jpeg"
+      ],
+      "unit": "201"
+    },
+    {
+      "id": "b82fc774-c",
+      "county": "01",
+      "apn": "53-1627-37-1",
+      "street": "3015 SAN PABLO AVE",
+      "city": "BERKELEY",
+      "zip": "94702",
+      "type": "Apartment",
+      "price": 3995,
+      "beds": 2,
+      "baths": 2.0,
+      "sqft": 1155,
+      "url": "https://sgrealestate.appfolio.com/listings/detail/b82fc774-cee5-459f-9e9f-c44c10de7221",
+      "photos": [
+        "https://images.cdn.appfolio.com/sgrealestate/images/e346ed4e-2018-4f8a-9f3e-ea9fcabbacee/medium.png"
+      ],
+      "unit": "318"
+    },
+    {
+      "id": "0ebe2fee-d",
+      "county": "01",
+      "apn": "12-927-1-3",
+      "street": "412 MONTE VISTA AVE",
+      "city": "OAKLAND",
+      "zip": "94611",
+      "type": "Apartment",
+      "price": 2154,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 504,
+      "url": "https://sgrealestate.appfolio.com/listings/detail/0ebe2fee-da1b-4a96-961c-f1c8466cffff",
+      "photos": [
+        "https://images.cdn.appfolio.com/sgrealestate/images/ebb2ec93-a1fa-46aa-aef5-9d179b00dc82/medium.jpg"
+      ],
+      "unit": "14"
+    },
+    {
+      "id": "04580ca5-3",
+      "county": "01",
+      "apn": "55-1887-6",
+      "street": "2233 CHANNING WAY",
+      "city": "BERKELEY",
+      "zip": "94704",
+      "type": "Apartment",
+      "price": 4495,
+      "beds": 4,
+      "baths": 2.0,
+      "sqft": 1315,
+      "url": "https://sgrealestate.appfolio.com/listings/detail/04580ca5-3298-42ef-b072-fb95b2b27847",
+      "photos": [
+        "https://images.cdn.appfolio.com/sgrealestate/images/8716568e-b8bf-44d0-956c-e8c006412d94/medium.jpg"
+      ],
+      "unit": "01"
+    },
+    {
+      "id": "92c7dd83-2",
+      "county": "01",
+      "apn": "14-1242-7",
+      "street": "225 CLIFTON ST",
+      "city": "OAKLAND",
+      "zip": "94618",
+      "type": "Apartment",
+      "price": 2500,
+      "beds": 2,
+      "baths": 1.0,
+      "sqft": 900,
+      "url": "https://vestaassetmgmt.appfolio.com/listings/detail/92c7dd83-2a3b-48ae-9c9d-fd0c50abdf5e",
+      "photos": [
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/d360c2ff-d414-49fb-a0d2-9b41e4a8c67d/medium.jpg"
+      ],
+      "unit": "103"
+    },
+    {
+      "id": "b5ec8a41-d",
+      "county": "01",
+      "apn": "14-1242-7",
+      "street": "225 CLIFTON ST",
+      "city": "OAKLAND",
+      "zip": "94618",
+      "type": "Apartment",
+      "price": 2250,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 750,
+      "url": "https://vestaassetmgmt.appfolio.com/listings/detail/b5ec8a41-d37e-41ae-a713-8800e355e73c",
+      "photos": [
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/065b73a3-df19-4d6f-843b-2d1d211fed05/medium.jpg"
+      ],
+      "unit": "101"
+    },
+    {
+      "id": "5df47d1d-c",
+      "county": "01",
+      "apn": "74-1340-5",
+      "street": "1100 PACIFIC MARINA",
+      "city": "ALAMEDA",
+      "zip": "94501",
+      "type": "Apartment",
+      "price": 3822,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 650,
+      "url": "https://hampshire.appfolio.com/listings/detail/5df47d1d-c17c-43a4-b231-664d2d769bc4",
+      "photos": [
+        "https://images.cdn.appfolio.com/hampshire/images/28ffa6db-7855-464a-b548-cbecd0bb0ff9/medium.jpg"
+      ],
+      "unit": "511"
+    },
+    {
+      "id": "8637fc73-d",
+      "county": "01",
+      "apn": "443-65-7-7",
+      "street": "25200 SANTA CLARA ST",
+      "city": "HAYWARD",
+      "zip": "94544",
+      "type": "Apartment",
+      "price": 2557,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 751,
+      "url": "https://hampshire.appfolio.com/listings/detail/8637fc73-dfce-4d12-8940-182b5119ba5a",
+      "photos": [
+        "https://images.cdn.appfolio.com/hampshire/images/e58ffb81-8321-47c3-b2c4-8bd737f8ddbe/medium.jpg"
+      ],
+      "unit": "B163"
+    },
+    {
+      "id": "4547cf04-0",
+      "county": "01",
+      "apn": "10-789-16-1",
+      "street": "270 PERKINS ST",
+      "city": "OAKLAND",
+      "zip": "94610",
+      "type": "Apartment",
+      "price": 3985,
+      "beds": 2,
+      "baths": 2.0,
+      "sqft": 1200,
+      "url": "https://hampshire.appfolio.com/listings/detail/4547cf04-041b-4fd7-a285-b066a1975cf6",
+      "photos": [
+        "https://images.cdn.appfolio.com/hampshire/images/2936d5be-78ee-4522-889f-4b14096d4263/medium.jpg"
+      ],
+      "unit": "104"
+    },
+    {
+      "id": "bdd7c8eb-3",
+      "county": "01",
+      "apn": "77E-1575-1-3",
+      "street": "14377 BANCROFT AVE",
+      "city": "SAN LEANDRO",
+      "zip": "94578",
+      "type": "Apartment",
+      "price": 2145,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 620,
+      "url": "https://hampshire.appfolio.com/listings/detail/bdd7c8eb-3ce4-404b-96aa-61f6f53c632c",
+      "photos": [
+        "https://images.cdn.appfolio.com/hampshire/images/10b76095-3bcf-49ea-a218-9487a591d4c7/medium.jpg"
+      ],
+      "unit": "28"
+    },
+    {
+      "id": "8ca693fb-c",
+      "county": "43",
+      "apn": "25958006",
+      "street": "99 BASSETT ST",
+      "city": "SAN JOSE",
+      "zip": "95110",
+      "type": "Townhouse",
+      "price": 3495,
+      "beds": 2,
+      "baths": 2.0,
+      "sqft": 1284,
+      "url": "https://cornerstone.appfolio.com/listings/detail/8ca693fb-c23a-4d15-a416-d7a48632c531",
+      "photos": [
+        "https://images.cdn.appfolio.com/cornerstone/images/91935b41-e9fb-451e-a91f-ebf04104b255/medium.jpg"
+      ]
+    },
+    {
+      "id": "7695e86a-e",
+      "county": "43",
+      "apn": "46702123",
+      "street": "215 N 6TH ST",
+      "city": "SAN JOSE",
+      "zip": "95112",
+      "type": "Townhouse",
+      "price": 3595,
+      "beds": 2,
+      "baths": 2.5,
+      "sqft": 1032,
+      "url": "https://cornerstone.appfolio.com/listings/detail/7695e86a-e8f2-4e6f-83e8-f5977cc9718b",
+      "photos": [
+        "https://images.cdn.appfolio.com/cornerstone/images/0831edbe-db8d-440f-b2de-131ecc54ef8d/medium.jpeg"
+      ]
+    },
+    {
+      "id": "64255f7f-3",
+      "county": "43",
+      "apn": "24981033",
+      "street": "959 PAVILION LP",
+      "city": "SAN JOSE",
+      "zip": "95112",
+      "type": "Townhouse",
+      "price": 3995,
+      "beds": 3,
+      "baths": 2.0,
+      "sqft": 1150,
+      "url": "https://calwestam.appfolio.com/listings/detail/64255f7f-3507-4e55-bfb3-dfc6c1918242",
+      "photos": [
+        "https://images.cdn.appfolio.com/calwestam/images/bb4d2889-2334-4d90-b871-778beffd037f/medium.jpg"
+      ]
+    },
+    {
+      "id": "acfb9f04-e",
+      "county": "49",
+      "apn": "004-670-015",
+      "street": "349 N MAIN ST",
+      "city": "SEBASTOPOL",
+      "zip": "95472",
+      "type": "Townhouse",
+      "price": 3200,
+      "beds": 2,
+      "baths": 1.5,
+      "sqft": 1400,
+      "url": "https://redwoodrpm.appfolio.com/listings/detail/acfb9f04-ee7b-425a-ae1e-dffed3dc43b8",
+      "photos": [
+        "https://images.cdn.appfolio.com/redwoodrpm/images/6baf6365-d307-41cc-a44b-b22d827b7a64/medium.jpg"
+      ]
+    },
+    {
+      "id": "5d0638cd-0",
+      "county": "43",
+      "apn": "26108005",
+      "street": "779 VILLA AV",
+      "city": "SAN JOSE",
+      "zip": "95126",
+      "type": "Duplex",
+      "price": 2250,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 620,
+      "url": "https://calwestern.appfolio.com/listings/detail/5d0638cd-0157-4e99-a13f-3660e1d21efa",
+      "photos": [
+        "https://images.cdn.appfolio.com/calwestern/images/ac202b7d-2ba1-4199-aa6c-a94755ff58bf/medium.jpeg"
+      ]
+    },
+    {
+      "id": "f0757ec1-7",
+      "county": "43",
+      "apn": "79913026",
+      "street": "601 FAIRVIEW DR",
+      "city": "GILROY",
+      "zip": "95020",
+      "type": "Duplex",
+      "price": 3195,
+      "beds": 3,
+      "baths": 1.0,
+      "sqft": 1050,
+      "url": "https://calwestam.appfolio.com/listings/detail/f0757ec1-792e-4ff1-8f7b-57ed5878108d",
+      "photos": [
+        "https://images.cdn.appfolio.com/calwestam/images/419b5fa8-47c6-44d3-9b5a-3257b39ede9f/medium.jpg"
+      ]
+    },
+    {
+      "id": "72846fa9-d",
+      "county": "43",
+      "apn": "48130025",
+      "street": "600 S SUNSET AV",
+      "city": "SAN JOSE",
+      "zip": "95116",
+      "type": "Duplex",
+      "price": 3495,
+      "beds": 3,
+      "baths": 1.5,
+      "sqft": 972,
+      "url": "https://atlantis.appfolio.com/listings/detail/72846fa9-dfe7-4513-9ecc-63e47c53d30c",
+      "photos": [
+        "https://images.cdn.appfolio.com/atlantis/images/67be0bf8-88a7-484c-b803-5c38ec2e40a8/medium.jpg"
+      ]
+    },
+    {
+      "id": "604fe8cc-d",
+      "county": "43",
+      "apn": "46763042",
+      "street": "20 S 2ND ST #323",
+      "city": "SAN JOSE",
+      "zip": "95113",
+      "type": "Condo",
+      "price": 2795,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 726,
+      "url": "https://cornerstone.appfolio.com/listings/detail/604fe8cc-d1bc-4f4c-981d-5642c4ac529b",
+      "photos": [
+        "https://images.cdn.appfolio.com/cornerstone/images/5617907e-2179-4510-89a0-98d072e43a13/medium.jpg"
+      ]
+    },
+    {
+      "id": "bfa53226-2",
+      "county": "43",
+      "apn": "46759034",
+      "street": "130 E SAN FERNANDO ST #405",
+      "city": "SAN JOSE",
+      "zip": "95112",
+      "type": "Condo",
+      "price": 3995,
+      "beds": 2,
+      "baths": 2.0,
+      "sqft": 1662,
+      "url": "https://cornerstone.appfolio.com/listings/detail/bfa53226-255b-40d9-b7cf-623352e00c88",
+      "photos": [
+        "https://images.cdn.appfolio.com/cornerstone/images/b695fc04-9903-48f6-beaa-5a928ac66489/medium.jpg"
+      ]
+    },
+    {
+      "id": "c32c37d8-c",
+      "county": "38",
+      "apn": "4108060",
+      "street": "901 TENNESSEE ST #301",
+      "city": "SAN FRANCISCO",
+      "zip": "94107",
+      "type": "Condo",
+      "price": 6200,
+      "beds": 2,
+      "baths": 2.0,
+      "sqft": 869,
+      "url": "https://vestaassetmgmt.appfolio.com/listings/detail/c32c37d8-c125-45c9-8641-19f37153442b",
+      "photos": [
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/37c7264d-86e5-459a-bd20-34e681d5bbcb/medium.png"
+      ]
+    }
+  ]
+}

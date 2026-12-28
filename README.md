@@ -2,6 +2,50 @@
 
 A Bay Area home search with independently traceable school district records.
 
+## Run the app
+
+Use Node.js 24.5+ and a current browser. All district, parcel and street data ships with the app. No map key, account, database or geocoding service is required.
+
+```sh
+npm ci
+npm run dev
+```
+
+- Start near Campbell. Zoom or pan to update the rentals. Switch **For rent** to **Districts only** to browse the boundary layer without prices.
+- Turn on K–5, 6–8 and 9–12 together or separately. Shared districts have one outline. A separate upper district uses a dashed outline when combined with a lower layer. Open **Map key** for details.
+- Try **831 Gale Dr, Campbell** or **APN 307-40-036**. Pick the county parcel and select **Verify records**. The county and state links open the original records. Each district name links to its California Department of Education entry.
+- Open **Data sources** to check coverage by county or enter a TRA from a tax bill. Try **San Mateo, 001-001** or **Sonoma, 138-000**. The latter splits grades 6–8 across two districts.
+- Hearts and saved searches persist in the current browser. Property links can be shared. The map does not send addresses to an external geocoder.
+
+## Build and test
+
+```sh
+npm test
+npm run build
+npx playwright install chromium
+npm run test:e2e
+npm run preview
+```
+
+To use an existing Chromium installation, set `CHROMIUM_PATH` to its executable. Browser tests build the app, start a private test server on port 4173 and exercise real data with third-party images blocked. To host `dist/`, use a static HTTP server with byte-range responses for PMTiles and correct handling of gzip files. Deploy all assets together.
+
+## Rental snapshots
+
+The initial release features 130 rentals from property managers’ public listings and community floor plans, reviewed December 28, 2026. This is a sample, separate from the parcel database. Each listing links to the manager. A plus after a price means a starting rent. Pricing, terms, fees and availability can change. The app does not take applications or guarantee availability.
+
+[Rental metadata](src/data/rentals.json) contains rental facts and references to the managers’ photo URLs. Images may show model units, virtual staging, common areas or floor plans. Third parties retain their rights. No third-party rental photos are stored in the repository. The development server requests only images listed in that file from an allowlist of hosts. Production builds use the original URLs. Before a commercial launch, arrange authorized listing and image feeds and set a refresh schedule.
+
+The reviewed street, city, county and APN are checked against the published index by `npm run index`. This generates the [listing parcel subset](src/data/listing-parcels.json) and refuses changed, ambiguous or missing matches. Apartment buildings sometimes have one assessor parcel for multiple units. A listing’s source is never used for a district assignment.
+
+## Map data
+
+The basemap uses [Protomaps](https://protomaps.com) and [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Street data is independent of tax districts. To reproduce the regional archive, use [go-pmtiles](https://docs.protomaps.com/pmtiles/cli) 1.31.2 and the published daily build while available.
+
+```sh
+pmtiles extract https://build.protomaps.com/20261224.pmtiles public/maps/bay.pmtiles --bbox=-123.67,36.83,-121.17,38.96 --minzoom=6 --maxzoom=13
+pmtiles verify public/maps/bay.pmtiles
+```
+
 ## District data
 
 The [California State Board of Equalization](https://www.boe.ca.gov/maps/santaclaraco.htm) publishes a table of districts for each county's tax rate areas (TRAs) and a separate polygon layer. This project uses the table for lookups and the polygons for display. The joint key includes the county, roll year and six-digit TRA. A district name, city, ZIP code, or position on the map can never establish a property's assignment.
@@ -45,7 +89,7 @@ Address results are suggestions. Select the exact parcel, including the correct 
 
 No automatic address assignment is made for [Contra Costa](https://www.contracosta.ca.gov/552/Maps-Property-Information), [Marin](https://apps.marincounty.gov/TaxRollSearch/) or [San Mateo](https://smcacre.gov/assessor/property-tax-look). Their state maps and TRA records are included. A TRA entered by hand establishes only the districts in that area.
 
-The [Sonoma data adaptation](public/records/sonoma/ATTRIBUTION.txt) is © County of Sonoma, distributed separately under [CC BY-SA 3.0 US](https://creativecommons.org/licenses/by-sa/3.0/us/). We selected, formatted and indexed a subset and derived parcel display points. No warranties or agency endorsement. Napa publishes its layer under [PDDL 1.0](https://opendatacommons.org/licenses/pddl/1-0/).
+The [Sonoma data adaptation](public/records/sonoma/ATTRIBUTION.txt) is © County of Sonoma, distributed separately under [CC BY-SA 3.0 US](https://creativecommons.org/licenses/by-sa/3.0/us/). This also covers Sonoma's adapted parcel entries in the listing subset. We selected, formatted and indexed a subset and derived parcel display points. No warranties or agency endorsement. Napa publishes its layer under [PDDL 1.0](https://opendatacommons.org/licenses/pddl/1-0/).
 
 After the boundary build, use the following to refresh the address index. The first command downloads all six agency datasets and can take some time. The last command checks a sample against live government records and requires network access.
 

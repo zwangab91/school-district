@@ -1,0 +1,161 @@
+import { type RefObject } from "react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Check,
+  ChevronRight,
+  Link2,
+  MapPinned,
+  ShieldCheck,
+} from "lucide-react";
+import { counties, formatArea } from "../lib/districts.ts";
+import { money, snapshot, type Detail } from "../lib/homes.ts";
+import { rolls } from "../lib/parcels.ts";
+import { countyPortal, parcelRecord } from "../lib/sources.ts";
+import {
+  Carousel,
+  Price,
+  SaveHeart,
+  Stats,
+  type HomeActions,
+} from "./Results.tsx";
+import { Contacts, GradeRows, Link } from "./Records.tsx";
+
+interface Props {
+  detail: Detail;
+  actions: HomeActions;
+  onBack: () => void;
+  onCopy: () => void;
+  copied: boolean;
+  heading: RefObject<HTMLHeadingElement | null>;
+}
+export function Property({
+  detail,
+  actions,
+  onBack,
+  onCopy,
+  copied,
+  heading,
+}: Props) {
+  const { parcel: p, home: h } = detail;
+  const record = () => actions.modal({ kind: "record", parcel: p });
+  return (
+    <div className="scroll detail">
+      <div className="detail-nav">
+        <button onClick={onBack}>
+          <ArrowLeft size={18} />
+          Back to results
+        </button>
+        <div>
+          <button onClick={onCopy} className="copy">
+            {copied ? <Check size={17} /> : <Link2 size={17} />}
+            {copied ? "Copied" : "Copy link"}
+          </button>
+          {h && <SaveHeart home={h} actions={actions} />}
+        </div>
+      </div>
+      <div className="detail-wrap">
+        {h && <Carousel home={h} actions={actions} detail />}
+        <div className="detail-head">
+          {h ? (
+            <div>
+              <Price home={h} />
+              <Stats home={h} />
+            </div>
+          ) : (
+            <div className="property-kind">
+              <MapPinned size={17} />
+              County property record
+            </div>
+          )}
+          <h1 ref={heading} tabIndex={-1}>
+            {h ? h.street : p.street}
+            <span>
+              , {p.city}, CA {h?.zip || p.zip}
+            </span>
+          </h1>
+          {h && (
+            <p className="home-type">
+              {h.name ? h.name + " · " : ""}
+              {h.type} for rent
+            </p>
+          )}
+        </div>
+        <section className="district-summary">
+          <div className="section-title">
+            <h2>School districts</h2>
+            <button className="text-link" onClick={record}>
+              <ShieldCheck size={17} />
+              Verify records
+            </button>
+          </div>
+          <GradeRows rows={p.assignments} />
+          <button className="trail" onClick={record}>
+            <span>APN {p.apn}</span>
+            <ChevronRight size={15} />
+            <span>TRA {formatArea(p.area)}</span>
+          </button>
+          <p className="summary-note">
+            {counties[p.county].name} County · {rolls[p.county].year} state tax
+            areas
+          </p>
+        </section>
+        {h ? (
+          <div className="manager">
+            <a
+              href={h.url}
+              target="_blank"
+              rel="noreferrer"
+              className="solid wide"
+            >
+              {h.waitlist ? "Check the waitlist" : "Check availability"}
+              <ArrowUpRight size={17} />
+            </a>
+            <p>
+              Rental snapshot from {snapshot}. Prices and availability can
+              change. Check fees, terms and photos with the property manager.
+            </p>
+          </div>
+        ) : (
+          <section className="parcel-info">
+            <h3>Parcel details</h3>
+            <dl>
+              <dt>County</dt>
+              <dd>{counties[p.county].name}</dd>
+              <dt>Parcel number (APN)</dt>
+              <dd>{p.apn}</dd>
+              <dt>Tax rate area</dt>
+              <dd>{formatArea(p.area)}</dd>
+              {p.assessed > 0 && (
+                <>
+                  <dt>Assessed land and improvements</dt>
+                  <dd>{money(p.assessed)}</dd>
+                </>
+              )}
+            </dl>
+            <div className="record-links">
+              <Link url={countyPortal(p)}>County lookup</Link>
+              <Link url={parcelRecord(p)}>Parcel record</Link>
+            </div>
+            <p className="fine-print">
+              Assessed values are for taxation. They do not estimate the current
+              sale price.
+            </p>
+          </section>
+        )}
+        <Contacts rows={p.assignments} />
+        <p className="fine-print">
+          Districts are based on the parcel recorded at {p.street}, {p.city}.{" "}
+          {h?.unit ? "The county lists the building under one parcel. " : ""}The
+          map pin indicates the parcel’s approximate location.{" "}
+          <button
+            className="text-link"
+            onClick={() => actions.modal({ kind: "sources", county: p.county })}
+          >
+            Data sources
+          </button>
+        </p>
+      </div>
+    </div>
+  );
+}

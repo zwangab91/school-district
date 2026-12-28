@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 · 2026-12-28
+
+- Introduce the responsive Nestline search app with 130 rental snapshots, price markers, filters, sorting, photo galleries and local saved searches.
+- Draw official elementary, middle and high district boundaries together on a local vector street map. Add independent grade controls and a districts-only mode.
+- Add parcel details, direct county and state queries, district contacts, school enrollment links and a nine-county tax area lookup.
+- Test property searches, navigation, filters, saved items, grade layers and source records in Chromium, including a phone layout and unavailable photo servers.
+
 ## 0.2.0 · 2026-12-28
 
 - Index 1,494,422 public parcels across six counties for local address and parcel-number search.

@@ -2,19 +2,20 @@
   "name": "nestline",
   "description": "Explore Bay Area properties and trace school districts to public records",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=24.5.0"
   },
   "scripts": {
-    "dev": "vite",
+    "dev": "node --use-env-proxy --use-system-ca ./node_modules/vite/bin/vite.js",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
+    "preview": "node --use-env-proxy --use-system-ca ./node_modules/vite/bin/vite.js preview",
     "test": "node --test --experimental-strip-types tests/*.test.ts",
     "test:e2e": "playwright test",
     "audit:sources": "node --experimental-strip-types scripts/check-sources.ts",
-    "check:records": "python3 -m unittest discover -s scripts/records"
+    "check:records": "python3 -m unittest discover -s scripts/records",
+    "index": "node --experimental-strip-types scripts/index-listings.ts"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "6.0.1",

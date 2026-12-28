@@ -1,0 +1,122 @@
+import { roads, streetLabels } from "./roads.ts";
+import L from "leaflet";
+import { leafletLayer, paintRules, labelRules } from "protomaps-leaflet";
+import { namedFlavor } from "@protomaps/basemaps";
+import type { Extent, Point } from "../lib/districts.ts";
+import type { Target, View } from "../lib/homes.ts";
+
+export const latLng = ([lng, lat]: Point): L.LatLngTuple => [lat, lng];
+export const bounds = ([w, s, e, n]: Extent): L.LatLngBounds =>
+  L.latLngBounds([s, w], [n, e]);
+export const region: Extent = [-123.66, 36.84, -121.18, 38.95];
+
+export function openMap(node: HTMLElement) {
+  // The Leaflet adapter of protomaps-leaflet extends the browser's L.GridLayer.
+  Object.assign(window, { L });
+  const map = L.map(node, {
+    zoomControl: false,
+    attributionControl: false,
+    preferCanvas: true,
+    minZoom: 7.5,
+    maxZoom: 18,
+    zoomSnap: 0.1,
+    zoomDelta: 1,
+    zoomAnimation: false,
+    fadeAnimation: false,
+    markerZoomAnimation: false,
+    maxBounds: bounds(region),
+    maxBoundsViscosity: 0.88,
+    wheelPxPerZoomLevel: 100,
+    keyboardPanDelta: 110,
+  });
+  const color = {
+    ...namedFlavor("light"),
+    background: "#f4f3f0",
+    earth: "#f8f7f5",
+    industrial: "#eaebed",
+    hospital: "#ffe9e6",
+    school: "#efe9df",
+    park_a: "#b2e4c2",
+    park_b: "#aae2bb",
+    wood_a: "#cae8d1",
+    wood_b: "#c6e6cd",
+    scrub_a: "#deefdf",
+    scrub_b: "#d8efd9",
+    water: "#9fd8f7",
+    minor_casing: "#dcdedc",
+    minor_a: "#ffffff",
+    minor_b: "#fff",
+    major_casing_late: "#d7d8d6",
+    major_casing_early: "#dadcda",
+    highway_casing_late: "#e5c78a",
+    highway_casing_early: "#e8ca8a",
+    highway: "#ffe6a6",
+    bridges_highway: "#ffe6a6",
+    bridges_highway_casing: "#e5c78a",
+    bridges_major: "#ffffff",
+    roads_label_major: "#656971",
+    roads_label_minor: "#787d85",
+    city_label: "#333e4e",
+    city_label_halo: "#fff",
+    subplace_label: "#75818c",
+    subplace_label_halo: "#fff",
+    buildings: "#e6e4df",
+  };
+  const labels = [
+    ...labelRules(color, "en").filter((r) => r.dataLayer !== "roads"),
+    ...streetLabels,
+  ];
+  const layer = leafletLayer({
+    url: new URL(
+      import.meta.env.BASE_URL + "maps/bay.pmtiles",
+      document.baseURI,
+    ).href,
+    paintRules: [
+      ...paintRules(color).filter(
+        (r) => !["roads", "boundaries"].includes(r.dataLayer),
+      ),
+      ...roads,
+    ],
+    labelRules: labels,
+    backgroundColor: color.background,
+    maxDataZoom: 13,
+    ...{ levelDiff: 0 },
+    devicePixelRatio: Math.max(1.5, window.devicePixelRatio),
+    tileDelay: 0,
+    noWrap: true,
+    bounds: bounds(region),
+  }) as unknown as L.GridLayer;
+  layer.addTo(map);
+  return map;
+}
+
+export function moveTo(map: L.Map, target: Target) {
+  map.stop();
+  if ("center" in target)
+    map.setView(latLng(target.center), target.zoom, { animate: false });
+  else {
+    const b = bounds(target.bounds);
+    if (
+      target.phoneZoom &&
+      map.getSize().x <= 520 &&
+      map.getSize().y > map.getSize().x
+    ) {
+      map.setView(b.getCenter(), target.phoneZoom, { animate: false });
+      return;
+    }
+    map.fitBounds(b, {
+      animate: false,
+      maxZoom: target.maxZoom ?? 15,
+      padding: [Math.min(32, map.getSize().x * 0.06), 34],
+    });
+  }
+}
+export function camera(map: L.Map): View {
+  const b = map.getBounds(),
+    c = map.getCenter();
+  return {
+    center: [c.lng, c.lat],
+    zoom: map.getZoom(),
+    bounds: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()],
+  };
+}

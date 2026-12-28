@@ -1,0 +1,572 @@
+import { useState, type ReactNode } from "react";
+import {
+  ArrowUpRight,
+  BookOpen,
+  Building2,
+  ChevronRight,
+  FileSearch,
+  GraduationCap,
+  LandPlot,
+  Phone,
+  School,
+  ShieldCheck,
+} from "lucide-react";
+import enrollment from "../data/enrollment.json" with { type: "json" };
+import {
+  assignments,
+  byLevel,
+  counties,
+  levels,
+  span,
+  year,
+  gradeSources,
+  areaCode,
+  formatArea,
+  type Assignment,
+  type District,
+} from "../lib/districts.ts";
+import { parcelCount, rolls, type Parcel } from "../lib/parcels.ts";
+import {
+  agency,
+  countyMap,
+  countyPortal,
+  directoryRecord,
+  districtSite,
+  officials,
+  parcelRecord,
+  stateMap,
+  stateRecord,
+  taxField,
+} from "../lib/sources.ts";
+import { districtColor } from "../map/areas.ts";
+
+export function Link({
+  url,
+  children,
+  className = "external",
+}: {
+  url: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <a className={className} target="_blank" rel="noreferrer" href={url}>
+      {children}
+      <ArrowUpRight size={15} aria-label="Opens in a new tab" />
+    </a>
+  );
+}
+export function Stamp({ className = "" }: { className?: string }) {
+  return (
+    <div className={"stamp " + className}>
+      <ShieldCheck size={17} />
+      County &amp; state records
+    </div>
+  );
+}
+const districtLinks: Record<string, string> = enrollment;
+
+function EnrollmentLink({ d }: { d: District }) {
+  const url = districtLinks[d.code];
+  return (
+    <Link url={url ?? districtSite(d)}>
+      {url ? "Enrollment & schools" : "District website"}
+    </Link>
+  );
+}
+export function GradeRows({ rows }: { rows: Assignment[] }) {
+  return (
+    <div className="grade-rows">
+      {levels.map((level) => (
+        <div className="grade-row" key={level.id}>
+          <div>
+            <strong>{level.name}</strong>
+            <small>Grades {level.grades}</small>
+          </div>
+          <div className="grade-names">
+            {byLevel(rows, level.id).map((part) => {
+              const d = part.district;
+              const split = span(part.range) !== level.grades;
+              const prefix = split ? span(part.range) + " · " : "";
+              if (!d)
+                return (
+                  <span key="missing" className="muted">
+                    {prefix}No verified entry
+                  </span>
+                );
+              const { text } = districtColor(d);
+              return (
+                <a
+                  key={d.code}
+                  className="grade-name"
+                  style={{ color: text }}
+                  href={directoryRecord(d)}
+                  target="_blank"
+                  rel="noreferrer"
+                  title={d.name + " · California School Directory"}
+                >
+                  <GraduationCap size={18} />
+                  <span>
+                    {prefix}
+                    {d.name}
+                  </span>
+                  <ArrowUpRight size={14} />
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+export function Contacts({ rows }: { rows: Assignment[] }) {
+  return (
+    <div className="contacts">
+      <h3>Confirm school placement</h3>
+      <p>
+        Contact the district for your assigned school, transfers and seat
+        availability. District boundaries alone can’t confirm enrollment.
+      </p>
+      {rows.map(({ district: d, range }) => (
+        <div key={d.code} className="contact-row">
+          <span>
+            {d.name} <small>· {span(range)}</small>
+          </span>
+          <div>
+            <EnrollmentLink d={d} />
+            {d.phone && (
+              <a
+                className="phone"
+                href={"tel:+1" + d.phone.replace(/\D/g, "").slice(0, 10)}
+              >
+                <Phone size={13} />
+                {d.phone}
+              </a>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function StateEntry({
+  county,
+  area,
+  recordYear = year,
+}: {
+  county: string;
+  area: string;
+  recordYear?: number;
+}) {
+  const rows = assignments(county, area);
+  return (
+    <>
+      <p>
+        Find <strong>{area}</strong> in the California Board of Equalization’s{" "}
+        {recordYear} table for {counties[county].name} County. Compare district
+        codes as well as names.
+      </p>
+      <ul className="record-lines">
+        {rows.map(({ district: d, range }) => (
+          <li key={d.code}>
+            <span>
+              {d.code.slice(2)} · {d.raw}
+            </span>
+            <b>{span(range)}</b>
+          </li>
+        ))}
+      </ul>
+      <div className="record-links">
+        <Link url={stateRecord(county, area, recordYear)}>
+          State district rows
+        </Link>
+        <Link url={countyMap(county)}>{year} tax area map</Link>
+        {recordYear !== year && (
+          <Link url={stateRecord(county, area, year)}>{year} cross-check</Link>
+        )}
+      </div>
+    </>
+  );
+}
+
+function GradeSources({ rows }: { rows: Assignment[] }) {
+  return (
+    <>
+      <p>
+        The California Department of Education publishes district names and
+        contact details. Follow the district links for local grade policies.
+      </p>
+      {rows.map(({ district: d }) => (
+        <div className="record-links" key={d.code}>
+          <Link url={directoryRecord(d)}>{d.name}</Link>
+          {gradeSources[d.cds] && (
+            <Link url={gradeSources[d.cds]}>Grade information</Link>
+          )}
+        </div>
+      ))}
+    </>
+  );
+}
+
+export function Record({ parcel: p }: { parcel: Parcel }) {
+  const roll = rolls[p.county];
+  return (
+    <div className="evidence">
+      <Stamp />
+      <h2 id="dialog-title">Verify school districts</h2>
+      <p className="lead">
+        {p.street}, {p.city}, CA {p.zip}
+      </p>
+      <GradeRows rows={p.assignments} />
+      <h3 className="proof-heading">Follow the records</h3>
+      <ol className="proof">
+        <li>
+          <h4>{agency[p.county].name}</h4>
+          <p>
+            Match parcel <strong>{p.apn}</strong> to tax rate area{" "}
+            <strong>{formatArea(p.area)}</strong>. The county lists it under{" "}
+            <code>{taxField[p.county]}</code>.
+          </p>
+          {p.county === "01" && (
+            <p>Pad both parts to three digits, then join them in order.</p>
+          )}
+          {p.county === "38" && (
+            <p>
+              This parcel comes from San Francisco’s closed 2025 roll. Its tax
+              area has the same district in both state tables.
+            </p>
+          )}
+          <div className="record-links">
+            <Link url={parcelRecord(p)}>County parcel row</Link>
+            <Link url={countyPortal(p)}>County lookup</Link>
+          </div>
+        </li>
+        <li>
+          <h4>Tax rate area {p.area}</h4>
+          <StateEntry county={p.county} area={p.area} recordYear={roll.year} />
+        </li>
+        <li>
+          <h4>District names and grades</h4>
+          <GradeSources rows={p.assignments} />
+        </li>
+      </ol>
+      <Contacts rows={p.assignments} />
+      <p className="fine-print">
+        County records retrieved {roll.fetched}. If the property has changed or
+        a source differs, confirm with the county before relying on this result.
+      </p>
+      {p.county === "49" && <SonomaNotice />}
+    </div>
+  );
+}
+
+export function DistrictProfile({
+  d,
+  onChoose,
+}: {
+  d: District;
+  onChoose: () => void;
+}) {
+  const color = districtColor(d);
+  return (
+    <div className="district-profile">
+      <span
+        className="large-icon"
+        style={{ background: color.light, color: color.text }}
+      >
+        <GraduationCap />
+      </span>
+      <h2 id="dialog-title">{d.name}</h2>
+      <p className="lead">
+        {counties[d.county].name} County ·{" "}
+        {d.kind === "high"
+          ? "High school"
+          : d.kind === "unified"
+            ? "Unified"
+            : "Elementary"}{" "}
+        district
+      </p>
+      <div className="pill-row">
+        {d.ranges.map((range) => (
+          <span key={range.join("-")}>Grades {span(range)}</span>
+        ))}
+      </div>
+      <p>
+        {d.ranges.length > 1 ? "Grade coverage varies by tax rate area. " : ""}
+        Search a property address or parcel number for the district record at
+        that location.
+      </p>
+      <button className="solid wide" onClick={onChoose}>
+        Show district on map
+        <ChevronRight size={17} />
+      </button>
+      <h3>Official sources</h3>
+      <div className="link-stack">
+        <Link url={directoryRecord(d)}>California School Directory</Link>
+        <Link url={countyMap(d.county)}>State tax area map</Link>
+        <Link url={stateMap(d.county)}>Original boundary data</Link>
+        {gradeSources[d.cds] && (
+          <Link url={gradeSources[d.cds]}>Local grade information</Link>
+        )}
+        <EnrollmentLink d={d} />
+        {d.phone && (
+          <a
+            className="phone"
+            href={"tel:+1" + d.phone.replace(/\D/g, "").slice(0, 10)}
+          >
+            <Phone size={15} />
+            {d.phone}
+          </a>
+        )}
+      </div>
+      <p className="fine-print">
+        BOE district {d.code.slice(2)} · {d.raw}
+        <br />
+        State education directory code {d.cds}
+      </p>
+    </div>
+  );
+}
+
+function CountySelect({
+  value,
+  choose,
+}: {
+  value: string;
+  choose: (n: string) => void;
+}) {
+  return (
+    <label className="form-field">
+      County
+      <select value={value} onChange={(e) => choose(e.target.value)}>
+        {Object.entries(counties)
+          .sort((a, b) => a[1].name.localeCompare(b[1].name))
+          .map(([c, d]) => (
+            <option key={c} value={c}>
+              {d.name}
+            </option>
+          ))}
+      </select>
+    </label>
+  );
+}
+function SonomaNotice() {
+  return (
+    <p className="fine-print">
+      © County of Sonoma. Selected, reformatted and indexed records include
+      derived display points. No warranties or endorsement.{" "}
+      <Link url={officials.sonomaTerms}>County terms</Link>{" "}
+      <Link url={officials.sonomaLicense}>CC BY-SA 3.0 US</Link>
+    </p>
+  );
+}
+export function Sources({
+  initial = "43",
+  manual,
+}: {
+  initial?: string;
+  manual: (c: string) => void;
+}) {
+  const [c, setCounty] = useState(initial);
+  const roll = rolls[c];
+  return (
+    <div className="sources">
+      <span className="large-icon">
+        <ShieldCheck />
+      </span>
+      <h2 id="dialog-title">Data sources</h2>
+      <p className="lead">
+        Districts come from public records. The map shows how those districts
+        fit together.
+      </p>
+      <div className="source-grid">
+        <div>
+          <Building2 />
+          <div>
+            <h3>County parcel records</h3>
+            <p>
+              We match the parcel’s ID and tax rate area (TRA). An address pin,
+              ZIP code or listing can’t establish the district.
+            </p>
+          </div>
+        </div>
+        <div>
+          <LandPlot />
+          <div>
+            <h3>California Board of Equalization</h3>
+            <p>
+              We look up the TRA in the state’s list of school districts. We
+              combine official TRA polygons to draw district lines.
+            </p>
+          </div>
+        </div>
+        <div>
+          <School />
+          <div>
+            <h3>Districts and enrollment</h3>
+            <p>
+              The state education directory supplies district names. Ask each
+              district to confirm school placement for your address.
+            </p>
+            <div className="record-links">
+              <Link url={officials.directory}>State directory</Link>
+              <Link url={officials.districtGuide}>County guidance</Link>
+            </div>
+          </div>
+        </div>
+      </div>
+      <section className="source-coverage">
+        <h3>Bay Area coverage</h3>
+        <p>
+          Maps and tax areas cover all nine counties. Address and parcel search
+          covers {parcelCount.toLocaleString("en-US")} records in Alameda, Napa,
+          San Francisco, Santa Clara, Solano and Sonoma.
+        </p>
+        <CountySelect value={c} choose={setCounty} />
+        <div className="roll-info">
+          {roll ? (
+            <>
+              <h4>{agency[c].name}</h4>
+              <p>
+                {roll.accepted.toLocaleString("en-US")} parcels · Retrieved{" "}
+                {roll.fetched}
+              </p>
+            </>
+          ) : (
+            <p>
+              Address search is unavailable in {counties[c].name} County. Get
+              the tax rate area from the county or a tax bill, then check it
+              here.
+            </p>
+          )}
+          <div className="link-stack">
+            <Link url={agency[c].url}>County property records</Link>
+            {roll && <Link url={roll.url}>County data source</Link>}
+            <Link url={countyMap(c)}>{year} state tax area map</Link>
+            <Link url={stateMap(c)}>Boundary data and tables</Link>
+          </div>
+          {c === "38" && (
+            <p>
+              San Francisco uses the closed 2025 roll. A district appears only
+              when the 2025 and 2026 state entries agree.
+            </p>
+          )}
+          {(c === "01" || c === "28") && (
+            <p>
+              The county publishes a current snapshot without a year on each
+              parcel. We match the December 2026 snapshot to the 2026 state
+              table.
+            </p>
+          )}
+          {c === "49" && <SonomaNotice />}
+          <button className="outline wide" onClick={() => manual(c)}>
+            <FileSearch size={16} />
+            Look up a tax rate area
+          </button>
+        </div>
+      </section>
+      <p className="fine-print">
+        The map is a guide. We leave gaps where a record is missing or
+        ambiguous. Tax districts can change. Confirm discrepancies with the
+        county and district. Rental details come separately from property
+        managers.
+      </p>
+      <p className="fine-print">
+        Street map from <Link url="https://protomaps.com">Protomaps</Link> and{" "}
+        <Link url="https://www.openstreetmap.org/copyright">
+          © OpenStreetMap contributors
+        </Link>
+        . <Link url={officials.sonomaTerms}>County of Sonoma</Link> records
+        adapted under <Link url={officials.sonomaLicense}>CC BY-SA 3.0 US</Link>
+        .
+      </p>
+    </div>
+  );
+}
+
+export function AreaLookup({
+  initial = "43",
+  onDistrict,
+}: {
+  initial?: string;
+  onDistrict: (d: District) => void;
+}) {
+  const [c, choose] = useState(initial);
+  const [area, setArea] = useState("");
+  const [done, submit] = useState(false);
+  const code = areaCode(area);
+  const rows = assignments(c, code);
+  return (
+    <div className="lookup">
+      <span className="large-icon">
+        <BookOpen />
+      </span>
+      <h2 id="dialog-title">Look up a tax rate area</h2>
+      <p className="lead">
+        Use the tax rate area (TRA) on your property tax bill or county parcel
+        record. The same number can appear in different counties.
+      </p>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          submit(true);
+        }}
+      >
+        <CountySelect
+          value={c}
+          choose={(value) => {
+            choose(value);
+            submit(false);
+          }}
+        />
+        <label className="form-field">
+          Tax rate area
+          <input
+            placeholder="e.g. 010-005"
+            value={area}
+            maxLength={11}
+            onChange={(e) => {
+              setArea(e.target.value);
+              submit(false);
+            }}
+          />
+        </label>
+        <button type="submit" className="solid wide">
+          Find districts
+        </button>
+        <Link url={agency[c].url}>{counties[c].name} County records</Link>
+      </form>
+      {done && (!code || !rows.length) && (
+        <p role="alert">
+          {!code
+            ? "Enter a valid tax rate area of up to six digits."
+            : "No district record for this county and tax rate area. Check the number with your county."}
+        </p>
+      )}
+      {done && rows.length > 0 && (
+        <div className="tax-result">
+          <h3>
+            {counties[c].name} County · {formatArea(code)}
+          </h3>
+          <p>
+            This result describes the tax area. It doesn’t verify a particular
+            property.
+          </p>
+          <GradeRows rows={rows} />
+          <StateEntry county={c} area={code} />
+          {rows.map(({ district: d }) => (
+            <button
+              key={d.code}
+              className="outline wide"
+              onClick={() => onDistrict(d)}
+            >
+              Show {d.name} on map <ChevronRight size={14} />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

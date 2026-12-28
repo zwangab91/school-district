@@ -1,0 +1,496 @@
+import { useEffect, useState, useRef, type ReactNode } from "react";
+import {
+  ArrowDownUp,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Check,
+  Heart,
+  GraduationCap,
+  House,
+  SearchX,
+  MapPin,
+  ShieldCheck,
+  Building2,
+  Maximize2,
+} from "lucide-react";
+import {
+  type District,
+  activeLevels,
+  counties,
+  span,
+  districts,
+} from "../lib/districts.ts";
+import {
+  money,
+  count,
+  snapshot,
+  sorts,
+  overlaps,
+  hasFilters,
+  type SearchState,
+  type Sort,
+  type Home,
+  type Detail,
+  type Modal,
+  type View,
+} from "../lib/homes.ts";
+import { districtColor } from "../map/areas.ts";
+
+export interface HomeActions {
+  saved: string[];
+  toggle: (id: string) => void;
+  inspect: (d: Detail) => void;
+  modal: (m: Modal) => void;
+  onHover: (id: string) => void;
+  hover: string;
+}
+export function Photo({
+  home,
+  index = 0,
+  eager = false,
+}: {
+  home: Home;
+  index?: number;
+  eager?: boolean;
+}) {
+  const [failed, setFailed] = useState(0);
+  const source = home.photos[index];
+  const local = import.meta.env.DEV && failed === 0;
+  if (!source || failed > 1 || (!import.meta.env.DEV && failed > 0))
+    return (
+      <div className="photo-unavailable">
+        <House size={26} />
+        <span>Photo unavailable</span>
+      </div>
+    );
+  return (
+    <img
+      src={
+        local
+          ? import.meta.env.BASE_URL + "listing-image/" + home.id + "/" + index
+          : source
+      }
+      alt={home.street + ", " + home.city + " · property photo " + (index + 1)}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      referrerPolicy="no-referrer"
+      onError={() => setFailed((n) => n + 1)}
+    />
+  );
+}
+export function SaveHeart({
+  home,
+  actions,
+}: {
+  home: Home;
+  actions: HomeActions;
+}) {
+  const active = actions.saved.includes(home.id);
+  return (
+    <button
+      className="save-heart icon-control"
+      aria-label={(active ? "Unsave " : "Save ") + home.street}
+      aria-pressed={active}
+      onClick={() => actions.toggle(home.id)}
+    >
+      <Heart fill={active ? "currentColor" : "none"} />
+    </button>
+  );
+}
+export function Carousel({
+  home,
+  actions,
+  detail = false,
+  eager = false,
+}: {
+  home: Home;
+  actions: HomeActions;
+  detail?: boolean;
+  eager?: boolean;
+}) {
+  const [index, setIndex] = useState(0);
+  const n = home.photos.length;
+  const step = (delta: number) => setIndex((i) => (i + delta + n) % n);
+  const touch = useRef<number | undefined>(undefined);
+  return (
+    <div
+      className={"carousel" + (detail ? " detailed" : "")}
+      onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
+      onTouchEnd={(e) => {
+        if (touch.current !== undefined) {
+          const distance = e.changedTouches[0].clientX - touch.current;
+          if (Math.abs(distance) > 45) step(distance > 0 ? -1 : 1);
+          touch.current = undefined;
+        }
+      }}
+    >
+      <Photo home={home} key={index} index={index} eager={detail || eager} />
+      {detail ? (
+        <button
+          className="view-gallery"
+          aria-label="Open photo gallery"
+          onClick={() => actions.modal({ kind: "gallery", home, index })}
+        >
+          <span>
+            <Maximize2 size={14} />
+            {index + 1} / {n}
+          </span>
+        </button>
+      ) : (
+        <>
+          <button
+            className="photo-open"
+            tabIndex={-1}
+            aria-label={"Open rental at " + home.street}
+            onClick={() => actions.inspect({ home, parcel: home.parcel })}
+          />
+          <SaveHeart home={home} actions={actions} />
+        </>
+      )}
+      {home.waitlist && <span className="waitlist">Waitlist</span>}
+      {n > 1 && (
+        <>
+          <button
+            className="photo-nav previous"
+            aria-label="Previous photo"
+            onClick={() => step(-1)}
+          >
+            <ChevronLeft />
+          </button>
+          <button
+            className="photo-nav next"
+            aria-label="Next photo"
+            onClick={() => step(1)}
+          >
+            <ChevronRight />
+          </button>
+          <div className="photo-dots" aria-hidden>
+            {Array.from({ length: Math.min(n, 5) }, (_, j) => (
+              <i
+                key={j}
+                className={j === Math.min(4, index) ? "current" : ""}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+export function Price({ home: h }: { home: Home }) {
+  return (
+    <span className="price">
+      {money(h.price)}
+      {h.starting ? "+" : ""}
+      <small> /mo</small>
+    </span>
+  );
+}
+export function Stats({ home: h }: { home: Home }) {
+  return (
+    <div className="stats">
+      <span>
+        {h.beds === 0 ? (
+          "Studio"
+        ) : (
+          <>
+            <b>{h.beds}</b> {h.beds === 1 ? "bed" : "beds"}
+          </>
+        )}
+      </span>
+      <span>
+        <b>{h.baths}</b> {h.baths === 1 ? "bath" : "baths"}
+      </span>
+      <span>
+        <b>{h.sqft.toLocaleString("en-US")}</b> sqft
+      </span>
+    </div>
+  );
+}
+export function HomeCard({
+  home: h,
+  actions,
+  eager,
+}: {
+  home: Home;
+  actions: HomeActions;
+  eager: boolean;
+}) {
+  const rows = h.parcel.assignments;
+  const first = rows[0]?.district;
+  return (
+    <article
+      data-listing={h.id}
+      className={"home-card" + (actions.hover === h.id ? " hovered" : "")}
+      onMouseEnter={() => actions.onHover(h.id)}
+      onMouseLeave={() => actions.onHover("")}
+    >
+      <Carousel home={h} actions={actions} eager={eager} />
+      <div className="card-copy">
+        <button
+          className="card-open"
+          aria-label={
+            "View " +
+            h.street +
+            ", " +
+            h.city +
+            ", " +
+            money(h.price) +
+            " per month"
+          }
+          onClick={() => actions.inspect({ home: h, parcel: h.parcel })}
+        >
+          <Price home={h} />
+        </button>
+        <Stats home={h} />
+        <div className="address" title={h.street + ", " + h.location}>
+          {h.street}, {h.city}, CA
+        </div>
+        <button
+          className="card-district"
+          onClick={() => actions.modal({ kind: "record", parcel: h.parcel })}
+          aria-label={"Verify school districts for " + h.street}
+          title={rows
+            .map((r) => span(r.range) + " · " + r.district.name)
+            .join(" / ")}
+          style={{ color: first ? districtColor(first).text : undefined }}
+        >
+          <GraduationCap size={17} />
+          <span>{first?.name || "Check records"}</span>
+          {rows.length > 1 && <small>+{rows.length - 1}</small>}
+        </button>
+      </div>
+    </article>
+  );
+}
+
+function SortMenu({ sort, choose }: { sort: Sort; choose: (s: Sort) => void }) {
+  const [open, toggle] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    function outside(e: Event) {
+      if (!ref.current?.contains(e.target as Node)) toggle(false);
+    }
+    function esc(e: KeyboardEvent) {
+      if (e.key === "Escape") toggle(false);
+    }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", esc);
+    };
+  }, [open]);
+  return (
+    <div className="sort" ref={ref}>
+      <button
+        className="sort-toggle"
+        aria-expanded={open}
+        aria-label={"Sort by " + sort}
+        onClick={() => toggle(!open)}
+      >
+        <ArrowDownUp size={15} />
+        <span>{sort}</span>
+        <ChevronDown size={15} />
+      </button>
+      {open && (
+        <div className="sort-menu panel">
+          {sorts.map((s) => (
+            <button
+              key={s}
+              onClick={() => {
+                choose(s);
+                toggle(false);
+              }}
+            >
+              {s}
+              {s === sort && <Check size={16} />}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+interface ResultsProps {
+  search: SearchState;
+  homes: Home[];
+  camera?: View;
+  actions: HomeActions;
+  onSort: (s: Sort) => void;
+  onReset: () => void;
+  onShowAll: () => void;
+  onAllLevels: () => void;
+}
+export function Empty({
+  icon,
+  title,
+  message,
+  children,
+}: {
+  icon: ReactNode;
+  title: string;
+  message: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="empty-state">
+      <div>{icon}</div>
+      <h2>{title}</h2>
+      <p>{message}</p>
+      {children}
+    </div>
+  );
+}
+export function Results({
+  search,
+  homes,
+  camera,
+  actions,
+  onSort,
+  onReset,
+  onShowAll,
+  onAllLevels,
+}: ResultsProps) {
+  if (search.mode === "districts") {
+    const visible = Object.values(districts)
+      .filter(
+        (d) =>
+          (!search.filters.district ||
+            d.cds === districts[search.filters.district]?.cds) &&
+          activeLevels(d.ranges, search.levels).length > 0 &&
+          camera &&
+          overlaps(d.bounds, camera.bounds),
+      )
+      .sort((a, b) => a.name.localeCompare(b.name));
+    return (
+      <div className="results district-list">
+        <h1>School districts</h1>
+        <p className="muted">
+          Search a street address to check its county record.
+        </p>
+        {!visible.length && (
+          <Empty
+            icon={<GraduationCap />}
+            title={
+              search.levels.length
+                ? "No nearby districts"
+                : "All grade levels hidden"
+            }
+            message={
+              search.levels.length
+                ? "Move the map or clear the district filter."
+                : "Select grade levels on the map to see district boundaries."
+            }
+          >
+            <button
+              className="solid"
+              onClick={search.levels.length ? onShowAll : onAllLevels}
+            >
+              {search.levels.length ? "Explore Bay Area" : "Show all levels"}
+            </button>
+          </Empty>
+        )}
+        {visible.map((d) => (
+          <DistrictRow
+            d={d}
+            onClick={() => actions.modal({ kind: "district", district: d })}
+            key={d.code}
+          />
+        ))}
+        <button
+          className="text-link"
+          onClick={() => actions.modal({ kind: "area" })}
+        >
+          Look up a tax rate area
+          <ChevronRight size={16} />
+        </button>
+      </div>
+    );
+  }
+  const filtered = hasFilters(search.filters);
+  return (
+    <div className="results">
+      <div className="results-top">
+        <h1>{search.area.title}</h1>
+        <div className="results-info">
+          <div aria-live="polite">
+            <b>{count(homes.length, "home")}</b>
+            <span className="as-of"> · {snapshot}</span>
+          </div>
+          <SortMenu sort={search.sort} choose={onSort} />
+        </div>
+      </div>
+      {homes.length ? (
+        <div className="grid">
+          {homes.map((h, i) => (
+            <HomeCard key={h.id} home={h} actions={actions} eager={i < 4} />
+          ))}
+        </div>
+      ) : (
+        <Empty
+          icon={filtered ? <SearchX /> : <MapPin />}
+          title={filtered ? "No matching rentals" : "No rentals in this view"}
+          message={
+            filtered
+              ? "Try removing filters or moving the map."
+              : "This snapshot covers selected rentals. You can still check a property by address or explore districts on the map."
+          }
+        >
+          <button className="solid" onClick={filtered ? onReset : onShowAll}>
+            {filtered ? "Clear filters" : "View Bay Area rentals"}
+          </button>
+          <button
+            className="text-link"
+            onClick={() => actions.modal({ kind: "area" })}
+          >
+            Look up a tax rate area
+          </button>
+        </Empty>
+      )}
+      <div className="results-note">
+        <p>
+          Rental snapshot from {snapshot}. Check prices, fees and availability
+          with the property manager.
+        </p>
+        <button
+          className="text-link"
+          onClick={() => actions.modal({ kind: "sources" })}
+        >
+          <ShieldCheck size={16} />
+          District sources and coverage
+        </button>
+      </div>
+    </div>
+  );
+}
+function DistrictRow({ d, onClick }: { d: District; onClick: () => void }) {
+  const color = districtColor(d);
+  return (
+    <button className="district-option" onClick={onClick}>
+      <span
+        className="district-icon"
+        style={{ background: color.light, color: color.text }}
+      >
+        {d.kind === "unified" ? (
+          <Building2 size={20} />
+        ) : (
+          <GraduationCap size={22} />
+        )}
+      </span>
+      <span>
+        <strong>{d.name}</strong>
+        <small>
+          {counties[d.county].name} County · Grades{" "}
+          {d.ranges.map(span).join(" / ")}
+        </small>
+      </span>
+      <ChevronRight size={18} />
+    </button>
+  );
+}
