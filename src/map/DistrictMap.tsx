@@ -4,6 +4,7 @@ import {
   useState,
   useRef,
   useMemo,
+  Fragment,
   type CSSProperties,
 } from "react";
 import { createPortal } from "react-dom";
@@ -18,6 +19,8 @@ import {
   Plus,
   Minus,
   LocateFixed,
+  Scan,
+  House,
   Heart,
   MapPin,
   X,
@@ -33,8 +36,16 @@ import {
   styleFor,
   type Region,
 } from "./areas.ts";
-import { positionLabels, positionPins, pinLabel, type Box } from "./layout.ts";
-import { levels, type District, type Level } from "../lib/districts.ts";
+import { positionLabels, positionPins, pinLabel } from "./layout.ts";
+import type { Box } from "./packing.ts";
+import {
+  activeLevels,
+  levels,
+  span,
+  type District,
+  type DistrictView,
+  type Level,
+} from "../lib/districts.ts";
 import {
   countyExtents,
   extentOf,
@@ -46,6 +57,10 @@ import {
 } from "../lib/homes.ts";
 
 interface MapProps {
+  list: boolean;
+  overview: boolean;
+  onOverview?: (active: boolean) => void;
+  onDistrictView?: (view: DistrictView) => void;
   target: Target;
   fallback: Target;
   homes: Home[];
@@ -73,12 +88,58 @@ export function DistrictMap(props: MapProps) {
   const [errors, setErrors] = useState<string[]>([]);
   const [attempt, setAttempt] = useState(0);
   const [cluster, setCluster] = useState<Home[]>([]);
+  const [occluded, setOccluded] = useState<Box[]>([]);
   const paths = useRef(new Map<Region["feature"], L.GeoJSON>());
   const change = useRef(props.onView);
   const start = useRef(props.target);
   const applied = useRef(props.target);
   change.current = props.onView;
   const { detail } = props;
+  // Controls change size with fonts, grade selections and available width.
+  // Keep a precise exclusion for each button group instead of reserving a
+  // full strip across the map.
+  useLayoutEffect(() => {
+    const node = container.current!.parentElement!;
+    const controls = Array.from(
+      node.querySelectorAll<HTMLElement>(
+        ":scope > .float:not(.cluster), :scope > .map-zoom, :scope > .attribution",
+      ),
+    );
+    const preview = node.parentElement?.querySelector<HTMLElement>(
+      ".mobile-preview .solid",
+    );
+    if (preview) controls.push(preview);
+    const measure = () => {
+      const rect = node.getBoundingClientRect();
+      const areas: Box[] = [];
+      for (const el of controls) {
+        const r = el.getBoundingClientRect();
+        if (r.width && r.height && r.top < rect.bottom)
+          areas.push({
+            left: r.left - rect.left,
+            top: r.top - rect.top,
+            right: r.right - rect.left,
+            bottom: r.bottom - rect.top,
+          });
+      }
+      setOccluded((prev) =>
+        JSON.stringify(prev) === JSON.stringify(areas) ? prev : areas,
+      );
+    };
+    const observer = new ResizeObserver(measure);
+    controls.forEach((el) => observer.observe(el));
+    observer.observe(node);
+    measure();
+    return () => observer.disconnect();
+  }, [
+    detail,
+    props.expanded,
+    props.list,
+    props.overview,
+    props.onOverview,
+    errors,
+    props.levels,
+  ]);
   useLayoutEffect(() => {
     const node = container.current!;
     const m = openMap(node);
@@ -152,18 +213,42 @@ export function DistrictMap(props: MapProps) {
         : [],
     [view, needed, regions, props.levels],
   );
+  const { onDistrictView } = props;
+  useEffect(() => {
+    if (!onDistrictView || !view) return;
+    const rows = new Map(visible.map((r) => [r.district.code, r.district]));
+    const missing = props.levels.length
+      ? needed.filter((c) => !regions[c])
+      : [];
+    onDistrictView({
+      districts: [...rows.values()].sort((a, b) =>
+        a.name.localeCompare(b.name),
+      ),
+      pending: missing.some((c) => !errors.includes(c)),
+      incomplete: missing.some((c) => errors.includes(c)),
+    });
+  }, [visible, view, props.levels, needed, regions, errors, onDistrictView]);
   const focus = useMemo(
     () =>
       props.hideDistrictFocus
         ? []
         : detail
-          ? detail.parcel.assignments.map((a) => a.district.cds)
+          ? detail.parcel.assignments
+              .filter((a) => activeLevels([a.range], props.levels).length)
+              .map((a) => a.district.cds)
           : props.district
             ? [props.district.cds]
             : [],
-    [detail, props.district, props.hideDistrictFocus],
+    [detail, props.district, props.hideDistrictFocus, props.levels],
   );
 
+  const emphasis = useMemo(
+    () =>
+      props.hover.startsWith("district:") && !detail
+        ? [props.hover.slice(9)]
+        : focus,
+    [props.hover, detail, focus],
+  );
   useLayoutEffect(() => {
     if (!map || !view) return;
     const cache = paths.current;
@@ -181,26 +266,15 @@ export function DistrictMap(props: MapProps) {
         cache.set(region.feature, path);
         path.addTo(map);
       }
-      path.setStyle(styleFor(region, focus, view.zoom));
-      if (region.dashed || focus.includes(region.district.cds))
+      path.setStyle(styleFor(region, emphasis, view.zoom));
+      if (region.dashed || emphasis.includes(region.district.cds))
         path.bringToFront();
     }
-  }, [visible, map, view, focus]);
+  }, [visible, map, view, emphasis]);
 
   const layout = useMemo(() => {
     if (!map || !view) return;
-    const size = map.getSize();
-    const blocked: Box[] = [
-      {
-        left: 0,
-        top: 0,
-        right: size.x < 500 ? size.x : 405,
-        bottom: size.x < 500 ? 65 : 80,
-      },
-      { left: size.x - 65, top: 0, right: size.x, bottom: 65 },
-      { left: size.x - 72, top: size.y - 170, right: size.x, bottom: size.y },
-      { left: 0, top: size.y - 82, right: 132, bottom: size.y },
-    ];
+    const blocked: Box[] = [...occluded];
     const location = detail
       ? map.latLngToLayerPoint(latLng(detail.parcel.point))
       : null;
@@ -218,9 +292,33 @@ export function DistrictMap(props: MapProps) {
       props.homes.filter((h) => h.parcel.id !== detail?.parcel.id),
       blocked,
     );
-    const labels = positionLabels(map, visible, blocked, focus);
+    const propertyGrades = Object.fromEntries(
+      (props.hideDistrictFocus ? [] : (detail?.parcel.assignments ?? [])).map(
+        (a) => [a.district.cds, span(a.range)],
+      ),
+    );
+    const labels = positionLabels(
+      map,
+      visible,
+      blocked,
+      focus,
+      props.overview,
+      !!onDistrictView,
+      propertyGrades,
+    );
     return { pins, labels, location };
-  }, [map, view, visible, props.homes, detail, focus]);
+  }, [
+    map,
+    view,
+    visible,
+    props.homes,
+    detail,
+    focus,
+    occluded,
+    props.hideDistrictFocus,
+    props.overview,
+    onDistrictView,
+  ]);
 
   function openPin(items: Home[]) {
     if (items.length === 1) {
@@ -237,6 +335,10 @@ export function DistrictMap(props: MapProps) {
   }
   const recenter = () => {
     if (!map) return;
+    if (props.overview) {
+      props.onOverview?.(false);
+      return;
+    }
     if (detail) moveTo(map, { center: detail.parcel.point, zoom: 15.5 });
     else moveTo(map, props.fallback);
   };
@@ -257,68 +359,114 @@ export function DistrictMap(props: MapProps) {
         layout &&
         createPortal(
           <>
-            {layout.labels.map(({ x, y, r, lines, width }) => (
-              <button
-                key={r.district.code}
-                title={r.district.name + " district information"}
-                className={
-                  "map-label" +
-                  (r.dashed ? " upper" : "") +
-                  (focus.length && !focus.includes(r.district.cds)
-                    ? " dim"
-                    : "")
-                }
-                style={{
-                  left: x,
-                  top: y,
-                  width,
-                  color: districtColor(r.district).text,
-                }}
-                onClick={() => props.onDistrict(r.district)}
-              >
-                <GraduationCap size={17} strokeWidth={2.5} />
-                <span>
-                  {lines.map((line) => (
-                    <span key={line}>{line}</span>
-                  ))}
-                </span>
-              </button>
+            {layout.labels.map(({ x, y, r, lines, width, grades, anchor }) => (
+              <Fragment key={r.district.code}>
+                {anchor && (
+                  <span
+                    className="pin-leader"
+                    aria-hidden="true"
+                    style={{
+                      background: districtColor(r.district).text,
+                      left: anchor.x,
+                      top: anchor.y,
+                      width: Math.hypot(x - anchor.x, y - anchor.y),
+                      transform:
+                        "rotate(" +
+                        Math.atan2(y - anchor.y, x - anchor.x) +
+                        "rad)",
+                    }}
+                  />
+                )}
+                <button
+                  data-district={r.district.cds}
+                  title={r.district.name + " district information"}
+                  className={
+                    "map-label" +
+                    (props.overview ? " overview" : "") +
+                    (r.dashed ? " upper" : "") +
+                    (emphasis.length && !emphasis.includes(r.district.cds)
+                      ? " dim"
+                      : "")
+                  }
+                  style={{
+                    left: x,
+                    top: y,
+                    width,
+                    color: districtColor(r.district).text,
+                  }}
+                  onMouseEnter={() =>
+                    props.onHover("district:" + r.district.cds)
+                  }
+                  onMouseLeave={() => props.onHover("")}
+                  onFocus={() => props.onHover("district:" + r.district.cds)}
+                  onBlur={() => props.onHover("")}
+                  onClick={() => props.onDistrict(r.district)}
+                >
+                  <GraduationCap size={17} strokeWidth={2.5} />
+                  <span>
+                    {lines.map((line) => (
+                      <span key={line}>{line}</span>
+                    ))}
+                    {grades && <small>{grades}</small>}
+                  </span>
+                </button>
+              </Fragment>
             ))}
-            {layout.pins.map(({ items, x, y, offset, below }) => {
+            {layout.pins.map(({ items, x, y, offset, below, leader, tip }) => {
               const first = items[0];
               const active = items.some((h) => h.id === props.hover);
               const liked = items.some((h) => props.saved.includes(h.id));
               const single = items.length === 1;
               const label = single ? pinLabel(first) : items.length + " homes";
               return (
-                <button
-                  key={first.id}
-                  style={
-                    {
-                      left: x,
-                      top: y,
-                      "--tip": -offset + "px",
-                    } as CSSProperties
-                  }
-                  className={
-                    "price-pin" +
-                    (active ? " active" : "") +
-                    (below ? " flipped" : "") +
-                    (!single ? " many" : "")
-                  }
-                  aria-label={
-                    single ? label + " at " + first.street : "Explore " + label
-                  }
-                  data-home={first.id}
-                  onMouseEnter={() => props.onHover(first.id)}
-                  onMouseLeave={() => props.onHover("")}
-                  onClick={() => openPin(items)}
-                >
-                  {liked && (
-                    <Heart size={12} fill="currentColor" strokeWidth={2.6} />
+                <Fragment key={first.id}>
+                  {leader && (
+                    <span
+                      className={"pin-leader" + (active ? " active" : "")}
+                      aria-hidden="true"
+                      style={{
+                        left: tip[0],
+                        top: tip[1],
+                        width: Math.hypot(x - tip[0], y - tip[1]),
+                        transform:
+                          "rotate(" +
+                          Math.atan2(y - tip[1], x - tip[0]) +
+                          "rad)",
+                      }}
+                    />
                   )}
-                  {label}
-                </button>
+                  <button
+                    style={
+                      {
+                        left: x,
+                        top: y,
+                        "--tip": -offset + "px",
+                      } as CSSProperties
+                    }
+                    className={
+                      "price-pin" +
+                      (leader ? " led" : "") +
+                      (active ? " active" : "") +
+                      (below ? " flipped" : "") +
+                      (!single ? " many" : "")
+                    }
+                    aria-label={
+                      single
+                        ? label + " at " + first.street
+                        : "Explore " + label
+                    }
+                    data-home={first.id}
+                    data-count={items.length}
+                    onMouseEnter={() => props.onHover(first.id)}
+                    onMouseLeave={() => props.onHover("")}
+                    onClick={() => openPin(items)}
+                  >
+                    {liked && (
+                      <Heart size={12} fill="currentColor" strokeWidth={2.6} />
+                    )}
+                    {label}
+                  </button>
+                </Fragment>
               );
             })}
             {layout.location && detail && (
@@ -410,10 +558,26 @@ export function DistrictMap(props: MapProps) {
           </button>
         </div>
       </div>
-      <button className="float map-key" onClick={props.onKey}>
-        <Layers3 size={17} />
-        Map key
-      </button>
+      <div className="float map-utilities">
+        <button className="map-key" onClick={props.onKey}>
+          <Layers3 size={17} />
+          Map key
+        </button>
+        {props.onOverview && (
+          <button
+            className="map-key"
+            onClick={() => props.onOverview?.(!props.overview)}
+            title={
+              props.overview
+                ? "Center the map on this property"
+                : "Fit the property's school tax districts to the map"
+            }
+          >
+            {props.overview ? <House size={17} /> : <Scan size={17} />}
+            {props.overview ? "Home" : "Fit districts"}
+          </button>
+        )}
+      </div>
       <div className="attribution">
         <a href="https://protomaps.com" target="_blank" rel="noreferrer">
           Protomaps

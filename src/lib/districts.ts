@@ -18,6 +18,11 @@ export interface District {
   center: Point;
   bounds: Extent;
 }
+export interface DistrictView {
+  districts: District[];
+  pending: boolean;
+  incomplete: boolean;
+}
 
 interface County {
   name: string;

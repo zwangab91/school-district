@@ -10,6 +10,7 @@ import {
 } from "../lib/districts.ts";
 import { fetchData } from "../lib/data.ts";
 import { overlaps } from "../lib/homes.ts";
+import { inViewport } from "./viewport.ts";
 
 export type Shape = GeoJSON.Feature<
   GeoJSON.MultiPolygon | GeoJSON.Polygon,
@@ -58,7 +59,11 @@ export function drawings(
   const result: Drawing[] = [];
   for (const r of regions) {
     const { district: d } = r;
-    if (!overlaps(d.bounds, box) || !activeLevels(d.ranges, levels).length)
+    if (
+      !overlaps(d.bounds, box) ||
+      !activeLevels(d.ranges, levels).length ||
+      !inViewport(r.feature.geometry, box)
+    )
       continue;
     // Healdsburg has different K–6 and upper-grade footprints. A middle
     // school view must show both rings to preserve the grade 7 split.
@@ -90,7 +95,15 @@ export function styleFor(
   return {
     color: colors.line,
     fillColor: colors.line,
-    fillOpacity: dashed ? 0 : dim ? 0.02 : highlight ? 0.19 : 0.087,
+    fillOpacity: dashed
+      ? highlight && focus.length === 1
+        ? 0.09
+        : 0
+      : dim
+        ? 0.02
+        : highlight
+          ? 0.19
+          : 0.087,
     weight: dim ? 1 : highlight ? 3.6 : dashed ? 3 : small ? 1.65 : 2.35,
     opacity: dim ? 0.35 : highlight ? 1 : dashed ? 0.98 : 0.88,
     dashArray: dashed ? "9 7" : undefined,

@@ -25,6 +25,7 @@ npm run dev
 
 - Start near Campbell. Zoom or pan to update the rentals. Switch **For rent** to **Districts only** to browse the boundary layer without prices.
 - Turn on K–5, 6–8 and 9–12 together or separately. Shared districts have one outline. A separate upper district uses a dashed outline when combined with a lower layer. Open **Map key** for details.
+- Open a property and choose **Fit districts** on the map. On a phone you can also choose **Show district boundaries on map** in the property summary. This frames the tax district outlines for the selected grades. Choose **Home** to return to the property. In **Districts only**, hover or focus a row to highlight its outline. The list checks the map window against the polygons, including any holes or islands.
 - On phones, use **Filters** to set rent, beds, baths and home type. Use the adjacent district filter to search by district or county. On a keyboard, the first Tab offers **Skip to results**. Escape returns from a dialog or property.
 - Try **831 Gale Dr, Campbell** or **APN 307-40-036**. Pick the county parcel and select **Verify records**. The county and state links open the original records. Each district name links to its California Department of Education entry.
 - **Check tax records** is optional. It sends the parcel number to the county’s data service and the TRA to the state. It compares the recorded address and parcel identifiers, roll and active status where available, and the complete set of matching parent districts by type, code and name. On disagreement the affected results are hidden for the session until a successful check. An outage is shown separately. No request to an education office is sent.
@@ -43,7 +44,7 @@ npm run preview
 
 To use an existing Chromium installation, set `CHROMIUM_PATH` to its executable. Browser tests build the app, start a private test server on port 4173 and exercise real data with third-party images blocked. They include keyboard navigation, 320-pixel phone layout checks and axe scans on mobile and desktop. Automated checks cover only a subset of accessibility needs.
 
-To host `dist/`, use a static HTTP server with byte-range responses for PMTiles and correct handling of gzip files. Deploy all assets together.
+To host `dist/`, use a static HTTP server with byte-range responses for PMTiles and correct handling of gzip files. Deploy all assets together. For servers that ignore byte ranges, the app can read the entire 46.5 MB local archive once in memory. Byte-range support greatly reduces the initial download.
 
 ## Rental snapshots
 

@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import {
   type District,
-  activeLevels,
+  type DistrictView,
   counties,
   span,
   districts,
@@ -26,14 +26,12 @@ import {
   count,
   snapshot,
   sorts,
-  overlaps,
   hasFilters,
   type SearchState,
   type Sort,
   type Home,
   type Detail,
   type Modal,
-  type View,
 } from "../lib/homes.ts";
 import { districtColor } from "../map/areas.ts";
 import { conflict, type Checks } from "./RecordCheck.tsx";
@@ -337,7 +335,7 @@ function SortMenu({ sort, choose }: { sort: Sort; choose: (s: Sort) => void }) {
 interface ResultsProps {
   search: SearchState;
   homes: Home[];
-  camera?: View;
+  districtView?: DistrictView;
   actions: HomeActions;
   onSort: (s: Sort) => void;
   onReset: () => void;
@@ -367,7 +365,7 @@ export function Empty({
 export function Results({
   search,
   homes,
-  camera,
+  districtView,
   actions,
   onSort,
   onReset,
@@ -375,47 +373,53 @@ export function Results({
   onAllLevels,
 }: ResultsProps) {
   if (search.mode === "districts") {
-    const visible = Object.values(districts)
-      .filter(
-        (d) =>
-          (!search.filters.district ||
-            d.cds === districts[search.filters.district]?.cds) &&
-          activeLevels(d.ranges, search.levels).length > 0 &&
-          camera &&
-          overlaps(d.bounds, camera.bounds),
-      )
-      .sort((a, b) => a.name.localeCompare(b.name));
+    const visible = (districtView?.districts ?? []).filter(
+      (d) =>
+        !search.filters.district ||
+        d.cds === districts[search.filters.district]?.cds,
+    );
     return (
       <div className="results district-list">
         <h1 tabIndex={-1}>School districts</h1>
         <p className="muted">
           School tax areas in view. Search an address to check its parcel.
         </p>
-        {!visible.length && (
-          <Empty
-            icon={<GraduationCap />}
-            title={
-              search.levels.length
-                ? "No nearby districts"
-                : "All grade levels hidden"
-            }
-            message={
-              search.levels.length
-                ? "Move the map or clear the district filter."
-                : "Select grade levels on the map to see district boundaries."
-            }
-          >
-            <button
-              className="solid"
-              onClick={search.levels.length ? onShowAll : onAllLevels}
-            >
-              {search.levels.length ? "Explore Bay Area" : "Show all levels"}
-            </button>
-          </Empty>
+        {(!districtView || districtView.pending) && (
+          <p role="status">Loading district boundaries…</p>
         )}
+        {districtView?.incomplete && (
+          <p role="alert">Some boundaries are unavailable. Retry on the map.</p>
+        )}
+        {!visible.length &&
+          districtView &&
+          !districtView.pending &&
+          !districtView.incomplete && (
+            <Empty
+              icon={<GraduationCap />}
+              title={
+                search.levels.length
+                  ? "No nearby districts"
+                  : "All grade levels hidden"
+              }
+              message={
+                search.levels.length
+                  ? "Move the map or clear the district filter."
+                  : "Select grade levels on the map to see district boundaries."
+              }
+            >
+              <button
+                className="solid"
+                onClick={search.levels.length ? onShowAll : onAllLevels}
+              >
+                {search.levels.length ? "Explore Bay Area" : "Show all levels"}
+              </button>
+            </Empty>
+          )}
         {visible.map((d) => (
           <DistrictRow
             d={d}
+            hover={actions.hover}
+            onHover={actions.onHover}
             onClick={() => actions.modal({ kind: "district", district: d })}
             key={d.code}
           />
@@ -486,10 +490,29 @@ export function Results({
     </div>
   );
 }
-function DistrictRow({ d, onClick }: { d: District; onClick: () => void }) {
+function DistrictRow({
+  d,
+  onClick,
+  hover,
+  onHover,
+}: {
+  d: District;
+  onClick: () => void;
+  hover: string;
+  onHover: (value: string) => void;
+}) {
   const color = districtColor(d);
+  const id = "district:" + d.cds;
   return (
-    <button className="district-option" onClick={onClick}>
+    <button
+      className={"district-option" + (hover === id ? " hovered" : "")}
+      onClick={onClick}
+      data-district={d.cds}
+      onMouseEnter={() => onHover(id)}
+      onMouseLeave={() => onHover("")}
+      onFocus={() => onHover(id)}
+      onBlur={() => onHover("")}
+    >
       <span
         className="district-icon"
         style={{ background: color.light, color: color.text }}

@@ -2,6 +2,7 @@ import inventory from "../data/rentals.json" with { type: "json" };
 import records from "../data/listing-parcels.json" with { type: "json" };
 import { asParcel, type ParcelRow } from "./parcels.ts";
 import {
+  activeLevels,
   allLevels,
   counties,
   districts,
@@ -48,7 +49,7 @@ export function count(n: number, word: string, plural = word + "s") {
 export type View = { center: Point; zoom: number; bounds: Extent };
 export type Target =
   | { center: Point; zoom: number }
-  | { bounds: Extent; maxZoom?: number; phoneZoom?: number };
+  | { bounds: Extent; maxZoom?: number; phoneZoom?: number; frame?: boolean };
 export interface SearchArea {
   label: string;
   title: string;
@@ -152,6 +153,24 @@ export function districtArea(d: District): SearchArea {
       .map((r) => r.bounds),
   );
   return { label: d.name, title: d.name + " rentals", target: { bounds } };
+}
+// Fit the property and every county part of the selected agencies. Start
+// from the TRA rows so a neighboring shape never determines which to fit.
+export function districtFrame(
+  parcel: Home["parcel"],
+  levels: Level[],
+): Target | undefined {
+  const active = new Set(
+    parcel.assignments
+      .filter((r) => activeLevels([r.range], levels).length)
+      .map((r) => r.district.cds),
+  );
+  const extents = Object.values(districts)
+    .filter((d) => active.has(d.cds))
+    .map((d) => d.bounds);
+  if (!extents.length) return;
+  const [x, y] = parcel.point;
+  return { bounds: union([...extents, [x, y, x, y]]), frame: true };
 }
 export function countyArea(code: string): SearchArea {
   const name = counties[code].name + " County";

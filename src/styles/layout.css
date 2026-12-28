@@ -183,6 +183,7 @@
 .suggestion[aria-selected="true"],
 .suggestion:hover,
 .mode-options button:hover,
+.district-option.hovered,
 .district-option:hover {
   background: var(--soft);
 }

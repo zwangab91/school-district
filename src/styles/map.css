@@ -66,6 +66,43 @@
   top: -5px;
   transform: translateX(-50%) rotate(180deg);
 }
+.price-pin.led::after {
+  display: none;
+}
+.pin-leader {
+  position: absolute;
+  height: 2px;
+  margin-top: -1px;
+  transform-origin: left center;
+  background: #1e2c41;
+  box-shadow: 0 0 0 1px #fffd;
+}
+.pin-leader.active {
+  background: var(--green);
+}
+.pin-leader::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: -2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: inherit;
+  box-shadow: 0 0 0 1.5px white;
+}
+.price-pin > svg {
+  position: absolute;
+  top: -5px;
+  right: -3px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: white;
+  color: var(--green);
+  padding: 2px;
+  box-shadow: var(--shadow);
+}
 .price-pin.active,
 .price-pin:hover,
 .price-pin:focus-visible {
@@ -120,6 +157,24 @@
 }
 .map-label span {
   display: block;
+}
+.map-label small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 750;
+}
+.map-label.overview {
+  background: #fffffff5;
+  border: 1.5px solid currentColor;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 7px 6px;
+  gap: 6px;
+  z-index: 2;
+}
+.map-label.overview.upper {
+  border-style: dashed;
 }
 .map-label svg {
   filter: drop-shadow(0 1px 1px white) drop-shadow(0 0 2px white);
@@ -238,9 +293,27 @@
 .zoom-steps .icon-control + button {
   border-top: 1px solid var(--edge);
 }
-.map-key {
+.map-utilities {
   left: var(--space);
   bottom: 32px;
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+}
+.map-utilities .map-key + .map-key {
+  position: relative;
+  color: var(--dark);
+}
+.map-key + .map-key::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 1px;
+  background: var(--line);
+}
+.map-key {
   gap: 8px;
   height: 39px;
   padding: 0 13px;

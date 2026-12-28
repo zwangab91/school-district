@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 · 2026-12-28
+
+- Add **Fit districts** to view the property's school tax districts for the selected grades. Show grade spans directly on the map and use a leader for labels that don’t fit inside small districts.
+- Match the district list to visible polygons, with support for holes and islands. Highlight a district from either the list or map.
+- Keep homes near map controls accessible through individual or grouped markers. Resolve missing street tiles in Chromium and read local archives on servers without range support.
+
 ## 0.6.0 · 2026-12-28
 
 - Give each pair of adjacent or overlapping school districts different colors, including across county lines. Keep a joint district’s color consistent for every county and grade.

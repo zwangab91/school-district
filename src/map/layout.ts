@@ -2,112 +2,42 @@ import L from "leaflet";
 import { type Home, inside, money } from "../lib/homes.ts";
 import { latLng } from "./base.ts";
 import { type Shape, type Drawing } from "./areas.ts";
-import type { District, Point } from "../lib/districts.ts";
+import { span, type District, type Point } from "../lib/districts.ts";
 
-export type Box = { left: number; top: number; right: number; bottom: number };
+import { box, touches, packPins, type Box } from "./packing.ts";
+
 type Slot = { x: number; y: number };
-export type Pin = Slot & {
-  items: Home[];
-  below: boolean;
-  offset: number;
+export type Label = Slot & {
+  r: Drawing;
+  lines: string[];
   width: number;
-  tip: Point;
+  grades?: string;
+  anchor?: Slot;
 };
-export type Label = Slot & { r: Drawing; lines: string[]; width: number };
-const box = (x: number, y: number, w: number, h: number): Box => ({
-  left: x - w / 2,
-  top: y - h / 2,
-  right: x + w / 2,
-  bottom: y + h / 2,
-});
-function touches(a: Box, b: Box, margin = 5) {
-  return (
-    a.left < b.right + margin &&
-    a.right + margin > b.left &&
-    a.top < b.bottom + margin &&
-    a.bottom + margin > b.top
-  );
-}
 export function pinLabel(h: Home) {
   return money(h.price) + (h.starting ? "+" : "");
 }
 export function positionPins(map: L.Map, homes: Home[], blocked: Box[]) {
-  const size = map.getSize();
-  const z = map.getZoom();
-  const pins: Pin[] = [];
   const origin = map.containerPointToLayerPoint([0, 0]);
   const b = map.getBounds();
-  for (const home of [...homes].sort((a, b) => b.point[1] - a.point[1])) {
-    if (
-      !inside(home.point, [
-        b.getWest(),
-        b.getSouth(),
-        b.getEast(),
-        b.getNorth(),
-      ])
+  const sites = homes
+    .filter((h) =>
+      inside(h.point, [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()]),
     )
-      continue;
-    const { x, y } = map.latLngToContainerPoint(latLng(home.point));
-    const w = pinLabel(home).length * 7.5 + 20;
-    const h = 30;
-    const near = pins.find(
-      (pin) =>
-        Math.abs(pin.tip[0] - x) < (z < 11 ? 56 : 5) &&
-        Math.abs(pin.tip[1] - y) < (z < 11 ? 34 : 5),
-    );
-    if (near) {
-      near.items.push(home);
-      continue;
-    }
-    const placements = [false, true]
-      .flatMap((below) =>
-        [0, -12, 12, -21, 21].map((offset) => {
-          const px = Math.max(
-              w / 2 + 4,
-              Math.min(size.x - w / 2 - 4, x + offset),
-            ),
-            py = y + (below ? 1 : -1) * (h / 2 + 6);
-          const region = box(px, py, w, h);
-          const outside =
-            Math.max(-region.left, 0) +
-            Math.max(region.right - size.x, 0) +
-            Math.max(-region.top, 0) +
-            Math.max(region.bottom - size.y, 0);
-          const penalty = blocked.some((r) => touches(region, r)) ? 90 : 0;
-          return {
-            below,
-            offset: Math.max(-21, Math.min(21, px - x)),
-            px,
-            py,
-            region,
-            cost: outside * 2 + penalty + Math.abs(offset) + (below ? 8 : 0),
-          };
-        }),
-      )
-      .sort((a, b) => a.cost - b.cost);
-    const p = placements[0];
-    if (p.cost >= 90) {
-      const adjacent = pins.find(
-        (pin) => Math.abs(pin.tip[0] - x) < 70 && Math.abs(pin.tip[1] - y) < 39,
-      );
-      if (adjacent) {
-        adjacent.items.push(home);
-        continue;
-      }
-      if (blocked.some((r) => touches(p.region, r))) continue;
-    }
-    pins.push({
-      x: p.px + origin.x,
-      y: p.py + origin.y,
-      below: p.below,
-      offset: p.offset,
-      items: [home],
-      width: w,
-      tip: [x, y],
-    });
-    blocked.push(p.region);
-  }
-  return pins;
+    .map((item) => {
+      const { x, y } = map.latLngToContainerPoint(latLng(item.point));
+      return { x, y, item };
+    })
+    .sort((a, b) => a.y - b.y);
+  const compact = window.matchMedia("(max-width: 640px)").matches;
+  return packPins(sites, map.getSize(), map.getZoom(), blocked, compact).map(
+    (pin) => ({
+      ...pin,
+      x: pin.x + origin.x,
+      y: pin.y + origin.y,
+      tip: [pin.tip[0] + origin.x, pin.tip[1] + origin.y] as Point,
+    }),
+  );
 }
 
 const world = new WeakMap<Shape, L.Point[][]>();
@@ -127,7 +57,7 @@ function project(shape: Shape) {
   return rings;
 }
 
-// Labels must be inside the displayed BOE polygon. A scan line through all
+// Label anchors are inside the displayed BOE polygon. A scan line through all
 // shells and holes yields candidate interior spans without changing the
 // underlying geometry or moving a label across a district boundary.
 function spans(shape: Shape, map: L.Map) {
@@ -235,11 +165,41 @@ function findLabel(
   }
   return placement;
 }
+// Small districts may not have room for their own name next to a parcel pin.
+// In the fitted overview only, keep a visible leader to an interior anchor.
+function callout(map: L.Map, r: Drawing, blocked: Box[], w: number, h: number) {
+  const anchor =
+    findLabel(map, r, blocked, 8, 7) ?? findLabel(map, r, [], 6, 6);
+  if (!anchor) return;
+  const size = map.getSize();
+  const left = w / 2 + 8,
+    right = size.x - left,
+    top = h / 2 + 8,
+    bottom = size.y - top;
+  for (let radius = Math.max(h / 2 + 16, 39); radius <= 155; radius += 10) {
+    for (let i = 0; i < 16; i++) {
+      const a = (i * Math.PI) / 8;
+      const x = anchor.x + Math.sin(a) * radius,
+        y = anchor.y - Math.cos(a) * radius;
+      if (x < left || x > right || y < top || y > bottom) continue;
+      const rect = box(x, y, w, h);
+      if (
+        touches(rect, box(anchor.x, anchor.y, 5, 5), 9) ||
+        blocked.some((b) => touches(rect, b, 8))
+      )
+        continue;
+      return { x, y, anchor };
+    }
+  }
+}
 export function positionLabels(
   map: L.Map,
   regions: Drawing[],
   blocked: Box[],
   focus: string[],
+  overview: boolean,
+  showGrades: boolean,
+  propertyGrades: Record<string, string>,
 ) {
   const labels: Label[] = [];
   const origin = map.containerPointToLayerPoint([0, 0]);
@@ -258,12 +218,34 @@ export function positionLabels(
   for (const r of ordered) {
     const d = r.district;
     if (seen.has(d.cds)) continue;
+    if (overview && !focus.includes(d.cds)) continue;
     const lines = labelLines(d);
-    const h = lines.length * 17 + 10,
-      w = Math.max(...lines.map((t) => t.length)) * 7.2 + 25;
-    const p = findLabel(map, r, blocked, w, h);
+    const grades =
+      propertyGrades[d.cds] ??
+      (showGrades && d.ranges.length === 1 ? span(d.ranges[0]) : undefined);
+    const h = lines.length * 17 + 10 + (grades ? 16 : 0) + (overview ? 7 : 0);
+    const w =
+      Math.max(...lines.map((t) => t.length)) * (overview ? 8 : 7.2) +
+      (overview ? 47 : 25);
+    let p = findLabel(map, r, blocked, w, h);
+    let anchor: Slot | undefined;
+    if (!p && overview) {
+      const off = callout(map, r, blocked, w, h);
+      if (off) {
+        p = off;
+        anchor = { x: off.anchor.x + origin.x, y: off.anchor.y + origin.y };
+      }
+    }
     if (p) {
-      labels.push({ x: p.x + origin.x, y: p.y + origin.y, r, lines, width: w });
+      labels.push({
+        x: p.x + origin.x,
+        y: p.y + origin.y,
+        r,
+        lines,
+        width: w,
+        grades,
+        anchor,
+      });
       blocked.push(box(p.x, p.y, w, h + 18));
       seen.add(d.cds);
     }

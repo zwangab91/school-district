@@ -27,6 +27,7 @@ interface Props {
   actions: HomeActions;
   onBack: () => void;
   onCopy: () => void;
+  onShowDistricts?: () => void;
   copied: boolean;
   heading: RefObject<HTMLHeadingElement | null>;
 }
@@ -35,6 +36,7 @@ export function Property({
   actions,
   onBack,
   onCopy,
+  onShowDistricts,
   copied,
   heading,
 }: Props) {
@@ -112,6 +114,15 @@ export function Property({
               Confirm district of residence with the county
             </Link>
           </div>
+          {onShowDistricts && (
+            <button
+              className="phone-boundaries text-link"
+              onClick={onShowDistricts}
+            >
+              <MapPinned size={17} />
+              Show district boundaries on map
+            </button>
+          )}
         </section>
         {h ? (
           <div className="manager">

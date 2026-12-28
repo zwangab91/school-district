@@ -1,6 +1,9 @@
 .mobile-preview {
   display: none;
 }
+.phone-boundaries.text-link {
+  display: none;
+}
 @media (max-width: 940px) {
   .filter-bar {
     gap: 10px;
@@ -31,6 +34,11 @@
   }
 }
 @media (max-width: 880px) {
+  .phone-boundaries.text-link {
+    margin-top: 16px;
+    display: inline-flex;
+    min-height: 32px;
+  }
   .header {
     height: 65px;
     gap: 14px;
@@ -473,6 +481,7 @@
   .map-key {
     height: 36px;
     font-size: 12px;
+    padding: 0 11px;
   }
   .mobile-preview {
     padding-inline: 13px;
@@ -741,5 +750,10 @@
   .layer-control {
     scale: 0.92;
     transform-origin: left top;
+  }
+}
+@media (max-height: 575px) and (max-width: 600px) and (orientation: landscape) {
+  .map-utilities .map-key svg {
+    display: none;
   }
 }

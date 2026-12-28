@@ -1,4 +1,6 @@
 import { roads, streetLabels } from "./roads.ts";
+import { PMTiles } from "pmtiles";
+import { StreetArchive } from "./archive.ts";
 import L from "leaflet";
 import { leafletLayer, paintRules, labelRules } from "protomaps-leaflet";
 import { namedFlavor } from "@protomaps/basemaps";
@@ -9,6 +11,12 @@ export const latLng = ([lng, lat]: Point): L.LatLngTuple => [lat, lng];
 export const bounds = ([w, s, e, n]: Extent): L.LatLngBounds =>
   L.latLngBounds([s, w], [n, e]);
 export const region: Extent = [-123.66, 36.84, -121.18, 38.95];
+const archive = new PMTiles(
+  new StreetArchive(
+    new URL(import.meta.env.BASE_URL + "maps/bay.pmtiles", document.baseURI)
+      .href,
+  ),
+);
 
 export function openMap(node: HTMLElement) {
   // The Leaflet adapter of protomaps-leaflet extends the browser's L.GridLayer.
@@ -67,10 +75,7 @@ export function openMap(node: HTMLElement) {
     ...streetLabels,
   ];
   const layer = leafletLayer({
-    url: new URL(
-      import.meta.env.BASE_URL + "maps/bay.pmtiles",
-      document.baseURI,
-    ).href,
+    url: archive,
     paintRules: [
       ...paintRules(color).filter(
         (r) => !["roads", "boundaries"].includes(r.dataLayer),
@@ -96,6 +101,20 @@ export function moveTo(map: L.Map, target: Target) {
     map.setView(latLng(target.center), target.zoom, { animate: false });
   else {
     const b = bounds(target.bounds);
+    if (target.frame) {
+      const size = map.getSize();
+      const side = Math.min(32, size.x * 0.055);
+      map.fitBounds(b, {
+        animate: false,
+        maxZoom: 15,
+        paddingTopLeft: [side, Math.min(86, size.y * 0.24)],
+        paddingBottomRight: [
+          Math.min(size.x * 0.16, 73),
+          Math.min(87, size.y * 0.23),
+        ],
+      });
+      return;
+    }
     if (
       target.phoneZoom &&
       map.getSize().x <= 520 &&

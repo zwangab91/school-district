@@ -12,6 +12,7 @@ import {
   allLevels,
   districts,
   type District,
+  type DistrictView,
 } from "./lib/districts.ts";
 import {
   homes,
@@ -23,6 +24,7 @@ import {
   sorted,
   bayArea,
   districtArea,
+  districtFrame,
   type SearchArea,
   type Detail,
   type Modal,
@@ -69,10 +71,12 @@ export function App() {
   const checks = useRecordChecks();
   const [search, setSearch] = useState<SearchState>(initialState);
   const [view, setView] = useState<View>();
+  const [districtView, setDistrictView] = useState<DistrictView>();
   const [target, setTarget] = useState<Target>(initialState.area.target);
   const [detail, setDetail] = useState<Detail | null>(null);
   const [popup, setPopup] = useState<Modal | null>(null);
   const [expanded, setExpanded] = useState(false);
+  const [overview, setOverview] = useState(false);
   const [list, setList] = useState(false);
   const [hover, setHover] = useState("");
   const [saved, setSaved] = useState(() =>
@@ -97,6 +101,12 @@ export function App() {
   const detailsHeading = useRef<HTMLHeadingElement>(null);
   const [copied, setCopied] = useState(false);
   const { area, levels, mode, filters } = search;
+  const disputed = !!detail && !!conflict(checks.ledger, detail.parcel);
+  const frame = useMemo(
+    () =>
+      detail && !disputed ? districtFrame(detail.parcel, levels) : undefined,
+    [detail, disputed, levels],
+  );
 
   const notify = useCallback((message: string) => {
     setToast(message);
@@ -106,6 +116,7 @@ export function App() {
   useEffect(() => () => clearTimeout(noticeTimer.current), []);
 
   function resetUI() {
+    setOverview(false);
     setExpanded(false);
     setList(false);
     setDetail(null);
@@ -142,6 +153,7 @@ export function App() {
     );
   }
   function inspect(d: Detail) {
+    setOverview(false);
     if (!detail) {
       const focus = document.activeElement;
       returnTo.current = {
@@ -170,6 +182,7 @@ export function App() {
     );
   }
   function closeDetail() {
+    setOverview(false);
     setDetail(null);
     setTarget({ ...returnTo.current.camera });
     setHover("");
@@ -219,6 +232,7 @@ export function App() {
       }
       if (ticket !== revision) return;
       if (d) {
+        setOverview(false);
         setDetail(d);
         setTarget({ center: d.parcel.point, zoom: 14.5 });
         setList(true);
@@ -457,16 +471,20 @@ export function App() {
         }
       >
         <DistrictMap
-          target={target}
+          list={list}
+          overview={!!frame && overview}
+          onOverview={frame ? setOverview : undefined}
+          onDistrictView={
+            mode === "districts" && !detail ? setDistrictView : undefined
+          }
+          target={overview && frame ? frame : target}
           fallback={area.target}
           onView={onView}
           homes={detail ? empty : filtered}
           levels={levels}
           onLevels={(levels) => setSearch({ ...search, levels })}
           detail={detail}
-          hideDistrictFocus={
-            !!detail && !!conflict(checks.ledger, detail.parcel)
-          }
+          hideDistrictFocus={disputed}
           district={districts[filters.district]}
           onHome={(h) => inspect({ home: h, parcel: h.parcel })}
           hover={hover}
@@ -485,7 +503,7 @@ export function App() {
             <Results
               search={current}
               homes={visible}
-              camera={view}
+              districtView={districtView}
               actions={actions}
               onReset={clear}
               onShowAll={showAll}
@@ -497,6 +515,15 @@ export function App() {
             <Property
               key={detail.home?.id ?? detail.parcel.id}
               detail={detail}
+              onShowDistricts={
+                disputed
+                  ? undefined
+                  : () => {
+                      if (!frame) setSearch({ ...search, levels: allLevels });
+                      setOverview(true);
+                      setList(false);
+                    }
+              }
               onBack={back}
               actions={actions}
               onCopy={copy}
