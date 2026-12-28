@@ -13,7 +13,7 @@ import {
   School,
   ShieldCheck,
 } from "lucide-react";
-import enrollment from "../data/enrollment.json" with { type: "json" };
+import { districtLinks, schoolTools } from "../lib/enrollment.ts";
 import {
   assignments,
   byLevel,
@@ -68,7 +68,6 @@ export function Stamp({ className = "" }: { className?: string }) {
     </div>
   );
 }
-const districtLinks: Record<string, string> = enrollment;
 
 export function EducationLinks({ county }: { county: string }) {
   const { office, url, tool } = education[county];
@@ -130,12 +129,29 @@ function BoundaryCheck({ parcel: p }: { parcel: Parcel }) {
 }
 
 function EnrollmentLink({ d }: { d: District }) {
-  const url = districtLinks[d.code];
+  const url = districtLinks[d.cds];
+  const label =
+    d.cds === "4970607"
+      ? "Student transfers"
+      : d.cds === "3567504"
+        ? "About the district"
+        : "Enrollment & schools";
   return (
-    <Link url={url ?? districtSite(d)}>
-      {url ? "Enrollment & schools" : "District website"}
-    </Link>
+    <Link url={url ?? districtSite(d)}>{url ? label : "District website"}</Link>
   );
+}
+function SchoolLinks({
+  district,
+  parcel,
+}: {
+  district: District;
+  parcel?: Parcel;
+}) {
+  return schoolTools(district, parcel).map(({ url, label }) => (
+    <Link key={url} url={url}>
+      {label}
+    </Link>
+  ));
 }
 export function GradeRows({ rows }: { rows: Assignment[] }) {
   return (
@@ -183,13 +199,51 @@ export function GradeRows({ rows }: { rows: Assignment[] }) {
     </div>
   );
 }
-export function Contacts({ rows }: { rows: Assignment[] }) {
+export function Contacts({ parcel }: { parcel: Parcel }) {
+  const rows = parcel.assignments;
+  const [copied, setCopied] = useState<"initial" | "copied" | "manual">(
+    "initial",
+  );
+  const address =
+    parcel.street +
+    ", " +
+    parcel.city +
+    ", CA" +
+    (parcel.zip ? " " + parcel.zip : "");
+  const hasGuide = rows.some(({ district }) =>
+    schoolTools(district).some((t) => t.label === "Street guide"),
+  );
   return (
     <div className="contacts">
-      <h3>Confirm school placement</h3>
+      <div className="section-title">
+        <h3>Confirm school placement</h3>
+        <button
+          className="text-link"
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(address);
+              setCopied("copied");
+            } catch {
+              setCopied("manual");
+            }
+          }}
+        >
+          {copied === "copied" ? <Check size={15} /> : <Copy size={15} />}
+          <span aria-live="polite">
+            {copied === "copied" ? "Address copied" : "Copy address"}
+          </span>
+        </button>
+      </div>
+      {copied === "manual" && (
+        <p className="copy-address" role="status">
+          Select to copy · <span>{address}</span>
+        </p>
+      )}
       <p>
-        Contact the district for your assigned school, transfers and seat
-        availability. District boundaries alone can’t confirm enrollment.
+        Use the district’s tools to check your address for the year you plan to
+        enroll. Ask the district about school assignment and available seats.
+        {hasGuide &&
+          " In a street guide, check the number range and side of the street."}
       </p>
       {rows.map(({ district: d, range }) => (
         <div key={d.code} className="contact-row">
@@ -198,6 +252,7 @@ export function Contacts({ rows }: { rows: Assignment[] }) {
           </span>
           <div>
             <EnrollmentLink d={d} />
+            <SchoolLinks district={d} parcel={parcel} />
             {d.phone && (
               <a
                 className="phone"
@@ -348,7 +403,7 @@ export function Record({
           </li>
         )}
       </ol>
-      {!problem && <Contacts rows={p.assignments} />}
+      {!problem && <Contacts parcel={p} />}
       <p className="fine-print">
         County records retrieved {roll.fetched}. If the property has changed or
         a source differs, confirm with the county before relying on this result.
@@ -408,6 +463,7 @@ export function DistrictProfile({
           <Link url={gradeSources[d.cds]}>Local grade information</Link>
         )}
         <EnrollmentLink d={d} />
+        <SchoolLinks district={d} />
         {d.phone && (
           <a
             className="phone"

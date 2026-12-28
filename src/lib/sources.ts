@@ -192,7 +192,11 @@ export function directoryRecord({ cds }: District) {
   );
 }
 export function districtSite({ website }: District) {
-  return website.startsWith("http") ? website : "https://" + website;
+  if (website.startsWith("http://")) {
+    // Legacy HTTP addresses in the directory have current secure homepages.
+    return website.replace(/^http:\/\/(?:district\.)?/, "https://www.");
+  }
+  return website.startsWith("https://") ? website : "https://" + website;
 }
 
 export function countyMap(county: string) {

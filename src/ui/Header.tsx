@@ -25,6 +25,9 @@ import {
   type Detail,
 } from "../lib/homes.ts";
 import { key, findAddress, findAPN, type Parcel } from "../lib/parcels.ts";
+import { authorityHint } from "../lib/enrollment.ts";
+import { education } from "../lib/sources.ts";
+import { Link } from "./Records.tsx";
 
 export interface Navigation {
   area: (area: SearchArea) => void;
@@ -58,6 +61,7 @@ function Search({ name, go }: { name: string; go: Navigation }) {
       (/-/.test(q) || q.length >= 6));
   const byAddress = /^\d{1,7}\S*\s+\S/.test(q);
   const byZip = /^\d{5}$/.test(q);
+  const hint = byAddress && !byId ? authorityHint(q) : undefined;
 
   function close() {
     setOpen(false);
@@ -204,7 +208,7 @@ function Search({ name, go }: { name: string; go: Navigation }) {
   }
   function manual() {
     close();
-    go.modal({ kind: "area" });
+    go.modal({ kind: "area", county: hint?.county });
   }
   const visible = options.slice(0, limit);
   return (
@@ -348,10 +352,39 @@ function Search({ name, go }: { name: string; go: Navigation }) {
             {status === "ready" && !visible.length && (
               <div className="search-note">
                 <b>No matching records</b>
-                <p>
-                  Try a street number and street name, or an assessor’s parcel
-                  number (APN). Some counties only support tax area lookups.
-                </p>
+                {hint ? (
+                  <>
+                    <p>
+                      For {counties[hint.county].name} County, check the
+                      official resources below or use a tax rate area from the
+                      county.
+                    </p>
+                    <div className="link-stack">
+                      {education[hint.county].tool && (
+                        <Link url={education[hint.county].tool!.url}>
+                          {education[hint.county].tool!.label}
+                        </Link>
+                      )}
+                      <Link url={education[hint.county].url}>
+                        {education[hint.county].office}
+                      </Link>
+                      {hint.guide && (
+                        <Link url={hint.guide.url}>{hint.guide.label}</Link>
+                      )}
+                    </div>
+                    {hint.guide && (
+                      <p>
+                        Street reference only. Check the number range and side
+                        of the street.
+                      </p>
+                    )}
+                  </>
+                ) : (
+                  <p>
+                    Try a street number and street name, or an assessor’s parcel
+                    number (APN). Some counties only support tax area lookups.
+                  </p>
+                )}
               </div>
             )}
           </div>
@@ -364,7 +397,7 @@ function Search({ name, go }: { name: string; go: Navigation }) {
             <button
               onClick={() => {
                 close();
-                go.modal({ kind: "sources" });
+                go.modal({ kind: "sources", county: hint?.county });
               }}
             >
               Coverage &amp; sources

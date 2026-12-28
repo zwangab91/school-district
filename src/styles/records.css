@@ -359,10 +359,13 @@ button.wide {
   margin: 7px 0 12px;
   font-size: 13.5px;
 }
+.contacts .copy-address span {
+  user-select: all;
+}
 .contact-row {
   padding: 13px 0 6px;
 }
-.contact-row span {
+.contact-row > span {
   font-size: 15px;
   font-weight: 700;
 }
@@ -373,10 +376,9 @@ button.wide {
 .contact-row > div {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  margin-top: 5px;
+  gap: 9px 18px;
+  margin-top: 7px;
 }
 .pill-row {
   display: flex;

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 · 2026-12-28
+
+- Link 149 school offices’ enrollment, transfer and district pages and 39 district-designated tools. Identify the two school years for San José Unified. Add a copy-address control without sending an address to a school locator.
+- Provide page references for 2,561 street names in three district-issued guides. Check publication fingerprints when rebuilding the page index.
+- Route unsuccessful address searches in named localities to the county’s own education resources. Keep the relevant county selected for tax area search and never assign a district by city or street name.
+
 ## 0.4.0 · 2026-12-28
 
 - Distinguish the school tax districts in the snapshot, the legal boundary records kept by the county superintendent and the local district’s enrollment decisions. Clarify the scope of the map introduced in 0.3.0.

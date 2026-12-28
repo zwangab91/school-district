@@ -10,6 +10,10 @@ A Bay Area home search with independently traceable school tax district records.
 
 **Which school can a student attend?** Use the district’s own enrollment office and school locator. A grade band in this app identifies the corresponding district in the tax data, without assigning a particular campus or promising placement.
 
+The app links to [local district resources](src/data/enrollment.json) for 149 education agencies and [district-designated tools](src/data/locators.json) for 39. These links use the statewide district ID, including for agencies operating across county lines. Some districts host their own locators on external platforms. The app links to the tool alongside the district's own instructions and does not import results from these services. No street address is submitted to a locator. Use **Copy address** to bring the parcel address to a tool yourself.
+
+Street-guide shortcuts open the original district PDFs. In Livermore and Alum Rock, a known street name can link directly to its page. In the absence of an indexed parcel, a city name can suggest a county resource and, where appropriate, a page in [Jefferson Elementary's 2026–27 guide](https://www.jsd.k12.ca.us/files/user/2781/file/BOUNDARY-BOOK-2026-2027%282%29.pdf). A page link does not establish residence or imply that a given house number is in range. Check all directions, number ranges, ZIP codes and odd/even rules in the guide. These page numbers play no role in district selection or map rendering.
+
 ## Run the app
 
 Use Node.js 24.5+ and a current browser. All district, parcel and street data ships with the app. No map key, account, database or geocoding service is required.
@@ -78,6 +82,8 @@ python3 -m venv .venv
 ```
 
 Reassess identifiers, coverage exceptions and grade ranges before changing roll years. Sources are live government services and can change after a release.
+
+To reproduce just the PDF page index, install Poppler's `pdftotext` and run `.venv/bin/python scripts/records/guides.py`. The script checks each edition's digest, layout and page count. Review any changed PDF and its sponsoring district page before updating the fingerprints or publishing new page links.
 
 ## Parcel records
 

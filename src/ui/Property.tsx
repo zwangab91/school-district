@@ -156,7 +156,7 @@ export function Property({
             </p>
           </section>
         )}
-        {!problem && <Contacts rows={p.assignments} />}
+        {!problem && <Contacts parcel={p} />}
         <p className="fine-print">
           Districts are based on the parcel recorded at {p.street}, {p.city}.{" "}
           {h?.unit ? "The county lists the building under one parcel. " : ""}The

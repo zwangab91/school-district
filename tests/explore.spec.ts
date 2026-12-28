@@ -106,6 +106,18 @@ test("a price pin, property details, direct records and stable back navigation",
     "href",
     /moreland\.org/,
   );
+  await expect(
+    dialog
+      .locator(".contact-row")
+      .first()
+      .getByRole("link", { name: /School locator/ }),
+  ).toHaveAttribute("href", /StudyID=162014/);
+  await expect(
+    dialog
+      .locator(".contact-row")
+      .last()
+      .getByRole("link", { name: /School locator/ }),
+  ).toHaveAttribute("href", /campbell-union-high\.schoolexplorerapp/);
   await page.keyboard.press("Escape");
   await button(page, "Back to results").click();
   await expect(page.locator(".price-pin")).toHaveCount(before);
@@ -131,6 +143,18 @@ test("address or APN lookup resolves a county record, never a nearby match", asy
   await search(page, "831 Not A Known Street, San Mateo");
   await expect(page.getByText("No matching records")).toBeVisible();
   await expect(page.getByRole("option")).toHaveCount(0);
+  await expect(
+    page.getByRole("link", { name: /School district locator/ }),
+  ).toHaveAttribute("href", /smcoe-cla\.maps\.arcgis/);
+  await search(page, "225 Abbot Avenue, Daly City, CA 94014");
+  await expect(
+    page.getByRole("link", { name: /Jefferson Elementary street guide/ }),
+  ).toHaveAttribute("href", /pdf#page=4$/);
+  await page
+    .locator(".manual-link")
+    .getByText("Look up a tax rate area")
+    .click();
+  await expect(page.locator("dialog select")).toHaveValue("41");
 });
 
 test("county coverage, manual TRA and split middle grades", async ({
