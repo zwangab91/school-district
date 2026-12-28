@@ -11,7 +11,7 @@ import {
 import { counties, formatArea } from "../lib/districts.ts";
 import { money, snapshot, type Detail } from "../lib/homes.ts";
 import { rolls } from "../lib/parcels.ts";
-import { countyPortal, parcelRecord } from "../lib/sources.ts";
+import { countyPortal, education, parcelRecord } from "../lib/sources.ts";
 import {
   Carousel,
   Price,
@@ -20,6 +20,7 @@ import {
   type HomeActions,
 } from "./Results.tsx";
 import { Contacts, GradeRows, Link } from "./Records.tsx";
+import { conflict } from "./RecordCheck.tsx";
 
 interface Props {
   detail: Detail;
@@ -38,6 +39,7 @@ export function Property({
   heading,
 }: Props) {
   const { parcel: p, home: h } = detail;
+  const problem = conflict(actions.checks.ledger, p);
   const record = () => actions.modal({ kind: "record", parcel: p });
   return (
     <div className="scroll detail">
@@ -89,16 +91,27 @@ export function Property({
               Verify records
             </button>
           </div>
-          <GradeRows rows={p.assignments} />
+          <p className="summary-note">
+            {counties[p.county].name} County · {rolls[p.county].year} tax
+            records
+          </p>
+          {problem ? (
+            <p className="conflict-note">
+              The agency records differ. Confirm this parcel with the county.
+            </p>
+          ) : (
+            <GradeRows rows={p.assignments} />
+          )}
           <button className="trail" onClick={record}>
             <span>APN {p.apn}</span>
             <ChevronRight size={15} />
             <span>TRA {formatArea(p.area)}</span>
           </button>
-          <p className="summary-note">
-            {counties[p.county].name} County · {rolls[p.county].year} state tax
-            areas
-          </p>
+          <div className="confirm-line">
+            <Link url={education[p.county].url}>
+              Confirm district of residence with the county
+            </Link>
+          </div>
         </section>
         {h ? (
           <div className="manager">
@@ -143,7 +156,7 @@ export function Property({
             </p>
           </section>
         )}
-        <Contacts rows={p.assignments} />
+        {!problem && <Contacts rows={p.assignments} />}
         <p className="fine-print">
           Districts are based on the parcel recorded at {p.street}, {p.city}.{" "}
           {h?.unit ? "The county lists the building under one parcel. " : ""}The

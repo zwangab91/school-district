@@ -192,6 +192,94 @@ button.wide {
 .proof-heading {
   margin-top: 24px;
 }
+.record-check {
+  display: flex;
+  gap: 10px 16px;
+  margin-top: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.record-check p {
+  display: flex;
+  align-items: flex-start;
+  font-size: 12.5px;
+  gap: 7px;
+  line-height: 1.45;
+}
+.record-check p strong {
+  display: block;
+  font-size: 13.5px;
+}
+.record-check p svg {
+  margin-top: 2px;
+}
+.record-check p svg,
+.record-check p strong {
+  color: var(--green);
+}
+.record-check.caution {
+  background: #fff6e8;
+  padding: 12px 14px;
+  border-radius: 12px;
+}
+.record-check.caution p svg,
+.record-check.caution p strong,
+.detail p.conflict-note {
+  color: #92530e;
+}
+.detail p.conflict-note {
+  font-size: 13.5px;
+  margin-top: 9px;
+}
+.record-check .outline {
+  font-size: 13px;
+  min-height: 38px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 8px 12px;
+}
+.rotating {
+  animation: checking 1.4s linear infinite;
+}
+@keyframes checking {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 540px) {
+  .record-check {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+.boundary-check {
+  border-bottom: 1px solid var(--edge);
+  margin-top: 23px;
+  padding-bottom: 20px;
+}
+.boundary-check p {
+  font-size: 13.5px;
+  margin-top: 5px;
+}
+.boundary-check details {
+  margin-top: 14px;
+}
+.boundary-check summary {
+  cursor: pointer;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  font-weight: 650;
+}
+.boundary-check p.request {
+  padding: 12px 15px;
+  background: var(--soft);
+  border-radius: 10px;
+  margin-top: 10px;
+  user-select: all;
+}
+.boundary-check .text-link {
+  font-size: 13.5px;
+}
 .proof {
   margin: 17px 0 12px;
   padding: 0;
@@ -328,9 +416,6 @@ button.wide {
 }
 .form-field select {
   cursor: pointer;
-}
-.lookup form > a {
-  margin-top: 14px;
 }
 .tax-result {
   border-top: 1px solid var(--edge);
@@ -674,6 +759,12 @@ button.wide {
 p.summary-note {
   font-size: 12.5px;
   margin-top: 3px;
+}
+.confirm-line {
+  margin-top: 7px;
+}
+.confirm-line .external {
+  font-size: 13px;
 }
 .manager {
   margin: 18px 0;

@@ -6,6 +6,7 @@ import { FiltersBar } from "./ui/Filters.tsx";
 import { Results, Photo, Price, type HomeActions } from "./ui/Results.tsx";
 import { Property } from "./ui/Property.tsx";
 import { Dialogs } from "./ui/Dialogs.tsx";
+import { conflict, useRecordChecks } from "./ui/RecordCheck.tsx";
 import {
   activeLevels,
   allLevels,
@@ -65,6 +66,7 @@ function locationURL(detail: Detail | null) {
 const empty: never[] = [];
 
 export function App() {
+  const checks = useRecordChecks();
   const [search, setSearch] = useState<SearchState>(initialState);
   const [view, setView] = useState<View>();
   const [target, setTarget] = useState<Target>(initialState.area.target);
@@ -279,8 +281,15 @@ export function App() {
     setHover("");
   }, []);
   const filtered = useMemo(
-    () => (mode === "rent" ? homes.filter((h) => matches(h, filters)) : empty),
-    [filters, mode],
+    () =>
+      mode === "rent"
+        ? homes.filter(
+            (h) =>
+              matches(h, filters) &&
+              (!filters.district || !conflict(checks.ledger, h.parcel)),
+          )
+        : empty,
+    [filters, mode, checks.ledger],
   );
   const visible = useMemo(
     () =>
@@ -297,6 +306,7 @@ export function App() {
     modal: setPopup,
   };
   const actions: HomeActions = {
+    checks,
     saved,
     toggle,
     inspect,
@@ -388,6 +398,9 @@ export function App() {
           levels={levels}
           onLevels={(levels) => setSearch({ ...search, levels })}
           detail={detail}
+          hideDistrictFocus={
+            !!detail && !!conflict(checks.ledger, detail.parcel)
+          }
           district={districts[filters.district]}
           onHome={(h) => inspect({ home: h, parcel: h.parcel })}
           hover={hover}

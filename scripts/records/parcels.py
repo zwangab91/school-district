@@ -13,17 +13,7 @@ from shapely.geometry import Polygon
 SHARDS = 211
 TRAS = json.loads((BASE / "src/data/tax-areas.json").read_text())
 DIRECTORY = BASE / "public" / "records"
-SOLANO = {
-    "BENICIA": "480013",
-    "DAVIS": "480014",
-    "DIXON": "480015",
-    "VACAVILLE": "480034",
-    "VALLEJO": "480035",
-    "FS": "480157",
-    "RIVR": "480174",
-    "TRAVIS": "480175",
-    "WNTRS": "480176",
-}
+SOLANO = json.loads((BASE / "src/data/solano.json").read_text())
 
 
 def sf_codes():

@@ -1,60 +1,57 @@
-// Opt-in live check of the same links a visitor can open. Do not use the
-// network in deterministic tests or during a visitor's property search.
+// Explicit opt-in live verification of the same agency rows linked in the UI.
 import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { unpackData } from "../src/lib/data.ts";
-import { areaCode, counties } from "../src/lib/districts.ts";
+import { counties } from "../src/lib/districts.ts";
 import { asParcel, rolls, type ParcelRow } from "../src/lib/parcels.ts";
-import {
-  countyMap,
-  parcelRecord,
-  stateRecord,
-  taxField,
-} from "../src/lib/sources.ts";
+import { countyMap } from "../src/lib/sources.ts";
+import { compareRecords } from "../src/lib/verify.ts";
+import { homes } from "../src/lib/homes.ts";
 
 async function read(path: string) {
   const bytes = await readFile("public/records/" + path);
   return unpackData<ParcelRow[]>(Uint8Array.from(bytes).buffer);
 }
 async function get(url: string) {
-  const r = await fetch(url, { signal: AbortSignal.timeout(25000) });
+  const r = await fetch(url, {
+    signal: AbortSignal.timeout(25000),
+    redirect: "error",
+  });
   if (!r.ok) throw new Error(r.status + " at " + url);
   return r;
 }
-interface ResponseRow {
-  attributes: Record<string, string>;
+const cache = new Map<string, Promise<unknown>>();
+function json(url: string) {
+  if (!cache.has(url))
+    cache.set(
+      url,
+      get(url).then((r) => r.json()),
+    );
+  return cache.get(url)!;
 }
-
 const rows = [
   ...(await read("addresses/0.gz")),
   ...(await read("sonoma/0.gz")),
 ];
+const samples = [];
 for (const [code, c] of Object.entries(counties)) {
   const html = await (await get(countyMap(code))).text();
   assert(html.toLowerCase().includes(c.name.toLowerCase()));
-  if (!rolls[code]) continue;
-  const p = asParcel(rows.find((row) => row[0] === code)!);
-  const county = await (await get(parcelRecord(p))).json();
-  const record = code === "38" ? county[0] : county.features?.[0]?.attributes;
-  assert(
-    record,
-    "No county response for " + code + " " + JSON.stringify(county.error),
-  );
-  const raw =
-    code === "01"
-      ? record.TRAPrimary + "-" + record.TRASecondary
-      : record[taxField[code]];
-  assert.equal(areaCode(String(raw)), p.area, code + " county TRA");
-  const state = await (
-    await get(stateRecord(code, p.area, rolls[code].year))
-  ).json();
-  const labels = state.features?.map(
-    (r: ResponseRow) => r.attributes.D_CODE + " " + r.attributes.DISTRICT,
-  ) as string[];
-  for (const { district } of p.assignments)
-    assert(
-      labels?.includes(district.code.slice(2) + " " + district.raw),
-      code + " state district " + district.raw,
-    );
-  console.info(c.name, p.apn, p.area, labels.join(", "));
+  if (rolls[code]) samples.push(asParcel(rows.find((row) => row[0] === code)!));
 }
+if (process.argv.includes("--listings"))
+  samples.push(...homes.map((h) => h.parcel));
+const unique = new Map(samples.map((p) => [p.id, p]));
+const failed: string[] = [];
+for (const p of unique.values()) {
+  const result = await compareRecords(p, json);
+  if (result !== "match") failed.push(p.id + " " + result);
+  console.info(counties[p.county].name, p.apn, p.area, result);
+}
+console.info(
+  unique.size,
+  "distinct parcel checks,",
+  cache.size,
+  "agency queries",
+);
+assert.deepEqual(failed, []);

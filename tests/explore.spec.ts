@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import samples from "./fixtures/agency.json" with { type: "json" };
 
 function button(page: Page, name: string) {
   return page.getByRole("button", { name, exact: true });
@@ -74,6 +75,17 @@ test("a price pin, property details, direct records and stable back navigation",
   await button(page, "Verify records").click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toContainText("30740036");
+  await expect(dialog.locator(".boundary-check a").first()).toHaveAttribute(
+    "href",
+    /sccoe.org.*School-District-Locator/,
+  );
+  await dialog.getByText("What to ask the county").click();
+  await expect(dialog.locator(".request")).toContainText(
+    "Santa Clara County, APN 30740036",
+  );
+  await expect(
+    dialog.getByRole("link", { name: /Education Code/ }),
+  ).toHaveAttribute("href", /leginfo.legislature.ca.gov.*2600/);
   const county = new URL(
     (await dialog
       .getByRole("link", { name: /County parcel row/ })
@@ -130,6 +142,9 @@ test("county coverage, manual TRA and split middle grades", async ({
     .getByRole("combobox", { name: "County", exact: true })
     .selectOption("41");
   await expect(dialog).toContainText("Address search is unavailable");
+  await expect(
+    dialog.getByRole("link", { name: /School district locator/ }),
+  ).toHaveAttribute("href", /smcoe-cla.maps.arcgis.com/);
   await dialog.getByRole("button", { name: "Look up a tax rate area" }).click();
   await dialog.getByLabel("Tax rate area", { exact: true }).fill("001-001");
   await button(page, "Find districts").click();
@@ -249,4 +264,58 @@ test("phone map, list, selected property and gallery", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
     390,
   );
+});
+
+test("on-demand checks hide disputed associations across views and tolerate offline agencies", async ({
+  page,
+}) => {
+  const sample = samples["43"];
+  let usage = 0;
+  let outcome: "offline" | "disagree" | "match" = "offline";
+  await page.route("https://*.arcgis.com/**", async (route) => {
+    usage++;
+    const url = new URL(route.request().url());
+    expect(route.request().headers().referer).toBeUndefined();
+    if (outcome === "offline") return route.abort();
+    const data = url.host.startsWith("services7")
+      ? outcome === "match"
+        ? sample.state
+        : { features: [sample.state.features[0]] }
+      : url.pathname.endsWith("/query")
+        ? sample.county
+        : { name: "AIMS_PCLSRY2026" };
+    await route.fulfill({
+      json: data,
+      headers: { "Access-Control-Allow-Origin": "*" },
+    });
+  });
+  await page.locator(".price-pin[data-home=west]").click();
+  await button(page, "Verify records").click();
+  const dialog = page.getByRole("dialog");
+  expect(usage).toBe(0);
+  await button(page, "Check tax records").click();
+  await expect(dialog.getByRole("status")).toContainText("Couldn’t reach");
+  await expect(dialog.locator(".grade-name")).toHaveCount(3);
+  outcome = "disagree";
+  await button(page, "Check again").click();
+  await expect(dialog.getByRole("status")).toContainText(
+    "State district records differ",
+  );
+  await expect(dialog.locator(".grade-name")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".detail .grade-name")).toHaveCount(0);
+  await button(page, "Back to results").click();
+  const card = page.locator('[data-listing="west"] .card-district');
+  await expect(card).toHaveText("Check records");
+  await card.click();
+  outcome = "offline";
+  await button(page, "Check again").click();
+  await expect(dialog.getByRole("status")).toContainText("Recheck unavailable");
+  await expect(dialog.locator(".grade-name")).toHaveCount(0);
+  outcome = "match";
+  await button(page, "Check again").click();
+  await expect(dialog.getByRole("status")).toContainText("Tax records matched");
+  await expect(dialog.locator(".grade-name")).toHaveCount(3);
+  await page.keyboard.press("Escape");
+  await expect(card).toContainText("Moreland");
 });

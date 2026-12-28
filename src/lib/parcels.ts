@@ -113,6 +113,7 @@ export function asParcel(row: ParcelRow) {
     county,
     apn,
     area,
+    situs: { street, city },
     street: streetName(street),
     city: title(city),
     zip,

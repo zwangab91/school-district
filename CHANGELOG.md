@@ -1,9 +1,16 @@
 # Changelog
 
+## 0.4.0 · 2026-12-28
+
+- Distinguish the school tax districts in the snapshot, the legal boundary records kept by the county superintendent and the local district’s enrollment decisions. Clarify the scope of the map introduced in 0.3.0.
+- Add county education links, direct local locators, the statute, the state tax authority’s explanation and a copyable parcel-specific confirmation request.
+- Compare the exact county and state records on demand. Suppress disputed results and distinguish a conflict from an unavailable service.
+- Check all 122 distinct rental parcels and six additional samples against the publishing agencies. Add tests for source changes, outages and recovery.
+
 ## 0.3.0 · 2026-12-28
 
 - Introduce the responsive Nestline search app with 130 rental snapshots, price markers, filters, sorting, photo galleries and local saved searches.
-- Draw official elementary, middle and high district boundaries together on a local vector street map. Add independent grade controls and a districts-only mode.
+- Draw elementary, middle and high school tax district boundaries together on a local vector street map. Add independent grade controls and a districts-only mode.
 - Add parcel details, direct county and state queries, district contacts, school enrollment links and a nine-county tax area lookup.
 - Test property searches, navigation, filters, saved items, grade layers and source records in Chromium, including a phone layout and unavailable photo servers.
 

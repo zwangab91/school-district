@@ -36,8 +36,10 @@ import {
   type View,
 } from "../lib/homes.ts";
 import { districtColor } from "../map/areas.ts";
+import { conflict, type Checks } from "./RecordCheck.tsx";
 
 export interface HomeActions {
+  checks: Checks;
   saved: string[];
   toggle: (id: string) => void;
   inspect: (d: Detail) => void;
@@ -217,7 +219,9 @@ export function HomeCard({
   actions: HomeActions;
   eager: boolean;
 }) {
-  const rows = h.parcel.assignments;
+  const rows = conflict(actions.checks.ledger, h.parcel)
+    ? []
+    : h.parcel.assignments;
   const first = rows[0]?.district;
   return (
     <article
@@ -250,10 +254,11 @@ export function HomeCard({
         <button
           className="card-district"
           onClick={() => actions.modal({ kind: "record", parcel: h.parcel })}
-          aria-label={"Verify school districts for " + h.street}
-          title={rows
-            .map((r) => span(r.range) + " · " + r.district.name)
-            .join(" / ")}
+          aria-label={"Verify school tax districts for " + h.street}
+          title={
+            "Tax records · " +
+            rows.map((r) => span(r.range) + " · " + r.district.name).join(" / ")
+          }
           style={{ color: first ? districtColor(first).text : undefined }}
         >
           <GraduationCap size={17} />
@@ -372,7 +377,7 @@ export function Results({
       <div className="results district-list">
         <h1>School districts</h1>
         <p className="muted">
-          Search a street address to check its county record.
+          School tax areas in view. Search an address to check its parcel.
         </p>
         {!visible.length && (
           <Empty

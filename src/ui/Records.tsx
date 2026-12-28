@@ -3,7 +3,9 @@ import {
   ArrowUpRight,
   BookOpen,
   Building2,
+  Check,
   ChevronRight,
+  Copy,
   FileSearch,
   GraduationCap,
   LandPlot,
@@ -32,6 +34,7 @@ import {
   countyPortal,
   directoryRecord,
   districtSite,
+  education,
   officials,
   parcelRecord,
   stateMap,
@@ -39,6 +42,7 @@ import {
   taxField,
 } from "../lib/sources.ts";
 import { districtColor } from "../map/areas.ts";
+import { conflict, RecordCheck, type Checks } from "./RecordCheck.tsx";
 
 export function Link({
   url,
@@ -60,11 +64,70 @@ export function Stamp({ className = "" }: { className?: string }) {
   return (
     <div className={"stamp " + className}>
       <ShieldCheck size={17} />
-      County &amp; state records
+      County &amp; state tax records
     </div>
   );
 }
 const districtLinks: Record<string, string> = enrollment;
+
+export function EducationLinks({ county }: { county: string }) {
+  const { office, url, tool } = education[county];
+  return (
+    <>
+      <Link url={url}>{office}</Link>
+      {tool && <Link url={tool.url}>{tool.label}</Link>}
+    </>
+  );
+}
+
+function BoundaryCheck({ parcel: p }: { parcel: Parcel }) {
+  const [copy, setCopy] = useState<"new" | "copied" | "manual">("new");
+  const request = [
+    "Please confirm the current school district of residence by grade (K–5, 6–8 and 9–12) for",
+    p.street + ", " + p.city + ", CA" + (p.zip ? " " + p.zip : ""),
+    "(" + counties[p.county].name + " County, APN " + p.apn + ").",
+    "Could you provide the applicable district boundary record under California Education Code § 2600 and its effective date?",
+  ].join(" ");
+  return (
+    <div className="boundary-check">
+      <h3>Confirm the district of residence</h3>
+      <p>
+        These tax records don’t establish the legal boundary. Ask the county
+        superintendent to check this parcel against the boundary description on
+        file.
+      </p>
+      <div className="record-links">
+        <EducationLinks county={p.county} />
+      </div>
+      <details>
+        <summary>What to ask the county</summary>
+        <p className="request">{request}</p>
+        <div className="record-links">
+          <button
+            className="text-link"
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(request);
+                setCopy("copied");
+              } catch {
+                setCopy("manual");
+              }
+            }}
+          >
+            {copy === "copied" ? <Check size={15} /> : <Copy size={15} />}
+            <span aria-live="polite">
+              {copy === "copied" ? "Copied" : "Copy request"}
+            </span>
+          </button>
+          <Link url={officials.educationCode}>Education Code § 2600</Link>
+        </div>
+        {copy === "manual" && (
+          <p role="status">Select the text above to copy the request.</p>
+        )}
+      </details>
+    </div>
+  );
+}
 
 function EnrollmentLink({ d }: { d: District }) {
   const url = districtLinks[d.code];
@@ -210,8 +273,15 @@ function GradeSources({ rows }: { rows: Assignment[] }) {
   );
 }
 
-export function Record({ parcel: p }: { parcel: Parcel }) {
+export function Record({
+  parcel: p,
+  checks,
+}: {
+  parcel: Parcel;
+  checks: Checks;
+}) {
   const roll = rolls[p.county];
+  const problem = conflict(checks.ledger, p);
   return (
     <div className="evidence">
       <Stamp />
@@ -219,8 +289,12 @@ export function Record({ parcel: p }: { parcel: Parcel }) {
       <p className="lead">
         {p.street}, {p.city}, CA {p.zip}
       </p>
-      <GradeRows rows={p.assignments} />
-      <h3 className="proof-heading">Follow the records</h3>
+      {!problem && <GradeRows rows={p.assignments} />}
+      <RecordCheck parcel={p} checks={checks} />
+      <BoundaryCheck parcel={p} />
+      <h3 className="proof-heading">
+        {problem ? "Check the saved snapshot" : "Trace the tax records"}
+      </h3>
       <ol className="proof">
         <li>
           <h4>{agency[p.county].name}</h4>
@@ -245,14 +319,36 @@ export function Record({ parcel: p }: { parcel: Parcel }) {
         </li>
         <li>
           <h4>Tax rate area {p.area}</h4>
-          <StateEntry county={p.county} area={p.area} recordYear={roll.year} />
+          {problem ? (
+            <div className="record-links">
+              <Link url={stateRecord(p.county, p.area, roll.year)}>
+                State district rows
+              </Link>
+              {roll.year !== year && (
+                <Link url={stateRecord(p.county, p.area, year)}>
+                  {year} cross-check
+                </Link>
+              )}
+            </div>
+          ) : (
+            <StateEntry
+              county={p.county}
+              area={p.area}
+              recordYear={roll.year}
+            />
+          )}
+          <div className="record-links">
+            <Link url={officials.taxAreas}>How the state uses tax areas</Link>
+          </div>
         </li>
-        <li>
-          <h4>District names and grades</h4>
-          <GradeSources rows={p.assignments} />
-        </li>
+        {!problem && (
+          <li>
+            <h4>District names and grades</h4>
+            <GradeSources rows={p.assignments} />
+          </li>
+        )}
       </ol>
-      <Contacts rows={p.assignments} />
+      {!problem && <Contacts rows={p.assignments} />}
       <p className="fine-print">
         County records retrieved {roll.fetched}. If the property has changed or
         a source differs, confirm with the county before relying on this result.
@@ -295,8 +391,8 @@ export function DistrictProfile({
       </div>
       <p>
         {d.ranges.length > 1 ? "Grade coverage varies by tax rate area. " : ""}
-        Search a property address or parcel number for the district record at
-        that location.
+        The map follows school tax areas. Check the district of residence with
+        the county education office before relying on a boundary.
       </p>
       <button className="solid wide" onClick={onChoose}>
         Show district on map
@@ -304,9 +400,10 @@ export function DistrictProfile({
       </button>
       <h3>Official sources</h3>
       <div className="link-stack">
+        <EducationLinks county={d.county} />
         <Link url={directoryRecord(d)}>California School Directory</Link>
         <Link url={countyMap(d.county)}>State tax area map</Link>
-        <Link url={stateMap(d.county)}>Original boundary data</Link>
+        <Link url={stateMap(d.county)}>State tax area data</Link>
         {gradeSources[d.cds] && (
           <Link url={gradeSources[d.cds]}>Local grade information</Link>
         )}
@@ -378,8 +475,8 @@ export function Sources({
       </span>
       <h2 id="dialog-title">Data sources</h2>
       <p className="lead">
-        Districts come from public records. The map shows how those districts
-        fit together.
+        Explore school districts recorded for property taxes. Confirm legal
+        boundaries with the county and school placement with the district.
       </p>
       <div className="source-grid">
         <div>
@@ -397,22 +494,27 @@ export function Sources({
           <div>
             <h3>California Board of Equalization</h3>
             <p>
-              We look up the TRA in the state’s list of school districts. We
-              combine official TRA polygons to draw district lines.
+              The state lists school districts for each TRA. We combine those
+              areas on the map as a guide. The state says these lines are for
+              tax assessment and can differ from legal district boundaries.
             </p>
+            <div className="record-links">
+              <Link url={officials.taxAreas}>State guidance on tax areas</Link>
+            </div>
           </div>
         </div>
         <div>
           <School />
           <div>
-            <h3>Districts and enrollment</h3>
+            <h3>Legal boundaries and enrollment</h3>
             <p>
-              The state education directory supplies district names. Ask each
-              district to confirm school placement for your address.
+              The county superintendent keeps the boundary descriptions recorded
+              by the board of supervisors. For a school assignment, contact the
+              district’s enrollment office.
             </p>
             <div className="record-links">
+              <Link url={officials.educationCode}>Education Code § 2600</Link>
               <Link url={officials.directory}>State directory</Link>
-              <Link url={officials.districtGuide}>County guidance</Link>
             </div>
           </div>
         </div>
@@ -442,10 +544,11 @@ export function Sources({
             </p>
           )}
           <div className="link-stack">
+            <EducationLinks county={c} />
             <Link url={agency[c].url}>County property records</Link>
             {roll && <Link url={roll.url}>County data source</Link>}
             <Link url={countyMap(c)}>{year} state tax area map</Link>
-            <Link url={stateMap(c)}>Boundary data and tables</Link>
+            <Link url={stateMap(c)}>Tax area data and tables</Link>
           </div>
           {c === "38" && (
             <p>
@@ -468,10 +571,8 @@ export function Sources({
         </div>
       </section>
       <p className="fine-print">
-        The map is a guide. We leave gaps where a record is missing or
-        ambiguous. Tax districts can change. Confirm discrepancies with the
-        county and district. Rental details come separately from property
-        managers.
+        We leave gaps where a record is missing or ambiguous. Rental details
+        come separately from property managers.
       </p>
       <p className="fine-print">
         Street map from <Link url="https://protomaps.com">Protomaps</Link> and{" "}
@@ -489,15 +590,18 @@ export function Sources({
 export function AreaLookup({
   initial = "43",
   onDistrict,
+  conflicts,
 }: {
   initial?: string;
   onDistrict: (d: District) => void;
+  conflicts: Set<string>;
 }) {
   const [c, choose] = useState(initial);
   const [area, setArea] = useState("");
   const [done, submit] = useState(false);
   const code = areaCode(area);
-  const rows = assignments(c, code);
+  const problem = conflicts.has(c + ":" + code);
+  const rows = problem ? [] : assignments(c, code);
   return (
     <div className="lookup">
       <span className="large-icon">
@@ -536,13 +640,18 @@ export function AreaLookup({
         <button type="submit" className="solid wide">
           Find districts
         </button>
-        <Link url={agency[c].url}>{counties[c].name} County records</Link>
+        <div className="link-stack">
+          <Link url={agency[c].url}>{counties[c].name} County records</Link>
+          <EducationLinks county={c} />
+        </div>
       </form>
       {done && (!code || !rows.length) && (
         <p role="alert">
-          {!code
-            ? "Enter a valid tax rate area of up to six digits."
-            : "No district record for this county and tax rate area. Check the number with your county."}
+          {problem
+            ? "The state record differs from the snapshot. Check this tax area with your county."
+            : !code
+              ? "Enter a valid tax rate area of up to six digits."
+              : "No district record for this county and tax rate area. Check the number with your county."}
         </p>
       )}
       {done && rows.length > 0 && (

@@ -51,6 +51,7 @@ interface MapProps {
   homes: Home[];
   levels: Level[];
   detail: Detail | null;
+  hideDistrictFocus: boolean;
   district?: District;
   hover: string;
   saved: string[];
@@ -153,12 +154,14 @@ export function DistrictMap(props: MapProps) {
   );
   const focus = useMemo(
     () =>
-      detail
-        ? detail.parcel.assignments.map((a) => a.district.cds)
-        : props.district
-          ? [props.district.cds]
-          : [],
-    [detail, props.district],
+      props.hideDistrictFocus
+        ? []
+        : detail
+          ? detail.parcel.assignments.map((a) => a.district.cds)
+          : props.district
+            ? [props.district.cds]
+            : [],
+    [detail, props.district, props.hideDistrictFocus],
   );
 
   useLayoutEffect(() => {
@@ -422,7 +425,7 @@ export function DistrictMap(props: MapProps) {
         </a>{" "}
         ·{" "}
         <a href="https://www.boe.ca.gov/maps/" target="_blank" rel="noreferrer">
-          CA BOE
+          CA BOE tax areas
         </a>
       </div>
       {props.levels.length > 0 &&

@@ -1,6 +1,14 @@
 # Nestline
 
-A Bay Area home search with independently traceable school district records.
+A Bay Area home search with independently traceable school tax district records.
+
+## Which authority answers which question?
+
+**Where is the legal school district line?** [California Education Code § 2600](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=2600.&lawCode=EDC) directs the county superintendent to maintain a transcript of the boundaries in the board of supervisors’ records. Ask the education office to confirm the current description for the parcel and date in question. **Verify records** includes a local contact, links to education-office tools where available and a copyable request. Nestline cannot certify a district of residence.
+
+**Which school districts appear in the tax records?** The app connects county parcel records to state tax rate area tables. It uses those areas to illustrate district geography. The [Board of Equalization explains](https://www.boe.ca.gov/proptaxes/sprdcont.htm) that the areas support tax assessment and can differ from the legal boundaries. We never infer a property result from the drawing. A tax-record match covers only the identified roll.
+
+**Which school can a student attend?** Use the district’s own enrollment office and school locator. A grade band in this app identifies the corresponding district in the tax data, without assigning a particular campus or promising placement.
 
 ## Run the app
 
@@ -14,6 +22,7 @@ npm run dev
 - Start near Campbell. Zoom or pan to update the rentals. Switch **For rent** to **Districts only** to browse the boundary layer without prices.
 - Turn on K–5, 6–8 and 9–12 together or separately. Shared districts have one outline. A separate upper district uses a dashed outline when combined with a lower layer. Open **Map key** for details.
 - Try **831 Gale Dr, Campbell** or **APN 307-40-036**. Pick the county parcel and select **Verify records**. The county and state links open the original records. Each district name links to its California Department of Education entry.
+- **Check tax records** is optional. It sends the parcel number to the county’s data service and the TRA to the state. It compares the recorded address and parcel identifiers, roll and active status where available, and the complete set of matching parent districts by type, code and name. On disagreement the affected results are hidden for the session until a successful check. An outage is shown separately. No request to an education office is sent.
 - Open **Data sources** to check coverage by county or enter a TRA from a tax bill. Try **San Mateo, 001-001** or **Sonoma, 138-000**. The latter splits grades 6–8 across two districts.
 - Hearts and saved searches persist in the current browser. Property links can be shared. The map does not send addresses to an external geocoder.
 
@@ -48,7 +57,7 @@ pmtiles verify public/maps/bay.pmtiles
 
 ## District data
 
-The [California State Board of Equalization](https://www.boe.ca.gov/maps/santaclaraco.htm) publishes a table of districts for each county's tax rate areas (TRAs) and a separate polygon layer. This project uses the table for lookups and the polygons for display. The joint key includes the county, roll year and six-digit TRA. A district name, city, ZIP code, or position on the map can never establish a property's assignment.
+The [California State Board of Equalization](https://www.boe.ca.gov/maps/santaclaraco.htm) publishes a table of districts for each county's tax rate areas (TRAs) and a separate polygon layer. This project uses the table for lookups and the polygons for display. The joint key includes the county, roll year and six-digit TRA. A district name, city, ZIP code, or position on the map can never establish a property's tax district.
 
 - The 2026 snapshot covers Alameda, Contra Costa, Marin, Napa, San Francisco, San Mateo, Santa Clara, Solano and Sonoma. It contains 7,083 TRA records. The [catalog](src/data/catalog.json) gives the exact BOE service URL, source item, edit timestamps, original agency labels, grade ranges, and unmapped areas for each county.
 - BOE categories 02, 03 and 04 are elementary, high and unified districts. We retain parent entries and explicitly exclude bond-only areas and school facilities improvement districts. A BOE name which cannot be reconciled to an active district is withheld. In particular, the 2026 table contains a Kashia row while the [CDE directory](https://sd.cde.ca.gov/SchoolDirectory/details?cdscode=49708880000000) records it as closed.
@@ -89,6 +98,8 @@ Address results are suggestions. Select the exact parcel, including the correct 
 
 No automatic address assignment is made for [Contra Costa](https://www.contracosta.ca.gov/552/Maps-Property-Information), [Marin](https://apps.marincounty.gov/TaxRollSearch/) or [San Mateo](https://smcacre.gov/assessor/property-tax-look). Their state maps and TRA records are included. A TRA entered by hand establishes only the districts in that area.
 
+The [Contra Costa public parcel download](https://gis.cccounty.us/Downloads/Assessor/) for November 2026 lacks a TRA. [Marin County Office of Education](https://www.marinschools.org/districts-schools/districts/marin-county-school-districts#fs-panel-30827) and [San Mateo County Office of Education](https://www.smcoe.org/schools/school-districts) publish their own lookup guidance. See [all county education offices and locator links](src/lib/sources.ts). If records disagree, ask the county for its current description before making a decision.
+
 The [Sonoma data adaptation](public/records/sonoma/ATTRIBUTION.txt) is © County of Sonoma, distributed separately under [CC BY-SA 3.0 US](https://creativecommons.org/licenses/by-sa/3.0/us/). This also covers Sonoma's adapted parcel entries in the listing subset. We selected, formatted and indexed a subset and derived parcel display points. No warranties or agency endorsement. Napa publishes its layer under [PDDL 1.0](https://opendatacommons.org/licenses/pddl/1-0/).
 
 After the boundary build, use the following to refresh the address index. The first command downloads all six agency datasets and can take some time. The last command checks a sample against live government records and requires network access.
@@ -101,4 +112,7 @@ After the boundary build, use the following to refresh the address index. The fi
 npm ci
 npm test
 npm run audit:sources
+npm run audit:sources -- --listings
 ```
+
+The default live audit checks all nine state map pages and a sample across the six parcel sources. The second command additionally checks every unique rental parcel, reusing identical agency queries within the run. Both use the app's comparison logic. The offline tests include selected public fields from the December 2026 snapshot.

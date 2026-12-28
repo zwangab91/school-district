@@ -1,0 +1,140 @@
+{
+  "38": {
+    "row": [
+      "38",
+      "1431002",
+      "001000",
+      "211 02ND AV",
+      "SAN FRANCISCO",
+      "",
+      -122460567,
+      37784573,
+      1137421
+    ],
+    "county": [
+      {
+        "closed_roll_year": "2025",
+        "parcel_number": "1431002",
+        "property_location": "0000 0211 02ND                AV0000",
+        "tax_rate_area_code": "1000"
+      }
+    ],
+    "state": {
+      "features": [
+        {
+          "attributes": {
+            "CO": "38",
+            "TRA": "001000",
+            "DISTRICT": "SAN FRANCISCO",
+            "DIST_TYPE": "04",
+            "DIST_CAT": "UNIFIED SCHOOL",
+            "D_CODE": "0003",
+            "PARENT": "True"
+          }
+        }
+      ]
+    }
+  },
+  "43": {
+    "row": [
+      "43",
+      "30740036",
+      "010003",
+      "831 GALE DR",
+      "CAMPBELL",
+      "95008",
+      -121964220,
+      37292692,
+      26058156
+    ],
+    "county": {
+      "features": [
+        {
+          "attributes": {
+            "APN": "30740036",
+            "TRA": 10003,
+            "HOUSE_NUM": 831,
+            "HOUSE_SUFF": "    ",
+            "ST_DIR": "  ",
+            "ST_NAME": "GALE                  ",
+            "ST_TYP": "DR",
+            "UNIT_NUM": "            ",
+            "CITY": "CAMPBELL       ",
+            "SITUS_ZIP": "95008-0902",
+            "FEATURE": "PAR"
+          }
+        }
+      ]
+    },
+    "state": {
+      "features": [
+        {
+          "attributes": {
+            "CO": "43",
+            "TRA": "010003",
+            "DISTRICT": "MORELAND",
+            "DIST_TYPE": "02",
+            "DIST_CAT": "ELEM. SCHOOL",
+            "D_CODE": "0096",
+            "PARENT": "True"
+          }
+        },
+        {
+          "attributes": {
+            "CO": "43",
+            "TRA": "010003",
+            "DISTRICT": "CAMPBELL UNION",
+            "DIST_TYPE": "03",
+            "DIST_CAT": "HIGH SCHOOL",
+            "D_CODE": "0133",
+            "PARENT": "True"
+          }
+        }
+      ]
+    }
+  },
+  "48": {
+    "row": [
+      "48",
+      "0083562040",
+      "001000",
+      "422 ARGUELLO DRIVE",
+      "BENICIA",
+      "",
+      -122147456,
+      38084691,
+      1173363
+    ],
+    "county": {
+      "features": [
+        {
+          "attributes": {
+            "parcelid": "0083562040",
+            "p_address": "422 ARGUELLO DRIVE",
+            "sitecity": "BENICIA",
+            "rollyear": 2026,
+            "tac": 1000,
+            "d_school": "BENICIA UNIF SCHOOL DIST M & O                             ",
+            "status": "AC",
+            "situs": "YS"
+          }
+        }
+      ]
+    },
+    "state": {
+      "features": [
+        {
+          "attributes": {
+            "CO": "48",
+            "TRA": "001000",
+            "DISTRICT": "BENICIA",
+            "DIST_TYPE": "04",
+            "DIST_CAT": "UNIFIED SCHOOL",
+            "D_CODE": "0013",
+            "PARENT": "True"
+          }
+        }
+      ]
+    }
+  }
+}

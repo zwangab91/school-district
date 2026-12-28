@@ -42,9 +42,69 @@ export const agency: Record<string, { name: string; url: string }> = {
     url: "https://socogis.sonomacounty.ca.gov/map/rest/services/CRAPublic/ParcelsPublic/MapServer/0",
   },
 };
+// The county superintendent maintains the legal descriptions. These are
+// education-office guidance pages or contacts, not scraped assignment data.
+// A separate locator is listed only when the office itself directs families
+// there. In particular, do not substitute trustee-area maps.
+interface Authority {
+  office: string;
+  url: string;
+  tool?: { label: string; url: string };
+}
+export const education: Record<string, Authority> = {
+  "01": {
+    office: "Alameda County Office of Education",
+    url: "https://acoe.org/contact",
+  },
+  "07": {
+    office: "Contra Costa County Office of Education",
+    url: "https://www.cccoe.k12.ca.us/For-Districts/District-Map/",
+  },
+  "21": {
+    office: "Marin County Office of Education",
+    url: "https://www.marinschools.org/districts-schools/districts/marin-county-school-districts#fs-panel-30827",
+  },
+  "28": {
+    office: "Napa County Office of Education",
+    url: "https://napacoe.org/districts/",
+  },
+  "38": {
+    office: "San Francisco Unified School District",
+    url: "https://www.sfusd.edu/about-sfusd/contact-us",
+  },
+  "41": {
+    office: "San Mateo County Office of Education",
+    url: "https://www.smcoe.org/schools/school-districts",
+    tool: {
+      label: "School district locator",
+      url: "https://smcoe-cla.maps.arcgis.com/apps/instant/lookup/index.html?appid=8bef9a435b20487aa20e4b657aa017bc",
+    },
+  },
+  "43": {
+    office: "Santa Clara County Office of Education",
+    url: "https://www.sccoe.org/resources/families/Pages/School-District-Locator.aspx",
+    tool: {
+      label: "County education map",
+      url: "https://publicschooldirectory.sccoe.org/districtmap.aspx",
+    },
+  },
+  "48": {
+    office: "Solano County Office of Education",
+    url: "https://www.solanocoe.net/About/About-SCOE/Solano-School-District--Charter-Schools/index.html",
+  },
+  "49": {
+    office: "Sonoma County Office of Education",
+    url: "https://www.scoe.org/for-families",
+    tool: {
+      label: "County district lookup",
+      url: "https://secure.sonoma-county.org/vote/districtlookup.aspx?sid=1070",
+    },
+  },
+};
 export const officials = {
-  districtGuide:
-    "https://www.sccoe.org/resources/families/Pages/School-District-Locator.aspx",
+  educationCode:
+    "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=2600.&lawCode=EDC",
+  taxAreas: "https://www.boe.ca.gov/proptaxes/sprdcont.htm",
   directory: "https://www.cde.ca.gov/ds/si/ds/pubschls.asp",
   state: "https://www.boe.ca.gov/maps/",
   sonomaTerms:
@@ -54,10 +114,10 @@ export const officials = {
 
 const fields: Record<string, string> = {
   "01": "APN,TRAPrimary,TRASecondary,SitusStreetNumber,SitusStreetName,SitusUnit,SitusCity,SitusZip",
-  "28": "ASMT,TRA,StreetAddr,FullSitusAddress1,Zip",
-  "43": "APN,TRA,HOUSE_NUM,HOUSE_SUFF,ST_DIR,ST_NAME,ST_TYP,UNIT_NUM,CITY,SITUS_ZIP",
-  "48": "parcelid,p_address,sitecity,rollyear,tac,d_school",
-  "49": "APN,TaxRateArea,SitusFormatted1,SitusFormatted2,Value601RollYear",
+  "28": "ASMT,TRA,StreetAddr,FullSitusAddress1,Zip,asmt_status",
+  "43": "APN,TRA,HOUSE_NUM,HOUSE_SUFF,ST_DIR,ST_NAME,ST_TYP,UNIT_NUM,CITY,SITUS_ZIP,FEATURE",
+  "48": "parcelid,p_address,sitecity,rollyear,tac,d_school,status,situs",
+  "49": "APN,TaxRateArea,SitusFormatted1,SitusFormatted2,Value601RollYear,AsmtStatus",
 };
 export const taxField: Record<string, string> = {
   "01": "TRAPrimary + TRASecondary",
@@ -122,7 +182,7 @@ export function stateRecord(county: string, area: string, roll = year) {
   return query(
     url + "/2",
     "TRA='" + area + "' AND DIST_TYPE IN ('02','03','04') AND PARENT='True'",
-    "CO,TRA,DISTRICT,DIST_CAT,D_CODE,PARENT",
+    "CO,TRA,DISTRICT,DIST_TYPE,DIST_CAT,D_CODE,PARENT",
   );
 }
 

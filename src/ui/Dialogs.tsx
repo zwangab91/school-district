@@ -26,6 +26,7 @@ import {
   type HomeActions,
 } from "./Results.tsx";
 import { AreaLookup, DistrictProfile, Record, Sources } from "./Records.tsx";
+import { officials } from "../lib/sources.ts";
 
 interface DialogProps {
   modal: Modal;
@@ -78,7 +79,9 @@ export function Dialogs(props: DialogProps) {
         >
           <X />
         </button>
-        {m.kind === "record" && <Record parcel={m.parcel} />}
+        {m.kind === "record" && (
+          <Record parcel={m.parcel} checks={actions.checks} />
+        )}
         {m.kind === "district" && (
           <DistrictProfile
             d={m.district}
@@ -92,7 +95,11 @@ export function Dialogs(props: DialogProps) {
           />
         )}
         {m.kind === "area" && (
-          <AreaLookup initial={m.county} onDistrict={onDistrict} />
+          <AreaLookup
+            initial={m.county}
+            onDistrict={onDistrict}
+            conflicts={actions.checks.ledger.areas}
+          />
         )}
         {m.kind === "saved" && <Saved {...props} />}
         {m.kind === "save" && (
@@ -118,8 +125,8 @@ function MapKey({
       </span>
       <h2 id="dialog-title">Map key</h2>
       <p className="lead">
-        Select any combination of grade levels on the map. Each color identifies
-        a district.
+        Select any combination of grade levels. Colors distinguish neighboring
+        school districts on the tax area map.
       </p>
       <div className="key-levels">
         {levels.map((l) => (
@@ -132,7 +139,7 @@ function MapKey({
       <div className="legend">
         <span className="sample-line" />
         <div>
-          <h4>District boundary</h4>
+          <h4>School tax district</h4>
           <p>
             Levels served by the same district share one outline. An elementary
             district often includes middle school.
@@ -156,8 +163,12 @@ function MapKey({
         </div>
       </div>
       <p className="fine-print">
-        Map lines support browsing. Each property’s district comes from its
-        county parcel and the state tax area table.
+        The map shows{" "}
+        <a href={officials.taxAreas} target="_blank" rel="noreferrer">
+          state tax areas
+        </a>
+        . Legal district boundaries can differ. Select a property to see its tax
+        records and the local education office.
       </p>
       <button
         className="solid wide"
