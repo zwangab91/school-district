@@ -101,7 +101,11 @@ export function moveTo(map: L.Map, target: Target) {
       map.getSize().x <= 520 &&
       map.getSize().y > map.getSize().x
     ) {
-      map.setView(b.getCenter(), target.phoneZoom, { animate: false });
+      // Keep adjacent districts in view above the preview strip on small phones.
+      const adjustment = Math.min(0, Math.log2(map.getSize().y / 540));
+      map.setView(b.getCenter(), target.phoneZoom + adjustment, {
+        animate: false,
+      });
       return;
     }
     map.fitBounds(b, {

@@ -351,6 +351,8 @@ def build_county(county):
 
 
 def build():
+    from colors import build as assign_colors
+
     directory = BASE / "src" / "data"
     directory.mkdir(exist_ok=True, parents=True)
     catalog, lookup = {}, {}
@@ -363,6 +365,7 @@ def build():
         {"year": YEAR, "counties": catalog, "gradeSources": SOURCES},
     )
     write_json(directory / "tax-areas.json", lookup, compact=True)
+    assign_colors()
 
 
 if __name__ == "__main__":

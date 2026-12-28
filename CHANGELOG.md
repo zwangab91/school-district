@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 · 2026-12-28
+
+- Give each pair of adjacent or overlapping school districts different colors, including across county lines. Keep a joint district’s color consistent for every county and grade.
+- Group rental filters on small screens and keep grade controls and the district filter visible. Show joint districts once and count only rentals matching the other filters with undisputed records.
+- Add keyboard navigation to skip the map, enter and dismiss filters, and return to the same listing. Add accessibility scans and a 320-pixel phone layout test to the browser suite.
+
 ## 0.5.0 · 2026-12-28
 
 - Link 149 school offices’ enrollment, transfer and district pages and 39 district-designated tools. Identify the two school years for San José Unified. Add a copy-address control without sending an address to a school locator.

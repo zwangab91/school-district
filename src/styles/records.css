@@ -43,6 +43,7 @@
   font-weight: 750;
 }
 .dialog h4,
+.dialog .legend h3,
 .contacts h4 {
   font-size: 15px;
   font-weight: 700;

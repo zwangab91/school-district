@@ -1,3 +1,5 @@
+import palette from "./palette.json" with { type: "json" };
+import colorIds from "../data/district-colors.json" with { type: "json" };
 import L from "leaflet";
 import {
   districts,
@@ -41,40 +43,9 @@ export function getRegions(county: string) {
   return loaded.get(county)!;
 }
 
-const colors = [
-  ["#078d80", "#026e62", "#dff5ef"],
-  ["#8662db", "#6843b8", "#efe9fe"],
-  ["#eb923a", "#9f560c", "#fff1df"],
-  ["#3684df", "#1f5cb3", "#e4efff"],
-  ["#da638a", "#af3d68", "#ffebf3"],
-  ["#3d9a54", "#227337", "#e0f5df"],
-  ["#a77244", "#855125", "#f6e6da"],
-  ["#5263cb", "#3c4bb2", "#e6eaff"],
-  ["#2087a1", "#11677e", "#d3eef4"],
-];
-const accents: Record<string, number> = {
-  "430063": 0,
-  "430096": 1,
-  "430061": 2,
-  "430165": 3,
-  "430127": 4,
-  "430069": 5,
-  "430084": 5,
-  "430111": 3,
-  "430060": 2,
-  "430184": 4,
-  "430133": 7,
-  "430137": 6,
-  "430135": 8,
-  "380003": 0,
-  "010021": 2,
-};
+const colors: Record<string, number> = colorIds;
 export function districtColor(d: District) {
-  const hash = Array.from(d.cds).reduce(
-    (h, k) => (h * 31 + Number(k)) % 1597,
-    0,
-  );
-  const [line, text, light] = colors[accents[d.code] ?? hash % colors.length];
+  const [line, text, light] = palette[colors[d.cds]];
   return { line, text, light };
 }
 

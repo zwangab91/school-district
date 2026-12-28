@@ -38,6 +38,24 @@ export const districts: Record<string, District> = Object.fromEntries(
     ]),
   ),
 );
+// Some joint districts appear in multiple BOE county tables. Keep the rows
+// separate for evidence, and show one filter per education agency.
+const agencies = new Map<string, District[]>();
+for (const row of Object.values(districts)) {
+  const records = agencies.get(row.cds) ?? [];
+  records.push(row);
+  agencies.set(row.cds, records);
+}
+export const districtOptions = Array.from(agencies.values(), (records) => {
+  const district =
+    records.find((d) => d.cds.startsWith(d.county)) ?? records[0];
+  const countyNames =
+    records
+      .map((d) => counties[d.county].name)
+      .sort()
+      .join(" & ") + (records.length === 1 ? " County" : " counties");
+  return { district, countyNames };
+});
 const areas = taxAreas as unknown as Record<
   string,
   Record<string, Record<string, Range>>

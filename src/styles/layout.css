@@ -395,8 +395,11 @@ p[role="alert"] {
   text-align: center;
   line-height: 37px;
   border-radius: 9px;
-  padding: 0 6px;
+  padding: 0 2px;
   font-size: 13.5px;
+}
+.steps button.studio {
+  min-width: 54px;
 }
 .steps button[aria-pressed="true"] {
   background: var(--pale);
@@ -857,6 +860,19 @@ span.price {
 }
 .empty-state .solid {
   margin: 10px 0 3px;
+}
+.skip-map {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  background: var(--dark);
+  color: white;
+  padding: 12px 18px;
+  border-radius: 10px;
+  z-index: 80;
+}
+.skip-map:not(:focus) {
+  transform: translateY(-150%);
 }
 .view-switch {
   display: none;

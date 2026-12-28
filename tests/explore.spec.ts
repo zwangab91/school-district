@@ -215,7 +215,7 @@ test("filters, saved searches, saved homes and sorting persist as intended", asy
     .getByRole("button", { name: "Save search" })
     .click();
   await page.reload();
-  await button(page, "Saved homes and searches").click();
+  await button(page, "Saved 1 home and searches").click();
   await expect(page.locator(".saved-home")).toHaveCount(1);
   await button(page, "Searches (1)").click();
   await page
@@ -275,7 +275,7 @@ test("phone map, list, selected property and gallery", async ({ page }) => {
   await page.getByRole("button", { name: /List \(/ }).click();
   await page.locator(".card-open").first().click();
   await expect(page.locator(".grade-rows")).toBeVisible();
-  await button(page, "Open photo gallery").click();
+  await page.getByRole("button", { name: /Open photo gallery/ }).click();
   await expect(page.locator("dialog")).toContainText("1 of 8");
   await page.keyboard.press("ArrowRight");
   await expect(page.locator("dialog")).toContainText("2 of 8");

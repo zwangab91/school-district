@@ -139,7 +139,7 @@ function MapKey({
       <div className="legend">
         <span className="sample-line" />
         <div>
-          <h4>School tax district</h4>
+          <h3>School tax district</h3>
           <p>
             Levels served by the same district share one outline. An elementary
             district often includes middle school.
@@ -147,7 +147,7 @@ function MapKey({
         </div>
         <span className="sample-line dashed" />
         <div>
-          <h4>Overlapping upper grades</h4>
+          <h3>Overlapping upper grades</h3>
           <p>
             A dashed line shows a separate upper district alongside lower
             grades. In some areas the change happens at grade 7.
@@ -155,7 +155,7 @@ function MapKey({
         </div>
         <GraduationCap size={23} />
         <div>
-          <h4>District name</h4>
+          <h3>District name</h3>
           <p>
             Select a name for district details. Choose a home for its
             grade-by-grade record.

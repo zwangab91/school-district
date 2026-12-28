@@ -1,4 +1,5 @@
 import {
+  useMemo,
   useRef,
   useState,
   useEffect,
@@ -15,11 +16,15 @@ import {
   X,
   Layers,
   MapPin,
+  SlidersHorizontal,
 } from "lucide-react";
-import { counties, districts, span, type District } from "../lib/districts.ts";
 import {
-  matches,
-  homes,
+  districtOptions,
+  districts,
+  span,
+  type District,
+} from "../lib/districts.ts";
+import {
   homeTypes,
   initialFilters,
   type Filters,
@@ -29,9 +34,10 @@ import {
 import { key } from "../lib/parcels.ts";
 import { SaveButton } from "./Header.tsx";
 
-type Kind = "mode" | "price" | "rooms" | "type" | "district";
+type Kind = "mode" | "price" | "rooms" | "type" | "district" | "all";
 interface Props {
   search: SearchState;
+  counts: ReadonlyMap<string, number>;
   onSave: () => void;
   onChange: (value: Filters) => void;
   onDistrict: (d: District) => void;
@@ -41,6 +47,13 @@ interface Props {
 }
 
 export function choiceLabel(kind: Kind, f: Filters, mode: Mode) {
+  if (kind === "all") {
+    const total =
+      Number(f.min !== null || f.max !== null) +
+      Number(f.beds !== null || f.baths !== null) +
+      Number(f.types.length > 0);
+    return total ? "Filters (" + total + ")" : "Filters";
+  }
   const dollars = (n: number) => "$" + n.toLocaleString("en-US");
   if (kind === "mode") return mode === "rent" ? "For rent" : "Districts only";
   if (kind === "price")
@@ -121,6 +134,7 @@ function Stepper({
         {values.map((v) => (
           <button
             key={String(v)}
+            className={v === 0 ? "studio" : undefined}
             aria-pressed={value === v}
             onClick={() => onChange(value === v ? null : v)}
           >
@@ -140,6 +154,7 @@ function Stepper({
 
 export function FiltersBar({
   search,
+  counts,
   onSave,
   onChange,
   onDistrict,
@@ -149,6 +164,18 @@ export function FiltersBar({
 }: Props) {
   const { mode, filters: f } = search;
   const [open, setOpen] = useState<Kind | null>(null);
+  const [compact, setCompact] = useState(
+    () => window.matchMedia("(max-width: 640px)").matches,
+  );
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 640px)");
+    const resize = () => {
+      setCompact(mq.matches);
+      setOpen(null);
+    };
+    mq.addEventListener("change", resize);
+    return () => mq.removeEventListener("change", resize);
+  }, []);
   const [draft, setDraft] = useState(f);
   const [term, setTerm] = useState("");
   const [position, setPosition] = useState<CSSProperties>({});
@@ -158,11 +185,29 @@ export function FiltersBar({
   const searchInput = useRef<HTMLInputElement>(null);
   const trigger = (kind: Kind, icon?: ReactNode) => {
     const label = choiceLabel(kind, f, mode);
+    const short = compact && kind === "district";
+    const filter = short && mode === "districts";
+    const text = filter
+      ? "Filter"
+      : short
+        ? "District"
+        : compact && kind === "mode" && mode === "districts"
+          ? "Districts"
+          : label;
     return (
       <button
         className="filter-trigger"
         key={kind}
         aria-expanded={open === kind}
+        aria-controls={open === kind ? "open-filter" : undefined}
+        aria-label={
+          short
+            ? (filter ? "Filter by school district" : "School district") +
+              (f.district ? ", " + label : "")
+            : label
+        }
+        title={label}
+        data-filter={kind}
         data-active={
           kind === "mode" || choiceLabel(kind, initialFilters, mode) !== label
         }
@@ -174,8 +219,8 @@ export function FiltersBar({
         }}
       >
         {icon}
-        <span>{label}</span>
-        <ChevronDown size={16} />
+        <span>{text}</span>
+        {kind !== "all" && <ChevronDown size={16} />}
       </button>
     );
   };
@@ -200,12 +245,17 @@ export function FiltersBar({
     window.addEventListener("resize", place);
     root.current?.querySelector(".filters")?.addEventListener("scroll", place);
     const scroller = root.current?.querySelector(".filters");
-    if (open === "district") searchInput.current?.focus();
+    if (compact) menu.current?.focus({ preventScroll: true });
+    else if (open === "district") searchInput.current?.focus();
+    else if (active.current?.matches(":focus-visible"))
+      menu.current
+        ?.querySelector<HTMLElement>("input, button:not(.menu-close)")
+        ?.focus();
     return () => {
       window.removeEventListener("resize", place);
       scroller?.removeEventListener("scroll", place);
     };
-  }, [open]);
+  }, [compact, open]);
   useEffect(() => {
     if (!open) return;
     const dismiss = (e: Event) => {
@@ -228,6 +278,7 @@ export function FiltersBar({
     close();
   };
   function cleared() {
+    if (open === "all") return { ...initialFilters, district: f.district };
     if (open === "price") return { ...f, min: null, max: null };
     if (open === "rooms")
       return { ...f, beds: null, baths: null, exact: false };
@@ -236,39 +287,50 @@ export function FiltersBar({
   }
   const invalid =
     draft.min !== null && draft.max !== null && draft.min > draft.max;
-  const counts = (d: District) =>
-    homes.filter((h) => matches(h, { ...initialFilters, district: d.code }))
-      .length;
-  const list =
-    open === "district"
-      ? Object.values(districts)
-          .filter((d) =>
-            key(d.name + " " + counties[d.county].name).includes(key(term)),
-          )
-          .sort(
-            (a, b) =>
-              Number(b.county === "43") - Number(a.county === "43") ||
-              counts(b) - counts(a) ||
-              a.name.localeCompare(b.name),
-          )
-      : [];
+  const list = useMemo(
+    () =>
+      open === "district"
+        ? districtOptions
+            .filter(({ district: d, countyNames }) =>
+              key(d.name + " " + countyNames).includes(key(term)),
+            )
+            .sort(
+              ({ district: a }, { district: b }) =>
+                (counts.get(b.cds) ?? 0) - (counts.get(a.cds) ?? 0) ||
+                a.name.localeCompare(b.name),
+            )
+        : [],
+    [open, counts, term],
+  );
   return (
-    <div className="filter-bar" ref={root}>
+    <div
+      className="filter-bar"
+      role="search"
+      aria-label="Search filters"
+      ref={root}
+    >
       {mapButton}
-      <div className="filters" aria-label="Search filters">
+      <div className="filters">
         {trigger("mode")}
-        {mode === "rent" && (
+        {mode === "rent" && !compact && (
           <>
             {trigger("price")}
             {trigger("rooms")}
             {trigger("type")}
           </>
         )}
-        {trigger("district", <GraduationCap size={18} />)}
+        {trigger("district", compact ? undefined : <GraduationCap size={18} />)}
+        {mode === "rent" &&
+          compact &&
+          trigger("all", <SlidersHorizontal size={16} />)}
         {mode === "districts" && (
-          <button className="filter-trigger" onClick={onArea}>
+          <button
+            className="filter-trigger"
+            aria-label={compact ? "Tax area" : "Tax area lookup"}
+            onClick={onArea}
+          >
             <MapPin size={16} />
-            Tax area lookup
+            {compact ? "Tax area" : "Tax area lookup"}
           </button>
         )}
       </div>
@@ -286,13 +348,36 @@ export function FiltersBar({
               "filter-menu panel " + (open === "price" ? "price-range" : open)
             }
             style={position}
+            id="open-filter"
+            role={compact ? "dialog" : "group"}
+            tabIndex={-1}
+            aria-modal={compact ? true : undefined}
+            aria-label={choiceLabel(open, initialFilters, mode)}
             ref={menu}
             onKeyDown={(e) => {
+              if (compact && e.key === "Tab") {
+                const controls = e.currentTarget.querySelectorAll<HTMLElement>(
+                  "input:enabled, button:enabled",
+                );
+                const start = controls[0];
+                const end = controls[controls.length - 1];
+                if (
+                  e.shiftKey &&
+                  (e.target === start || e.target === e.currentTarget)
+                ) {
+                  e.preventDefault();
+                  end?.focus();
+                } else if (!e.shiftKey && e.target === end) {
+                  e.preventDefault();
+                  start?.focus();
+                }
+              }
               if (
                 e.key === "Enter" &&
-                open === "price" &&
+                (open === "price" || open === "all") &&
                 !invalid &&
-                e.target instanceof HTMLInputElement
+                e.target instanceof HTMLInputElement &&
+                e.target.inputMode === "numeric"
               )
                 apply(draft);
             }}
@@ -333,7 +418,7 @@ export function FiltersBar({
                 </button>
               </div>
             )}
-            {open === "price" && (
+            {(open === "price" || open === "all") && (
               <>
                 <h3>Monthly rent</h3>
                 <div className="money-range">
@@ -356,7 +441,7 @@ export function FiltersBar({
                 )}
               </>
             )}
-            {open === "rooms" && (
+            {(open === "rooms" || open === "all") && (
               <div className="room-options">
                 <Stepper
                   values={[null, 0, 1, 2, 3, 4, 5]}
@@ -387,7 +472,7 @@ export function FiltersBar({
                 />
               </div>
             )}
-            {open === "type" && (
+            {(open === "type" || open === "all") && (
               <>
                 <h3>Home type</h3>
                 {homeTypes.map((t) => {
@@ -431,7 +516,7 @@ export function FiltersBar({
                       All districts
                     </button>
                   )}
-                  {list.map((d) => (
+                  {list.map(({ district: d, countyNames }) => (
                     <button
                       key={d.code}
                       onClick={() => {
@@ -442,15 +527,16 @@ export function FiltersBar({
                       <span>
                         {d.name}
                         <small>
-                          {counties[d.county].name} County ·{" "}
-                          {d.ranges.map(span).join(" / ")}
+                          {countyNames} · {d.ranges.map(span).join(" / ")}
                         </small>
                       </span>
-                      {d.code === f.district ? (
+                      {d.cds === districts[f.district]?.cds ? (
                         <Check size={18} />
                       ) : (
                         mode === "rent" && (
-                          <span className="district-count">{counts(d)}</span>
+                          <span className="district-count">
+                            {counts.get(d.cds) ?? 0}
+                          </span>
                         )
                       )}
                     </button>

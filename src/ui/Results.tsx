@@ -131,7 +131,7 @@ export function Carousel({
       {detail ? (
         <button
           className="view-gallery"
-          aria-label="Open photo gallery"
+          aria-label={"Open photo gallery, " + (index + 1) + " / " + n}
           onClick={() => actions.modal({ kind: "gallery", home, index })}
         >
           <span>
@@ -241,7 +241,8 @@ export function HomeCard({
             h.city +
             ", " +
             money(h.price) +
-            " per month"
+            (h.starting ? "+" : "") +
+            " /mo"
           }
           onClick={() => actions.inspect({ home: h, parcel: h.parcel })}
         >
@@ -254,7 +255,12 @@ export function HomeCard({
         <button
           className="card-district"
           onClick={() => actions.modal({ kind: "record", parcel: h.parcel })}
-          aria-label={"Verify school tax districts for " + h.street}
+          aria-label={
+            (first?.name || "Check records") +
+            (rows.length > 1 ? " +" + (rows.length - 1) : "") +
+            ", verify school tax districts for " +
+            h.street
+          }
           title={
             "Tax records · " +
             rows.map((r) => span(r.range) + " · " + r.district.name).join(" / ")
@@ -279,7 +285,10 @@ function SortMenu({ sort, choose }: { sort: Sort; choose: (s: Sort) => void }) {
       if (!ref.current?.contains(e.target as Node)) toggle(false);
     }
     function esc(e: KeyboardEvent) {
-      if (e.key === "Escape") toggle(false);
+      if (e.key === "Escape") {
+        toggle(false);
+        ref.current?.querySelector<HTMLButtonElement>(".sort-toggle")?.focus();
+      }
     }
     document.addEventListener("pointerdown", outside);
     document.addEventListener("focusin", outside);
@@ -310,6 +319,9 @@ function SortMenu({ sort, choose }: { sort: Sort; choose: (s: Sort) => void }) {
               onClick={() => {
                 choose(s);
                 toggle(false);
+                ref.current
+                  ?.querySelector<HTMLButtonElement>(".sort-toggle")
+                  ?.focus();
               }}
             >
               {s}
@@ -375,7 +387,7 @@ export function Results({
       .sort((a, b) => a.name.localeCompare(b.name));
     return (
       <div className="results district-list">
-        <h1>School districts</h1>
+        <h1 tabIndex={-1}>School districts</h1>
         <p className="muted">
           School tax areas in view. Search an address to check its parcel.
         </p>
@@ -422,7 +434,7 @@ export function Results({
   return (
     <div className="results">
       <div className="results-top">
-        <h1>{search.area.title}</h1>
+        <h1 tabIndex={-1}>{search.area.title}</h1>
         <div className="results-info">
           <div aria-live="polite">
             <b>{count(homes.length, "home")}</b>

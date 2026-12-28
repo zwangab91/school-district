@@ -243,6 +243,11 @@ export function DistrictMap(props: MapProps) {
 
   return (
     <section className="map" aria-label="Interactive school district map">
+      <h1 className="sr map-title">
+        {detail
+          ? detail.parcel.street
+          : "Bay Area rentals and school districts"}
+      </h1>
       <div
         ref={container}
         className="map-canvas"
@@ -302,9 +307,7 @@ export function DistrictMap(props: MapProps) {
                     (!single ? " many" : "")
                   }
                   aria-label={
-                    single
-                      ? label + " at " + first.street
-                      : "Explore " + items.length + " rentals"
+                    single ? label + " at " + first.street : "Explore " + label
                   }
                   data-home={first.id}
                   onMouseEnter={() => props.onHover(first.id)}
@@ -339,7 +342,7 @@ export function DistrictMap(props: MapProps) {
       >
         <button
           className="layer-name"
-          aria-label="How school district layers work"
+          aria-label="Districts and grade layers explained"
           onClick={props.onKey}
         >
           <GraduationCap size={20} />

@@ -25,6 +25,7 @@ npm run dev
 
 - Start near Campbell. Zoom or pan to update the rentals. Switch **For rent** to **Districts only** to browse the boundary layer without prices.
 - Turn on K–5, 6–8 and 9–12 together or separately. Shared districts have one outline. A separate upper district uses a dashed outline when combined with a lower layer. Open **Map key** for details.
+- On phones, use **Filters** to set rent, beds, baths and home type. Use the adjacent district filter to search by district or county. On a keyboard, the first Tab offers **Skip to results**. Escape returns from a dialog or property.
 - Try **831 Gale Dr, Campbell** or **APN 307-40-036**. Pick the county parcel and select **Verify records**. The county and state links open the original records. Each district name links to its California Department of Education entry.
 - **Check tax records** is optional. It sends the parcel number to the county’s data service and the TRA to the state. It compares the recorded address and parcel identifiers, roll and active status where available, and the complete set of matching parent districts by type, code and name. On disagreement the affected results are hidden for the session until a successful check. An outage is shown separately. No request to an education office is sent.
 - Open **Data sources** to check coverage by county or enter a TRA from a tax bill. Try **San Mateo, 001-001** or **Sonoma, 138-000**. The latter splits grades 6–8 across two districts.
@@ -40,7 +41,9 @@ npm run test:e2e
 npm run preview
 ```
 
-To use an existing Chromium installation, set `CHROMIUM_PATH` to its executable. Browser tests build the app, start a private test server on port 4173 and exercise real data with third-party images blocked. To host `dist/`, use a static HTTP server with byte-range responses for PMTiles and correct handling of gzip files. Deploy all assets together.
+To use an existing Chromium installation, set `CHROMIUM_PATH` to its executable. Browser tests build the app, start a private test server on port 4173 and exercise real data with third-party images blocked. They include keyboard navigation, 320-pixel phone layout checks and axe scans on mobile and desktop. Automated checks cover only a subset of accessibility needs.
+
+To host `dist/`, use a static HTTP server with byte-range responses for PMTiles and correct handling of gzip files. Deploy all assets together.
 
 ## Rental snapshots
 
@@ -67,6 +70,7 @@ The [California State Board of Equalization](https://www.boe.ca.gov/maps/santacl
 - BOE categories 02, 03 and 04 are elementary, high and unified districts. We retain parent entries and explicitly exclude bond-only areas and school facilities improvement districts. A BOE name which cannot be reconciled to an active district is withheld. In particular, the 2026 table contains a Kashia row while the [CDE directory](https://sd.cde.ca.gov/SchoolDirectory/details?cdscode=49708880000000) records it as closed.
 - The [California Department of Education](https://www.cde.ca.gov/ds/si/ds/pubschls.asp) supplies active status, display names, contact data, and grade metadata. The reviewed identifier table in [districts.py](scripts/records/districts.py) disambiguates joint districts, taxing names and district types. Reporting grades can include charter or alternative programs. Where the elementary and high school districts meet at grade 7, see [Petaluma City Schools](https://petalumacityschools.org/students-families/enroll/faqs) and [Sonoma County Office of Education](https://www.scoe.org/directory/school-districts-and-schools). The lower and upper grade footprints for Healdsburg differ.
 - District geography is dissolved from the published BOE polygons. We retain islands and holes and repair invalid rings using even-odd linework. The agencies publish some table entries with no matching polygon and vice versa. We do not fill these gaps. Boundaries support browsing and are subject to the BOE's accuracy limitations.
+- The [palette builder](scripts/records/colors.py) checks 636 neighboring or overlapping pairs in this snapshot. Each district uses one color across counties and different colors from its neighbors. A small distance tolerance in the color selection avoids assigning similar lines the same color across narrow gaps. It never modifies the underlying geography.
 - A district is distinct from a particular school, admission, transfer, enrollment eligibility, or an available seat. The [Santa Clara County Office of Education](https://www.sccoe.org/resources/families/Pages/School-District-Locator.aspx) refers families to the assessor for district identification and to the district for school placement.
 
 ## Rebuild the boundary snapshot

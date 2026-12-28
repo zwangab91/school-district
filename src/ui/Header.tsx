@@ -438,11 +438,18 @@ export function Header({
           Explore
         </button>
         <button
-          aria-label="Saved homes and searches"
+          aria-label={
+            count
+              ? "Saved " +
+                count +
+                (count === 1 ? " home" : " homes") +
+                " and searches"
+              : "Saved homes and searches"
+          }
           onClick={() => go.modal({ kind: "saved" })}
         >
           <Heart size={19} />
-          <span>Saved</span>
+          <span>Saved</span>{" "}
           {count > 0 && <b>{count}</b>}
         </button>
         <button

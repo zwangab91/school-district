@@ -2,11 +2,22 @@ import json
 import unittest
 
 from areas import COUNTIES, crosswalk
+from colors import colors, neighbors
 from download import BASE, records
 from shapely.geometry import shape
 
 
 class DistrictTest(unittest.TestCase):
+    def test_adjacent_districts_have_distinct_colors(self):
+        graph = neighbors()
+        palette = json.loads((BASE / "src/map/palette.json").read_text())
+        actual = json.loads((BASE / "src/data/district-colors.json").read_text())
+        self.assertEqual(actual, colors(graph))
+        self.assertGreaterEqual(len(graph), 166)
+        for key, adjacent in graph.items():
+            for other in adjacent:
+                self.assertNotEqual(palette[actual[key]], palette[actual[other]])
+
     @classmethod
     def setUpClass(cls):
         cls.catalog = json.loads((BASE / "src/data/catalog.json").read_text())

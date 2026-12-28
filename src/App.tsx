@@ -84,7 +84,11 @@ export function App() {
     ),
   );
   const [toast, setToast] = useState("");
-  const returnTo = useRef<{ camera: Target; list: boolean }>({
+  const returnTo = useRef<{
+    camera: Target;
+    list: boolean;
+    focus?: HTMLElement;
+  }>({
     camera: initialState.area.target,
     list: false,
   });
@@ -138,7 +142,17 @@ export function App() {
     );
   }
   function inspect(d: Detail) {
-    if (!detail) returnTo.current = { camera: view ?? area.target, list };
+    if (!detail) {
+      const focus = document.activeElement;
+      returnTo.current = {
+        camera: view ?? area.target,
+        list,
+        focus:
+          focus instanceof HTMLElement && focus.matches(":focus-visible")
+            ? focus
+            : undefined,
+      };
+    }
     setDetail(d);
     setExpanded(false);
     setHover("");
@@ -160,6 +174,25 @@ export function App() {
     setTarget({ ...returnTo.current.camera });
     setHover("");
     setList(returnTo.current.list);
+    const focus = returnTo.current.focus;
+    if (focus)
+      requestAnimationFrame(() => {
+        if (focus.isConnected) focus.focus({ preventScroll: true });
+        else {
+          const pin = focus.dataset.home;
+          const replacement =
+            pin &&
+            document.querySelector<HTMLElement>(
+              ".price-pin[data-home='" + CSS.escape(pin) + "']",
+            );
+          (
+            replacement ||
+            document.querySelector<HTMLElement>(
+              ".side h1, .mobile-preview .solid",
+            )
+          )?.focus({ preventScroll: true });
+        }
+      });
   }
 
   useEffect(() => {
@@ -276,10 +309,30 @@ export function App() {
     store("searches", next);
     notify("Search removed");
   }
-  const onView = useCallback((v: View) => {
-    setView(v);
-    setHover("");
-  }, []);
+  const onView = useCallback(
+    (v: View) => {
+      // Preserve the results and their scroll position while inspecting a home.
+      if (detail) return;
+      setView(v);
+      setHover("");
+    },
+    [detail],
+  );
+  const counts = useMemo(() => {
+    const byAgency = new Map<string, number>();
+    const other = { ...filters, district: "" };
+    for (const h of homes) {
+      if (
+        (mode === "rent" && !matches(h, other)) ||
+        conflict(checks.ledger, h.parcel)
+      )
+        continue;
+      for (const { district } of h.parcel.assignments) {
+        byAgency.set(district.cds, (byAgency.get(district.cds) ?? 0) + 1);
+      }
+    }
+    return byAgency;
+  }, [checks.ledger, filters, mode]);
   const filtered = useMemo(
     () =>
       mode === "rent"
@@ -343,6 +396,18 @@ export function App() {
     : search;
   return (
     <div className={"app" + (detail ? " inspecting" : "")}>
+      <button
+        className="skip-map"
+        onClick={() => {
+          setExpanded(false);
+          if (window.matchMedia("(max-width: 880px)").matches) setList(true);
+          requestAnimationFrame(() =>
+            document.querySelector<HTMLElement>(".side h1")?.focus(),
+          );
+        }}
+      >
+        {detail ? "Skip to property details" : "Skip to results"}
+      </button>
       <Header
         name={displayName}
         go={go}
@@ -351,6 +416,7 @@ export function App() {
       />
       <FiltersBar
         search={search}
+        counts={counts}
         onSave={() => setPopup({ kind: "save" })}
         mapButton={
           list && (

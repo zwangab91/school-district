@@ -311,3 +311,14 @@
     min-width: 60px;
   }
 }
+.map-title {
+  display: none;
+}
+.expanded .map-title {
+  display: block;
+}
+@media (max-width: 880px) {
+  .map-title {
+    display: block;
+  }
+}
