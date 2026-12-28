@@ -1,0 +1,4648 @@
+{
+  "counties": {
+    "01": {
+      "dates": [
+        1780505445010,
+        1780505445010
+      ],
+      "districts": {
+        "010018": {
+          "bounds": [
+            -121.6232824,
+            37.6643696,
+            -121.5572305,
+            37.8164217
+          ],
+          "cds": "0161218",
+          "center": [
+            -121.58814,
+            37.777406
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Mountain House Elementary",
+          "phone": "(209) 835-2283",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "MOUNTAIN HOUSE",
+          "website": "www.mtnhouse.k12.ca.us"
+        },
+        "010020": {
+          "bounds": [
+            -122.3405285,
+            37.7069824,
+            -122.223636,
+            37.8016695
+          ],
+          "cds": "0161119",
+          "center": [
+            -122.261706,
+            37.74194
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "Alameda Unified",
+          "phone": "(510) 337-7000",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "ALAMEDA",
+          "website": "www.alamedaunified.org"
+        },
+        "010021": {
+          "bounds": [
+            -122.3738416,
+            37.8695765,
+            -122.2816659,
+            37.8989688
+          ],
+          "cds": "0161127",
+          "center": [
+            -122.30372,
+            37.890304
+          ],
+          "high": "12",
+          "kind": "unified",
+          "low": "P",
+          "name": "Albany City Unified",
+          "phone": "(510) 558-3750",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "ALBANY",
+          "website": "www.ausdk12.org"
+        },
+        "010023": {
+          "bounds": [
+            -122.3686925,
+            37.8356425,
+            -122.2341982,
+            37.9066946
+          ],
+          "cds": "0161143",
+          "center": [
+            -122.265655,
+            37.872285
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "Berkeley Unified",
+          "phone": "(510) 644-6150",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "BERKELEY",
+          "website": "www.berkeleyschools.net"
+        },
+        "010024": {
+          "bounds": [
+            -122.1791837,
+            37.5915617,
+            -121.9232264,
+            37.817147
+          ],
+          "cds": "0161150",
+          "center": [
+            -122.086137,
+            37.766906
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "Castro Valley Unified",
+          "phone": "(510) 537-3000",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "CASTRO VALLEY",
+          "website": "www.cv.k12.ca.us"
+        },
+        "010031": {
+          "bounds": [
+            -121.9877685,
+            37.6972726,
+            -121.8324521,
+            37.7472053
+          ],
+          "cds": "0175093",
+          "center": [
+            -121.867489,
+            37.720874
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "Dublin Unified",
+          "phone": "(925) 828-2551",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "DUBLIN JT",
+          "website": "www.dublinusd.org"
+        },
+        "010032": {
+          "bounds": [
+            -122.3341257,
+            37.8270535,
+            -122.2756196,
+            37.8499949
+          ],
+          "cds": "0161168",
+          "center": [
+            -122.294874,
+            37.839724
+          ],
+          "high": "12",
+          "kind": "unified",
+          "low": "P",
+          "name": "Emery Unified",
+          "phone": "(510) 601-4906",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "EMERY",
+          "website": "www.emeryusd.k12.ca.us"
+        },
+        "010035": {
+          "bounds": [
+            -122.2186554,
+            37.577388,
+            -121.9865552,
+            37.6938874
+          ],
+          "cds": "0161192",
+          "center": [
+            -122.079543,
+            37.638528
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "Hayward Unified",
+          "phone": "(510) 784-2600",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "HAYWARD",
+          "website": "www.husd.k12.ca.us"
+        },
+        "010042": {
+          "bounds": [
+            -121.8506329,
+            37.4816753,
+            -121.4693388,
+            37.800474
+          ],
+          "cds": "0161200",
+          "center": [
+            -121.638063,
+            37.591784
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "Livermore Valley Joint Unified",
+          "phone": "(925) 606-3200",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "LIVERMORE VALLEY JT(01,07)",
+          "website": "www.livermoreschools.org"
+        },
+        "010043": {
+          "bounds": [
+            -122.1769237,
+            37.5462719,
+            -121.9397931,
+            37.6366057
+          ],
+          "cds": "0161242",
+          "center": [
+            -122.149251,
+            37.574418
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "New Haven Unified",
+          "phone": "(510) 471-1100",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "NEW HAVEN",
+          "website": "www.mynhusd.org/"
+        },
+        "010045": {
+          "bounds": [
+            -122.0709299,
+            37.4776361,
+            -121.9880986,
+            37.5635784
+          ],
+          "cds": "0161234",
+          "center": [
+            -122.023975,
+            37.509361
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "K",
+          "name": "Newark Unified",
+          "phone": "(510) 818-4103",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "NEWARK",
+          "website": "www.newarkunified.org"
+        },
+        "010047": {
+          "bounds": [
+            -122.3558409,
+            37.7213622,
+            -122.1148014,
+            37.885373
+          ],
+          "cds": "0161259",
+          "center": [
+            -122.187949,
+            37.767765
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "Oakland Unified",
+          "phone": "(510) 879-8000",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "OAKLAND",
+          "website": "www.ousd.org"
+        },
+        "010052": {
+          "bounds": [
+            -122.2494035,
+            37.8123966,
+            -122.2102905,
+            37.8335348
+          ],
+          "cds": "0161275",
+          "center": [
+            -122.230076,
+            37.824112
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "Piedmont City Unified",
+          "phone": "(510) 594-2614",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "PIEDMONT",
+          "website": "www.piedmont.k12.ca.us"
+        },
+        "010053": {
+          "bounds": [
+            -121.9857754,
+            37.6146522,
+            -121.8017219,
+            37.7018875
+          ],
+          "cds": "0175101",
+          "center": [
+            -121.838524,
+            37.642857
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "Pleasanton Unified",
+          "phone": "(925) 462-5500",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "PLEASANTON",
+          "website": "www.pleasantonusd.net"
+        },
+        "010054": {
+          "bounds": [
+            -122.2811959,
+            37.6674124,
+            -122.1159542,
+            37.7424419
+          ],
+          "cds": "0161291",
+          "center": [
+            -122.185383,
+            37.702386
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "K",
+          "name": "San Leandro Unified",
+          "phone": "(510) 667-3500",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "SAN LEANDRO",
+          "website": "www.slusd.us"
+        },
+        "010060": {
+          "bounds": [
+            -122.2726476,
+            37.632569,
+            -122.0766475,
+            37.721193
+          ],
+          "cds": "0161309",
+          "center": [
+            -122.214635,
+            37.669726
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "San Lorenzo Unified",
+          "phone": "(510) 317-4600",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "SAN LORENZO",
+          "website": "www.slzusd.org"
+        },
+        "010062": {
+          "bounds": [
+            -121.9333413,
+            37.4801871,
+            -121.7166509,
+            37.6360343
+          ],
+          "cds": "0175119",
+          "center": [
+            -121.815738,
+            37.548429
+          ],
+          "high": "8",
+          "kind": "unified",
+          "low": "K",
+          "name": "Sunol Glen Unified",
+          "phone": "(925) 862-2026",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "SUNOL GLEN",
+          "website": "www.sunol.k12.ca.us"
+        },
+        "010234": {
+          "bounds": [
+            -122.1534463,
+            37.4541929,
+            -121.8702175,
+            37.6066789
+          ],
+          "cds": "0161176",
+          "center": [
+            -121.97788,
+            37.558441
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "Fremont Unified",
+          "phone": "(510) 657-2350",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "FREMONT",
+          "website": "https://fremontunified.org/"
+        },
+        "010236": {
+          "bounds": [
+            -121.6232824,
+            37.6643696,
+            -121.5572305,
+            37.8164217
+          ],
+          "cds": "3976760",
+          "center": [
+            -121.58814,
+            37.777406
+          ],
+          "high": "12",
+          "kind": "unified",
+          "low": "K",
+          "name": "Lammersville Joint Unified",
+          "phone": "(209) 836-7400",
+          "ranges": [
+            [
+              9,
+              12
+            ]
+          ],
+          "raw": "LAMMERSVILLE JT(01,39) (SB1537)",
+          "website": "www.lammersvilleschooldistrict.net"
+        }
+      },
+      "gaps": {
+        "noPolygon": [
+          "055004",
+          "075015"
+        ],
+        "noSchool": []
+      },
+      "item": "c85c06f16d2d44e591cc1ec01d320ca5",
+      "name": "Alameda",
+      "source": "https://services7.arcgis.com/iwxhJVOFEKDxO7gk/arcgis/rest/services/Alameda_2026_Roll_Year/FeatureServer"
+    },
+    "07": {
+      "dates": [
+        1780505457928,
+        1780505457928
+      ],
+      "districts": {
+        "070026": {
+          "bounds": [
+            -121.8324026,
+            37.8386725,
+            -121.6410623,
+            37.9832181
+          ],
+          "cds": "0761655",
+          "center": [
+            -121.76733,
+            37.885393
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Brentwood Union",
+          "phone": "(925) 513-6300",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "BRENTWOOD UNION",
+          "website": "www.brentwood.k12.ca.us"
+        },
+        "070027": {
+          "bounds": [
+            -121.7732875,
+            37.7691415,
+            -121.5343892,
+            37.9255757
+          ],
+          "cds": "0761663",
+          "center": [
+            -121.671977,
+            37.832369
+          ],
+          "high": "12",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Byron Union Elementary",
+          "phone": "(925) 809-7502",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "BYRON UNION",
+          "website": "www.byronunionschooldistrict.us"
+        },
+        "070028": {
+          "bounds": [
+            -122.1886684,
+            37.8041844,
+            -122.131058,
+            37.8505363
+          ],
+          "cds": "0761671",
+          "center": [
+            -122.166671,
+            37.825166
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Canyon Elementary",
+          "phone": "(925) 376-4671",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "CANYON",
+          "website": "www.canyon.k12.ca.us"
+        },
+        "070029": {
+          "bounds": [
+            -121.6961166,
+            37.9157398,
+            -121.5547791,
+            38.031599
+          ],
+          "cds": "0761705",
+          "center": [
+            -121.605503,
+            37.955795
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Knightsen Elementary",
+          "phone": "(925) 626-3310",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "KNIGHTSEN",
+          "website": "www.knightsen.k12.ca.us/"
+        },
+        "070030": {
+          "bounds": [
+            -122.1669143,
+            37.8351195,
+            -122.0615206,
+            37.9508874
+          ],
+          "cds": "0761713",
+          "center": [
+            -122.118344,
+            37.907418
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Lafayette Elementary",
+          "phone": "(925) 927-3500",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "LAFAYETTE",
+          "website": "www.lafsd.org"
+        },
+        "070036": {
+          "bounds": [
+            -122.1559718,
+            37.7990435,
+            -122.0614495,
+            37.8757228
+          ],
+          "cds": "0761747",
+          "center": [
+            -122.121772,
+            37.830414
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Moraga Elementary",
+          "phone": "(925) 376-5943",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "MORAGA",
+          "website": "http://district.moraga.k12.ca.us"
+        },
+        "070037": {
+          "bounds": [
+            -121.7333702,
+            37.9687847,
+            -121.5575981,
+            38.1052076
+          ],
+          "cds": "0761762",
+          "center": [
+            -121.699683,
+            38.007429
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Oakley Union Elementary",
+          "phone": "(925) 625-0700",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "OAKLEY UNION",
+          "website": "www.ouesd.k12.ca.us"
+        },
+        "070038": {
+          "bounds": [
+            -122.2637481,
+            37.8360713,
+            -122.1394567,
+            37.949117
+          ],
+          "cds": "0761770",
+          "center": [
+            -122.195351,
+            37.895689
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Orinda Union",
+          "phone": "(925) 254-4901",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "ORINDA UNION",
+          "website": "www.orindaschools.org"
+        },
+        "070043": {
+          "bounds": [
+            -122.1001626,
+            37.8424731,
+            -121.9998212,
+            37.9331021
+          ],
+          "cds": "0761812",
+          "center": [
+            -122.068906,
+            37.870993
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Walnut Creek Elementary",
+          "phone": "(925) 944-6850",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "WALNUT CREEK",
+          "website": "www.walnutcreeksd.org"
+        },
+        "070049": {
+          "bounds": [
+            -122.2637481,
+            37.7990435,
+            -121.9998212,
+            37.9508874
+          ],
+          "cds": "0761630",
+          "center": [
+            -122.091641,
+            37.857761
+          ],
+          "high": "Adult",
+          "kind": "high",
+          "low": "9",
+          "name": "Acalanes Union High",
+          "phone": "(925) 280-3900",
+          "ranges": [
+            [
+              9,
+              12
+            ]
+          ],
+          "raw": "ACALANES UNION",
+          "website": "www.acalanes.k12.ca.us"
+        },
+        "070050": {
+          "bounds": [
+            -121.8324026,
+            37.7691415,
+            -121.5343892,
+            38.1052076
+          ],
+          "cds": "0761721",
+          "center": [
+            -121.707149,
+            37.832851
+          ],
+          "high": "Adult",
+          "kind": "high",
+          "low": "9",
+          "name": "Liberty Union High",
+          "phone": "(925) 634-2166",
+          "ranges": [
+            [
+              9,
+              12
+            ]
+          ],
+          "raw": "LIBERTY UNION",
+          "website": "www.libertyuhsd.k12.ca.us"
+        },
+        "070051": {
+          "bounds": [
+            -121.8697103,
+            37.9181248,
+            -121.7322783,
+            38.0555816
+          ],
+          "cds": "0761648",
+          "center": [
+            -121.805961,
+            37.975175
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "K",
+          "name": "Antioch Unified",
+          "phone": "(925) 779-7500",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "ANTIOCH",
+          "website": "www.antiochschools.net"
+        },
+        "070054": {
+          "bounds": [
+            -122.2768395,
+            37.9835608,
+            -122.153578,
+            38.0641935
+          ],
+          "cds": "0761697",
+          "center": [
+            -122.214848,
+            38.033868
+          ],
+          "high": "12",
+          "kind": "unified",
+          "low": "K",
+          "name": "John Swett Unified",
+          "phone": "(510) 245-4300",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "JOHN SWETT",
+          "website": "www.jsusd.org"
+        },
+        "070055": {
+          "bounds": [
+            -121.8324469,
+            37.7495466,
+            -121.7512753,
+            37.8675792
+          ],
+          "cds": "0161200",
+          "center": [
+            -121.789729,
+            37.794212
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "Livermore Valley Joint Unified",
+          "phone": "(925) 606-3200",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "LIVERMORE VALLEY JT(01,07)",
+          "website": "www.livermoreschools.org"
+        },
+        "070057": {
+          "bounds": [
+            -122.2378909,
+            37.9174395,
+            -122.0705319,
+            38.0498034
+          ],
+          "cds": "0761739",
+          "center": [
+            -122.148695,
+            37.997881
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "Martinez Unified",
+          "phone": "(925) 335-5800",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "MARTINEZ",
+          "website": "http://martinezusd.net"
+        },
+        "070060": {
+          "bounds": [
+            -122.112553,
+            37.8454611,
+            -121.8051182,
+            38.0723413
+          ],
+          "cds": "0761754",
+          "center": [
+            -121.978538,
+            37.925688
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "Mt. Diablo Unified",
+          "phone": "(925) 682-8000",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "MT. DIABLO",
+          "website": "www.mdusd.org"
+        },
+        "070063": {
+          "bounds": [
+            -121.9337736,
+            37.9181702,
+            -121.8424107,
+            38.0671129
+          ],
+          "cds": "0761788",
+          "center": [
+            -121.890965,
+            37.962642
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "Pittsburg Unified",
+          "phone": "(925) 473-2300",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "PITTSBURG",
+          "website": "www.pittsburg.k12.ca.us"
+        },
+        "070065": {
+          "bounds": [
+            -122.4411901,
+            37.8843374,
+            -122.217146,
+            38.0692701
+          ],
+          "cds": "0761796",
+          "center": [
+            -122.335622,
+            38.021109
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "West Contra Costa Unified",
+          "phone": "(510) 231-1100",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "WEST CONTRA COSTA",
+          "website": "www.wccusd.net"
+        },
+        "070071": {
+          "bounds": [
+            -122.0616396,
+            37.7185125,
+            -121.8229392,
+            37.8882389
+          ],
+          "cds": "0761804",
+          "center": [
+            -121.953304,
+            37.825929
+          ],
+          "high": "12",
+          "kind": "unified",
+          "low": "P",
+          "name": "San Ramon Valley Unified",
+          "phone": "(925) 552-5500",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "SAN RAMON VALLEY",
+          "website": "www.srvusd.net"
+        }
+      },
+      "gaps": {
+        "noPolygon": [],
+        "noSchool": []
+      },
+      "item": "0d8374e7e7ac4a779ba8c8fc28f93df1",
+      "name": "Contra Costa",
+      "source": "https://services7.arcgis.com/iwxhJVOFEKDxO7gk/arcgis/rest/services/Contra_Costa_2026_Roll_Year/FeatureServer"
+    },
+    "21": {
+      "dates": [
+        1780505972908,
+        1780505972908
+      ],
+      "districts": {
+        "210015": {
+          "bounds": [
+            -122.8572486,
+            37.8278169,
+            -122.586782,
+            38.0044406
+          ],
+          "cds": "2165300",
+          "center": [
+            -122.743872,
+            37.932307
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Bolinas-Stinson Union",
+          "phone": "(415) 868-1603",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "BOLINAS-STINSON UNION",
+          "website": "www.bolinas-stinson.org"
+        },
+        "210021": {
+          "bounds": [
+            -122.687464,
+            37.9079782,
+            -122.5094527,
+            37.9957558
+          ],
+          "cds": "2165334",
+          "center": [
+            -122.622014,
+            37.946565
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Kentfield Elementary",
+          "phone": "(415) 458-5130",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "KENTFIELD",
+          "website": "www.kentfieldschools.org/district"
+        },
+        "210022": {
+          "bounds": [
+            -122.8606034,
+            38.0962324,
+            -122.6084336,
+            38.2424663
+          ],
+          "cds": "2165342",
+          "center": [
+            -122.771581,
+            38.17489
+          ],
+          "high": "6",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Laguna Joint Elementary",
+          "phone": "(707) 762-6051",
+          "ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "raw": "LAGUNA JT(21,49)",
+          "website": "www.lagunaschool.org"
+        },
+        "210023": {
+          "bounds": [
+            -122.724876,
+            37.9633562,
+            -122.6180123,
+            38.0337277
+          ],
+          "cds": "2165359",
+          "center": [
+            -122.6608,
+            38.000838
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Lagunitas Elementary",
+          "phone": "(415) 488-4118",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "LAGUNITAS",
+          "website": "www.lagunitas.org"
+        },
+        "210024": {
+          "bounds": [
+            -122.5603627,
+            37.9091839,
+            -122.4307671,
+            37.9480778
+          ],
+          "cds": "2165367",
+          "center": [
+            -122.509803,
+            37.930213
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Larkspur-Corte Madera",
+          "phone": "(415) 927-6960",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "LARKSPUR",
+          "website": "www.lcmschools.org"
+        },
+        "210028": {
+          "bounds": [
+            -122.6324985,
+            37.8152339,
+            -122.4931932,
+            37.9347562
+          ],
+          "cds": "2165391",
+          "center": [
+            -122.569444,
+            37.879008
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Mill Valley Elementary",
+          "phone": "(415) 389-7700",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "MILL VALLEY",
+          "website": "www.mvschools.org"
+        },
+        "210029": {
+          "bounds": [
+            -122.778978,
+            38.0231166,
+            -122.6307973,
+            38.1332065
+          ],
+          "cds": "2165409",
+          "center": [
+            -122.68944,
+            38.064595
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Nicasio",
+          "phone": "(415) 662-2184",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "NICASIO",
+          "website": "www.nicasioschool.org"
+        },
+        "210030": {
+          "bounds": [
+            -122.5076624,
+            37.8444871,
+            -122.4187469,
+            37.9224483
+          ],
+          "cds": "2165425",
+          "center": [
+            -122.445013,
+            37.905306
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Reed Union Elementary",
+          "phone": "(415) 381-1112",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "REED UNION",
+          "website": "www.reedschools.org"
+        },
+        "210033": {
+          "bounds": [
+            -122.6013936,
+            37.9528132,
+            -122.5324525,
+            37.9730582
+          ],
+          "cds": "2165433",
+          "center": [
+            -122.558979,
+            37.96334
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Ross Elementary",
+          "phone": "(415) 457-2705",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "ROSS",
+          "website": "www.rossbears.org"
+        },
+        "210034": {
+          "bounds": [
+            -122.6294136,
+            37.9635418,
+            -122.5502799,
+            38.029194
+          ],
+          "cds": "2175002",
+          "center": [
+            -122.592706,
+            37.986863
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Ross Valley Elementary",
+          "phone": "(415) 454-2162",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "ROSS VALLEY",
+          "website": "www.rossvalleyschools.org"
+        },
+        "210037": {
+          "bounds": [
+            -122.5608993,
+            37.935717,
+            -122.3998518,
+            38.0201222
+          ],
+          "cds": "2165458",
+          "center": [
+            -122.457886,
+            37.992861
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "P",
+          "name": "San Rafael City Elementary",
+          "phone": "(415) 492-3233",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "SAN RAFAEL",
+          "website": "www.srcs.org"
+        },
+        "210038": {
+          "bounds": [
+            -122.5945014,
+            37.8151091,
+            -122.4399946,
+            37.8851574
+          ],
+          "cds": "2165474",
+          "center": [
+            -122.539541,
+            37.837647
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Sausalito Marin City",
+          "phone": "(415) 332-3190",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "SAUSALITO",
+          "website": "www.smcsd.org"
+        },
+        "210041": {
+          "bounds": [
+            -122.8606034,
+            38.0962324,
+            -122.6084336,
+            38.2424663
+          ],
+          "cds": "4970862",
+          "center": [
+            -122.771581,
+            38.17489
+          ],
+          "high": "Adult",
+          "kind": "high",
+          "low": "K",
+          "name": "Petaluma Joint Union High",
+          "phone": "(707) 778-4604",
+          "ranges": [
+            [
+              7,
+              12
+            ]
+          ],
+          "raw": "PETALUMA JT(21,49)",
+          "website": "www.petalumacityschools.org"
+        },
+        "210042": {
+          "bounds": [
+            -122.6438435,
+            37.935717,
+            -122.3783923,
+            38.0737438
+          ],
+          "cds": "2165466",
+          "center": [
+            -122.459142,
+            38.006156
+          ],
+          "high": "Adult",
+          "kind": "high",
+          "low": "9",
+          "name": "San Rafael City High",
+          "phone": "(415) 492-3233",
+          "ranges": [
+            [
+              9,
+              12
+            ]
+          ],
+          "raw": "SAN RAFAEL",
+          "website": "www.srcs.org"
+        },
+        "210043": {
+          "bounds": [
+            -122.8572486,
+            37.8151091,
+            -122.4187469,
+            38.1332065
+          ],
+          "cds": "2165482",
+          "center": [
+            -122.743876,
+            37.932299
+          ],
+          "high": "Adult",
+          "kind": "high",
+          "low": "9",
+          "name": "Tamalpais Union High",
+          "phone": "(415) 945-1020",
+          "ranges": [
+            [
+              9,
+              12
+            ]
+          ],
+          "raw": "TAMALPAIS UNION",
+          "website": "www.tamdistrict.org"
+        },
+        "210045": {
+          "bounds": [
+            -122.6674604,
+            38.0394849,
+            -122.3524756,
+            38.1888174
+          ],
+          "cds": "2165417",
+          "center": [
+            -122.490512,
+            38.074547
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "Novato Unified",
+          "phone": "(415) 897-4201",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "NOVATO-SAN JOSE",
+          "website": "www.nusd.org"
+        },
+        "210047": {
+          "bounds": [
+            -123.1345498,
+            37.9401588,
+            -122.6982772,
+            38.3209848
+          ],
+          "cds": "2173361",
+          "center": [
+            -122.952681,
+            38.055854
+          ],
+          "high": "12",
+          "kind": "unified",
+          "low": "P",
+          "name": "Shoreline Unified",
+          "phone": "(707) 878-2266",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "SHORELINE JT(21,49)",
+          "website": "http://shorelineunified.org"
+        },
+        "210185": {
+          "bounds": [
+            -122.6438435,
+            37.9867195,
+            -122.3783923,
+            38.0737438
+          ],
+          "cds": "2165318",
+          "center": [
+            -122.619022,
+            38.043258
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Miller Creek Elementary",
+          "phone": "(415) 492-3700",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "MILLER CREEK",
+          "website": "www.millercreeksd.org"
+        }
+      },
+      "gaps": {
+        "noPolygon": [
+          "094010",
+          "094018"
+        ],
+        "noSchool": [
+          "006007"
+        ]
+      },
+      "item": "b040e78dcaed4eddafb5ef9abfcd51dc",
+      "name": "Marin",
+      "source": "https://services7.arcgis.com/iwxhJVOFEKDxO7gk/arcgis/rest/services/Marin_2026_Roll_Year/FeatureServer"
+    },
+    "28": {
+      "dates": [
+        1780505545941,
+        1780505545941
+      ],
+      "districts": {
+        "280007": {
+          "bounds": [
+            -122.485304,
+            38.5446273,
+            -122.4039924,
+            38.6116109
+          ],
+          "cds": "2866258",
+          "center": [
+            -122.438852,
+            38.575181
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Howell Mountain Elementary",
+          "phone": "(707) 965-2423",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "HOWELL MOUNTAIN",
+          "website": "www.hmesd.org"
+        },
+        "280008": {
+          "bounds": [
+            -122.5586476,
+            38.533734,
+            -122.2507671,
+            38.7530065
+          ],
+          "cds": "2866282",
+          "center": [
+            -122.427295,
+            38.665958
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Pope Valley Union Elementary",
+          "phone": "(707) 965-2402",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "POPE VALLEY UNION",
+          "website": "www.pvk8.org"
+        },
+        "280012": {
+          "bounds": [
+            -122.6468264,
+            38.5345482,
+            -122.4844937,
+            38.7017335
+          ],
+          "cds": "2866241",
+          "center": [
+            -122.593211,
+            38.600794
+          ],
+          "high": "12",
+          "kind": "unified",
+          "low": "K",
+          "name": "Calistoga Joint Unified",
+          "phone": "(707) 942-4703",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "CALISTOGA JT(28,49)",
+          "website": "www.calistogaschools.org"
+        },
+        "280013": {
+          "bounds": [
+            -122.1776782,
+            38.3156958,
+            -122.0613856,
+            38.4031161
+          ],
+          "cds": "4870540",
+          "center": [
+            -122.119475,
+            38.356737
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "Fairfield-Suisun Unified",
+          "phone": "(707) 399-5000",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "FAIRFIELD-SUISUN JT(28,48)",
+          "website": "www.fsusd.org"
+        },
+        "280027": {
+          "bounds": [
+            -122.5953201,
+            38.3693449,
+            -122.1038129,
+            38.8642939
+          ],
+          "cds": "2866290",
+          "center": [
+            -122.322076,
+            38.757051
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "K",
+          "name": "Saint Helena Unified",
+          "phone": "(707) 967-2708",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "ST. HELENA",
+          "website": "www.sthelenaunified.org"
+        },
+        "280062": {
+          "bounds": [
+            -122.4582453,
+            38.1549424,
+            -122.104131,
+            38.5479135
+          ],
+          "cds": "2866266",
+          "center": [
+            -122.256819,
+            38.39652
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "Napa Valley Unified",
+          "phone": "(707) 253-3511",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "NAPA VALLEY",
+          "website": "www.nvusd.org"
+        }
+      },
+      "gaps": {
+        "noPolygon": [
+          "002254"
+        ],
+        "noSchool": []
+      },
+      "item": "429a4f41f7604b7682dbf6ed246ede1d",
+      "name": "Napa",
+      "source": "https://services7.arcgis.com/iwxhJVOFEKDxO7gk/arcgis/rest/services/Napa_2026_Roll_Year/FeatureServer"
+    },
+    "38": {
+      "dates": [
+        1780505435939,
+        1780505435939
+      ],
+      "districts": {
+        "380003": {
+          "bounds": [
+            -123.1081668,
+            37.6933557,
+            -122.2817235,
+            37.929817
+          ],
+          "cds": "3868478",
+          "center": [
+            -122.451348,
+            37.76987
+          ],
+          "high": "12",
+          "kind": "unified",
+          "low": "P",
+          "name": "San Francisco Unified",
+          "phone": "(415) 241-6000",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "SAN FRANCISCO",
+          "website": "www.sfusd.edu"
+        }
+      },
+      "gaps": {
+        "noPolygon": [],
+        "noSchool": []
+      },
+      "item": "4d6ba95d7b514741a7d38e785280b1ab",
+      "name": "San Francisco",
+      "source": "https://services7.arcgis.com/iwxhJVOFEKDxO7gk/arcgis/rest/services/San_Francisco_2026_Roll_Year/FeatureServer"
+    },
+    "41": {
+      "dates": [
+        1780505924950,
+        1780505924950
+      ],
+      "districts": {
+        "410028": {
+          "bounds": [
+            -122.4300879,
+            37.6878742,
+            -122.2636533,
+            37.7083605
+          ],
+          "cds": "4168858",
+          "center": [
+            -122.387707,
+            37.698158
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Bayshore Elementary",
+          "phone": "(415) 467-5443",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "BAYSHORE",
+          "website": "www.thebayshoreschool.org"
+        },
+        "410029": {
+          "bounds": [
+            -122.3342224,
+            37.4762851,
+            -122.1498246,
+            37.5774193
+          ],
+          "cds": "4168866",
+          "center": [
+            -122.233134,
+            37.547367
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Belmont-Redwood Shores Elementary",
+          "phone": "(650) 637-4800",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "BELMONT-REDWOOD SHORES",
+          "website": "www.brssd.org"
+        },
+        "410030": {
+          "bounds": [
+            -122.4461113,
+            37.6642596,
+            -122.2562809,
+            37.7082987
+          ],
+          "cds": "4168874",
+          "center": [
+            -122.308095,
+            37.676176
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Brisbane Elementary",
+          "phone": "(415) 467-0550",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "BRISBANE",
+          "website": "www.brisbanesd.org"
+        },
+        "410031": {
+          "bounds": [
+            -122.4057048,
+            37.5623677,
+            -122.3308524,
+            37.6064134
+          ],
+          "cds": "4168882",
+          "center": [
+            -122.365976,
+            37.593418
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Burlingame Elementary",
+          "phone": "(650) 259-3800",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "BURLINGAME",
+          "website": "www.burlingameschools.org"
+        },
+        "410033": {
+          "bounds": [
+            -122.3934264,
+            37.530102,
+            -122.3264644,
+            37.5808678
+          ],
+          "cds": "4168908",
+          "center": [
+            -122.368512,
+            37.564444
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Hillsborough City Elementary",
+          "phone": "(650) 342-5193",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "HILLSBOROUGH",
+          "website": "www.hcsdk8.org"
+        },
+        "410036": {
+          "bounds": [
+            -122.5752155,
+            37.6574655,
+            -122.4307076,
+            37.7082732
+          ],
+          "cds": "4168916",
+          "center": [
+            -122.505431,
+            37.686186
+          ],
+          "high": "12",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Jefferson Elementary",
+          "phone": "(650) 991-1000",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "JEFFERSON",
+          "website": "www.jsd.k12.ca.us"
+        },
+        "410044": {
+          "bounds": [
+            -122.2455243,
+            37.3934209,
+            -122.1869008,
+            37.4537813
+          ],
+          "cds": "4168957",
+          "center": [
+            -122.216979,
+            37.419652
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Las Lomitas Elementary",
+          "phone": "(650) 854-6311",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "LAS LOMITAS",
+          "website": "www.llesd.org"
+        },
+        "410045": {
+          "bounds": [
+            -122.2162788,
+            37.4284044,
+            -122.1446036,
+            37.4788197
+          ],
+          "cds": "4168965",
+          "center": [
+            -122.187791,
+            37.453542
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Menlo Park City Elementary",
+          "phone": "(650) 321-7140",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "MENLO PARK CITY",
+          "website": "https://district.mpcsd.org"
+        },
+        "410048": {
+          "bounds": [
+            -122.4642005,
+            37.5338925,
+            -122.1842011,
+            37.6209398
+          ],
+          "cds": "4168973",
+          "center": [
+            -122.427765,
+            37.577621
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Millbrae Elementary",
+          "phone": "(650) 697-5693",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "MILLBRAE",
+          "website": "www.millbraeschooldistrict.org"
+        },
+        "410050": {
+          "bounds": [
+            -122.2871924,
+            37.3197468,
+            -122.1828342,
+            37.4175558
+          ],
+          "cds": "4168981",
+          "center": [
+            -122.223752,
+            37.348524
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Portola Valley Elementary",
+          "phone": "(650) 851-1777",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "PORTOLA VALLEY",
+          "website": "www.pvsd.net"
+        },
+        "410052": {
+          "bounds": [
+            -122.1786031,
+            37.4517617,
+            -122.0800507,
+            37.5196729
+          ],
+          "cds": "4168999",
+          "center": [
+            -122.151318,
+            37.490963
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Ravenswood City Elementary",
+          "phone": "(650) 329-2800",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "RAVENSWOOD",
+          "website": "www.ravenswoodschools.org"
+        },
+        "410053": {
+          "bounds": [
+            -122.3457039,
+            37.4333875,
+            -122.1268484,
+            37.5486405
+          ],
+          "cds": "4169005",
+          "center": [
+            -122.206194,
+            37.499082
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Redwood City Elementary",
+          "phone": "(650) 482-2200",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "REDWOOD CITY",
+          "website": "www.rcsd.k12.ca.us"
+        },
+        "410054": {
+          "bounds": [
+            -122.4724876,
+            37.6043307,
+            -122.2080326,
+            37.6499491
+          ],
+          "cds": "4169013",
+          "center": [
+            -122.249354,
+            37.635404
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "P",
+          "name": "San Bruno Park Elementary",
+          "phone": "(650) 624-3101",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "SAN BRUNO PARK",
+          "website": "www.sbpsd.org"
+        },
+        "410056": {
+          "bounds": [
+            -122.2987054,
+            37.4766886,
+            -122.2411092,
+            37.5195634
+          ],
+          "cds": "4169021",
+          "center": [
+            -122.256746,
+            37.500938
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "P",
+          "name": "San Carlos Elementary",
+          "phone": "(650) 508-7333",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "SAN CARLOS",
+          "website": "www.scsdk8.org/"
+        },
+        "410060": {
+          "bounds": [
+            -122.4009695,
+            37.4630413,
+            -122.1727742,
+            37.5991493
+          ],
+          "cds": "4169039",
+          "center": [
+            -122.299853,
+            37.559341
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "P",
+          "name": "San Mateo-Foster City",
+          "phone": "(650) 312-7700",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "SAN MATEO",
+          "website": "www.smfcsd.net"
+        },
+        "410063": {
+          "bounds": [
+            -122.3189252,
+            37.3914078,
+            -122.2392125,
+            37.460981
+          ],
+          "cds": "4169088",
+          "center": [
+            -122.284129,
+            37.420045
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Woodside Elementary",
+          "phone": "(650) 851-1571",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "WOODSIDE",
+          "website": "www.woodsideschool.us"
+        },
+        "410066": {
+          "bounds": [
+            -122.5882034,
+            37.5679512,
+            -122.2562809,
+            37.7083605
+          ],
+          "cds": "4168924",
+          "center": [
+            -122.520822,
+            37.62515
+          ],
+          "high": "Adult",
+          "kind": "high",
+          "low": "9",
+          "name": "Jefferson Union High",
+          "phone": "(650) 550-7900",
+          "ranges": [
+            [
+              9,
+              12
+            ]
+          ],
+          "raw": "JEFFERSON UNION",
+          "website": "www.juhsd.net"
+        },
+        "410068": {
+          "bounds": [
+            -122.4724876,
+            37.4630413,
+            -122.1727742,
+            37.6499491
+          ],
+          "cds": "4169047",
+          "center": [
+            -122.322887,
+            37.58302
+          ],
+          "high": "Adult",
+          "kind": "high",
+          "low": "9",
+          "name": "San Mateo Union High",
+          "phone": "(650) 558-2299",
+          "ranges": [
+            [
+              9,
+              12
+            ]
+          ],
+          "raw": "SAN MATEO UNION",
+          "website": "www.smuhsd.org"
+        },
+        "410070": {
+          "bounds": [
+            -122.3457039,
+            37.3197468,
+            -122.0800507,
+            37.5774193
+          ],
+          "cds": "4169062",
+          "center": [
+            -122.208856,
+            37.512272
+          ],
+          "high": "Adult",
+          "kind": "high",
+          "low": "9",
+          "name": "Sequoia Union High",
+          "phone": "(650) 369-1411",
+          "ranges": [
+            [
+              9,
+              12
+            ]
+          ],
+          "raw": "SEQUOIA UNION",
+          "website": "www.seq.org"
+        },
+        "410072": {
+          "bounds": [
+            -122.587463,
+            37.3014185,
+            -122.2865891,
+            37.5788315
+          ],
+          "cds": "4168890",
+          "center": [
+            -122.398205,
+            37.394399
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "K",
+          "name": "Cabrillo Unified",
+          "phone": "(650) 712-7100",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "CABRILLO",
+          "website": "www.cabrillo.k12.ca.us"
+        },
+        "410075": {
+          "bounds": [
+            -122.4840723,
+            37.0538678,
+            -122.1511826,
+            37.374285
+          ],
+          "cds": "4168940",
+          "center": [
+            -122.390081,
+            37.228096
+          ],
+          "high": "12",
+          "kind": "unified",
+          "low": "K",
+          "name": "La Honda-Pescadero Unified",
+          "phone": "(650) 879-0286",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "LA HONDA/PESCADERO",
+          "website": "www.lhpusd.com"
+        },
+        "410080": {
+          "bounds": [
+            -122.4740491,
+            37.6318113,
+            -122.2320509,
+            37.679229
+          ],
+          "cds": "4169070",
+          "center": [
+            -122.383713,
+            37.653334
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "South San Francisco Unified",
+          "phone": "(650) 877-8700",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "S. SAN FRANCISCO",
+          "website": "www.ssfusd.org"
+        },
+        "410256": {
+          "bounds": [
+            -122.5882034,
+            37.5679512,
+            -122.4423774,
+            37.6684874
+          ],
+          "cds": "4168932",
+          "center": [
+            -122.527075,
+            37.618753
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Pacifica",
+          "phone": "(650) 738-6600",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "PACIFICA",
+          "website": "www.pacificasd.org"
+        }
+      },
+      "gaps": {
+        "noPolygon": [
+          "073078"
+        ],
+        "noSchool": [
+          null
+        ]
+      },
+      "item": "5ece61008bc54c31ae57004578afa744",
+      "name": "San Mateo",
+      "source": "https://services7.arcgis.com/iwxhJVOFEKDxO7gk/arcgis/rest/services/San_Mateo_2026_Roll_Year/FeatureServer"
+    },
+    "43": {
+      "dates": [
+        1780505966047,
+        1780505966047
+      ],
+      "districts": {
+        "430053": {
+          "bounds": [
+            -121.8688033,
+            37.3040263,
+            -121.5866191,
+            37.4085029
+          ],
+          "cds": "4369369",
+          "center": [
+            -121.711315,
+            37.348686
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Alum Rock Union Elementary",
+          "phone": "(408) 928-6800",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "ALUM ROCK UNION",
+          "website": "www.arusd.org"
+        },
+        "430055": {
+          "bounds": [
+            -121.895226,
+            37.3633962,
+            -121.7686473,
+            37.4259108
+          ],
+          "cds": "4369377",
+          "center": [
+            -121.859997,
+            37.396755
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Berryessa Union Elementary",
+          "phone": "(408) 923-1800",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "BERRYESSA UNION",
+          "website": "www.berryessa.k12.ca.us"
+        },
+        "430060": {
+          "bounds": [
+            -121.9349006,
+            37.3164899,
+            -121.918961,
+            37.3270177
+          ],
+          "cds": "4369542",
+          "center": [
+            -121.928797,
+            37.32296
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Luther Burbank",
+          "phone": "(408) 295-2450",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "BURBANK",
+          "website": "www.lbsdk8.org/"
+        },
+        "430061": {
+          "bounds": [
+            -121.9583266,
+            37.2505285,
+            -121.905829,
+            37.2870937
+          ],
+          "cds": "4369385",
+          "center": [
+            -121.932744,
+            37.273271
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Cambrian",
+          "phone": "(408) 377-2103",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "CAMBRIAN",
+          "website": "www.cambriansd.org"
+        },
+        "430063": {
+          "bounds": [
+            -122.0045475,
+            37.2450493,
+            -121.9072664,
+            37.3306624
+          ],
+          "cds": "4369393",
+          "center": [
+            -121.936574,
+            37.300522
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Campbell Union",
+          "phone": "(408) 364-4200",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "CAMPBELL UNION",
+          "website": "www.campbellusd.org"
+        },
+        "430069": {
+          "bounds": [
+            -122.1648116,
+            37.2645157,
+            -121.9684327,
+            37.3601176
+          ],
+          "cds": "4369419",
+          "center": [
+            -122.099799,
+            37.300235
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Cupertino Union",
+          "phone": "(408) 252-3000",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "CUPERTINO UNION",
+          "website": "www.cusdk8.org"
+        },
+        "430075": {
+          "bounds": [
+            -121.8582982,
+            37.2409723,
+            -121.6837878,
+            37.3404229
+          ],
+          "cds": "4369435",
+          "center": [
+            -121.762444,
+            37.301892
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Evergreen Elementary",
+          "phone": "(408) 270-6800",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "EVERGREEN",
+          "website": "www.eesd.org"
+        },
+        "430079": {
+          "bounds": [
+            -121.8806901,
+            37.272995,
+            -121.8056765,
+            37.3458111
+          ],
+          "cds": "4369450",
+          "center": [
+            -121.841132,
+            37.303633
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Franklin-McKinley Elementary",
+          "phone": "(408) 283-6006",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "FRANKLIN McKINLEY",
+          "website": "www.fmsd.org"
+        },
+        "430080": {
+          "bounds": [
+            -122.0584219,
+            37.1650534,
+            -121.9952025,
+            37.2169969
+          ],
+          "cds": "4369492",
+          "center": [
+            -122.018601,
+            37.188123
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Lakeside Joint",
+          "phone": "(408) 354-2372",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "LAKESIDE UNION JT(43,44)",
+          "website": "www.lakesidelosgatos.org"
+        },
+        "430081": {
+          "bounds": [
+            -122.0011095,
+            37.0946382,
+            -121.7959838,
+            37.1847776
+          ],
+          "cds": "4369500",
+          "center": [
+            -121.862646,
+            37.133735
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Loma Prieta Joint Union Elementary",
+          "phone": "(408) 353-1101",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "LOMA PRIETA UNION JT(43,44)",
+          "website": "www.loma.k12.ca.us"
+        },
+        "430082": {
+          "bounds": [
+            -122.1937506,
+            37.309548,
+            -122.0606872,
+            37.4126639
+          ],
+          "cds": "4369518",
+          "center": [
+            -122.110001,
+            37.360521
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Los Altos Elementary",
+          "phone": "(650) 947-1150",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "LOS ALTOS",
+          "website": "www.lasdschools.org"
+        },
+        "430084": {
+          "bounds": [
+            -122.0310948,
+            37.1202466,
+            -121.8426022,
+            37.260804
+          ],
+          "cds": "4369526",
+          "center": [
+            -121.945822,
+            37.180263
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Los Gatos Union Elementary",
+          "phone": "(408) 335-2000",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "LOS GATOS UNION",
+          "website": "www.lgusd.org"
+        },
+        "430096": {
+          "bounds": [
+            -122.0099426,
+            37.2764105,
+            -121.9499609,
+            37.3171152
+          ],
+          "cds": "4369575",
+          "center": [
+            -121.98083,
+            37.294264
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Moreland",
+          "phone": "(408) 874-2901",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "MORELAND",
+          "website": "www.moreland.org"
+        },
+        "430100": {
+          "bounds": [
+            -121.8209893,
+            37.3337317,
+            -121.739111,
+            37.3712051
+          ],
+          "cds": "4369617",
+          "center": [
+            -121.795842,
+            37.351309
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Mount Pleasant Elementary",
+          "phone": "(408) 223-3710",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "MOUNT PLEASANT",
+          "website": "www.mpesd.org"
+        },
+        "430101": {
+          "bounds": [
+            -122.1155944,
+            37.3612837,
+            -122.0314877,
+            37.4789497
+          ],
+          "cds": "4369591",
+          "center": [
+            -122.070209,
+            37.421381
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Mountain View Whisman",
+          "phone": "(650) 526-3552",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "MOUNTAIN VIEW ELEM. SCH. DIST.",
+          "website": "www.mvwsd.org"
+        },
+        "430104": {
+          "bounds": [
+            -121.4021222,
+            36.9596953,
+            -121.2081013,
+            37.1818964
+          ],
+          "cds": "3567504",
+          "center": [
+            -121.284877,
+            37.006186
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "North County Joint Union Elementary",
+          "phone": "(831) 637-5574",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "NORTH COUNTY UNION JT(35,43)",
+          "website": "www.ncjusd.k12.ca.us"
+        },
+        "430105": {
+          "bounds": [
+            -121.8498531,
+            37.2077231,
+            -121.713123,
+            37.2825522
+          ],
+          "cds": "4369625",
+          "center": [
+            -121.801584,
+            37.246673
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Oak Grove Elementary",
+          "phone": "(408) 227-8300",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "OAK GROVE",
+          "website": "www.ogsd.net"
+        },
+        "430110": {
+          "bounds": [
+            -121.9426532,
+            37.3522198,
+            -121.8772445,
+            37.4109434
+          ],
+          "cds": "4369633",
+          "center": [
+            -121.90503,
+            37.385275
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Orchard Elementary",
+          "phone": "(408) 944-0397",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "ORCHARD",
+          "website": "www.orchardsd.org"
+        },
+        "430111": {
+          "bounds": [
+            -122.1693642,
+            37.2100954,
+            -121.9881716,
+            37.3165855
+          ],
+          "cds": "4369682",
+          "center": [
+            -122.067617,
+            37.244771
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Saratoga Union Elementary",
+          "phone": "(408) 867-3424",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "SARATOGA UNION",
+          "website": "www.saratogausd.org"
+        },
+        "430112": {
+          "bounds": [
+            -122.0632758,
+            37.3375282,
+            -121.9824755,
+            37.4421478
+          ],
+          "cds": "4369690",
+          "center": [
+            -122.020498,
+            37.390465
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Sunnyvale",
+          "phone": "(408) 522-8200",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "SUNNYVALE",
+          "website": "www.sesd.org"
+        },
+        "430127": {
+          "bounds": [
+            -121.954227,
+            37.2216523,
+            -121.8549946,
+            37.3616707
+          ],
+          "cds": "4369708",
+          "center": [
+            -121.908491,
+            37.241018
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Union Elementary",
+          "phone": "(408) 377-8010",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "UNION",
+          "website": "www.unionsd.org"
+        },
+        "430133": {
+          "bounds": [
+            -122.0099426,
+            37.2216523,
+            -121.8549946,
+            37.3616707
+          ],
+          "cds": "4369401",
+          "center": [
+            -121.955783,
+            37.292234
+          ],
+          "high": "Adult",
+          "kind": "high",
+          "low": "9",
+          "name": "Campbell Union High",
+          "phone": "(408) 371-0960",
+          "ranges": [
+            [
+              9,
+              12
+            ]
+          ],
+          "raw": "CAMPBELL UNION",
+          "website": "www.cuhsd.org"
+        },
+        "430134": {
+          "bounds": [
+            -121.9426532,
+            37.2077231,
+            -121.5866191,
+            37.4259108
+          ],
+          "cds": "4369427",
+          "center": [
+            -121.772416,
+            37.313905
+          ],
+          "high": "Adult",
+          "kind": "high",
+          "low": "P",
+          "name": "East Side Union High",
+          "phone": "(408) 347-5000",
+          "ranges": [
+            [
+              9,
+              12
+            ]
+          ],
+          "raw": "EAST SIDE UNION",
+          "website": "www.esuhsd.org"
+        },
+        "430135": {
+          "bounds": [
+            -122.1648116,
+            37.2645157,
+            -121.9684327,
+            37.4421478
+          ],
+          "cds": "4369468",
+          "center": [
+            -122.040972,
+            37.315504
+          ],
+          "high": "Adult",
+          "kind": "high",
+          "low": "9",
+          "name": "Fremont Union High",
+          "phone": "(408) 522-2200",
+          "ranges": [
+            [
+              9,
+              12
+            ]
+          ],
+          "raw": "FREMONT UNION",
+          "website": "www.fuhsd.org"
+        },
+        "430137": {
+          "bounds": [
+            -122.1693642,
+            37.0946382,
+            -121.7959838,
+            37.3165855
+          ],
+          "cds": "4369534",
+          "center": [
+            -121.91908,
+            37.171844
+          ],
+          "high": "12",
+          "kind": "high",
+          "low": "9",
+          "name": "Los Gatos-Saratoga Union High",
+          "phone": "(408) 354-2520",
+          "ranges": [
+            [
+              9,
+              12
+            ]
+          ],
+          "raw": "LOS GATOS UNION JT(43,44)",
+          "website": "www.lgsuhsd.org"
+        },
+        "430140": {
+          "bounds": [
+            -122.1937506,
+            37.309548,
+            -122.0314877,
+            37.4789497
+          ],
+          "cds": "4369609",
+          "center": [
+            -122.090245,
+            37.382875
+          ],
+          "high": "Adult",
+          "kind": "high",
+          "low": "9",
+          "name": "Mountain View-Los Altos Union High",
+          "phone": "(650) 940-4650",
+          "ranges": [
+            [
+              9,
+              12
+            ]
+          ],
+          "raw": "MOUNTAIN VIEW-LOS ALTOS UNION",
+          "website": "www.mvla.net"
+        },
+        "430141": {
+          "bounds": [
+            -121.4021222,
+            36.9596953,
+            -121.2081013,
+            37.1818964
+          ],
+          "cds": "3567538",
+          "center": [
+            -121.284877,
+            37.006186
+          ],
+          "high": "Adult",
+          "kind": "high",
+          "low": "9",
+          "name": "San Benito High",
+          "phone": "(831) 637-5831",
+          "ranges": [
+            [
+              9,
+              12
+            ]
+          ],
+          "raw": "SAN BENITO UNION JT(35,43)",
+          "website": "www.sbhsd.k12.ca.us"
+        },
+        "430143": {
+          "bounds": [
+            -121.7533496,
+            36.8930307,
+            -121.305847,
+            37.1860389
+          ],
+          "cds": "4369484",
+          "center": [
+            -121.479997,
+            37.049368
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "Gilroy Unified",
+          "phone": "(669) 205-4000",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "GILROY",
+          "website": "www.gilroyunified.org"
+        },
+        "430148": {
+          "bounds": [
+            -121.9314747,
+            37.3782658,
+            -121.4627859,
+            37.4847374
+          ],
+          "cds": "4373387",
+          "center": [
+            -121.719901,
+            37.440999
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "Milpitas Unified",
+          "phone": "(408) 635-2600",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "MILPITAS",
+          "website": "www.musd.org"
+        },
+        "430152": {
+          "bounds": [
+            -121.8428,
+            37.0419282,
+            -121.3729435,
+            37.3383805
+          ],
+          "cds": "4369583",
+          "center": [
+            -121.629724,
+            37.195833
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "Morgan Hill Unified",
+          "phone": "(408) 201-6023",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "MORGAN HILL",
+          "website": "www.mhusd.org"
+        },
+        "430158": {
+          "bounds": [
+            -122.2028903,
+            37.3335597,
+            -122.0863322,
+            37.4659162
+          ],
+          "cds": "4369641",
+          "center": [
+            -122.138859,
+            37.426946
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "Palo Alto Unified",
+          "phone": "(650) 329-3700",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "PALO ALTO",
+          "website": "www.pausd.org"
+        },
+        "430164": {
+          "bounds": [
+            -121.7008811,
+            37.2751037,
+            -121.4076475,
+            37.4499934
+          ],
+          "cds": "5071217",
+          "center": [
+            -121.513565,
+            37.348409
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "Patterson Joint Unified",
+          "phone": "(209) 895-7700",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "PATTERSON JT(43,50)",
+          "website": "www.patterson.k12.ca.us"
+        },
+        "430165": {
+          "bounds": [
+            -122.0460252,
+            37.1551945,
+            -121.7759146,
+            37.4637221
+          ],
+          "cds": "4369666",
+          "center": [
+            -121.82878,
+            37.193714
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "K",
+          "name": "San Jose Unified",
+          "phone": "(408) 535-6000",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "SAN JOSE",
+          "website": "www.sjusd.org"
+        },
+        "430184": {
+          "bounds": [
+            -122.0460536,
+            37.3231709,
+            -121.9151107,
+            37.469216
+          ],
+          "cds": "4369674",
+          "center": [
+            -121.960436,
+            37.387606
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "Santa Clara Unified",
+          "phone": "(408) 423-2000",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "SANTA CLARA",
+          "website": "www.santaclarausd.org"
+        }
+      },
+      "gaps": {
+        "noPolygon": [
+          "073026"
+        ],
+        "noSchool": [
+          "091009"
+        ]
+      },
+      "item": "22d1f3162a1440fba1dd966a77fe232c",
+      "name": "Santa Clara",
+      "source": "https://services7.arcgis.com/iwxhJVOFEKDxO7gk/arcgis/rest/services/Santa_Clara_2026_Roll_Year/FeatureServer"
+    },
+    "48": {
+      "dates": [
+        1780505930936,
+        1780505930936
+      ],
+      "districts": {
+        "480013": {
+          "bounds": [
+            -122.1995739,
+            38.0312108,
+            -122.0587682,
+            38.1423518
+          ],
+          "cds": "4870524",
+          "center": [
+            -122.135978,
+            38.082037
+          ],
+          "high": "12",
+          "kind": "unified",
+          "low": "P",
+          "name": "Benicia Unified",
+          "phone": "(707) 747-8300",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "BENICIA",
+          "website": "www.beniciaunified.org"
+        },
+        "480014": {
+          "bounds": [
+            -121.8133105,
+            38.4425856,
+            -121.6948005,
+            38.53817
+          ],
+          "cds": "5772678",
+          "center": [
+            -121.736091,
+            38.526499
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "Davis Joint Unified",
+          "phone": "(530) 757-5300",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "DAVIS JT(48,57)",
+          "website": "www.djusd.net"
+        },
+        "480015": {
+          "bounds": [
+            -121.9682269,
+            38.2381204,
+            -121.6574726,
+            38.539516
+          ],
+          "cds": "4870532",
+          "center": [
+            -121.772336,
+            38.36621
+          ],
+          "high": "12",
+          "kind": "unified",
+          "low": "K",
+          "name": "Dixon Unified",
+          "phone": "(707) 693-6300",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "DIXON",
+          "website": "www.dixonusd.org"
+        },
+        "480034": {
+          "bounds": [
+            -122.1266857,
+            38.3151851,
+            -121.8416061,
+            38.4752464
+          ],
+          "cds": "4870573",
+          "center": [
+            -122.029873,
+            38.365218
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "Vacaville Unified",
+          "phone": "(707) 453-6114",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "VACAVILLE",
+          "website": "www.vacavilleusd.org"
+        },
+        "480035": {
+          "bounds": [
+            -122.4055619,
+            38.0553925,
+            -122.1663507,
+            38.1694126
+          ],
+          "cds": "4870581",
+          "center": [
+            -122.304878,
+            38.1103
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "Vallejo City Unified",
+          "phone": "(707) 556-8921",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "VALLEJO",
+          "website": "www.vcusd.org"
+        },
+        "480157": {
+          "bounds": [
+            -122.2167756,
+            38.0436576,
+            -121.768834,
+            38.3231942
+          ],
+          "cds": "4870540",
+          "center": [
+            -121.996698,
+            38.159896
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "Fairfield-Suisun Unified",
+          "phone": "(707) 399-5000",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "FAIRFIELD-SUISUN JT(28,48)",
+          "website": "www.fsusd.org"
+        },
+        "480174": {
+          "bounds": [
+            -122.007533,
+            38.0601581,
+            -121.5933087,
+            38.3139895
+          ],
+          "cds": "3467413",
+          "center": [
+            -121.782582,
+            38.16068
+          ],
+          "high": "Adult",
+          "kind": "unified",
+          "low": "P",
+          "name": "River Delta Joint Unified",
+          "phone": "(707) 374-1700",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "RIVER DELTA JT(34,48,57)",
+          "website": "www.rdusd.org"
+        },
+        "480175": {
+          "bounds": [
+            -121.9944947,
+            38.2283518,
+            -121.8417803,
+            38.3354448
+          ],
+          "cds": "4870565",
+          "center": [
+            -121.884657,
+            38.27899
+          ],
+          "high": "12",
+          "kind": "unified",
+          "low": "K",
+          "name": "Travis Unified",
+          "phone": "(707) 437-4604",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "TRAVIS",
+          "website": "www.travisusd.org"
+        },
+        "480176": {
+          "bounds": [
+            -122.1130171,
+            38.4454904,
+            -121.890825,
+            38.5334023
+          ],
+          "cds": "5772702",
+          "center": [
+            -122.064141,
+            38.478868
+          ],
+          "high": "12",
+          "kind": "unified",
+          "low": "P",
+          "name": "Winters Joint Unified",
+          "phone": "(530) 795-6100",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "WINTERS JT(28,48,57)",
+          "website": "www.wintersjusd.org"
+        }
+      },
+      "gaps": {
+        "noPolygon": [
+          "003060",
+          "003164",
+          "091112"
+        ],
+        "noSchool": [
+          "006232"
+        ]
+      },
+      "item": "8186652105af4c90a1bb9386e996d09f",
+      "name": "Solano",
+      "source": "https://services7.arcgis.com/iwxhJVOFEKDxO7gk/arcgis/rest/services/Solano_2026_Roll_Year/FeatureServer"
+    },
+    "49": {
+      "dates": [
+        1780505931961,
+        1780505931961
+      ],
+      "districts": {
+        "490013": {
+          "bounds": [
+            -122.7736721,
+            38.3506727,
+            -122.6353012,
+            38.4257051
+          ],
+          "cds": "4970615",
+          "center": [
+            -122.736715,
+            38.384203
+          ],
+          "high": "6",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Bellevue Union",
+          "phone": "(707) 542-5197",
+          "ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "raw": "BELLEVUE UNION",
+          "website": "www.busd.org/"
+        },
+        "490014": {
+          "bounds": [
+            -122.685766,
+            38.3504724,
+            -122.5920706,
+            38.4430021
+          ],
+          "cds": "4970623",
+          "center": [
+            -122.623135,
+            38.385163
+          ],
+          "high": "6",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Bennett Valley Union Elementary",
+          "phone": "(707) 542-2201",
+          "ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "raw": "BENNETT VALLEY UNION",
+          "website": "www.bvusd.org"
+        },
+        "490018": {
+          "bounds": [
+            -122.6825454,
+            38.2400366,
+            -122.6383161,
+            38.2792885
+          ],
+          "cds": "4970649",
+          "center": [
+            -122.663602,
+            38.255099
+          ],
+          "high": "6",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Cinnabar Elementary",
+          "phone": "(707) 765-4345",
+          "ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "raw": "CINNABAR",
+          "website": "https://www.cinnabar.org/"
+        },
+        "490019": {
+          "bounds": [
+            -122.7960973,
+            38.2935125,
+            -122.7194242,
+            38.3400941
+          ],
+          "cds": "4970672",
+          "center": [
+            -122.752033,
+            38.315568
+          ],
+          "high": "6",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Dunham Elementary",
+          "phone": "(707) 795-5050",
+          "ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "raw": "DUNHAM",
+          "website": "www.dunhamsd.org"
+        },
+        "490021": {
+          "bounds": [
+            -122.9729737,
+            38.4435962,
+            -122.8402907,
+            38.5449857
+          ],
+          "cds": "4970680",
+          "center": [
+            -122.879033,
+            38.475503
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Forestville Union Elementary",
+          "phone": "(707) 887-9767",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "FORESTVILLE UNION",
+          "website": "www.forestvilleusd.org"
+        },
+        "490025": {
+          "bounds": [
+            -123.4254159,
+            38.4308269,
+            -123.142987,
+            38.6327705
+          ],
+          "cds": "4970698",
+          "center": [
+            -123.232005,
+            38.504838
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Fort Ross Elementary",
+          "phone": "(707) 847-3390",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "FORT ROSS",
+          "website": "www.fortrossschool.org"
+        },
+        "490027": {
+          "bounds": [
+            -122.8221332,
+            38.3258781,
+            -122.7504469,
+            38.3882742
+          ],
+          "cds": "4970714",
+          "center": [
+            -122.78314,
+            38.362467
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Gravenstein Union Elementary",
+          "phone": "(707) 823-7008",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "GRAVENSTEIN UNION",
+          "website": "www.gusdschools.org"
+        },
+        "490031": {
+          "bounds": [
+            -123.0724463,
+            38.473837,
+            -122.9303125,
+            38.5776811
+          ],
+          "cds": "4970722",
+          "center": [
+            -123.004086,
+            38.53957
+          ],
+          "high": "12",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Guerneville Elementary",
+          "phone": "(707) 869-2864",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "GUERNEVILLE",
+          "website": "www.guernevilleschool.org"
+        },
+        "490033": {
+          "bounds": [
+            -123.0467857,
+            38.3050445,
+            -122.8791773,
+            38.4516103
+          ],
+          "cds": "4970730",
+          "center": [
+            -122.954388,
+            38.412782
+          ],
+          "high": "12",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Harmony Union Elementary",
+          "phone": "(707) 874-1205",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "HARMONY UNION",
+          "website": "www.harmonyusd.org"
+        },
+        "490040": {
+          "bounds": [
+            -123.632524,
+            38.5828539,
+            -123.1266562,
+            38.8090661
+          ],
+          "cds": "4970763",
+          "center": [
+            -123.411392,
+            38.684165
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Horicon Elementary",
+          "phone": "(707) 886-5322",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "HORICON",
+          "website": "http://horiconsd.org/"
+        },
+        "490041": {
+          "bounds": [
+            -122.6105237,
+            38.3912785,
+            -122.4801222,
+            38.4713723
+          ],
+          "cds": "4970789",
+          "center": [
+            -122.547679,
+            38.431516
+          ],
+          "high": "6",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Kenwood",
+          "phone": "(707) 833-2500",
+          "ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "raw": "KENWOOD",
+          "website": "www.kenwood.k12.ca.us"
+        },
+        "490043": {
+          "bounds": [
+            -122.7479427,
+            38.1810777,
+            -122.637233,
+            38.2199815
+          ],
+          "cds": "2165342",
+          "center": [
+            -122.654529,
+            38.195574
+          ],
+          "high": "6",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Laguna Joint Elementary",
+          "phone": "(707) 762-6051",
+          "ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "raw": "LAGUNA JT(21,49)",
+          "website": "www.lagunaschool.org"
+        },
+        "490044": {
+          "bounds": [
+            -122.7357118,
+            38.2586426,
+            -122.676733,
+            38.3137063
+          ],
+          "cds": "4970797",
+          "center": [
+            -122.712846,
+            38.283698
+          ],
+          "high": "12",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Liberty Elementary",
+          "phone": "(707) 795-4380",
+          "ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "raw": "LIBERTY",
+          "website": "www.libertysd.org"
+        },
+        "490046": {
+          "bounds": [
+            -122.8214823,
+            38.4740261,
+            -122.6870193,
+            38.5837896
+          ],
+          "cds": "4970805",
+          "center": [
+            -122.739216,
+            38.511509
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Mark West Union Elementary",
+          "phone": "(707) 524-2970",
+          "ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "raw": "MARK WEST UNION",
+          "website": "www.mwusd.org"
+        },
+        "490052": {
+          "bounds": [
+            -123.2114088,
+            38.3873079,
+            -122.9728587,
+            38.501473
+          ],
+          "cds": "4970813",
+          "center": [
+            -123.121778,
+            38.448758
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Monte Rio Union Elementary",
+          "phone": "(707) 865-2266",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "MONTE RIO UNION",
+          "website": "www.monterioschool.org"
+        },
+        "490053": {
+          "bounds": [
+            -123.188775,
+            38.4661854,
+            -123.0356983,
+            38.6179751
+          ],
+          "cds": "4970821",
+          "center": [
+            -123.114778,
+            38.545518
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Montgomery Elementary",
+          "phone": "(707) 632-5221",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "MONTGOMERY",
+          "website": "www.mescaz.org"
+        },
+        "490056": {
+          "bounds": [
+            -122.9359752,
+            38.4223903,
+            -122.7788624,
+            38.4672974
+          ],
+          "cds": "4970839",
+          "center": [
+            -122.806518,
+            38.437901
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Oak Grove Union Elementary",
+          "phone": "(707) 545-0171",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "OAK GROVE UNION",
+          "website": "www.ogusd.org"
+        },
+        "490057": {
+          "bounds": [
+            -122.644263,
+            38.0725742,
+            -122.3575046,
+            38.3579003
+          ],
+          "cds": "4970847",
+          "center": [
+            -122.479531,
+            38.155379
+          ],
+          "high": "6",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Old Adobe Union",
+          "phone": "(707) 765-4322",
+          "ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "raw": "OLD ADOBE UNION",
+          "website": "www.oldadobe.org"
+        },
+        "490059": {
+          "bounds": [
+            -122.7047502,
+            38.1574722,
+            -122.5317486,
+            38.3577339
+          ],
+          "cds": "4970854",
+          "center": [
+            -122.61204,
+            38.202502
+          ],
+          "high": "12",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Petaluma City Elementary",
+          "phone": "(707) 778-4604",
+          "ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "raw": "PETALUMA CITY",
+          "website": "www.petalumacityschools.org"
+        },
+        "490072": {
+          "bounds": [
+            -122.8461026,
+            38.4418607,
+            -122.7416549,
+            38.5035296
+          ],
+          "cds": "4970870",
+          "center": [
+            -122.808465,
+            38.473409
+          ],
+          "high": "12",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Piner-Olivet Union Elementary",
+          "phone": "(707) 522-3000",
+          "ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "raw": "PINER/OLIVET UNION",
+          "website": "www.pousd.org"
+        },
+        "490076": {
+          "bounds": [
+            -122.714093,
+            38.4070513,
+            -122.5294252,
+            38.5762138
+          ],
+          "cds": "4970896",
+          "center": [
+            -122.601606,
+            38.497088
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Rincon Valley Union Elementary",
+          "phone": "(707) 542-7375",
+          "ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "raw": "RINCON VALLEY UNION",
+          "website": "www.rvusd.org"
+        },
+        "490079": {
+          "bounds": [
+            -122.743141,
+            38.4123133,
+            -122.7212844,
+            38.4390214
+          ],
+          "cds": "4970904",
+          "center": [
+            -122.732161,
+            38.423424
+          ],
+          "high": "12",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Roseland",
+          "phone": "(707) 545-0102",
+          "ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "raw": "ROSELAND",
+          "website": "www.roselandsd.org"
+        },
+        "490080": {
+          "bounds": [
+            -122.7696616,
+            38.4180544,
+            -122.6807543,
+            38.4966504
+          ],
+          "cds": "4970912",
+          "center": [
+            -122.716786,
+            38.463691
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "P",
+          "name": "Santa Rosa Elementary",
+          "phone": "(707) 890-3800",
+          "ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "raw": "SANTA ROSA CITY",
+          "website": "www.srcschools.org"
+        },
+        "490085": {
+          "bounds": [
+            -122.9146813,
+            38.3795102,
+            -122.7687011,
+            38.432192
+          ],
+          "cds": "4970938",
+          "center": [
+            -122.818953,
+            38.405067
+          ],
+          "high": "8",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Sebastopol Union Elementary",
+          "phone": "(707) 829-4570",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "SEBASTOPOL UNION",
+          "website": "www.sebastopolschools.org"
+        },
+        "490088": {
+          "bounds": [
+            -122.8985869,
+            38.3210339,
+            -122.7867096,
+            38.409376
+          ],
+          "cds": "4970961",
+          "center": [
+            -122.855486,
+            38.369958
+          ],
+          "high": "12",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Twin Hills Union Elementary",
+          "phone": "(707) 823-0871",
+          "ranges": [
+            [
+              0,
+              8
+            ]
+          ],
+          "raw": "TWIN HILLS UNION",
+          "website": "www.twinhillsusd.org"
+        },
+        "490091": {
+          "bounds": [
+            -122.8447269,
+            38.2111244,
+            -122.7097786,
+            38.3136196
+          ],
+          "cds": "4970979",
+          "center": [
+            -122.767962,
+            38.265205
+          ],
+          "high": "6",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Two Rock Union",
+          "phone": "(707) 762-6617",
+          "ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "raw": "TWO ROCK UNION",
+          "website": "www.trusd.org"
+        },
+        "490094": {
+          "bounds": [
+            -122.6681301,
+            38.2595692,
+            -122.6063014,
+            38.3191144
+          ],
+          "cds": "4970995",
+          "center": [
+            -122.637155,
+            38.289161
+          ],
+          "high": "6",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Waugh Elementary",
+          "phone": "(707) 762-0202",
+          "ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "raw": "WAUGH",
+          "website": "www.waughsd.org"
+        },
+        "490096": {
+          "bounds": [
+            -122.7256749,
+            38.1916474,
+            -122.6510992,
+            38.2632817
+          ],
+          "cds": "4971019",
+          "center": [
+            -122.688933,
+            38.233254
+          ],
+          "high": "6",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Wilmar Union Elementary",
+          "phone": "(707) 765-4340",
+          "ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "raw": "WILMAR UNION",
+          "website": "www.wilsonschoolpetaluma.org"
+        },
+        "490100": {
+          "bounds": [
+            -122.7881644,
+            38.4012402,
+            -122.7394931,
+            38.44531
+          ],
+          "cds": "4971035",
+          "center": [
+            -122.76264,
+            38.422752
+          ],
+          "high": "6",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Wright Elementary",
+          "phone": "(707) 542-0550",
+          "ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "raw": "WRIGHT",
+          "website": "www.wrightesd.org"
+        },
+        "490101": {
+          "bounds": [
+            -123.4254159,
+            38.3050445,
+            -122.7504469,
+            38.6327705
+          ],
+          "cds": "4970607",
+          "center": [
+            -123.197845,
+            38.534987
+          ],
+          "high": "12",
+          "kind": "high",
+          "low": "P",
+          "name": "West Sonoma County Union High",
+          "phone": "(707) 824-6403",
+          "ranges": [
+            [
+              9,
+              12
+            ]
+          ],
+          "raw": "WEST SONOMA UNION",
+          "website": "www.wscuhsd.org"
+        },
+        "490103": {
+          "bounds": [
+            -123.1276887,
+            38.4944284,
+            -122.6234004,
+            38.758641
+          ],
+          "cds": "4975390",
+          "center": [
+            -122.926454,
+            38.621795
+          ],
+          "high": "12",
+          "kind": "unified",
+          "low": "P",
+          "name": "Healdsburg Unified",
+          "phone": "(707) 431-3480",
+          "ranges": [
+            [
+              0,
+              12
+            ],
+            [
+              7,
+              12
+            ]
+          ],
+          "raw": "HEALDSBURG (SB1537)",
+          "website": "www.husd.com"
+        },
+        "490104": {
+          "bounds": [
+            -122.8447269,
+            38.0725742,
+            -122.3575046,
+            38.3579003
+          ],
+          "cds": "4970862",
+          "center": [
+            -122.732259,
+            38.262401
+          ],
+          "high": "Adult",
+          "kind": "high",
+          "low": "K",
+          "name": "Petaluma Joint Union High",
+          "phone": "(707) 778-4604",
+          "ranges": [
+            [
+              7,
+              12
+            ]
+          ],
+          "raw": "PETALUMA JT(21,49)",
+          "website": "www.petalumacityschools.org"
+        },
+        "490106": {
+          "bounds": [
+            -123.632524,
+            38.5828539,
+            -123.1266562,
+            38.8090661
+          ],
+          "cds": "2365599",
+          "center": [
+            -123.396448,
+            38.698121
+          ],
+          "high": "12",
+          "kind": "high",
+          "low": "9",
+          "name": "Point Arena Joint Union High",
+          "phone": "(707) 882-2803",
+          "ranges": [
+            [
+              9,
+              12
+            ]
+          ],
+          "raw": "POINT ARENA JT(23,49) UNION",
+          "website": "www.pointarenaschools.org"
+        },
+        "490107": {
+          "bounds": [
+            -122.8461026,
+            38.3504724,
+            -122.4801222,
+            38.5837896
+          ],
+          "cds": "4970920",
+          "center": [
+            -122.556428,
+            38.437645
+          ],
+          "high": "12",
+          "kind": "high",
+          "low": "K",
+          "name": "Santa Rosa High",
+          "phone": "(707) 890-3800",
+          "ranges": [
+            [
+              7,
+              12
+            ]
+          ],
+          "raw": "SANTA ROSA CITY",
+          "website": "www.srcschools.org"
+        },
+        "490110": {
+          "bounds": [
+            -122.7522313,
+            38.5361315,
+            -122.5727916,
+            38.6715434
+          ],
+          "cds": "2866241",
+          "center": [
+            -122.679378,
+            38.629465
+          ],
+          "high": "12",
+          "kind": "unified",
+          "low": "K",
+          "name": "Calistoga Joint Unified",
+          "phone": "(707) 942-4703",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "CALISTOGA JT(28,49)",
+          "website": "www.calistogaschools.org"
+        },
+        "490111": {
+          "bounds": [
+            -123.3044257,
+            38.6986053,
+            -122.7463958,
+            38.8527771
+          ],
+          "cds": "4970656",
+          "center": [
+            -122.966897,
+            38.804914
+          ],
+          "high": "12",
+          "kind": "unified",
+          "low": "P",
+          "name": "Cloverdale Unified",
+          "phone": "(707) 894-1993",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "CLOVERDALE",
+          "website": "www.cusd.org"
+        },
+        "490113": {
+          "bounds": [
+            -122.7592089,
+            38.3040346,
+            -122.6665698,
+            38.3723752
+          ],
+          "cds": "4973882",
+          "center": [
+            -122.702033,
+            38.346166
+          ],
+          "high": "12",
+          "kind": "unified",
+          "low": "P",
+          "name": "Cotati-Rohnert Park Unified",
+          "phone": "(707) 792-4722",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "COTATI/ROHNERT PARK",
+          "website": "www.crpusd.org"
+        },
+        "490116": {
+          "bounds": [
+            -123.2453109,
+            38.6454485,
+            -122.6966369,
+            38.799998
+          ],
+          "cds": "4970706",
+          "center": [
+            -123.024421,
+            38.707586
+          ],
+          "high": "12",
+          "kind": "unified",
+          "low": "K",
+          "name": "Geyserville Unified",
+          "phone": "(707) 857-3592",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "GEYSERVILLE",
+          "website": "www.gusd.com"
+        },
+        "490118": {
+          "bounds": [
+            -123.1642218,
+            38.26722,
+            -122.7870371,
+            38.4210598
+          ],
+          "cds": "2173361",
+          "center": [
+            -123.091833,
+            38.366689
+          ],
+          "high": "12",
+          "kind": "unified",
+          "low": "P",
+          "name": "Shoreline Unified",
+          "phone": "(707) 878-2266",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "SHORELINE JT(21,49)",
+          "website": "http://shorelineunified.org"
+        },
+        "490120": {
+          "bounds": [
+            -122.6019229,
+            38.15599,
+            -122.350219,
+            38.422766
+          ],
+          "cds": "4970953",
+          "center": [
+            -122.431977,
+            38.233431
+          ],
+          "high": "12",
+          "kind": "unified",
+          "low": "P",
+          "name": "Sonoma Valley Unified",
+          "phone": "(707) 935-6000",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "SONOMA VALLEY",
+          "website": "http://sonomaschools.org/"
+        },
+        "490284": {
+          "bounds": [
+            -122.8659138,
+            38.4902211,
+            -122.7235109,
+            38.5910077
+          ],
+          "cds": "4975358",
+          "center": [
+            -122.784213,
+            38.558345
+          ],
+          "high": "12",
+          "kind": "unified",
+          "low": "P",
+          "name": "Windsor Unified",
+          "phone": "(707) 837-7701",
+          "ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "raw": "WINDSOR",
+          "website": "www.wusd.org"
+        },
+        "490309": {
+          "bounds": [
+            -122.8672224,
+            38.5833584,
+            -122.6234004,
+            38.758641
+          ],
+          "cds": "4970599",
+          "center": [
+            -122.772158,
+            38.672131
+          ],
+          "high": "6",
+          "kind": "elementary",
+          "low": "K",
+          "name": "Alexander Valley Union Elementary",
+          "phone": "(707) 433-1375",
+          "ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "raw": "ALEXANDER VALLEY UNION",
+          "website": "www.alexandervalleyusd.org"
+        },
+        "490310": {
+          "bounds": [
+            -123.1276887,
+            38.4944284,
+            -122.8512732,
+            38.6647518
+          ],
+          "cds": "4971001",
+          "center": [
+            -123.059125,
+            38.617921
+          ],
+          "high": "6",
+          "kind": "elementary",
+          "low": "K",
+          "name": "West Side Union Elementary",
+          "phone": "(707) 433-3923",
+          "ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "raw": "WEST SIDE UNION",
+          "website": "www.westsideusd.org"
+        }
+      },
+      "gaps": {
+        "noPolygon": [
+          "120023"
+        ],
+        "noSchool": []
+      },
+      "item": "030b2ac6475a4159a2ba8beadef3c8ed",
+      "name": "Sonoma",
+      "source": "https://services7.arcgis.com/iwxhJVOFEKDxO7gk/arcgis/rest/services/Sonoma_2026_Roll_Year/FeatureServer"
+    }
+  },
+  "gradeSources": {
+    "3976760": "https://www.mtnhouse.k12.ca.us/",
+    "4970862": "https://petalumacityschools.org/students-families/enroll/faqs",
+    "4970920": "https://www.scoe.org/directory/school-districts-and-schools",
+    "4975390": "https://hjh.husd.com/"
+  },
+  "year": 2026
+}
