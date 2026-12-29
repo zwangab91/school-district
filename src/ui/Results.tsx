@@ -422,9 +422,11 @@ export function Results({
         <h1 tabIndex={-1}>School districts</h1>
         <p className="muted">
           School tax areas in view.{" "}
-          {resource
-            ? "Verify an address with the county."
-            : "Search an address to check its parcel."}
+          {county === "07"
+            ? "Search an address to check the county bill."
+            : resource
+              ? "Verify an address with the county."
+              : "Search an address to check its parcel."}
         </p>
         {office && (
           <div className="area-help">
@@ -515,9 +517,11 @@ export function Results({
           message={
             filtered
               ? "Try removing filters or moving the map."
-              : resource
-                ? "Explore the school tax district outlines here. For a property, check the local authority or enter a county tax rate area."
-                : "This snapshot covers selected rentals. You can still check a property by address or explore districts on the map."
+              : county === "07"
+                ? "Search for a street address or parcel number to check its tax bill. You can also explore the school tax districts here."
+                : resource
+                  ? "Explore the school tax district outlines here. For a property, check the local authority or enter a county tax rate area."
+                  : "This snapshot covers selected rentals. You can still check a property by address or explore districts on the map."
           }
         >
           <button

@@ -8,7 +8,7 @@ import {
   MapPinned,
   ShieldCheck,
 } from "lucide-react";
-import { counties, formatArea } from "../lib/districts.ts";
+import { counties, formatArea, year } from "../lib/districts.ts";
 import { money, snapshot, type Detail } from "../lib/homes.ts";
 import { rolls } from "../lib/parcels.ts";
 import {
@@ -25,7 +25,7 @@ import {
   type HomeActions,
 } from "./Results.tsx";
 import { Contacts, GradeRows, Link } from "./Records.tsx";
-import { conflict } from "./RecordCheck.tsx";
+import { conflict, RecordCheck } from "./RecordCheck.tsx";
 
 interface Props {
   detail: Detail;
@@ -100,10 +100,15 @@ export function Property({
               Verify records
             </button>
           </div>
-          <p className="summary-note">
-            {counties[p.county].name} County · {rolls[p.county].year} tax
-            records
-          </p>
+          {p.area && (
+            <p
+              className="summary-note"
+              role={p.county === "07" ? "status" : undefined}
+            >
+              {counties[p.county].name} County · {rolls[p.county]?.year ?? year}{" "}
+              {p.county === "07" ? "tax bill matched" : "tax records"}
+            </p>
+          )}
           {h?.unit && (
             <p className="summary-note">
               The county record covers {p.street} and doesn’t list unit {h.unit}{" "}
@@ -115,24 +120,28 @@ export function Property({
               The ZIP code comes from the listing. The county file omits it.
             </p>
           )}
-          {problem ? (
+          {!p.area ? (
+            <RecordCheck parcel={p} checks={actions.checks} />
+          ) : problem ? (
             <p className="conflict-note">
               The agency records differ. Confirm this parcel with the county.
             </p>
           ) : (
             <GradeRows rows={p.assignments} />
           )}
-          <button className="trail" onClick={record}>
-            <span>APN {p.apn}</span>
-            <ChevronRight size={15} />
-            <span>TRA {formatArea(p.area)}</span>
-          </button>
+          {p.area && (
+            <button className="trail" onClick={record}>
+              <span>APN {p.apn}</span>
+              <ChevronRight size={15} />
+              <span>TRA {formatArea(p.area)}</span>
+            </button>
+          )}
           <div className="confirm-line">
             <Link url={education[p.county].url}>
               Confirm district of residence with the county
             </Link>
           </div>
-          {onShowDistricts && (
+          {onShowDistricts && p.area && (
             <button
               className="phone-boundaries text-link"
               onClick={onShowDistricts}
@@ -167,7 +176,7 @@ export function Property({
               <dt>Parcel number (APN)</dt>
               <dd>{p.apn}</dd>
               <dt>Tax rate area</dt>
-              <dd>{formatArea(p.area)}</dd>
+              <dd>{p.area ? formatArea(p.area) : "Unconfirmed"}</dd>
               {p.assessed > 0 && (
                 <>
                   <dt>Assessed land and improvements</dt>
@@ -177,7 +186,9 @@ export function Property({
             </dl>
             <div className="record-links">
               <Link url={countyPortal(p)}>County lookup</Link>
-              {p.county === "41" ? (
+              {p.county === "07" ? (
+                <Link url={parcelRecord(p)}>Public bill with tax details</Link>
+              ) : p.county === "41" ? (
                 <Link url={officials.sanMateoFiles}>
                   Active Parcels download page
                 </Link>
@@ -193,9 +204,15 @@ export function Property({
             )}
           </section>
         )}
-        {!problem && <Contacts parcel={p} />}
+        {p.area && !problem && <Contacts parcel={p} />}
         <p className="fine-print">
-          Districts are based on the parcel recorded at {p.street}, {p.city}.{" "}
+          {p.area && !problem
+            ? "Districts are based on the parcel recorded at " +
+              p.street +
+              ", " +
+              p.city +
+              ". "
+            : "District lines on the map are for reference. "}
           {h?.unit ? "The county lists the building under one parcel. " : ""}The
           map pin indicates the parcel’s approximate location.{" "}
           <button

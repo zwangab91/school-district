@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.0 · 2026-12-29
+
+- Add 362,466 Contra Costa County addresses with APNs and display points. Search 2,058,989 records across eight Bay Area counties.
+- Require an explicit current-bill check and matching state district records for each Contra Costa property. Include links to the county bill, reading guide, Assessor files and education authorities. Keep bill results in memory for the current tab.
+- Isolate the county lookup behind a fixed, rate-limited endpoint. Verify the APN check digit, city, street, unit and year and discard financial fields. Suppress results after a failed recheck, including in comparisons.
+
 ## 0.16.0 · 2026-12-29
 
 - Add six manager listings on six San Mateo County parcels across five communities. Explain where a listing supplies a unit or ZIP code absent from the county record.

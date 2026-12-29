@@ -7,6 +7,7 @@ import {
   gradeSources,
 } from "../src/lib/districts.ts";
 import { districtResource, schoolTools } from "../src/lib/enrollment.ts";
+import { siteSources } from "../src/lib/parcels.ts";
 import {
   agency,
   boardRecords,
@@ -48,7 +49,10 @@ function include(
   sites.set(url.hostname, pages);
 }
 
-for (const [name, url] of Object.entries(officials)) include(name, url);
+for (const [name, url] of Object.entries(officials))
+  include(name, url, undefined, name === "contraCostaGuide");
+for (const site of Object.values(siteSources))
+  include(site.name, site.directory);
 for (const [code, { name }] of Object.entries(counties)) {
   include(name + " assessor", agency[code].url);
   include(name + " board", boardRecords[code]);

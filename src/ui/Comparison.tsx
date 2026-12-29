@@ -13,7 +13,7 @@ import {
   Shuffle,
 } from "lucide-react";
 import { bandComparison, type Compared } from "../lib/comparison.ts";
-import { counties, levels, span, formatArea } from "../lib/districts.ts";
+import { counties, levels, span, formatArea, year } from "../lib/districts.ts";
 import { directoryRecord, education } from "../lib/sources.ts";
 import { rolls } from "../lib/parcels.ts";
 import { snapshot } from "../lib/homes.ts";
@@ -207,7 +207,12 @@ export function Comparison({
               </b>
               <span>APN {p.apn}</span>
               <span>
-                TRA {formatArea(p.area)} · {rolls[p.county].year}
+                {p.area
+                  ? "TRA " +
+                    formatArea(p.area) +
+                    " · " +
+                    (rolls[p.county]?.year ?? year)
+                  : "Check the county bill"}
               </span>
               <button
                 className="outline"

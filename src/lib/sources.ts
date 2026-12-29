@@ -1,5 +1,6 @@
 import { counties, year, type District } from "./districts.ts";
 import { rolls, type Parcel } from "./parcels.ts";
+import { currentBill } from "./bill.ts";
 import marin from "../data/marin.json" with { type: "json" };
 
 // Links to the agencies' own interfaces, alongside the exact rows in their
@@ -128,6 +129,10 @@ export function boundaryDocuments({
   return marin[cds as keyof typeof marin];
 }
 export const officials = {
+  contraCostaGuide:
+    "https://www.contracosta.ca.gov/DocumentCenter/View/45682/CCC_SecBill_How-To-Read?bidId=#page=2",
+  contraCostaTerms:
+    "https://gis.cccounty.us/Downloads/Assessor/Data%20Disclaimer.pdf",
   sanMateoFiles: "https://www.smcgov.org/tsd/gis-data-download",
   gazetteer:
     "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html",
@@ -172,6 +177,7 @@ function query(url: string, where: string, outFields: string) {
 }
 
 export function parcelRecord({ county, apn }: Pick<Parcel, "county" | "apn">) {
+  if (county === "07") return currentBill(apn);
   if (!rolls[county] || !/^[0-9A-Za-z -]{1,36}$/.test(apn))
     throw new Error("Invalid parcel");
   const { url, year } = rolls[county];

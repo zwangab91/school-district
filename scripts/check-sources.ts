@@ -5,7 +5,8 @@ import { unpackData } from "../src/lib/data.ts";
 import { counties } from "../src/lib/districts.ts";
 import { asParcel, rolls, type ParcelRow } from "../src/lib/parcels.ts";
 import { countyMap } from "../src/lib/sources.ts";
-import { compareRecords } from "../src/lib/verify.ts";
+import { checkBill, compareRecords } from "../src/lib/verify.ts";
+import { readBill } from "./county-bill.ts";
 import { homes } from "../src/lib/homes.ts";
 import { countyRows } from "../src/lib/sanMateo.ts";
 
@@ -65,3 +66,15 @@ console.info(
   "JSON queries plus the San Mateo parcel table",
 );
 assert.deepEqual(failed, []);
+
+// Keep even the sample bill request separate and explicit.
+if (process.argv.includes("--bill")) {
+  const parcel = asParcel(
+    (await read("contra-costa/" + (717 % 211) + ".gz")).find(
+      (r) => r[0] === "07" && r[1] === "017-150-066-3",
+    )!,
+  );
+  const result = await checkBill(parcel, readBill, json);
+  assert.equal(result.outcome, "match");
+  console.info("Contra Costa sample bill and district records matched");
+}

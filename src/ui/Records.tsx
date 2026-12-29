@@ -31,7 +31,12 @@ import {
   type Assignment,
   type District,
 } from "../lib/districts.ts";
-import { parcelCount, rolls, type Parcel } from "../lib/parcels.ts";
+import {
+  parcelCount,
+  rolls,
+  siteSources,
+  type Parcel,
+} from "../lib/parcels.ts";
 import {
   agency,
   boardRecords,
@@ -48,7 +53,12 @@ import {
   taxField,
 } from "../lib/sources.ts";
 import { districtColor } from "../map/areas.ts";
-import { conflict, RecordCheck, type Checks } from "./RecordCheck.tsx";
+import {
+  checkedParcel,
+  conflict,
+  RecordCheck,
+  type Checks,
+} from "./RecordCheck.tsx";
 import type { StreetExcerpt } from "../lib/streetGuides.ts";
 
 export function Link({
@@ -417,14 +427,10 @@ function GradeSources({ rows }: { rows: Assignment[] }) {
   );
 }
 
-export function Record({
-  parcel: p,
-  checks,
-}: {
-  parcel: Parcel;
-  checks: Checks;
-}) {
-  const roll = rolls[p.county];
+export function Record({ parcel, checks }: { parcel: Parcel; checks: Checks }) {
+  const p = checkedParcel(checks.ledger, parcel);
+  const site = siteSources[p.county];
+  const roll = rolls[p.county] ?? { ...site, year };
   const problem = conflict(checks.ledger, p);
   return (
     <div className="evidence">
@@ -433,83 +439,112 @@ export function Record({
       <p className="lead">
         {p.street}, {p.city}, CA {p.zip}
       </p>
-      {!problem && <GradeRows rows={p.assignments} />}
+      {p.area && !problem && <GradeRows rows={p.assignments} />}
       <RecordCheck parcel={p} checks={checks} />
       <BoundaryCheck parcel={p} />
       <h3 className="proof-heading">
-        {problem ? "Check the saved snapshot" : "Trace the tax records"}
+        {problem && !site
+          ? "Check the saved snapshot"
+          : "Trace the tax records"}
       </h3>
       <ol className="proof">
-        <li>
-          <h4>{p.county === "41" ? roll.name : agency[p.county].name}</h4>
-          <p>
-            Match parcel <strong>{p.apn}</strong> to tax rate area{" "}
-            <strong>{formatArea(p.area)}</strong>. The county lists it under{" "}
-            <code>{taxField[p.county]}</code>.
-          </p>
-          {p.county === "01" && (
-            <p>Pad both parts to three digits, then join them in order.</p>
-          )}
-          {p.county === "38" && (
+        {p.county === "07" ? (
+          <li>
+            <h4>Contra Costa County Treasurer-Tax Collector</h4>
             <p>
-              This parcel comes from San Francisco’s closed 2025 roll. Its tax
-              area has the same district in both state tables.
+              Find <strong>{p.apn}</strong> under “Property and bill
+              identification”. Compare the address, bill year and tax rate area
+              {p.area ? " " + String(Number(p.area)) : ""}. The public bill
+              includes financial details.
             </p>
-          )}
-          {p.county === "41" && (
-            <p>
-              Open the Active Parcels ZIP and find this APN in the DBF table.
-              Compare <code>SITUS_ADDR</code> and <code>TRA</code>. The county
-              updates the file daily and omits ZIP codes.
-            </p>
-          )}
-          <div className="record-links">
-            <Link url={parcelRecord(p)}>
-              {p.county === "41"
-                ? "Active Parcels ZIP (≈46 MB)"
-                : "County parcel row"}
-            </Link>
-            {p.county === "41" && (
-              <Link url={officials.sanMateoFiles}>County download page</Link>
-            )}
-            <Link url={countyPortal(p)}>County lookup</Link>
-          </div>
-        </li>
-        <li>
-          <h4>Tax rate area {p.area}</h4>
-          {problem ? (
             <div className="record-links">
-              <Link url={stateRecord(p.county, p.area, roll.year)}>
-                State district rows
-              </Link>
-              {roll.year !== year && (
-                <Link url={stateRecord(p.county, p.area, year)}>
-                  {year} cross-check
-                </Link>
-              )}
+              <Link url={parcelRecord(p)}>Open county bill</Link>
+              <Link url={officials.contraCostaGuide}>How to read the bill</Link>
             </div>
-          ) : (
-            <StateEntry
-              county={p.county}
-              area={p.area}
-              recordYear={roll.year}
-            />
-          )}
-          <div className="record-links">
-            <Link url={officials.taxAreas}>How the state uses tax areas</Link>
-          </div>
-        </li>
-        {!problem && (
+            <p>
+              The Assessor’s November file identifies the address and APN. Only
+              the bill supplies a tax rate area for this check.
+            </p>
+            <div className="record-links">
+              <Link url={site.directory}>Assessor parcel files</Link>
+              <Link url={countyPortal(p)}>County property records</Link>
+            </div>
+          </li>
+        ) : (
+          <li>
+            <h4>{p.county === "41" ? roll.name : agency[p.county].name}</h4>
+            <p>
+              Match parcel <strong>{p.apn}</strong> to tax rate area{" "}
+              <strong>{formatArea(p.area)}</strong>. The county lists it under{" "}
+              <code>{taxField[p.county]}</code>.
+            </p>
+            {p.county === "01" && (
+              <p>Pad both parts to three digits, then join them in order.</p>
+            )}
+            {p.county === "38" && (
+              <p>
+                This parcel comes from San Francisco’s closed 2025 roll. Its tax
+                area has the same district in both state tables.
+              </p>
+            )}
+            {p.county === "41" && (
+              <p>
+                Open the Active Parcels ZIP and find this APN in the DBF table.
+                Compare <code>SITUS_ADDR</code> and <code>TRA</code>. The county
+                updates the file daily and omits ZIP codes.
+              </p>
+            )}
+            <div className="record-links">
+              <Link url={parcelRecord(p)}>
+                {p.county === "41"
+                  ? "Active Parcels ZIP (≈46 MB)"
+                  : "County parcel row"}
+              </Link>
+              {p.county === "41" && (
+                <Link url={officials.sanMateoFiles}>County download page</Link>
+              )}
+              <Link url={countyPortal(p)}>County lookup</Link>
+            </div>
+          </li>
+        )}
+        {p.area && (
+          <li>
+            <h4>Tax rate area {p.area}</h4>
+            {problem ? (
+              <div className="record-links">
+                <Link url={stateRecord(p.county, p.area, roll.year)}>
+                  State district rows
+                </Link>
+                {roll.year !== year && (
+                  <Link url={stateRecord(p.county, p.area, year)}>
+                    {year} cross-check
+                  </Link>
+                )}
+              </div>
+            ) : (
+              <StateEntry
+                county={p.county}
+                area={p.area}
+                recordYear={roll.year}
+              />
+            )}
+            <div className="record-links">
+              <Link url={officials.taxAreas}>How the state uses tax areas</Link>
+            </div>
+          </li>
+        )}
+        {p.area && !problem && (
           <li>
             <h4>District names and grades</h4>
             <GradeSources rows={p.assignments} />
           </li>
         )}
       </ol>
-      {!problem && <Contacts parcel={p} />}
+      {p.area && !problem && <Contacts parcel={p} />}
       <p className="fine-print">
-        County records retrieved {roll.fetched}. If the property has changed or
-        a source differs, confirm with the county before relying on this result.
+        {site ? "Assessor addresses" : "County records"} retrieved{" "}
+        {roll.fetched}. If the property has changed or a source differs, confirm
+        with the county before relying on this result.
       </p>
       {p.county === "49" && <SonomaNotice />}
     </div>
@@ -637,6 +672,7 @@ export function Sources({
 }) {
   const [c, setCounty] = useState(initial);
   const roll = rolls[c];
+  const site = siteSources[c];
   return (
     <div className="sources">
       <span className="large-icon">
@@ -691,9 +727,9 @@ export function Sources({
       <section className="source-coverage">
         <h3>Bay Area coverage</h3>
         <p>
-          Maps and tax areas cover all nine counties. Address and parcel search
-          covers {parcelCount.toLocaleString("en-US")} records in Alameda, Napa,
-          San Francisco, San Mateo, Santa Clara, Solano and Sonoma.
+          Maps and tax areas cover all nine counties. Seven counties have{" "}
+          {parcelCount.toLocaleString("en-US")} parcels with a tax area. Contra
+          Costa offers an on-demand bill check.
         </p>
         <CountySelect value={c} choose={setCounty} />
         <div className="roll-info">
@@ -703,6 +739,18 @@ export function Sources({
               <p>
                 {roll.accepted.toLocaleString("en-US")} parcels · Retrieved{" "}
                 {roll.fetched}
+              </p>
+            </>
+          ) : site ? (
+            <>
+              <h4>{site.name}</h4>
+              <p>
+                {site.accepted.toLocaleString("en-US")} addresses · Retrieved{" "}
+                {site.fetched}
+              </p>
+              <p>
+                The Assessor file omits tax areas. Choose a property to check
+                its current county bill against the {year} state table.
               </p>
             </>
           ) : (
@@ -716,6 +764,17 @@ export function Sources({
             <EducationLinks county={c} />
             <BoardLink county={c} />
             <Link url={agency[c].url}>County property records</Link>
+            {site && <Link url={site.directory}>Assessor parcel files</Link>}
+            {c === "07" && (
+              <>
+                <Link url={officials.contraCostaGuide}>
+                  How to read the bill
+                </Link>
+                <Link url={officials.contraCostaTerms}>
+                  County data disclaimer
+                </Link>
+              </>
+            )}
             {roll && (
               <Link url={c === "41" ? officials.sanMateoFiles : roll.url}>
                 County data source

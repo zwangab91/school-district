@@ -1,0 +1,43 @@
+{
+  "010011": {
+    "features": [
+      {
+        "attributes": {
+          "CO": "7",
+          "TRA": "010011",
+          "DISTRICT": "BRENTWOOD UNION",
+          "DIST_TYPE": "02",
+          "DIST_CAT": "ELEM. SCHOOL",
+          "D_CODE": "0026",
+          "PARENT": "True"
+        }
+      },
+      {
+        "attributes": {
+          "CO": "7",
+          "TRA": "010011",
+          "DISTRICT": "LIBERTY UNION",
+          "DIST_TYPE": "03",
+          "DIST_CAT": "HIGH SCHOOL",
+          "D_CODE": "0050",
+          "PARENT": "True"
+        }
+      }
+    ]
+  },
+  "016002": {
+    "features": [
+      {
+        "attributes": {
+          "CO": "7",
+          "TRA": "016002",
+          "DISTRICT": "SAN RAMON VALLEY",
+          "DIST_TYPE": "04",
+          "DIST_CAT": "UNIFIED SCHOOL",
+          "D_CODE": "0071",
+          "PARENT": "True"
+        }
+      }
+    ]
+  }
+}

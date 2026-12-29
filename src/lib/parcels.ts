@@ -1,4 +1,5 @@
 import manifest from "../data/parcels.json" with { type: "json" };
+import sites from "../data/sites.json" with { type: "json" };
 import { assignments, type Point } from "./districts.ts";
 import { fetchData } from "./data.ts";
 
@@ -24,6 +25,18 @@ interface Roll {
 }
 
 export const rolls: Record<string, Roll> = manifest.sources;
+export const siteSources: Record<
+  string,
+  {
+    name: string;
+    url: string;
+    directory: string;
+    accepted: number;
+    fetched: string;
+  }
+> = sites.sources;
+export const searchable = (county: string) =>
+  Object.hasOwn(rolls, county) || Object.hasOwn(siteSources, county);
 export const parcelCount = Object.values(rolls).reduce(
   (sum, r) => sum + r.accepted,
   0,
@@ -232,9 +245,11 @@ const read: ReadFile = <T>(file: string) => {
   }
   return cached.get(file) as Promise<T>;
 };
-const groups = Object.keys(
-  manifest.prefixes,
-) as (keyof typeof manifest.prefixes)[];
+const prefixes: Record<string, string[]> = {
+  ...manifest.prefixes,
+  ...sites.prefixes,
+};
+const groups = Object.keys(prefixes);
 
 export function addressShard(text: string) {
   const n = text.trim().match(/^\d{1,7}(?!\d)/)?.[0];
@@ -272,19 +287,26 @@ export async function findAPN(query: string, load: ReadFile = read) {
   const results = await Promise.all(
     groups.map(async (group) => {
       const prefix = q.slice(0, 2);
-      if (!manifest.prefixes[group].includes(prefix)) return [];
+      if (!prefixes[group].includes(prefix)) return [];
+      // Contra Costa also accepts its nine-digit body without the check digit.
+      const matches = (id: string) =>
+        id === q ||
+        (group === "contra-costa" &&
+          q.length === 9 &&
+          id.length === 10 &&
+          id.startsWith(q));
       const index = await load<[string, number][]>(
         group + "/apn-" + prefix + ".gz",
       );
       const shards = [
-        ...new Set(index.filter(([id]) => id === q).map(([, n]) => n)),
+        ...new Set(index.filter(([id]) => matches(id)).map(([, n]) => n)),
       ];
       const rows = await Promise.all(
         shards.map((n) => load<ParcelRow[]>(group + "/" + n + ".gz")),
       );
       return rows
         .flat()
-        .filter((r) => compactId(r[1]) === q)
+        .filter((r) => matches(compactId(r[1])))
         .map(asParcel);
     }),
   );

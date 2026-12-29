@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { CircleCheck, CircleAlert, RefreshCw } from "lucide-react";
-import { compareRecords, type Outcome } from "../lib/verify.ts";
+import { checkBill, compareRecords, type Outcome } from "../lib/verify.ts";
+import { assignments, year } from "../lib/districts.ts";
 import type { Parcel } from "../lib/parcels.ts";
 
 interface Check {
@@ -8,6 +9,7 @@ interface Check {
   outcome?: Outcome;
   checkedAt?: string;
   countyConflict?: boolean;
+  billArea?: string;
 }
 interface Ledger {
   parcels: Record<string, Check>;
@@ -33,14 +35,15 @@ export function useRecordChecks() {
         [p.id]: { ...previous.parcels[p.id], pending: true },
       },
     }));
-    const outcome = await compareRecords(p);
+    const bill = p.county === "07" ? await checkBill(p) : undefined;
+    const outcome = bill?.outcome ?? (await compareRecords(p));
     const checkedAt = new Date().toLocaleTimeString("en-US", {
       hour: "numeric",
       minute: "2-digit",
     });
     setLedger((previous) => {
       const areas = new Set(previous.areas);
-      const key = p.county + ":" + p.area;
+      const key = p.county + ":" + (bill?.area ?? p.area);
       if (outcome === "state") areas.add(key);
       if (outcome === "match") areas.delete(key);
       const countyConflict =
@@ -49,7 +52,7 @@ export function useRecordChecks() {
       return {
         parcels: {
           ...previous.parcels,
-          [p.id]: { outcome, checkedAt, countyConflict },
+          [p.id]: { outcome, checkedAt, countyConflict, billArea: bill?.area },
         },
         areas,
       };
@@ -60,8 +63,17 @@ export function useRecordChecks() {
 }
 
 export type Checks = ReturnType<typeof useRecordChecks>;
+export function checkedParcel(ledger: Ledger, p: Parcel): Parcel {
+  if (p.county !== "07") return p;
+  const check = ledger.parcels[p.id];
+  const area = check?.outcome === "match" ? (check.billArea ?? "") : "";
+  if (p.area === area) return p;
+  return { ...p, area, assignments: assignments(p.county, area) };
+}
 export function conflict(ledger: Ledger, p: Parcel) {
   if (ledger.parcels[p.id]?.countyConflict) return "county";
+  const check = ledger.parcels[p.id];
+  if (check?.outcome === "state" && p.county === "07") return "state";
   if (ledger.areas.has(p.county + ":" + p.area)) return "state";
 }
 
@@ -78,6 +90,7 @@ export function RecordCheck({
   const matched = !problem && row?.outcome === "match";
   const unavailable = row?.outcome === "unavailable";
   const warning = problem || unavailable;
+  const bill = parcel.county === "07";
   return (
     <div className={"record-check" + (warning ? " caution" : "")}>
       <div role="status">
@@ -87,11 +100,14 @@ export function RecordCheck({
             <span>
               <strong>
                 {problem === "county"
-                  ? "Parcel record differs"
+                  ? bill
+                    ? "Couldn’t match the county bill"
+                    : "Parcel record differs"
                   : "State district records differ"}
               </strong>
-              We’ve hidden the districts. Check the parcel and tax area with the
-              county.
+              {bill
+                ? "Check the address, APN, bill year and tax rate area with the county."
+                : "We’ve hidden the districts. Check the parcel and tax area with the county."}
             </span>
           </p>
         ) : matched ? (
@@ -99,7 +115,9 @@ export function RecordCheck({
             <CircleCheck size={17} />
             <span>
               <strong>Tax records matched at {row.checkedAt}</strong>
-              The agency records agree with this snapshot for the roll shown.
+              {bill
+                ? "The county bill and state records agree for " + year + "."
+                : "The agency records agree with this snapshot for the roll shown."}
             </span>
           </p>
         ) : unavailable ? (
@@ -107,9 +125,15 @@ export function RecordCheck({
             <CircleAlert size={17} />
             <span>
               <strong>Couldn’t reach all records</strong>
-              Showing the saved snapshot. Try again or use the source links
-              below.
+              {bill
+                ? "No district result. Try again or check the bill directly."
+                : "Showing the saved snapshot. Try again or use the source links below."}
             </span>
+          </p>
+        ) : bill ? (
+          <p>
+            Check the {year} bill for this address. Only the parcel number goes
+            to the county and the tax rate area to the state.
           </p>
         ) : parcel.county === "41" ? (
           <p>
@@ -134,7 +158,9 @@ export function RecordCheck({
           ? "Checking…"
           : row || problem
             ? "Check again"
-            : "Check tax records"}
+            : bill
+              ? "Check county bill"
+              : "Check tax records"}
       </button>
     </div>
   );

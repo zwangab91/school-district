@@ -6,7 +6,7 @@ import { FiltersBar } from "./ui/Filters.tsx";
 import { Results, Photo, Price, type HomeActions } from "./ui/Results.tsx";
 import { Property } from "./ui/Property.tsx";
 import { Dialogs } from "./ui/Dialogs.tsx";
-import { conflict, useRecordChecks } from "./ui/RecordCheck.tsx";
+import { checkedParcel, conflict, useRecordChecks } from "./ui/RecordCheck.tsx";
 import {
   activeLevels,
   allLevels,
@@ -56,15 +56,22 @@ export function App() {
   const [target, setTarget] = useState<Target>(initialState.area.target);
   const [selection, setSelection] = useState<Selection | null>(null);
   const pair = Array.isArray(selection) ? selection : null;
-  const detail = Array.isArray(selection) ? null : selection;
+  const detail = useMemo(() => {
+    if (!selection || Array.isArray(selection)) return null;
+    const parcel = checkedParcel(checks.ledger, selection.parcel);
+    return parcel === selection.parcel ? selection : { ...selection, parcel };
+  }, [selection, checks.ledger]);
   const compared = useMemo(
     () =>
-      pair?.map((d, i): Compared => ({
-        label: i ? "B" : "A",
-        detail: d,
-        street: d.home?.street ?? d.parcel.street,
-        withheld: !!conflict(checks.ledger, d.parcel),
-      })),
+      pair?.map((d, i): Compared => {
+        const parcel = checkedParcel(checks.ledger, d.parcel);
+        return {
+          label: i ? "B" : "A",
+          detail: { ...d, parcel },
+          street: d.home?.street ?? d.parcel.street,
+          withheld: !!conflict(checks.ledger, parcel),
+        };
+      }),
     [pair, checks.ledger],
   );
   const pairTarget = useMemo(

@@ -360,7 +360,11 @@ test("county coverage, manual TRA and split middle grades", async ({
   await dialog
     .getByRole("combobox", { name: "County", exact: true })
     .selectOption("07");
-  await expect(dialog).toContainText("Address search is unavailable");
+  await expect(dialog).toContainText("362,466 addresses");
+  await expect(dialog).toContainText("check its current county bill");
+  await expect(
+    dialog.getByRole("link", { name: "Assessor parcel files" }),
+  ).toHaveAttribute("href", /gis\.cccounty\.us\/Downloads\/Assessor\//);
   await dialog
     .getByRole("combobox", { name: "County", exact: true })
     .selectOption("41");

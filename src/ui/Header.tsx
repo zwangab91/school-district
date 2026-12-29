@@ -33,7 +33,7 @@ import {
   isParcelQuery,
   addressMatch,
   addressQuery,
-  rolls,
+  searchable,
   type Parcel,
 } from "../lib/parcels.ts";
 import { authorityHint } from "../lib/enrollment.ts";
@@ -216,7 +216,11 @@ function Search({ name, go }: { name: string; go: Navigation }) {
         id: p.id,
         label: p.street + ", " + p.city + (p.zip ? " " + p.zip : ""),
         icon: <MapPin />,
-        detail: counties[p.county].name + " County · APN " + p.apn,
+        detail:
+          counties[p.county].name +
+          " County · APN " +
+          p.apn +
+          (p.county === "07" ? " · Check bill" : ""),
         complete: match === "complete",
         postalGap: match === "postalGap",
         action: () => go.inspect({ parcel: p }),
@@ -234,7 +238,7 @@ function Search({ name, go }: { name: string; go: Navigation }) {
     go.modal({ kind: "area", county: hint?.county });
   }
   const visible = options.slice(0, limit);
-  const manualCounty = hint && !rolls[hint.county];
+  const manualCounty = hint && !searchable(hint.county);
   async function copyAddress() {
     try {
       await navigator.clipboard.writeText(q);

@@ -1,5 +1,6 @@
 import { defineConfig, type Connect } from "vite";
 import react from "@vitejs/plugin-react";
+import { billHandler } from "./scripts/county-bill.ts";
 import inventory from "./src/data/rentals.json" with { type: "json" };
 
 // In the local app, load only the public images referenced by this snapshot.
@@ -65,6 +66,15 @@ export default defineConfig({
   base: "./",
   plugins: [
     react(),
+    {
+      name: "county-bill",
+      configureServer({ middlewares }) {
+        middlewares.use(billHandler());
+      },
+      configurePreviewServer({ middlewares }) {
+        middlewares.use(billHandler());
+      },
+    },
     {
       name: "property-media",
       configureServer({ middlewares }) {

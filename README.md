@@ -21,7 +21,7 @@ Street-guide shortcuts open the original district PDFs. A page link alone cannot
 
 ## Run the app
 
-Use Node.js 24.5+ and a current browser. All district, parcel and street data ships with the app. No map key, account, database or geocoding service is required.
+Use Node.js 24.5+ and a current browser. The district tables, parcel indexes and street map ship with the app. Live checks and rental photos need a network connection. No map key, account, database or geocoding service is required.
 
 ```sh
 npm ci
@@ -34,7 +34,8 @@ npm run dev
 - On phones, use **Filters** to set rent, beds, baths and home type. Use the adjacent district filter to search by district or county. On a keyboard, the first Tab offers **Skip to results**. Escape returns from a dialog or property.
 - Try **831 Gale Dr, Campbell** or **APN 307-40-036**. Pick the county parcel and select **Verify records**. The county and state links open the original records. Each district name links to its California Department of Education entry.
 - Include the unit and city when searching an address. County files can omit ZIP codes. For example, **1969 California St, San Francisco, CA 94109** requires selecting a candidate after reviewing a ZIP notice. A conflicting recorded ZIP is rejected. **0649 016** finds this property by its San Francisco block and lot.
-- **Check tax records** is optional. It sends the TRA to the state. In San Mateo County it compares the parcel against a download on this device. In the other indexed counties it sends the parcel number to the county’s data service. It compares the recorded address and parcel identifiers, roll and active status where available, and the complete set of matching parent districts by type, code and name. On disagreement the affected results are hidden for the session until a successful check. An outage is shown separately. No request to an education office is sent.
+- For parcels with a recorded tax area, **Check tax records** sends the TRA to the state. In San Mateo County it compares the parcel against a download on this device. Elsewhere it sends the parcel number to the county’s data service. It compares the recorded address and parcel identifiers, roll and active status where available, and the complete set of matching parent districts by type, code and name. On disagreement the affected results are hidden for the session until a successful check. An outage is shown separately. No request to an education office is sent.
+- Try **717 Dainty Ave, Brentwood** or **017-150-066** for Contra Costa. **Check county bill** is required to see this parcel’s school tax districts. Only the tax collector’s current original bill and a matching state response can supply a result. The separate link to the county’s public bill includes financial information.
 - Open **Data sources** to check coverage by county or enter a TRA from a tax bill. Try **San Mateo, 001-001** or **Sonoma, 138-000**. The latter splits grades 6–8 across two districts.
 - Heart a rental or a county property record to save it on this browser. Only a listing ID or a county and APN is saved for each home. Opening **Saved** reads that parcel again from the local snapshot. A failed read can be retried and a missing parcel can be removed. Saved searches keep the chosen area, map view, filters and grades. Property links can be shared. The map does not send addresses to an external geocoder.
 - Save two homes, open **Saved** and choose **Compare districts**. With more homes saved, choose two in order. The comparison follows each grade, including grade 6 where the middle band is split. A and B identify the homes in the table and on the same map. Choose **Verify A** or **Verify B** to see each official source. **Copy link** includes both listing IDs or county parcel numbers in the URL. Share it only with people who should see both addresses.
@@ -52,6 +53,8 @@ npm run preview
 To use an existing Chromium installation, set `CHROMIUM_PATH` to its executable. Browser tests build the app, start a private test server on port 4173 and exercise real data with third-party images blocked. They include keyboard navigation, 320-pixel phone layout checks and axe scans on mobile and desktop. Automated checks cover only a subset of accessibility needs.
 
 To host `dist/`, use a static HTTP server with byte-range responses for PMTiles and correct handling of gzip files. Deploy all assets together. For servers that ignore byte ranges, the app can read the entire 46.5 MB local archive once in memory. Byte-range support greatly reduces the initial download.
+
+Contra Costa's county bill page does not permit cross-origin browser reads. The [bill handler](scripts/county-bill.ts) runs under `npm run dev` and `npm run preview`. For production, mount it under the app base path on a Node server before the static file fallback. A static-only host can still serve the address search, public bill link and manual TRA lookup. The in-app bill check will show as unavailable.
 
 ## Rental snapshots
 
@@ -104,7 +107,7 @@ Run `.venv/bin/python scripts/records/marin.py` to match the official boundary d
 
 ## Parcel records
 
-Search 1,696,523 parcel records across seven counties by address or APN. The [parcel manifest](src/data/parcels.json) lists the publishers, database versions, retrieval dates and accepted record counts. The [source links](src/lib/sources.ts) are generated from the exact APN, county, roll year and TRA for each result. Visitors can repeat the check in the [state's county maps](https://www.boe.ca.gov/maps/) using the six-digit TRA.
+Search 2,058,989 records by address or APN. The [parcel manifest](src/data/parcels.json) identifies 1,696,523 records in seven counties that include a tax area. The [address-only manifest](src/data/sites.json) identifies county data that requires a separate lookup. The [source links](src/lib/sources.ts) use the exact APN, county, roll year and TRA for each result. Visitors can repeat the check in the [state's county maps](https://www.boe.ca.gov/maps/) using the six-digit TRA.
 
 | County publication | Field for the state join |
 | --- | --- |
@@ -124,9 +127,11 @@ Address results are suggestions. Select the exact parcel, including the correct 
 
 To verify San Mateo, the browser reads about 13 MB of the county ZIP using byte ranges. A worker checks the compressed table's length and checksum and scans the table for the requested APN. It compares the unit, city, street and TRA and requires exactly one row. A changed file format or a failed range request produces an unavailable status. To review the original by hand, open the DBF in the county ZIP, locate the APN and compare the SITUS_ADDR and TRA columns. The [county assessor](https://smcacre.gov/assessor/property-tax-look) offers a separate lookup. The SHA-256 digest of the reviewed download is in the parcel manifest. The downloadable file changes daily.
 
-Automatic district lookup by address is unavailable for [Contra Costa](https://www.contracosta.ca.gov/552/Maps-Property-Information) and [Marin](https://apps.marincounty.gov/TaxRollSearch/). Their state maps and TRA records are included. A TRA entered by hand establishes only the districts in that area.
+**Contra Costa County** publishes [monthly Assessor parcels](https://www.contracosta.ca.gov/552/Maps-Property-Information) with an APN and address. The [November 2026 download](https://gis.cccounty.us/Downloads/Assessor/) has no TRA. The import keeps 362,466 unique situs records, excluding repeated APNs, unsupported city abbreviations and fractional street numbers. County polygons supply a display point only. See the [county data disclaimer](https://gis.cccounty.us/Downloads/Assessor/Data%20Disclaimer.pdf).
 
-The [Contra Costa public parcel download](https://gis.cccounty.us/Downloads/Assessor/) for November 2026 lacks a TRA. [Marin County Office of Education](https://www.marinschools.org/districts-schools/districts/marin-county-school-districts#fs-panel-30827) and [San Mateo County Office of Education](https://www.smcoe.org/schools/school-districts) publish their own lookup guidance. See [all county education offices and locator links](src/lib/sources.ts). If records disagree, ask the county for its current description before making a decision.
+The bill check sends only the displayed APN to this app’s server, which requests the [tax collector’s original bill](https://taxcolp.contracosta.ca.gov/lookup/) using the nine digits before the check digit. It discards all financial information and returns only the address, checked APN, year and TRA. The client requires a matching address (including city and any unit), full APN and roll year before checking the TRA with the BOE. Review the [county's bill guide](https://www.contracosta.ca.gov/DocumentCenter/View/45682/CCC_SecBill_How-To-Read?bidId=#page=2). A missing bill, year change, field mismatch, access failure or incomplete response withholds the result. Reloading a shared property or saved comparison requires a new check. No bill is stored. The prototype limits the handler to 15 requests per minute per process.
+
+Automatic parcel lookup is unavailable for [Marin](https://apps.marincounty.gov/TaxRollSearch/). Its state maps and TRA records are included. A TRA entered by hand establishes only the districts in that area. [Marin County Office of Education](https://www.marinschools.org/districts-schools/districts/marin-county-school-districts#fs-panel-30827) and [San Mateo County Office of Education](https://www.smcoe.org/schools/school-districts) publish their own lookup guidance. See [all county education offices and locator links](src/lib/sources.ts). If records disagree, ask the county for its current description before making a decision.
 
 The [Sonoma data adaptation](public/records/sonoma/ATTRIBUTION.txt) is © County of Sonoma, distributed separately under [CC BY-SA 3.0 US](https://creativecommons.org/licenses/by-sa/3.0/us/). This also covers Sonoma's adapted parcel entries in the listing subset. We selected, formatted and indexed a subset and derived parcel display points. No warranties or agency endorsement. Napa publishes its layer under [PDDL 1.0](https://opendatacommons.org/licenses/pddl/1-0/).
 
@@ -135,6 +140,7 @@ After the boundary build, use the following to refresh the address index. The fi
 ```sh
 .venv/bin/python scripts/records/counties.py
 .venv/bin/python scripts/records/parcels.py
+.venv/bin/python scripts/records/contra_costa.py
 .venv/bin/python scripts/records/audit_index.py
 .venv/bin/python -m unittest discover -s scripts/records
 npm ci
@@ -143,7 +149,7 @@ npm run audit:sources
 npm run audit:sources -- --listings
 ```
 
-The default live audit checks all nine state map pages and a sample across the seven parcel sources. The second command additionally checks every unique rental parcel, reusing identical agency queries within the run. Both use the app's comparison logic. The offline tests include selected public fields from the December 2026 snapshot.
+The default live audit checks all nine state map pages and a sample across the seven parcel sources. The second command additionally checks every unique rental parcel, reusing identical agency queries within the run. Include `--bill` after the separator to explicitly check the Brentwood bill sample. The offline tests include selected public fields from the December 2026 snapshot. Government agencies can replace dated files. Review each new Assessor edition before changing an archive name or checksum.
 
 ## Review source links
 

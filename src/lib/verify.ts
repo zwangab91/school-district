@@ -1,11 +1,16 @@
 import solano from "../data/solano.json" with { type: "json" };
-import { areaCode, year } from "./districts.ts";
+import { areaCode, assignments, year } from "./districts.ts";
+import { billPath, type Bill } from "./bill.ts";
 import { rolls, type Parcel } from "./parcels.ts";
 import { parcelRecord, stateRecord } from "./sources.ts";
 
 // Compare a dated snapshot with the same county and state records a person
 // can inspect. No geocoder, school finder or boundary inference on this path.
 export type Outcome = "match" | "county" | "state" | "unavailable";
+export interface BillResult {
+  outcome: Outcome;
+  area?: string;
+}
 type Fields = Record<string, unknown>;
 type Reader = (url: string) => Promise<unknown>;
 
@@ -254,5 +259,62 @@ export async function compareRecords(
     return "match";
   } catch {
     return "unavailable";
+  }
+}
+
+type BillReader = (apn: string) => Promise<Bill | undefined>;
+async function getBill(apn: string): Promise<Bill | undefined> {
+  const response = await fetch("./" + billPath, {
+    method: "POST",
+    headers: { "X-Parcel-Number": apn },
+    credentials: "omit",
+    referrerPolicy: "no-referrer",
+    cache: "no-store",
+    redirect: "error",
+    signal: AbortSignal.timeout(12000),
+  });
+  if (response.status === 422) return;
+  if (
+    !response.ok ||
+    !response.headers.get("content-type")?.startsWith("application/json")
+  )
+    throw new Error("Bill check unavailable");
+  return response.json();
+}
+
+// An address-only record has no stored tax area. Bind it to a state row only
+// after two independent checks. The bill formats a unit with a space, while
+// the Assessor file supplies a separate apartment field shown as # in search.
+export async function checkBill(
+  p: Parcel,
+  bill: BillReader = getBill,
+  get: Reader = read,
+): Promise<BillResult> {
+  if (p.county !== "07" || !/^\d{3}-\d{3}-\d{3}-\d$/.test(p.apn))
+    return { outcome: "unavailable" };
+  try {
+    const row = await bill(p.apn);
+    const expected =
+      p.situs.street.replace(" #", " ") + ", " + p.situs.city + " CA";
+    if (
+      !row ||
+      row.apn !== p.apn ||
+      row.year !== year ||
+      row.address !== expected ||
+      typeof row.area !== "string" ||
+      !/^\d{6}$/.test(row.area) ||
+      (p.area && row.area !== p.area)
+    )
+      return { outcome: "county" };
+    const { area } = row;
+    const candidate = { ...p, area, assignments: assignments(p.county, area) };
+    if (!candidate.assignments.length) return { outcome: "state", area };
+    const state = await get(stateRecord(p.county, area, year));
+    return {
+      outcome: sameDistricts(candidate, state) ? "match" : "state",
+      area,
+    };
+  } catch {
+    return { outcome: "unavailable" };
   }
 }
