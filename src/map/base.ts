@@ -33,6 +33,8 @@ export function openMap(node: HTMLElement) {
   Object.assign(window, { L });
   const map = L.map(node, {
     zoomControl: false,
+    // DistrictMap observes the actual map pane, including split-view changes.
+    trackResize: false,
     attributionControl: false,
     preferCanvas: true,
     minZoom: 7.5,

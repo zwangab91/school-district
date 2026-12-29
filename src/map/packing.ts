@@ -94,6 +94,7 @@ export function packPins<T>(
   zoom: number,
   blocked: Box[],
   compact: boolean,
+  edges: Box[] = [],
 ) {
   const pins: Pin<T>[] = [];
   const waiting: Site<T>[] = [];
@@ -112,6 +113,7 @@ export function packPins<T>(
   };
   function place(site: Site<T>, x: number, y: number, leader = false) {
     blocked.push(box(x, y, width, height));
+    if (leader && edges.length) blocked.push(box(site.x, site.y, 8, 8));
     pins.push({
       x,
       y,
@@ -145,19 +147,46 @@ export function packPins<T>(
       near.items.push(site.item);
       continue;
     }
-    let anchored = false;
+    // Preserve the original tip. Try a small shift or a short leader
+    // before accepting a price that would cover a selected boundary.
+    let slot: Point | undefined;
+    let fallback: Point | undefined;
+    const clear = (px: number, py: number) => {
+      const rect = box(px, py, width, height);
+      return !edges.some((edge) => touches(edge, rect, 3));
+    };
     for (const shift of [0, -11, 11, -21, 21]) {
       const px = clamp(x1, x + shift, x2);
       if (Math.abs(px - x) > 21) continue;
       for (const py of [y - delta, y + delta]) {
         if (!available(px, py)) continue;
-        place(site, px, py);
-        anchored = true;
+        fallback ??= [px, py];
+        if (!clear(px, py)) continue;
+        slot = [px, py];
         break;
       }
-      if (anchored) break;
+      if (slot) break;
     }
-    if (!anchored) waiting.push(site);
+    if (!slot && edges.length) {
+      for (let radius = 28; radius <= 84 && !slot; radius += 7) {
+        for (let i = 0; i < 16; i++) {
+          const angle = (Math.PI * i) / 8;
+          const px = x + radius * Math.sin(angle),
+            py = y - radius * Math.cos(angle);
+          if (!available(px, py) || !clear(px, py)) continue;
+          if (touches(box(px, py, width, height), box(x, y, 6, 6), 5)) continue;
+          slot = [px, py];
+          break;
+        }
+      }
+      if (slot) {
+        place(site, ...slot, true);
+        continue;
+      }
+      slot = fallback;
+    }
+    if (slot) place(site, ...slot);
+    else waiting.push(site);
   }
 
   // A point may sit behind a control or too near an edge for a price bubble.

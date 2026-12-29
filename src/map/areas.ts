@@ -1,6 +1,5 @@
 import palette from "./palette.json" with { type: "json" };
 import colorIds from "../data/district-colors.json" with { type: "json" };
-import overlapsBySource from "../data/layer-overlaps.json" with { type: "json" };
 import type L from "leaflet";
 import {
   activeLevels,
@@ -13,6 +12,8 @@ import {
 import { fetchData } from "../lib/data.ts";
 import { countyExtents, overlaps } from "../lib/homes.ts";
 import {
+  drawsGrades,
+  layerPairs,
   mappedAgencies,
   unpackRegions,
   type BoundarySource,
@@ -78,7 +79,7 @@ export function overlappingLayers(
     (r.dashed ? dashed : solid).add(r.district.cds);
   }
   const related: string[] = [];
-  for (const [lower, upper] of overlapsBySource[source]) {
+  for (const [lower, upper] of layerPairs(source, selected)) {
     if (!solid.has(lower) || !dashed.has(upper)) continue;
     if (lower === selected) related.push(upper);
     if (upper === selected) related.push(lower);
@@ -113,22 +114,13 @@ export function drawings(
     const { district: d } = r;
     if (
       !overlaps(d.bounds, box) ||
-      !activeLevels(d.ranges, levels).length ||
+      !drawsGrades(d, levels, r.lower) ||
       !inViewport(r.feature.geometry, box)
     )
       continue;
-    // Healdsburg has different K–6 and upper-grade footprints. A middle
-    // school view must show both rings to preserve the grade 7 split.
-    const split = d.ranges.length > 1;
-    if (
-      split &&
-      (r.lower
-        ? !showLower
-        : !(levels.includes("high") || levels.includes("middle")))
-    )
-      continue;
     const upper =
-      d.ranges.every((range) => range[0] >= 7) || (split && !r.lower);
+      d.ranges.every((range) => range[0] >= 7) ||
+      (d.ranges.length > 1 && !r.lower);
     result.push({ ...r, dashed: upper && showLower });
   }
   return result.sort((a, b) => Number(a.dashed) - Number(b.dashed));

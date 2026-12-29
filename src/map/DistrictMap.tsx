@@ -38,6 +38,7 @@ import {
   type Region,
 } from "./areas.ts";
 import {
+  outlineEdges,
   positionLabels,
   positionPins,
   pinLabel,
@@ -106,6 +107,8 @@ export function DistrictMap(props: MapProps) {
   const container = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<L.Map | null>(null);
   const [view, setView] = useState<View>();
+  const fitting = useRef(false);
+  const fitted = view?.fitted;
   const [regions, setRegions] = useState<Record<string, Region[]>>({});
   const [errors, setErrors] = useState<string[]>([]);
   const [attempt, setAttempt] = useState(0);
@@ -121,6 +124,13 @@ export function DistrictMap(props: MapProps) {
   change.current = props.onView;
   const { detail, comparison, source } = props;
   const detailWarning = detail && pinWarning(props.pins?.get(detail.parcel));
+  function position(m: L.Map, target: Target) {
+    // Non-animated moves finish synchronously. Subsequent navigation by
+    // the visitor releases the fit until another explicit map action.
+    fitting.current = "bounds" in target && !!target.frame;
+    moveTo(m, target);
+    fitting.current = false;
+  }
   // Controls change size with fonts, grade selections and available width.
   // Keep a precise exclusion for each button group instead of reserving a
   // full strip across the map.
@@ -174,28 +184,47 @@ export function DistrictMap(props: MapProps) {
     pane.style.zIndex = "560";
     L.DomEvent.disableClickPropagation(pane);
     const update = () => {
-      const state = camera(m);
+      const state = { ...camera(m), fitted: fitting.current };
       setView(state);
       change.current?.(state);
       setCluster([]);
     };
     m.on("moveend", update);
     m.on("click", () => setCluster([]));
-    moveTo(m, start.current);
+    position(m, start.current);
     applied.current = start.current;
     setMap(m);
-    const observer = new ResizeObserver(() => {
-      if (node.clientWidth > 0) m.invalidateSize({ pan: true, animate: false });
-    });
-    observer.observe(node);
     const cache = paths.current;
     return () => {
-      observer.disconnect();
       m.off();
       m.remove();
       cache.clear();
     };
   }, []);
+  useLayoutEffect(() => {
+    if (!map) return;
+    const node = map.getContainer();
+    const observer = new ResizeObserver(() => {
+      const size = map.getSize();
+      if (
+        !node.clientWidth ||
+        (size.x === node.clientWidth && size.y === node.clientHeight)
+      )
+        return;
+      map.invalidateSize({ pan: true, animate: false });
+      if (fitted && (props.district || props.overview))
+        position(map, props.overview ? props.target : props.fallback);
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [
+    map,
+    fitted,
+    props.district,
+    props.overview,
+    props.target,
+    props.fallback,
+  ]);
   useLayoutEffect(() => {
     const compareInPlace = props.overview && wasOverview.current;
     wasOverview.current = props.overview;
@@ -209,7 +238,7 @@ export function DistrictMap(props: MapProps) {
         map.getBounds().pad(-0.05).contains(bounds(props.target.bounds))
       )
         return;
-      moveTo(map, props.target);
+      position(map, props.target);
     }
   }, [map, props.target, props.overview]);
 
@@ -384,10 +413,20 @@ export function DistrictMap(props: MapProps) {
         bottom: y + 10,
       });
     }
+    const selected = [...focus, ...companions];
+    const framing = fitted && (companions.length > 0 || props.overview);
+    const labelRegions = framing
+      ? visible.filter(({ district }) => selected.includes(district.cds))
+      : visible;
+    const edges =
+      framing && selected.length >= 2 && selected.length <= 3
+        ? outlineEdges(map, labelRegions)
+        : [];
     const pins = positionPins(
       map,
       props.homes.filter((h) => h.parcel.id !== detail?.parcel.id),
       blocked,
+      edges,
     );
     const letters = comparisonPins(map, comparison ?? [], blocked);
     const labelGrades: Record<string, string> = {};
@@ -404,19 +443,21 @@ export function DistrictMap(props: MapProps) {
     }
     const labels = positionLabels(
       map,
-      visible,
+      labelRegions,
       blocked,
       focus,
       props.overview || !!comparison,
       !!onDistrictView,
       labelGrades,
       companions,
+      edges,
     );
     return { pins, labels, location, letters };
   }, [
     map,
     view,
     visible,
+    fitted,
     props.homes,
     detail,
     comparison,
@@ -450,7 +491,7 @@ export function DistrictMap(props: MapProps) {
       return;
     }
     if (detail) moveTo(map, { center: detail.parcel.point, zoom: 15.5 });
-    else moveTo(map, props.fallback);
+    else position(map, props.fallback);
   };
 
   return (
@@ -505,8 +546,10 @@ export function DistrictMap(props: MapProps) {
                         : undefined
                     }
                     title={
-                      r.district.name +
-                      " · district records and boundary sources"
+                      paired
+                        ? undefined
+                        : r.district.name +
+                          " · district records and boundary sources"
                     }
                     className={
                       "map-label" +

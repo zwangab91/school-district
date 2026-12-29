@@ -7,6 +7,7 @@ import {
   detailId,
 } from "../src/lib/saved.ts";
 import { initialState, homesById } from "../src/lib/homes.ts";
+import { openingSearch } from "../src/lib/mapLink.ts";
 import samples from "./fixtures/agency.json" with { type: "json" };
 import type { ReadFile } from "../src/lib/parcels.ts";
 
@@ -46,6 +47,24 @@ test("saved parcel lookup requires the exact county and raw parcel number", asyn
   assert.equal(await resolveDetail("01:30740036", read), undefined);
   assert.equal(await resolveDetail("unknown", read), undefined);
 });
+test("old district searches retain a custom camera and refresh their recenter bounds", () => {
+  const expected = openingSearch(
+    new URLSearchParams("district=4369419&grades=K-5,9-12"),
+  );
+  const old = openingSearch(new URLSearchParams("district=4369419&grades=K-5"));
+  const camera = {
+    center: [-122, 37.3],
+    bounds: [-122.1, 37.2, -121.9, 37.4],
+    zoom: 12,
+  };
+  const [restored] = readSavedSearches([
+    { ...expected, id: "a", name: "My district", camera, area: old.area },
+  ]);
+  assert.notDeepEqual(old.area.target, expected.area.target);
+  assert.deepEqual(restored.area.target, expected.area.target);
+  assert.deepEqual(restored.camera, camera);
+});
+
 test("bad storage data cannot restore invalid map coordinates or district filters", () => {
   const saved = { ...initialState, id: "a", name: "My area" };
   const invalid = [

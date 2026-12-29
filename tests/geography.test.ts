@@ -11,7 +11,13 @@ import {
   assignments,
   visibleAssignments,
 } from "../src/lib/districts.ts";
-import { homesById, districtFrame, assignmentFrame } from "../src/lib/homes.ts";
+import {
+  homesById,
+  districtArea,
+  districtFrame,
+  assignmentFrame,
+  union,
+} from "../src/lib/homes.ts";
 import {
   drawings,
   layerGrades,
@@ -19,6 +25,7 @@ import {
   styleFor,
 } from "../src/map/areas.ts";
 import { regionalBounds } from "../src/map/archive.ts";
+import { districtLink, openingSearch } from "../src/lib/mapLink.ts";
 import {
   educationMap,
   educationRecord,
@@ -71,6 +78,70 @@ test("a district search highlights only its visible, directly overlapping grade 
         [],
       );
     }
+  }
+});
+
+test("map links round-trip grade combinations without accepting parcel assignments", () => {
+  const open = (s: string) => openingSearch(new URLSearchParams(s));
+  const url = "https://example.test/";
+  const start = open("district=4369419&map=tax");
+  assert.equal(start.area.label, "Cupertino Union");
+  for (let mask = 0; mask < 8; mask++) {
+    const levels = allLevels.filter((_, i) => mask & (1 << i));
+    const state = openingSearch(
+      districtLink(url, { ...start, levels }).searchParams,
+    );
+    assert.deepEqual(state.levels, levels);
+    assert.equal(state.outlines, "tax");
+    assert.equal(state.filters.district, start.filters.district);
+  }
+  for (const params of [
+    "district=4369468",
+    "grades=1",
+    "home=west",
+    "county=43&apn=30740036",
+    "compare=west",
+  ]) {
+    assert.equal(open("district=4369419&" + params).filters.district, "");
+  }
+  assert.equal(open("district=__proto__").filters.district, "");
+});
+
+test("district searches frame complete direct overlaps for the enabled grades and edition", () => {
+  for (const source of ["education", "tax"] as const) {
+    const records = Object.values(
+      source === "education" ? mappedAgencies : districts,
+    );
+    const frame = (...ids: string[]) => ({
+      frame: true,
+      bounds: union(
+        records.filter((r) => ids.includes(r.cds)).map((r) => r.bounds),
+      ),
+    });
+    const lower = "4369419",
+      high = "4369468";
+    assert.notDeepEqual(frame(lower), frame(lower, high));
+    for (let mask = 0; mask < 8; mask++) {
+      const bands = allLevels.filter((_, i) => mask & (1 << i));
+      const search = districtArea(mappedAgencies[lower], source, bands);
+      assert.equal(search.label, "Cupertino Union");
+      assert.deepEqual(
+        search.target,
+        bands.includes("high") ? frame(lower, high) : frame(lower),
+      );
+    }
+    assert.deepEqual(
+      districtArea(mappedAgencies["4970854"], source, ["middle"]).target,
+      frame("4970854", "4970862"),
+    );
+    // Only the tax records include a second high school district here.
+    assert.deepEqual(
+      districtArea(mappedAgencies["4169039"], source, ["primary", "high"])
+        .target,
+      source === "tax"
+        ? frame("4169039", "4169047", "4169062")
+        : frame("4169039", "4169047"),
+    );
   }
 });
 

@@ -1,5 +1,6 @@
 import { allLevels, counties, districts } from "./districts.ts";
 import {
+  districtArea,
   homesById,
   homeTypes,
   sorts,
@@ -100,9 +101,14 @@ function validSearch(input: unknown): input is SavedSearch {
 }
 export function readSavedSearches(values: unknown[]) {
   // Searches saved before the education map used tax areas exclusively.
-  return values
-    .filter(validSearch)
-    .map((s) => ({ ...s, outlines: s.outlines ?? "tax" }));
+  return values.filter(validSearch).map((s) => {
+    const outlines = s.outlines ?? "tax";
+    const district = districts[s.filters.district];
+    // Older searches stored just the selected district's bounds. Keep
+    // manual cameras, but always recenter on the current grade layers.
+    const area = district ? districtArea(district, outlines, s.levels) : s.area;
+    return { ...s, outlines, area };
+  });
 }
 
 export function stored(key: "searches" | "homes"): unknown[] {

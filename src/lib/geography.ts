@@ -1,9 +1,12 @@
 import metadata from "../data/education.json" with { type: "json" };
+import overlapsBySource from "../data/layer-overlaps.json" with { type: "json" };
 import {
+  activeLevels,
   districts,
   type Assignment,
   type District,
   type Extent,
+  type Level,
   type Point,
 } from "./districts.ts";
 
@@ -65,6 +68,23 @@ export const mappedAgencies: Record<string, District> = Object.fromEntries(
     return [cds, { ...d, center, bounds }];
   }),
 );
+
+// Only direct overlaps in the displayed edition. Following the graph a
+// second time would add Sunnyvale to a search for Cupertino Union.
+export function layerPairs(source: BoundarySource, selected: string) {
+  return overlapsBySource[source].filter(
+    ([lower, upper]) => lower === selected || upper === selected,
+  );
+}
+
+// The map and its camera must agree about which footprint is enabled.
+// Healdsburg has distinct K–6 and 7–12 footprints, both in a middle view.
+export function drawsGrades(d: District, levels: Level[], lower: boolean) {
+  if (d.ranges.length === 1) return activeLevels(d.ranges, levels).length > 0;
+  return (
+    levels.includes("middle") || levels.includes(lower ? "primary" : "high")
+  );
+}
 
 export type MapShape = GeoJSON.Feature<
   GeoJSON.MultiPolygon | GeoJSON.Polygon,

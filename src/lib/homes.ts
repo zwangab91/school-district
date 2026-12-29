@@ -2,7 +2,12 @@ import inventory from "../data/rentals.json" with { type: "json" };
 import records from "../data/listing-parcels.json" with { type: "json" };
 import { asParcel, type ParcelRow } from "./parcels.ts";
 import { localities } from "./navigation.ts";
-import { mappedAgencies, type BoundarySource } from "./geography.ts";
+import {
+  drawsGrades,
+  layerPairs,
+  mappedAgencies,
+  type BoundarySource,
+} from "./geography.ts";
 import {
   activeLevels,
   allLevels,
@@ -51,7 +56,12 @@ export function count(n: number, word: string, plural = word + "s") {
   return n.toLocaleString("en-US") + " " + (n === 1 ? word : plural);
 }
 
-export type View = { center: Point; zoom: number; bounds: Extent };
+export type View = {
+  center: Point;
+  zoom: number;
+  bounds: Extent;
+  fitted?: boolean;
+};
 export type Target =
   | { center: Point; zoom: number }
   | { bounds: Extent; maxZoom?: number; phoneZoom?: number; frame?: boolean };
@@ -161,8 +171,27 @@ function displayBounds(ids: Set<string>, source: BoundarySource) {
 export function districtArea(
   d: District,
   source: BoundarySource = "education",
+  levels: Level[] = allLevels,
 ): SearchArea {
-  const bounds = union(displayBounds(new Set([d.cds]), source));
+  // Use the complete district index, including outlines outside the
+  // current viewport and any additional counties of joint districts.
+  // The property results still use just the district the user chose.
+  const ids = new Set([d.cds]);
+  const selectedVisible = activeLevels(d.ranges, levels).length > 0;
+  for (const [lower, upper] of layerPairs(source, d.cds)) {
+    const showLower = drawsGrades(mappedAgencies[lower], levels, true);
+    const showUpper = drawsGrades(mappedAgencies[upper], levels, false);
+    // With just 9–12 on, a K–8 filter still needs its high school's
+    // extent. With both on, require the actual overlapping footprints.
+    if (
+      (showLower && showUpper) ||
+      (!selectedVisible && (showLower || showUpper))
+    ) {
+      ids.add(lower);
+      ids.add(upper);
+    }
+  }
+  const bounds = union(displayBounds(ids, source));
   return {
     label: d.name,
     title: d.name + " rentals",

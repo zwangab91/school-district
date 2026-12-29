@@ -17,6 +17,7 @@ import {
   districts,
   type District,
   type DistrictView,
+  type Level,
 } from "./lib/districts.ts";
 import {
   homes,
@@ -37,6 +38,11 @@ import {
   type Target,
 } from "./lib/homes.ts";
 import { readSavedIds, readSavedSearches, stored, store } from "./lib/saved.ts";
+import {
+  districtLink,
+  openingSearch,
+  propertyRequested,
+} from "./lib/mapLink.ts";
 import type { BoundarySource } from "./lib/geography.ts";
 import {
   comparisonFrame,
@@ -53,22 +59,15 @@ import "./styles/records.css";
 import "./styles/mobile.css";
 
 const empty: never[] = [];
-function propertyRequested(params: URLSearchParams) {
-  return ["home", "county", "apn", "compare"].some((key) => params.has(key));
-}
 
 export function App() {
   const checks = useRecordChecks();
-  const [search, setSearch] = useState<SearchState>(() => ({
-    ...initialState,
-    outlines:
-      new URLSearchParams(location.search).get("map") === "tax"
-        ? "tax"
-        : "education",
-  }));
+  const [search, setSearch] = useState(() =>
+    openingSearch(new URLSearchParams(location.search)),
+  );
   const [view, setView] = useState<View>();
   const [districtView, setDistrictView] = useState<DistrictView>();
-  const [target, setTarget] = useState<Target>(initialState.area.target);
+  const [target, setTarget] = useState<Target>(search.area.target);
   const [selection, setSelection] = useState<Selection | null>(null);
   // The results pane stays mounted for keyboard focus and scroll restoration.
   // On a direct property link, it hasn't been visited yet. Don't load any
@@ -134,7 +133,7 @@ export function App() {
     list: boolean;
     focus?: HTMLElement;
   }>({
-    camera: initialState.area.target,
+    camera: search.area.target,
     list: false,
   });
   const scroller = useRef<HTMLDivElement>(null);
@@ -142,6 +141,12 @@ export function App() {
   const detailsHeading = useRef<HTMLHeadingElement>(null);
   const [copied, setCopied] = useState(false);
   const { area, levels, mode, filters, outlines } = search;
+  useEffect(() => {
+    if (selection) return;
+    const url = districtLink(window.location.href, search);
+    if (url.href !== window.location.href)
+      history.replaceState(history.state, "", url);
+  }, [search, selection]);
   const disputed = !!detail && !!conflict(checks.ledger, detail.parcel);
   const frame = useMemo(
     () =>
@@ -182,14 +187,17 @@ export function App() {
   function goArea(a: SearchArea) {
     start({ ...search, area: a, filters: { ...filters, district: "" } });
   }
+  function changeMap(bands: Level[], source: BoundarySource) {
+    const district = districts[filters.district];
+    const nextArea = district ? districtArea(district, source, bands) : area;
+    setSearch({ ...search, area: nextArea, levels: bands, outlines: source });
+    if (!district || !bands.length) return;
+    if (!selection) setTarget(nextArea.target);
+    else if (view?.fitted) returnTo.current.camera = nextArea.target;
+  }
   function changeOutlines(next: BoundarySource) {
     if (next === outlines) return;
-    // A joint district's education outline can be much larger than its
-    // local tax area. Refit the selected district when changing editions.
-    const district = districts[filters.district];
-    const nextArea = district ? districtArea(district, next) : area;
-    setSearch((s) => ({ ...s, outlines: next, area: nextArea }));
-    if (district && !selection) setTarget(nextArea.target);
+    changeMap(levels, next);
     setDistrictView(undefined);
     setCopied(false);
     if (selection)
@@ -200,12 +208,27 @@ export function App() {
       );
   }
   function goDistrict(d: District) {
+    const bands = activeLevels(d.ranges, levels).length ? levels : allLevels;
     start({
       ...search,
-      area: districtArea(d, outlines),
+      area: districtArea(d, outlines, bands),
       filters: { ...filters, district: d.code },
-      levels: activeLevels(d.ranges, levels).length ? levels : allLevels,
+      levels: bands,
     });
+  }
+  function changeLevels(next: Level[]) {
+    changeMap(next, outlines);
+    // Keep the property close-up until the user enables another district.
+    // Property fits come exclusively from the parcel's reviewed rows.
+    if (detail && !disputed && !overview) {
+      const count = (bands: Level[]) =>
+        new Set(
+          visibleAssignments(detail.parcel.assignments, bands).map(
+            (r) => r.district.cds,
+          ),
+        ).size;
+      if (count(next) > Math.max(1, count(levels))) setOverview(true);
+    }
   }
   function clear() {
     if (filters.district) filterCurrentArea(initialFilters, true);
@@ -217,7 +240,7 @@ export function App() {
     if (!selection) {
       const focus = document.activeElement;
       returnTo.current = {
-        camera: view ?? area.target,
+        camera: view?.fitted ? area.target : (view ?? area.target),
         list,
         focus:
           focus instanceof HTMLElement && focus.matches(":focus-visible")
@@ -399,7 +422,8 @@ export function App() {
         ...search,
         name,
         id: Date.now().toString(36),
-        camera: selection ? undefined : view,
+        // Save a responsive district fit, or the exact camera after a pan.
+        camera: selection || view?.fitted ? undefined : view,
       },
       ...searches,
     ];
@@ -684,7 +708,7 @@ export function App() {
           onView={onView}
           homes={selection ? empty : filtered}
           levels={levels}
-          onLevels={(levels) => setSearch({ ...search, levels })}
+          onLevels={changeLevels}
           detail={detail}
           comparison={compared}
           pins={pins}
@@ -725,7 +749,7 @@ export function App() {
                 onReset={clear}
                 onShowAll={showAll}
                 onShowDistricts={showDistricts}
-                onAllLevels={() => setSearch({ ...search, levels: allLevels })}
+                onAllLevels={() => changeLevels(allLevels)}
                 onSort={(sort) => setSearch({ ...search, sort })}
               />
             )}
@@ -749,7 +773,7 @@ export function App() {
                 disputed
                   ? undefined
                   : () => {
-                      if (!frame) setSearch({ ...search, levels: allLevels });
+                      if (!frame) changeLevels(allLevels);
                       setOverview(true);
                       setList(false);
                     }
@@ -852,7 +876,7 @@ export function App() {
           onRemove={removeSearch}
           onDistrict={goDistrict}
           levels={levels}
-          onAllLevels={() => setSearch({ ...search, levels: allLevels })}
+          onAllLevels={() => changeLevels(allLevels)}
         />
       )}
       {toast && (

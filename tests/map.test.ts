@@ -194,6 +194,21 @@ test("price and count pins keep every home on a crowded phone map", () => {
   }
 });
 
+test("a price marker can clear an outline without moving or losing a home", () => {
+  const site = { x: 160, y: 190, item: "listing" };
+  const edge = box(160, 190, 4, 368);
+  const size = { x: 320, y: 368 };
+  const [pin] = packPins([site], size, 11, [], true, [edge]);
+  assert.deepEqual(pin.tip, [160, 190]);
+  assert.ok(pin.leader);
+  assert.ok(!touches(edge, box(pin.x, pin.y, 70, 27), 2));
+  const [fallback] = packPins([site], size, 11, [], true, [
+    box(160, 190, 320, 368),
+  ]);
+  assert.deepEqual(fallback.items, ["listing"]);
+  assert.deepEqual(fallback.tip, pin.tip);
+});
+
 test("a pin moved around a control retains the original leader endpoint", () => {
   const site = { x: 25, y: 30, item: "listing" };
   const [pin] = packPins(

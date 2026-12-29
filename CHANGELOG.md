@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.36.0 · 2026-12-29
+
+- Fit the full outlines of a district and its directly overlapping grade layers on search, grade changes and recentering. Use each map edition’s own bounds. For a property, use only districts in its confirmed records.
+- Keep the relevant district names in view and bring back neighboring names on pan or zoom. Place labels and prices clear of the outlines where space permits. Short lines connect displaced markers to their original points.
+- Refit after a resize and when reopening a fitted search. Preserve manual navigation. Test both grade selection orders, keyboard interaction, rental results and the painted outlines on desktop and phone.
+- Open a comparison directly from a district link. Keep the district, grade selection and map edition in the address bar, separate from property links.
+
 ## 0.35.1 · 2026-12-29
 
 - Keep overlapping grade layers visible when a district filter is active. Searching for Cupertino Union and adding K–5 to 9–12 preserves Fremont Union High’s outline, including the stretch north into Sunnyvale.

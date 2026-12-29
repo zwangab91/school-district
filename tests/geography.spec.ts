@@ -214,7 +214,7 @@ test("joint districts beyond the original street map fit on a narrow phone", asy
     await result.click();
     const label = page.locator(".map-label" + selector);
     await expect(label).toBeInViewport({ ratio: 1 });
-    await expect(label).toHaveAttribute("title", new RegExp("^" + name));
+    await expect(label).toHaveAccessibleName(new RegExp("^" + name));
     await label.click();
     await expect(page.getByRole("dialog")).toContainText("County portion");
     await page.keyboard.press("Escape");
