@@ -7,11 +7,11 @@ import {
 
 test("each school tool is a district publication or has an identified referral", () => {
   const references = schoolPublications();
-  assert.equal(new Set(references.map((r) => r.cds)).size, 65);
-  assert.equal(references.length, 71);
+  assert.equal(new Set(references.map((r) => r.cds)).size, 68);
+  assert.equal(references.length, 76);
   assert.equal(
     references.filter((r) => r.published && r.published !== r.target).length,
-    22,
+    23,
   );
   for (const { source, published, target } of references) {
     assert.equal(new URL(source).protocol, "https:");
@@ -24,6 +24,16 @@ test("each school tool is a district publication or has an identified referral",
   assert.match(ross.source, /school-boundaries$/);
   assert.match(ross.published!, /d4df60b2-9316-407e-956c-381b8fe688cb$/);
   assert.match(ross.target, /Revised1026\.pdf$/);
+  const tamalpais = references.find((r) => r.cds === "2165482" && r.published)!;
+  assert.match(tamalpais.source, /tamdistrict\.org.*student-registration$/);
+  assert.match(tamalpais.published!, /tamdistrict\.org.*c8c189c0-/);
+  assert.match(tamalpais.target, /CitiesintheTUHSD_1\.pdf$/);
+  const sr = references.filter((r) => r.cds === "2165466");
+  assert.deepEqual(
+    sr.map((r) => r.source),
+    Array(2).fill("https://www.srcs.org/myschool"),
+  );
+  assert.notEqual(sr[0].target, sr[1].target);
 });
 
 test("only real links, mapped URLs and iframe sources prove a district's referral", () => {

@@ -206,10 +206,12 @@ for (const cds of Object.keys(marinPins) as (keyof typeof marinPins)[]) {
 }
 for (const [cds, digest] of Object.entries(guidePins)) {
   const d = districtOptions.find((v) => v.district.cds === cds)!.district;
-  const pdf = schoolTools(d).find(
-    (v) => v.label === "Street guide" || v.label === "Residence list (PDF)",
-  )!;
-  indexedDocuments.set(new URL(pdf.url).href, digest);
+  const documents = schoolTools(d).filter((t) =>
+    new URL(t.url).pathname.toLowerCase().endsWith(".pdf"),
+  );
+  if (documents.length !== 1)
+    throw new Error("Review district guide for " + d.name);
+  indexedDocuments.set(new URL(documents[0].url).href, digest);
 }
 for (const { url, referral } of Object.values(lookupForms)) {
   redirects.set(url, url);
@@ -227,6 +229,22 @@ for (const { cds, source, published, target, title } of schoolPublications()) {
   toolPages.add(source);
   if (!redirects.has(source)) redirects.set(source, source);
   if (!redirects.has(target)) redirects.set(target, target);
+  if (cds === "2165367") {
+    guidance.set(target, "house-number restrictions");
+    publishedTargets.set(
+      target,
+      new Set([
+        "https://drive.google.com/file/d/11xpSBpCYFXovh1IJyyttXlI7WcEok-sl/view?usp=drive_link",
+      ]),
+    );
+  }
+  if (cds === "2165466") {
+    guidance.set(source, "open enrollment district");
+    guidance.set(
+      target,
+      title.includes("2026–27") ? "2026-27 school year" : "2027-28 school year",
+    );
+  }
   if (!published) {
     if (cds === "2165482")
       guidance.set(target, "exception of Larkspur Landing");

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.32.0 · 2026-12-29
+
+- Defer rental card images on direct property and comparison links. A visitor opening only county records can review the map and sources without contacting a rental photo host.
+- Connect exact Ross Valley address references to the county’s Tamalpais Union High boundary description. Identify the scan date and link the district’s current registration instructions.
+- Link to the district’s published Larkspur Landing and Drakes Cove exception for 281 Marin street records. Preserve the north suffix on Old Quarry Road and keep guidance separate from assignment.
+- Add Larkspur–Corte Madera’s attendance rules, San Rafael’s high school enrollment pages for two school years and its dated elementary street list. Verify all 76 district tools across 68 agencies, including the original 23 redirects, school years and two additional PDF digests.
+
 ## 0.31.0 · 2026-12-29
 
 - Flag parcel pins outside their recorded districts’ education or tax outlines. Name the affected map and district in property details, comparisons and the verification flow. Link to both agency maps. Keep tax records independent from every visual check.

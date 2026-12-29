@@ -210,6 +210,21 @@ button.wide {
   flex-shrink: 0;
   color: var(--green);
 }
+.residence-reference .record-links + p {
+  margin-top: 14px;
+}
+.residence-high {
+  margin-top: 10px;
+  border-top: 1px solid var(--edge);
+  padding-top: 8px;
+}
+.residence-high summary {
+  cursor: pointer;
+  color: var(--green);
+  font-size: 13.5px;
+  padding-block: 5px;
+  font-weight: 700;
+}
 .marin-guide {
   margin: 12px 0;
 }

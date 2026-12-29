@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { homesById } from "../src/lib/homes.ts";
 
 const key = "nestline.homes";
 const property = "/?county=43&apn=30740036";
@@ -11,6 +12,30 @@ test.beforeEach(async ({ context, page }) => {
   page.on("pageerror", (e) => {
     throw e;
   });
+});
+
+test("a direct link requests photos only for its selected rentals until search results open", async ({
+  page,
+}) => {
+  const sent: string[] = [];
+  page.on("request", (r) => {
+    if (r.url().startsWith("https://")) sent.push(r.url());
+  });
+  await page.goto(property);
+  await expect(page.locator(".detail h1")).toContainText("831 Gale Dr");
+  await expect(page.locator(".home-card img")).toHaveCount(0);
+  expect(sent).toEqual([]);
+  await page.goto("/?compare=43:30539002&compare=43:30740036");
+  await expect(page.locator(".pair-open")).toHaveCount(2);
+  expect(sent).toEqual([]);
+  await page.goto("/?home=west");
+  await expect(page.locator(".detail .photo-unavailable")).toBeVisible();
+  expect(sent).toEqual([homesById.get("west")!.photos[0]]);
+  await page.getByRole("button", { name: "Back to results" }).click();
+  await expect(
+    page.locator(".home-card .photo-unavailable").first(),
+  ).toBeVisible();
+  await expect.poll(() => sent.length).toBeGreaterThan(1);
 });
 
 test("save an exact parcel and a listing, reload and remove from a different tab", async ({

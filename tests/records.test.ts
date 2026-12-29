@@ -39,12 +39,51 @@ import {
   stateRecord,
 } from "../src/lib/sources.ts";
 import areas from "../src/data/tax-areas.json" with { type: "json" };
-import { residencePage } from "../src/lib/residence.ts";
+import {
+  larkspurGuidance,
+  residencePage,
+  tamalpais,
+} from "../src/lib/residence.ts";
 
 const local: ReadFile = async <T>(path: string) => {
   const file = await readFile("public/records/" + path);
   return unpackData<T>(Uint8Array.from(file).buffer);
 };
+
+test("an exception is a reading aid for named Larkspur streets only", async () => {
+  assert.equal(tamalpais.cds, "2165482");
+  for (const [id, street] of [
+    ["01823127", "Old Quarry Road"],
+    ["01817219", "East Sir Francis Drake Blvd"],
+    ["01819134", "Lincoln Village Circle"],
+    ["01825019", "Drakes Cove Court"],
+  ]) {
+    const p = (await findAPN(id, local)).find((v) => v.county === "21")!;
+    const hint = larkspurGuidance(p)!;
+    assert.equal(hint.name, street);
+    assert.equal(hint.suffix, street === "Old Quarry Road");
+    assert.match(hint.document, /tamdistrictorg.*CitiesintheTUHSD_1\.pdf$/);
+    assert.equal(hint.contact, "https://www.srcs.org/myschool");
+    assert.match(hint.streetList, /lcmschools.org.*boundaries/);
+    assert.deepEqual(p.assignments, []);
+    for (const alter of [
+      { zip: "" },
+      { area: "008004" },
+      { county: "43" },
+      { situs: { ...p.situs, city: "SAN RAFAEL" } },
+      ...[
+        "15 QUARRY RD",
+        "15 OLD QUARRY RD S",
+        "1 LINCOLN VILLAGE DR",
+        "2 DRAKES WAY",
+        "3 W SIR FRANCIS DRAKE BLVD",
+        "OLD QUARRY RD N",
+      ].map((street) => ({ situs: { ...p.situs, street } })),
+    ]) {
+      assert.equal(larkspurGuidance({ ...p, ...alter }), undefined);
+    }
+  }
+});
 
 test("Ross Valley page references require the exact county address and edition", async () => {
   const p = (await findAPN("00612119", local)).find((p) => p.county === "21")!;

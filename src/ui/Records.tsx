@@ -75,7 +75,11 @@ import {
   type Checks,
 } from "./RecordCheck.tsx";
 import type { StreetExcerpt } from "../lib/streetGuides.ts";
-import { readResidencePage } from "../lib/residence.ts";
+import {
+  larkspurGuidance,
+  readResidencePage,
+  tamalpais,
+} from "../lib/residence.ts";
 import { AreaMap } from "./AreaMap.tsx";
 import { PinNotice, type PinReviews } from "./PinNotice.tsx";
 import "../styles/area-map.css";
@@ -168,14 +172,27 @@ function CountyDocuments({ districts }: { districts: District[] }) {
         <div key={d.code}>
           <Link url={files.office}>{d.name}</Link>
           <div className="record-links">
-            <Link url={files.description}>Boundary description (PDF)</Link>
-            <Link url={files.map}>District map (PDF)</Link>
+            <Link url={files.description} context={"for " + d.name}>
+              Boundary description (PDF)
+            </Link>
+            <Link url={files.map} context={"for " + d.name}>
+              District map (PDF)
+            </Link>
           </div>
           {d.cds === "2165318" && (
             <p>The county files use the former name Dixie School District.</p>
           )}
           {d.cds === "2165466" && (
-            <p>The description uses Dixie for today’s Miller Creek district.</p>
+            <p>
+              Page 20a of the May 2003 scan names San Rafael and Dixie, now
+              Miller Creek.
+            </p>
+          )}
+          {d.cds === tamalpais.cds && (
+            <p>
+              Page 21a of the May 2003 scan lists ten elementary districts,
+              including Ross Valley.
+            </p>
           )}
           {d.cds === "2165367" && (
             <p>The description uses the name Larkspur School District.</p>
@@ -645,7 +662,9 @@ function ResidenceReference({
 }) {
   const [match, setMatch] =
     useState<Awaited<ReturnType<typeof readResidencePage>>>();
+  const exception = useMemo(() => larkspurGuidance(parcel), [parcel]);
   useEffect(() => {
+    if (exception) return;
     let current = true;
     void readResidencePage(parcel).then((ref) => {
       if (current) setMatch(ref);
@@ -653,7 +672,41 @@ function ResidenceReference({
     return () => {
       current = false;
     };
-  }, [parcel]);
+  }, [parcel, exception]);
+  if (exception)
+    return (
+      <div className="residence-reference">
+        <h3>
+          <BookOpen size={17} />
+          Check a boundary exception
+        </h3>
+        <p>
+          Tamalpais Union High’s guide names {exception.name} in its Larkspur
+          Landing and Drakes Cove exception.{" "}
+          {exception.suffix && "The county adds “N” to the street name. "}
+          Confirm the full address with San Rafael City Schools.
+        </p>
+        <div className="record-links">
+          <Link url={exception.document}>District exception (PDF)</Link>
+          <Link url={exception.contact}>San Rafael boundaries</Link>
+        </div>
+        {details && (
+          <>
+            <p>
+              A street name alone cannot establish the district. Ask
+              Larkspur–Corte Madera to check house numbers for elementary and
+              middle grades.
+            </p>
+            <div className="record-links">
+              <Link url={exception.publisher}>Tamalpais registration</Link>
+              <Link url={exception.streetList}>
+                Larkspur–Corte Madera street list
+              </Link>
+            </div>
+          </>
+        )}
+      </div>
+    );
   if (!match) return null;
   return (
     <>
@@ -670,8 +723,26 @@ function ResidenceReference({
           <Link url={match.source}>District boundary guidance</Link>
           <Link url={match.instructions}>Registration guidance</Link>
         </div>
+        {!details && (
+          <details className="residence-high">
+            <summary>High school boundary records</summary>
+            <p>
+              Marin’s description for Tamalpais Union High names Ross Valley on
+              page 21a. The county scan dates to May 2003. Ask about later
+              changes.
+            </p>
+            <div className="record-links">
+              <Link url={boundaryDocuments(tamalpais)!.description}>
+                County description (PDF)
+              </Link>
+              <Link url={districtLinks[tamalpais.cds]}>
+                Tamalpais registration
+              </Link>
+            </div>
+          </details>
+        )}
       </div>
-      {details && <CountyDocuments districts={[match.issuer]} />}
+      {details && <CountyDocuments districts={[match.issuer, tamalpais]} />}
     </>
   );
 }

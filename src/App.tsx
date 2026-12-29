@@ -53,6 +53,9 @@ import "./styles/records.css";
 import "./styles/mobile.css";
 
 const empty: never[] = [];
+function propertyRequested(params: URLSearchParams) {
+  return ["home", "county", "apn", "compare"].some((key) => params.has(key));
+}
 
 export function App() {
   const checks = useRecordChecks();
@@ -67,6 +70,12 @@ export function App() {
   const [districtView, setDistrictView] = useState<DistrictView>();
   const [target, setTarget] = useState<Target>(initialState.area.target);
   const [selection, setSelection] = useState<Selection | null>(null);
+  // The results pane stays mounted for keyboard focus and scroll restoration.
+  // On a direct property link, it hasn't been visited yet. Don't load any
+  // of its third-party images until the visitor actually opens the results.
+  const [deferRentalPhotos, setDeferRentalPhotos] = useState(() =>
+    propertyRequested(new URLSearchParams(location.search)),
+  );
   const pair = Array.isArray(selection) ? selection : null;
   const detail = useMemo(() => {
     if (!selection || Array.isArray(selection)) return null;
@@ -153,6 +162,7 @@ export function App() {
 
   function resetUI() {
     routeRevision.current++;
+    setDeferRentalPhotos(false);
     setOverview(false);
     setExpanded(false);
     setList(false);
@@ -248,6 +258,7 @@ export function App() {
     setTarget({ center: home.detail.parcel.point, zoom: 14.5 });
   }
   function closeDetail() {
+    setDeferRentalPhotos(false);
     setExpanded(false);
     setOverview(false);
     setSelection(null);
@@ -280,9 +291,7 @@ export function App() {
       const ticket = ++routeRevision.current;
       setPopup(null);
       const params = new URLSearchParams(window.location.search);
-      const requested = ["home", "county", "apn", "compare"].some((k) =>
-        params.has(k),
-      );
+      const requested = propertyRequested(params);
       let d: Selection | undefined;
       try {
         d = await resolveSelection(params);
@@ -501,6 +510,7 @@ export function App() {
   const actions: HomeActions = {
     checks,
     pins,
+    deferRentalPhotos,
     saved,
     toggle,
     inspect,
@@ -769,6 +779,8 @@ export function App() {
                   </small>
                 </span>
               </button>
+            ) : deferRentalPhotos ? (
+              <span>Opening property…</span>
             ) : mode === "rent" && first ? (
               <button
                 className="preview-card"

@@ -506,10 +506,20 @@ test("a Marin address points to both primary sources and a separate manual tax a
     dialog.getByRole("link", { name: /Residence list · p. 30/ }),
   ).toHaveAttribute("href", /Revised1026\.pdf#page=30$/);
   await expect(
-    dialog.getByRole("link", { name: /Boundary description/ }),
+    dialog.getByRole("link", {
+      name: /Boundary description.*Ross Valley Elementary/,
+    }),
   ).toHaveAttribute(
     "href",
     /marinschools.org\/fs\/resource-manager\/view\/5d51ea86/,
+  );
+  await expect(
+    dialog.getByRole("link", {
+      name: /Boundary description.*Tamalpais Union High/,
+    }),
+  ).toHaveAttribute(
+    "href",
+    /marinschools.org\/fs\/resource-manager\/view\/3a4b3993/,
   );
   await expect(
     dialog.getByRole("link", { name: /Address row/ }),

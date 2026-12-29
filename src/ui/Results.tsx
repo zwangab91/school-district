@@ -54,6 +54,7 @@ import type { PinReviews } from "./PinNotice.tsx";
 export interface HomeActions {
   checks: Checks;
   pins: PinReviews;
+  deferRentalPhotos: boolean;
   saved: string[];
   toggle: (id: string) => void;
   inspect: (d: Detail) => void;
@@ -156,7 +157,13 @@ export function Carousel({
   const swipe = usePhotoSwipe(step);
   return (
     <div className={"carousel" + (detail ? " detailed" : "")} {...swipe}>
-      <Photo home={home} key={index} index={index} eager={detail || eager} />
+      {detail || !actions.deferRentalPhotos ? (
+        <Photo home={home} key={index} index={index} eager={detail || eager} />
+      ) : (
+        <div className="photo-unavailable" aria-hidden="true">
+          <House size={26} />
+        </div>
+      )}
       {detail ? (
         <button
           className="view-gallery"
@@ -184,7 +191,7 @@ export function Carousel({
           From {rentalDate(home.availableFrom)}
         </time>
       )}
-      {n > 1 && (
+      {n > 1 && (detail || !actions.deferRentalPhotos) && (
         <>
           <button
             className="photo-nav previous"
@@ -575,6 +582,11 @@ export function Results({
   return (
     <div className="results">
       <div className="results-top">
+        {actions.deferRentalPhotos && (
+          <p role="status" className="muted">
+            Opening property…
+          </p>
+        )}
         <h1 tabIndex={-1}>{search.area.title}</h1>
         <div className="results-info">
           <div aria-live="polite">

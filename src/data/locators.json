@@ -129,10 +129,36 @@
       "url": "https://www.schoolsitelocator.com/apps/sanramon/"
     }
   ],
+  "2165367": [
+    {
+      "label": "Boundary street list & rules",
+      "url": "https://lcmschools.org/en-US/boundaries-and-attendance-parameters-b40f138f"
+    }
+  ],
+  "2165458": [
+    {
+      "label": "2010 street list (PDF)",
+      "url": "https://s3.amazonaws.com/scschoolfiles/3384/street_listing_revised_as_of_2-2010.pdf"
+    }
+  ],
+  "2165466": [
+    {
+      "label": "2026–27 enrollment",
+      "url": "https://www.srcs.org/7084_4"
+    },
+    {
+      "label": "2027–28 enrollment",
+      "url": "https://www.srcs.org/high-school-enrollmentregistracion"
+    }
+  ],
   "2165482": [
     {
       "label": "Cities and exceptions",
       "url": "https://www.tamdistrict.org/about-us/about-us/cities-in-the-tuhsd"
+    },
+    {
+      "label": "Registration guide (PDF)",
+      "url": "https://resources.finalsite.net/images/v1731602080/tamdistrictorg/ne8jninox6evreuqzfr4/CitiesintheTUHSD_1.pdf"
     }
   ],
   "2175002": [

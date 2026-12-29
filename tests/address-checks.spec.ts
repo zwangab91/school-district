@@ -11,6 +11,41 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
+test("a Marin street exception links to the two offices without creating a grade assignment", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  const sent: string[] = [];
+  page.on("request", (r) => {
+    if (r.url().startsWith("https:")) sent.push(r.url());
+  });
+  await page.goto("/?county=21&apn=018-231-27");
+  await expect(page.locator(".detail .residence-reference")).toContainText(
+    "The county adds “N”",
+  );
+  await expect(page.locator(".grade-name")).toHaveCount(0);
+  await page.getByRole("button", { name: "Verify records" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(
+    dialog.getByRole("link", { name: /District exception/ }),
+  ).toHaveAttribute("href", /tamdistrictorg.*CitiesintheTUHSD_1\.pdf$/);
+  await expect(
+    dialog.getByRole("link", { name: /San Rafael boundaries/ }),
+  ).toHaveAttribute("href", "https://www.srcs.org/myschool");
+  await expect(
+    dialog.getByRole("link", { name: /Corte Madera street list/ }),
+  ).toHaveAttribute("href", /lcmschools.org.*boundaries-and-attendance/);
+  await expect(dialog.locator(".county-documents")).toHaveCount(0);
+  await expect(dialog.locator(".grade-name")).toHaveCount(0);
+  expect(await dialog.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(
+    0,
+  );
+  expect(sent).toEqual([]);
+  expect(
+    (await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id),
+  ).toEqual([]);
+});
+
 test("a Marin address check never assigns a school and hides the residence shortcut on disagreement", async ({
   page,
 }) => {
@@ -35,8 +70,21 @@ test("a Marin address check never assigns a school and hides the residence short
   await page.goto("/?county=21&apn=" + apn);
   const property = page.locator(".detail");
   const dialog = page.getByRole("dialog");
+  await property.getByText("High school boundary records").click();
+  const high = property.locator(".residence-high");
+  await expect(high).toContainText("May 2003");
+  await expect(
+    high.getByRole("link", { name: /County description/ }),
+  ).toHaveAttribute("href", /marinschools\.org.*3a4b3993/);
+  await expect(
+    high.getByRole("link", { name: /Tamalpais registration/ }),
+  ).toHaveAttribute("href", /tamdistrict\.org.*student-registration/);
   await property.getByRole("button", { name: "Verify records" }).click();
   await expect(dialog.locator(".residence-reference")).toBeVisible();
+  await expect(dialog.locator(".county-documents")).toContainText(
+    "Tamalpais Union High",
+  );
+  await expect(dialog.locator(".county-documents")).toContainText("Page 21a");
   expect(calls).toEqual([]);
   await dialog.getByRole("button", { name: "Check address records" }).click();
   await expect(dialog).toContainText("Address and parcel matched");

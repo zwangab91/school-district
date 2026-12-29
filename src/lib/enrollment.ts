@@ -29,6 +29,8 @@ const resourceNames: Partial<Record<keyof typeof enrollment, string>> = {
   "0161259": "Enrollment FAQ",
   "0175093": "Boundaries & placement",
   "0761697": "Enrollment on district site",
+  "2165458": "School boundary information",
+  "2165466": "High school boundary guidance",
   "2175002": "New student registration",
   "2173361": "District office",
   "2866241": "Registration help",
@@ -76,8 +78,14 @@ const placementNotes: Partial<Record<keyof typeof locators, string>> = {
     "Fremont may place students at another school if a grade is full. Some new developments have no designated school.",
   "0175093":
     "If the neighborhood school is full, Dublin may offer a place at another school.",
+  "2165367":
+    "The district checks house numbers. Some addresses have no designated elementary school. Ask the district to confirm priority for the address.",
+  "2165458":
+    "San Rafael’s linked street list dates to February 2010. Ask Student Services to confirm the current boundaries.",
+  "2165466":
+    "San Rafael describes open enrollment for high school. Confirm residency and the school year with Student Services.",
   "2165482":
-    "Tamalpais Union High lists an exception for Larkspur Landing. Confirm your full address with the district.",
+    "Tamalpais Union High lists an exception for Larkspur Landing. Its registration guide also names Drakes Cove. Confirm your full address with the district.",
   "2175002":
     "Use the October 2026 residence list on the district’s School Boundaries page. The registration page links to an older list.",
   "3868478":
