@@ -425,7 +425,7 @@ function Search({ name, go }: { name: string; go: Navigation }) {
                   <>
                     <p>
                       {hint.guide ? (
-                        "This county’s parcels aren’t in Nestline. Check the 2026–27 guide and confirm residence with the county."
+                        "Check the published street guide for 2026–27 and confirm residence with the county."
                       ) : manualCounty ? (
                         "This county’s parcels aren’t in Nestline. Use a county lookup or enter the tax rate area from your tax bill."
                       ) : (

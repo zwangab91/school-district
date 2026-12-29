@@ -74,6 +74,23 @@ function sameParcel(p: Parcel, row: Fields): boolean {
     );
   }
   switch (p.county) {
+    case "41": {
+      const city = clean(row.SITUS_CITY);
+      const address = clean(row.SITUS_ADDR);
+      const suffix = ", " + city;
+      const number = clean(row.SITUS_NO1);
+      const box = clean(row.SITUS_BOX);
+      if (!city || !address.endsWith(suffix) || !/^[1-9]\d*$/.test(number))
+        return false;
+      const street = address.slice(0, -suffix.length);
+      return (
+        street.startsWith(number + " ") &&
+        clean(row.SITUS_NO2) === "" &&
+        (box ? street.endsWith(" " + box) : !street.includes("#")) &&
+        clean(row.TRA) === p.area &&
+        same(row.APN, row.TRA, street, city)
+      );
+    }
     case "01":
       return same(
         row.APN,
@@ -188,10 +205,31 @@ async function read(url: string) {
   return response.json() as Promise<unknown>;
 }
 
+export type CountyFileReader = (url: string, apn: string) => Promise<unknown>;
+async function fromCountyFile(url: string, apn: string) {
+  const worker = new Worker(new URL("./sanMateo.worker.ts", import.meta.url), {
+    type: "module",
+    name: "County parcel check",
+  });
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await new Promise<unknown>((resolve, reject) => {
+      const fail = () => reject(new Error("Could not read county file"));
+      timer = setTimeout(fail, 60000);
+      worker.onmessage = (event: MessageEvent<unknown>) => resolve(event.data);
+      worker.onerror = worker.onmessageerror = fail;
+      worker.postMessage({ url, apn });
+    });
+  } finally {
+    clearTimeout(timer);
+    worker.terminate();
+  }
+}
 // Exposed to the CLI audit and deterministic tests as well as the opt-in UI.
 export async function compareRecords(
   p: Parcel,
   get: Reader = read,
+  fromFile: CountyFileReader = fromCountyFile,
 ): Promise<Outcome> {
   const roll = rolls[p.county];
   if (!roll) return "unavailable";
@@ -199,7 +237,7 @@ export async function compareRecords(
     // Santa Clara reuses a service URL as the roll advances. Check the actual
     // layer name, not the year embedded in that URL.
     const [county, layer] = await Promise.all([
-      get(parcelRecord(p)),
+      p.county === "41" ? fromFile(roll.url, p.apn) : get(parcelRecord(p)),
       p.county === "43" ? get(roll.url + "?f=json") : null,
     ]);
     if (p.county === "43") {
@@ -207,7 +245,7 @@ export async function compareRecords(
         return "unavailable";
       if (layer.name !== roll.name) return "county";
     }
-    const found = rows(county, p.county === "38");
+    const found = rows(county, p.county === "38" || p.county === "41");
     if (found.length !== 1 || !sameParcel(p, found[0])) return "county";
     for (const y of new Set([roll.year, year])) {
       const agency = await get(stateRecord(p.county, p.area, y));

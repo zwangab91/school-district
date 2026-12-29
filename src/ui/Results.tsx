@@ -405,9 +405,10 @@ export function Results({
 }: ResultsProps) {
   const { county } = search.area;
   const resource = county && !rolls[county] ? education[county] : undefined;
-  const office = resource && (
-    <Link url={resource.tool?.url ?? resource.url}>
-      {resource.tool?.label ?? resource.office}
+  const authority = county ? education[county] : undefined;
+  const office = authority && (resource || authority.tool) && (
+    <Link url={authority.tool?.url ?? authority.url}>
+      {authority.tool?.label ?? authority.office}
     </Link>
   );
   if (search.mode === "districts") {

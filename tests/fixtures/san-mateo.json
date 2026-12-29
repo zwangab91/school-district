@@ -1,0 +1,48 @@
+{
+  "row": [
+    "41",
+    "140300010",
+    "012001",
+    "902 PENINSULA AVE #201",
+    "SAN MATEO",
+    "",
+    -122332655,
+    37581065,
+    0
+  ],
+  "county": {
+    "APN": "140300010",
+    "SITUS_ADDR": "902 PENINSULA AVE #201, SAN MATEO",
+    "SITUS_CITY": "SAN MATEO",
+    "SITUS_NO1": "902",
+    "SITUS_NO2": "",
+    "SITUS_BOX": "#201",
+    "TRA": "012001"
+  },
+  "state": {
+    "features": [
+      {
+        "attributes": {
+          "CO": "41",
+          "TRA": "012001",
+          "DISTRICT": "SAN MATEO",
+          "DIST_TYPE": "02",
+          "DIST_CAT": "ELEM. SCHOOL",
+          "D_CODE": "0060",
+          "PARENT": "True"
+        }
+      },
+      {
+        "attributes": {
+          "CO": "41",
+          "TRA": "012001",
+          "DISTRICT": "SAN MATEO UNION",
+          "DIST_TYPE": "03",
+          "DIST_CAT": "HIGH SCHOOL",
+          "D_CODE": "0068",
+          "PARENT": "True"
+        }
+      }
+    ]
+  }
+}

@@ -7,6 +7,7 @@ import { asParcel, rolls, type ParcelRow } from "../src/lib/parcels.ts";
 import { countyMap } from "../src/lib/sources.ts";
 import { compareRecords } from "../src/lib/verify.ts";
 import { homes } from "../src/lib/homes.ts";
+import { countyRows } from "../src/lib/sanMateo.ts";
 
 async function read(path: string) {
   const bytes = await readFile("public/records/" + path);
@@ -31,6 +32,7 @@ function json(url: string) {
 }
 const rows = [
   ...(await read("addresses/0.gz")),
+  ...(await read("san-mateo/0.gz")),
   ...(await read("sonoma/0.gz")),
 ];
 const samples = [];
@@ -42,9 +44,17 @@ for (const [code, c] of Object.entries(counties)) {
 if (process.argv.includes("--listings"))
   samples.push(...homes.map((h) => h.parcel));
 const unique = new Map(samples.map((p) => [p.id, p]));
+const sanMateo = await countyRows(
+  rolls["41"].url,
+  new Set(samples.filter((p) => p.county === "41").map((p) => p.apn)),
+);
 const failed: string[] = [];
 for (const p of unique.values()) {
-  const result = await compareRecords(p, json);
+  const result = await compareRecords(
+    p,
+    json,
+    async (_, apn) => sanMateo.get(apn) ?? [],
+  );
   if (result !== "match") failed.push(p.id + " " + result);
   console.info(counties[p.county].name, p.apn, p.area, result);
 }
@@ -52,6 +62,6 @@ console.info(
   unique.size,
   "distinct parcel checks,",
   cache.size,
-  "agency queries",
+  "JSON queries plus the San Mateo parcel table",
 );
 assert.deepEqual(failed, []);

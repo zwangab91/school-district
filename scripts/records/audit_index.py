@@ -20,6 +20,7 @@ def audit():
                 folder / f"{n}.gz"
             ):
                 assert (c == "49") == (group == "sonoma")
+                assert (c == "41") == (group == "san-mateo")
                 assert city and manifest["sources"][c] and TRAS[c][area]
                 assert (c, apn) not in seen
                 seen.add((c, apn))

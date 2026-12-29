@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.0 · 2026-12-29
+
+- Include 202,101 exact San Mateo County property records from the daily Active Parcels file. Search by address or APN in seven counties. Keep repeated identifiers and secondary address fields out of the San Mateo index.
+- Add an on-demand check that reads the county's compressed table in a background worker and compares the result to the state district rows. Include the original downloadable file, its publication page and the field names in each verification path.
+- Link Jefferson Elementary's guide from matching county parcels. Preserve the printed exceptions for searches that do not yield a parcel.
+
 ## 0.14.0 · 2026-12-29
 
 - Refresh the rental sample from property managers. Remove expired and inconsistent entries and add homes in 12 more communities. Check 160 distinct rental parcels and six other examples against the live government records.

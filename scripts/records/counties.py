@@ -4,6 +4,7 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
+import san_mateo
 from download import ASR, CACHE, FIELDS, PARCELS, YEAR, cache, client, records, request
 
 # (direct county publisher, pinned layer, filtering expression, public fields)
@@ -38,7 +39,7 @@ SF = "https://data.sf.gov/resource/wv5m-vpq2.json"
 SF_YEAR = 2025
 
 
-def save_meta(county, folder, count, url, name, modified):
+def save_meta(county, folder, count, url, name, modified, **extra):
     meta = {
         "county": county,
         "directory": folder.name,
@@ -47,6 +48,7 @@ def save_meta(county, folder, count, url, name, modified):
         "name": name,
         "modified": modified,
         "fetched": date.today().isoformat(),
+        **extra,
     }
     (CACHE / f"source-{county}.json").write_text(json.dumps(meta, indent=2))
 
@@ -158,11 +160,15 @@ def stream(county):
 if __name__ == "__main__":
     import sys
 
-    requested = sys.argv[1:] or [*LAYERS, "38"]
+    requested = sys.argv[1:] or [*LAYERS, "38", "41"]
     with ThreadPoolExecutor(max_workers=4) as pool:
-        jobs = [
-            pool.submit(sf_roll) if key == "38" else pool.submit(features, key)
-            for key in requested
-        ]
+        jobs = []
+        for key in requested:
+            if key == "41":
+                jobs.append(pool.submit(san_mateo.build, save_meta))
+            elif key == "38":
+                jobs.append(pool.submit(sf_roll))
+            else:
+                jobs.append(pool.submit(features, key))
         for job in jobs:
             job.result()

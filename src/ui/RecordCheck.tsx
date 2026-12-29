@@ -111,6 +111,11 @@ export function RecordCheck({
               below.
             </span>
           </p>
+        ) : parcel.county === "41" ? (
+          <p>
+            Check the county table on this device (about 13 MB). Only the tax
+            rate area goes to the state.
+          </p>
         ) : (
           <p>
             Send the parcel number to the county service and tax area to the

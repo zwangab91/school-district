@@ -3,7 +3,7 @@ import { rolls, type Parcel } from "./parcels.ts";
 import marin from "../data/marin.json" with { type: "json" };
 
 // Links to the agencies' own interfaces, alongside the exact rows in their
-// public databases. The three counties without a parcel feed have a lookup
+// public databases. Counties without a parcel feed have a lookup
 // for users who can supply the TRA from their own county records.
 export const agency: Record<string, { name: string; url: string }> = {
   "01": {
@@ -128,6 +128,7 @@ export function boundaryDocuments({
   return marin[cds as keyof typeof marin];
 }
 export const officials = {
+  sanMateoFiles: "https://www.smcgov.org/tsd/gis-data-download",
   gazetteer:
     "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html",
   educationCode:
@@ -148,6 +149,7 @@ const fields: Record<string, string> = {
   "49": "APN,TaxRateArea,SitusFormatted1,SitusFormatted2,Value601RollYear,AsmtStatus",
 };
 export const taxField: Record<string, string> = {
+  "41": "TRA",
   "01": "TRAPrimary + TRASecondary",
   "28": "TRA",
   "43": "TRA",
@@ -173,6 +175,7 @@ export function parcelRecord({ county, apn }: Pick<Parcel, "county" | "apn">) {
   if (!rolls[county] || !/^[0-9A-Za-z -]{1,36}$/.test(apn))
     throw new Error("Invalid parcel");
   const { url, year } = rolls[county];
+  if (county === "41") return url;
   if (county === "38")
     return (
       url +

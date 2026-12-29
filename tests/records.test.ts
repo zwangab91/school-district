@@ -94,8 +94,8 @@ test("search normalization and friendly formatting do not change parcel numbers"
 });
 
 test("public shards allow full address and exact APN lookup, with an audit link for each step", async () => {
-  assert.equal(Object.keys(rolls).length, 6);
-  assert(parcelCount > 1400000);
+  assert.equal(Object.keys(rolls).length, 7);
+  assert.equal(parcelCount, 1696523);
   const list = await findAddress(
     "831 Gale Drive, Campbell, California 95008",
     local,
@@ -129,6 +129,28 @@ test("public shards allow full address and exact APN lookup, with an audit link 
   assert.equal(
     (await findAddress("100 Union Ave, Campbell", local))[0].apn,
     "41212026",
+  );
+});
+
+test("active San Mateo parcels retain units, city and APN without adding a ZIP", async () => {
+  const [p] = await findAddress("902 Peninsula Ave #201, San Mateo", local);
+  assert.equal(p.county, "41");
+  assert.equal(p.apn, "140300010");
+  assert.equal(p.area, "012001");
+  assert.equal(p.zip, "");
+  assert.deepEqual(
+    p.assignments.map((a) => a.district.cds),
+    ["4169039", "4169047"],
+  );
+  assert.deepEqual(await findAPN("APN 140-300-010", local), [p]);
+  assert.deepEqual(
+    await findAddress("902 Peninsula Ave #201, Millbrae", local),
+    [],
+  );
+  assert.deepEqual(await findAPN("101-010-999", local), []);
+  assert.equal(
+    (await findAddress("225 Abbot Ave, Daly City", local))[0].apn,
+    "003432090",
   );
 });
 

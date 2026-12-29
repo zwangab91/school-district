@@ -20,7 +20,12 @@ for (const home of inventory.items) {
       home.sqft > 0 &&
       home.photos.length,
   );
-  const group = home.county === "49" ? "sonoma" : "addresses";
+  const group =
+    home.county === "49"
+      ? "sonoma"
+      : home.county === "41"
+        ? "san-mateo"
+        : "addresses";
   const bytes = await readFile("public/records/" + group + "/" + shard + ".gz");
   const parcel = listingParcel(
     home,

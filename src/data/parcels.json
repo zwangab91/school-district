@@ -100,6 +100,23 @@
       "98",
       "99"
     ],
+    "san-mateo": [
+      "00",
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
     "sonoma": [
       "00",
       "01",
@@ -156,6 +173,18 @@
       "name": "Secured Property Tax Roll 2025",
       "url": "https://data.sf.gov/resource/wv5m-vpq2.json",
       "year": 2025
+    },
+    "41": {
+      "accepted": 202101,
+      "conflicts": 7336,
+      "count": 235544,
+      "county": "41",
+      "fetched": "2026-12-28",
+      "modified": 1798428108000,
+      "name": "San Mateo County Active Parcels",
+      "sha256": "74bff1972580edfe4281029b8d864a200543d59e4f658cb5e3035ae58440808a",
+      "url": "https://gis-data-downloads.s3-us-west-1.amazonaws.com/SAN_MATEO_COUNTY_ACTIVE_PARCELS.zip",
+      "year": 2026
     },
     "43": {
       "accepted": 480548,

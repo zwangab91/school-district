@@ -90,6 +90,7 @@ export function authorityHint(input: string) {
     guide: ref
       ? {
           label: "Jefferson Elementary street guide · p. " + ref.page,
+          page: ref.page,
           url: tools["4168916"][0].url + "#page=" + ref.page,
           excerpt: ref.excerpt,
         }
@@ -116,7 +117,13 @@ function guidePage(d: District, p: Parcel) {
 export function schoolTools(d: District, p?: Parcel): SchoolTool[] {
   const links = tools[d.cds] ?? [];
   if (!p || !guides[d.cds]) return links;
-  const ref = d.cds === "4369369" ? alumReference(p) : undefined;
+  const ref =
+    d.cds === "4369369"
+      ? alumReference(p)
+      : d.cds === "4168916" &&
+          p.assignments.some((row) => row.district.cds === d.cds)
+        ? authorityHint(p.street + ", " + p.city)?.guide
+        : undefined;
   const page = ref?.page ?? guidePage(d, p);
   if (!page) return links;
   return links.map(({ url, label }) => ({

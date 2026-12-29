@@ -185,12 +185,12 @@ test("address or APN lookup resolves a county record, never a nearby match", asy
   await page.getByRole("option").filter({ hasText: "200 Hollis Ave" }).click();
   await expect(page.locator(".parcel-info")).toContainText("30539002");
   await search(page, "831 Not A Known Street, San Mateo");
-  await expect(page.getByText("Check with San Mateo County")).toBeVisible();
+  await expect(page.getByText("No matching records")).toBeVisible();
   await expect(page.getByRole("option")).toHaveCount(0);
   await expect(
     page.getByRole("link", { name: /School district locator/ }),
   ).toHaveAttribute("href", /smcoe-cla\.maps\.arcgis/);
-  await search(page, "225 Abbot Avenue, Daly City, CA 94014");
+  await search(page, "499 Abbot Avenue, Daly City, CA 94014");
   await expect(
     page.getByRole("link", { name: /Jefferson Elementary street guide/ }),
   ).toHaveAttribute("href", /pdf#page=4$/);
@@ -223,12 +223,16 @@ test("district guide excerpts point to the original pages without proposing a pr
   );
   await search(page, "499 Abbot Avenue, Daly City CA 94014");
   await expect(excerpt).toContainText("NOT ACCOUNTED FOR");
-  await search(page, "225 Abbot Avenue, Daly City CA 94014");
-  await expect(excerpt).toContainText("1 THRU 489");
-  await expect(excerpt).not.toContainText("NOT ACCOUNTED FOR");
   await search(page, "225 Abbot Avenue, Daly City CA 94015");
-  await expect(page.getByText("Check with San Mateo County")).toBeVisible();
+  const parcel = page.getByRole("option").filter({ hasText: "003432090" });
+  await expect(parcel).toContainText("ZIP unavailable in county record");
   await expect(page.locator(".search-note .guide-reference")).toHaveCount(0);
+  await search(page, "225 Abbot Avenue, Daly City CA 94014");
+  await expect(parcel).toContainText("ZIP unavailable in county record");
+  await parcel.click();
+  const guide = page.locator(".detail .guide-reference");
+  await expect(guide).toContainText("1 THRU 489");
+  await expect(guide.getByRole("link")).toHaveAttribute("href", /pdf#page=4$/);
   await page.goto("/?home=72846fa9-d");
   const addressRange = page.locator(".detail .guide-reference");
   await expect(addressRange).toContainText(
@@ -242,6 +246,36 @@ test("district guide excerpts point to the original pages without proposing a pr
   expect(
     await addressRange.evaluate((d) => d.scrollWidth <= d.clientWidth),
   ).toBe(true);
+});
+
+test("San Mateo unit records link to the county download and exact state rows", async ({
+  page,
+}) => {
+  await search(page, "902 Peninsula Ave #201, San Mateo");
+  await page.getByRole("option").filter({ hasText: "140300010" }).click();
+  await expect(page.locator(".detail .grade-name")).toHaveText([
+    "San Mateo-Foster City",
+    "San Mateo-Foster City",
+    "San Mateo Union High",
+  ]);
+  await button(page, "Verify records").click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("012-001");
+  await expect(
+    dialog.getByRole("link", { name: /Active Parcels ZIP/ }),
+  ).toHaveAttribute("href", /SAN_MATEO_COUNTY_ACTIVE_PARCELS\.zip$/);
+  await expect(
+    dialog.getByRole("link", { name: /County download page/ }),
+  ).toHaveAttribute("href", /www\.smcgov\.org\/tsd\/gis-data-download/);
+  const state = new URL(
+    (await dialog
+      .getByRole("link", { name: /State district rows/ })
+      .getAttribute("href"))!,
+  );
+  expect(state.searchParams.get("where")).toContain("TRA='012001'");
+  await button(page, "Check tax records").click();
+  await expect(dialog).toContainText("Couldn’t reach all records");
+  await expect(dialog.locator(".grade-name")).toHaveCount(3);
 });
 
 test("a pasted query waits for its own result and discloses an unavailable ZIP", async ({
@@ -303,8 +337,12 @@ test("county coverage, manual TRA and split middle grades", async ({
   const dialog = page.getByRole("dialog");
   await dialog
     .getByRole("combobox", { name: "County", exact: true })
-    .selectOption("41");
+    .selectOption("07");
   await expect(dialog).toContainText("Address search is unavailable");
+  await dialog
+    .getByRole("combobox", { name: "County", exact: true })
+    .selectOption("41");
+  await expect(dialog).toContainText("202,101 parcels");
   await expect(
     dialog.getByRole("link", { name: /School district locator/ }),
   ).toHaveAttribute("href", /smcoe-cla.maps.arcgis.com/);

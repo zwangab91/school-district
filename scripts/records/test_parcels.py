@@ -5,6 +5,38 @@ from parcels import format_sf, normalize
 
 
 class ParcelTest(TestCase):
+    def test_san_mateo_active_parcel(self):
+        a = {
+            "APN": "140300010",
+            "TRA": "012001",
+            "SITUS_ADDR": "902 PENINSULA AVE #201, SAN MATEO",
+            "SITUS_CITY": "SAN MATEO",
+            "SITUS_NO1": "902",
+            "SITUS_NO2": "",
+            "SITUS_BOX": "#201",
+        }
+        point = {"x": -122.332655, "y": 37.581065}
+
+        def indexed(**edits):
+            return normalize("41", {"attributes": {**a, **edits}, "centroid": point})
+
+        self.assertEqual(
+            indexed()[:6],
+            ["41", "140300010", "012001", "902 PENINSULA AVE #201", "SAN MATEO", ""],
+        )
+        for key, incorrect in [
+            ("APN", "14030001"),
+            ("TRA", "12001"),
+            ("TRA", "000000"),
+            ("SITUS_BOX", "#202"),
+            ("SITUS_NO1", "90"),
+            ("SITUS_NO2", "904"),
+            ("SITUS_ADDR", "902 PENINSULA AVE, SAN MATEO"),
+            ("SITUS_CITY", "MILLBRAE"),
+        ]:
+            with self.subTest(field=key):
+                self.assertIsNone(indexed(**{key: incorrect}))
+
     def test_address_range(self):
         self.assertEqual(
             format_sf({"property_location": "0366 0350 JEFFERSON           ST0000"}),

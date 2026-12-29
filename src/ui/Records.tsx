@@ -441,7 +441,7 @@ export function Record({
       </h3>
       <ol className="proof">
         <li>
-          <h4>{agency[p.county].name}</h4>
+          <h4>{p.county === "41" ? roll.name : agency[p.county].name}</h4>
           <p>
             Match parcel <strong>{p.apn}</strong> to tax rate area{" "}
             <strong>{formatArea(p.area)}</strong>. The county lists it under{" "}
@@ -456,8 +456,22 @@ export function Record({
               area has the same district in both state tables.
             </p>
           )}
+          {p.county === "41" && (
+            <p>
+              Open the Active Parcels ZIP and find this APN in the DBF table.
+              Compare <code>SITUS_ADDR</code> and <code>TRA</code>. The county
+              updates the file daily and omits ZIP codes.
+            </p>
+          )}
           <div className="record-links">
-            <Link url={parcelRecord(p)}>County parcel row</Link>
+            <Link url={parcelRecord(p)}>
+              {p.county === "41"
+                ? "Active Parcels ZIP (≈46 MB)"
+                : "County parcel row"}
+            </Link>
+            {p.county === "41" && (
+              <Link url={officials.sanMateoFiles}>County download page</Link>
+            )}
             <Link url={countyPortal(p)}>County lookup</Link>
           </div>
         </li>
@@ -679,13 +693,13 @@ export function Sources({
         <p>
           Maps and tax areas cover all nine counties. Address and parcel search
           covers {parcelCount.toLocaleString("en-US")} records in Alameda, Napa,
-          San Francisco, Santa Clara, Solano and Sonoma.
+          San Francisco, San Mateo, Santa Clara, Solano and Sonoma.
         </p>
         <CountySelect value={c} choose={setCounty} />
         <div className="roll-info">
           {roll ? (
             <>
-              <h4>{agency[c].name}</h4>
+              <h4>{c === "41" ? roll.name : agency[c].name}</h4>
               <p>
                 {roll.accepted.toLocaleString("en-US")} parcels · Retrieved{" "}
                 {roll.fetched}
@@ -702,7 +716,11 @@ export function Sources({
             <EducationLinks county={c} />
             <BoardLink county={c} />
             <Link url={agency[c].url}>County property records</Link>
-            {roll && <Link url={roll.url}>County data source</Link>}
+            {roll && (
+              <Link url={c === "41" ? officials.sanMateoFiles : roll.url}>
+                County data source
+              </Link>
+            )}
             <Link url={countyMap(c)}>{year} state tax area map</Link>
             <Link url={stateMap(c)}>Tax area data and tables</Link>
           </div>
@@ -712,7 +730,7 @@ export function Sources({
               when the 2025 and 2026 state entries agree.
             </p>
           )}
-          {(c === "01" || c === "28") && (
+          {(c === "01" || c === "28" || c === "41") && (
             <p>
               The county publishes a current snapshot without a year on each
               parcel. We match the December 2026 snapshot to the 2026 state

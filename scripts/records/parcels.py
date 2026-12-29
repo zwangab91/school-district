@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 from areas import FILTER, SERVICE, collect, crosswalk
 from counties import LAYERS, SF_YEAR, source, stream
 from download import BASE, CACHE, YEAR, client, records, write_json, write_zip
+from san_mateo import situs as san_mateo_situs
 from shapely.geometry import Polygon
 
 SHARDS = 211
@@ -111,6 +112,12 @@ def normalize(c, row):
         )
         postal = clean(a["Zip"])[:5]
         value = a["TotalLandImprValue"]
+    elif c == "41":
+        address = san_mateo_situs(a)
+        if not address:
+            return
+        street, city = address
+        value = 0
     elif c == "48":
         parcel = a["parcelid"]
         area = a["tac"]
@@ -176,7 +183,15 @@ def prepare(c):
     old = sf_codes() if c == "38" else None
     parcels = {}
     refused = set()
+    seen = set()
     for row in stream(c):
+        # The San Mateo archive can have multiple shapes per APN. Require
+        # exactly one source row, even if a second row lacks a usable site.
+        if c == "41":
+            apn = row["attributes"]["APN"]
+            if apn in seen:
+                refused.add(apn)
+            seen.add(apn)
         entry = normalize(c, row)
         if not entry or (old is not None and entry[2] not in old):
             continue
@@ -186,7 +201,7 @@ def prepare(c):
         else:
             parcels[key] = entry
     for key in refused:
-        del parcels[key]
+        parcels.pop(key, None)
     # Intermediate data can be reproduced from the pinned downloads. Split
     # into small files on disk to keep a full rebuild memory efficient.
     by_number = defaultdict(list)
@@ -222,6 +237,7 @@ def publish():
     prefixes = {}
     for name, areas in [
         ("addresses", ["43", "01", "28", "38", "48"]),
+        ("san-mateo", ["41"]),
         ("sonoma", ["49"]),
     ]:
         out = DIRECTORY / name
@@ -257,7 +273,7 @@ def publish():
 
 
 if __name__ == "__main__":
-    counties = sys.argv[1:] or [*LAYERS, "38", "publish"]
+    counties = sys.argv[1:] or [*LAYERS, "38", "41", "publish"]
     for code in counties:
         if code == "publish":
             publish()

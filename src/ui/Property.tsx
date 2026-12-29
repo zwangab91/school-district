@@ -11,7 +11,12 @@ import {
 import { counties, formatArea } from "../lib/districts.ts";
 import { money, snapshot, type Detail } from "../lib/homes.ts";
 import { rolls } from "../lib/parcels.ts";
-import { countyPortal, education, parcelRecord } from "../lib/sources.ts";
+import {
+  countyPortal,
+  education,
+  officials,
+  parcelRecord,
+} from "../lib/sources.ts";
 import {
   Carousel,
   Price,
@@ -167,12 +172,20 @@ export function Property({
             </dl>
             <div className="record-links">
               <Link url={countyPortal(p)}>County lookup</Link>
-              <Link url={parcelRecord(p)}>Parcel record</Link>
+              {p.county === "41" ? (
+                <Link url={officials.sanMateoFiles}>
+                  Active Parcels download page
+                </Link>
+              ) : (
+                <Link url={parcelRecord(p)}>Parcel record</Link>
+              )}
             </div>
-            <p className="fine-print">
-              Assessed values are for taxation. They do not estimate the current
-              sale price.
-            </p>
+            {p.assessed > 0 && (
+              <p className="fine-print">
+                Assessed values are for taxation. They do not estimate the
+                current sale price.
+              </p>
+            )}
           </section>
         )}
         {!problem && <Contacts parcel={p} />}
