@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.33.0 · 2026-12-29
+
+- Link to the boundary committees in Marin, Santa Clara and Solano, and to Napa’s education board and its 2026 governance handbook. Ask for final orders and effective dates when reviewing a proposal.
+- Add California’s residency, exception and evidence rules under **Confirm district of residence**. Point San Francisco families to SFUSD’s residency requirements.
+- Verify the wording and anchors on 23 public pages and the handbook’s exact edition. Exercise the links on phones, desktop and a district that crosses a county line.
+
 ## 0.32.0 · 2026-12-29
 
 - Defer rental card images on direct property and comparison links. A visitor opening only county records can review the map and sources without contacting a rental photo host.

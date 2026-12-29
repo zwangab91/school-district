@@ -48,6 +48,16 @@ test("each county links to its education authority and the statutory record", ()
   assert.equal(order.hostname, "leginfo.legislature.ca.gov");
   assert.equal(order.searchParams.get("lawCode"), "EDC");
   assert.equal(order.searchParams.get("sectionNum"), "35765.");
+  for (const [href, section] of [
+    [officials.residency, "48200."],
+    [officials.residencyExceptions, "48204."],
+    [officials.residencyEvidence, "48204.1."],
+  ]) {
+    const statute = new URL(href);
+    assert.equal(statute.origin, "https://leginfo.legislature.ca.gov");
+    assert.equal(statute.searchParams.get("lawCode"), "EDC");
+    assert.equal(statute.searchParams.get("sectionNum"), section);
+  }
   assert.equal(new URL(officials.taxAreas).hostname, "www.boe.ca.gov");
   for (const office of Object.values(education))
     assert.equal(new URL(office.url).protocol, "https:");
@@ -73,6 +83,12 @@ test("records requests point to county education offices and use parcel identifi
   assert.deepEqual(
     Object.keys(boundaryContacts).sort(),
     Object.keys(counties).sort(),
+  );
+  assert.deepEqual(
+    Object.keys(boundaryContacts)
+      .filter((c) => boundaryContacts[c].changes)
+      .sort(),
+    ["21", "28", "41", "43", "48", "49"],
   );
   for (const [code, contact] of Object.entries(boundaryContacts)) {
     assert.ok(contact.label && contact.hint);

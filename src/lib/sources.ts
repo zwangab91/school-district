@@ -77,6 +77,10 @@ export const education: Record<string, Authority> = {
   "38": {
     office: "San Francisco Unified School District",
     url: "https://www.sfusd.edu/about-sfusd/contact-us",
+    tool: {
+      label: "SFUSD residency rules",
+      url: "https://www.sfusd.edu/schools/enroll/apply/requirements#32236-age-residency-and-health-requirements",
+    },
   },
   "41": {
     office: "San Mateo County Office of Education",
@@ -146,11 +150,19 @@ export const boundaryContacts: Record<
     label: "County education records form",
     url: "https://www.marinschools.org/public-records-request2/public-records-request-form",
     hint: "Paste this into the description of public records on the education office’s form.",
+    changes: {
+      label: "County committee meetings",
+      url: "https://www.marinschools.org/districts-schools/districts/county-committee-on-school-district-organization",
+    },
   },
   "28": {
     label: "Superintendent’s office",
     url: "https://napacoe.org/about/about-the-superintendent/#custom_html-32",
     hint: "Use Contact Details to reach the county superintendent’s office.",
+    changes: {
+      label: "Education board meetings",
+      url: "https://napacoe.org/board-of-education/",
+    },
   },
   "38": {
     label: "SFUSD records instructions",
@@ -170,11 +182,19 @@ export const boundaryContacts: Record<
     label: "County education records request",
     url: "https://www.sccoe.org/depts/public-affairs/Pages/CPRA.aspx#headingTwo",
     hint: "Open “How do I make a request?” for the email address and required details.",
+    changes: {
+      label: "County committee meetings",
+      url: "https://www.sccoe.org/executive-services/countycommittee/Pages/Agenda-and-Minutes.aspx",
+    },
   },
   "48": {
     label: "County education records request",
     url: "https://www.solanocoe.net/Community-Engagement/#61cba4ba6b774c60b0001c65a14cf0bc",
     hint: "See Public Records Requests for the education office’s email address.",
+    changes: {
+      label: "County committee meetings",
+      url: "https://www.solanocoe.net/Board/County-Committee-of-School-District-Organization/index.html",
+    },
   },
   "49": {
     label: "Superintendent’s office",
@@ -222,6 +242,14 @@ export const officials = {
     "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=2600.&lawCode=EDC",
   boundaryOrders:
     "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=35765.&lawCode=EDC",
+  residency:
+    "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=48200.&lawCode=EDC",
+  residencyExceptions:
+    "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=48204.&lawCode=EDC",
+  residencyEvidence:
+    "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=48204.1.&lawCode=EDC",
+  napaHandbook:
+    "https://napacoe.org/wp-content/uploads/2026/06/ncoe_governance_team_handbook_final_jJune_2026.pdf#page=7",
   taxAreas: "https://www.boe.ca.gov/proptaxes/sprdcont.htm",
   directory: "https://www.cde.ca.gov/ds/si/ds/pubschls.asp",
   state: "https://www.boe.ca.gov/maps/",

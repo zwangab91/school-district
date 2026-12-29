@@ -56,6 +56,20 @@ const contactMarkers: Record<string, string[]> = {
   "48": ["Public Records Requests", "publicrecordsrequest@solanocoe.net"],
   "49": ["Questions may be directed to", "Superintendent of Schools"],
 };
+const committeeMarkers: Record<string, string[]> = {
+  "21": [
+    "Marin County Committee on School District Organization",
+    "Meeting Agendas and Materials",
+  ],
+  "28": ["NCOE Governance Team Handbook", "Board Agendas"],
+  "41": ["Recent Territory Transfers"],
+  "43": ["County Committee Meeting Agendas and Minutes", "As of October 2026"],
+  "48": [
+    "County Committee of School District Organization",
+    "View agendas, minutes and recordings here",
+  ],
+  "49": ["Public Hearing Notice"],
+};
 const boundaryEvidence = new Map<string, string[]>([
   [
     education["01"].url,
@@ -78,6 +92,25 @@ const boundaryEvidence = new Map<string, string[]>([
     [
       "board of supervisors shall make an order",
       "legal description of each district",
+    ],
+  ],
+  [
+    officials.residency,
+    ["the residency of either the parent or legal guardian"],
+  ],
+  [
+    officials.residencyExceptions,
+    ["a pupil complies with the residency requirements"],
+  ],
+  [
+    officials.residencyEvidence,
+    ["reasonable evidence that the pupil meets the residency requirements"],
+  ],
+  [
+    education["38"].tool!.url.split("#")[0],
+    [
+      "Temporary residence in San Francisco",
+      "A person who owns property in San Francisco",
     ],
   ],
 ]);
@@ -122,12 +155,12 @@ for (const [code, { name }] of Object.entries(counties)) {
   include(name + " superintendent", contact.url);
   boundaryEvidence.set(contact.url.split("#")[0], contactMarkers[code]);
   if (contact.changes) {
+    if (!committeeMarkers[code]?.length)
+      throw new Error("Missing committee evidence for " + name);
     include(name + " boundary changes", contact.changes.url);
     boundaryEvidence.set(
-      contact.changes.url,
-      code === "41"
-        ? ["Recent Territory Transfers"]
-        : ["Public Hearing Notice"],
+      contact.changes.url.split("#")[0],
+      committeeMarkers[code],
     );
   }
   include(name + " BOE", countyMap(code));
@@ -197,9 +230,15 @@ const redirects = new Map([
 ]);
 const referrals = new Map<string, string>();
 referrals.set(educationMap.source, educationMap.item + "_0");
+const napaHandbook = officials.napaHandbook.split("#")[0];
+referrals.set(boundaryContacts["28"].changes!.url, napaHandbook);
 // A revised street guide can move a residence to another page, even if the
 // published URL stays the same. Check each original document in full.
 const indexedDocuments = new Map<string, string>();
+indexedDocuments.set(
+  napaHandbook,
+  "dd4ad06b8fd726e7722ba69594df69186b670b49c0a29f5b388a27d9375a455e",
+);
 for (const cds of Object.keys(marinPins) as (keyof typeof marinPins)[]) {
   for (const field of ["description", "map"] as const)
     indexedDocuments.set(marinDocuments[cds][field], marinPins[cds][field]);

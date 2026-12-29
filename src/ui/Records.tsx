@@ -142,6 +142,9 @@ function BoundaryLinks({ county }: { county: string }) {
     <>
       <Link url={url}>{label}</Link>
       {changes && <Link url={changes.url}>{changes.label}</Link>}
+      {county === "28" && (
+        <Link url={officials.napaHandbook}>Board’s boundary role (PDF)</Link>
+      )}
     </>
   );
 }
@@ -253,13 +256,26 @@ function BoardRecords({ county }: { county: string }) {
   return (
     <>
       <p>
-        The county board of supervisors records boundary orders after approved
-        district reorganizations.
+        Committee proposals can change. Check the final boundary order and
+        effective date with the county board of supervisors.
       </p>
       <div className="record-links">
         <BoardLink county={county} />
         <BoundaryLaw />
       </div>
+      <details>
+        <summary>Residency and enrollment rules</summary>
+        <p>
+          California generally bases school attendance on where a parent or
+          guardian lives. Exceptions apply. Ask the district which records it
+          accepts for your situation.
+        </p>
+        <div className="record-links">
+          <Link url={officials.residency}>Residence · § 48200</Link>
+          <Link url={officials.residencyExceptions}>Exceptions · § 48204</Link>
+          <Link url={officials.residencyEvidence}>Evidence · § 48204.1</Link>
+        </div>
+      </details>
     </>
   );
 }

@@ -42,6 +42,12 @@ test("an approximate pin outside both state maps flags the tax evidence without 
     .getByRole("button", { name: "Confirm district of residence" })
     .click();
   await expect(note).toContainText("Confirm the district with the county");
+  await expect(
+    dialog.getByRole("link", { name: /Education board meetings/ }),
+  ).toHaveAttribute("href", "https://napacoe.org/board-of-education/");
+  await expect(
+    dialog.getByRole("link", { name: /Board’s boundary role/ }),
+  ).toHaveAttribute("href", /napacoe\.org.*handbook.*pdf#page=7$/);
   await dialog.getByText("Preview and copy a request").click();
   await expect(dialog.locator(".request")).not.toContainText(
     "Napa Valley Unified",

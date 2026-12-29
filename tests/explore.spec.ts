@@ -46,6 +46,15 @@ test("local enrollment rules are separated from a unified tax district", async (
       contact.getByRole("link", { name: new RegExp(label) }),
     ).toHaveAttribute("href", "https://www.sfusd.edu" + path);
   }
+  await button(page, "Confirm district of residence").click();
+  await expect(
+    page
+      .getByRole("dialog")
+      .getByRole("link", { name: /SFUSD residency rules/ }),
+  ).toHaveAttribute(
+    "href",
+    "https://www.sfusd.edu/schools/enroll/apply/requirements#32236-age-residency-and-health-requirements",
+  );
   await page.goto("/?county=01&apn=52-1521-21");
   await expect(contact).toContainText("outside the district");
   await expect(

@@ -130,6 +130,12 @@ test("a joint education district opens each county’s own record links", async 
   await expect(
     dialog.getByRole("link", { name: /Boundary description/ }),
   ).toHaveAttribute("href", /marinschools.org.*e711ff36/);
+  await expect(
+    dialog.getByRole("link", { name: /County committee meetings/ }),
+  ).toHaveAttribute(
+    "href",
+    /marinschools\.org.*county-committee-on-school-district-organization$/,
+  );
   const title = dialog.getByRole("heading", { name: "Shoreline Unified" });
   const map = dialog.getByRole("link", { name: "State tax area data" });
   const oldUrl = await map.getAttribute("href");

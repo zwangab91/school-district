@@ -89,6 +89,31 @@ test("rental labels explain tax records and the property leads directly to the l
   await expect(
     dialog.getByRole("link", { name: /Education Code § 2600/ }),
   ).toHaveAttribute("href", /leginfo\.legislature\.ca\.gov.*2600/);
+  await expect(
+    dialog.getByRole("link", { name: /County committee meetings/ }),
+  ).toHaveAttribute(
+    "href",
+    /www\.sccoe\.org\/executive-services\/countycommittee\/Pages\/Agenda-and-Minutes\.aspx$/,
+  );
+  await expect(dialog).toContainText("Check the final boundary order");
+  await expect(dialog.getByRole("link", { name: /Evidence · §/ })).toHaveCount(
+    0,
+  );
+  await dialog.getByText("Residency and enrollment rules").click();
+  for (const [label, section] of [
+    ["Residence", "48200"],
+    ["Exceptions", "48204"],
+    ["Evidence", "48204.1"],
+  ]) {
+    await expect(
+      dialog.getByRole("link", { name: new RegExp(label + " · §") }),
+    ).toHaveAttribute(
+      "href",
+      "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=" +
+        section +
+        ".&lawCode=EDC",
+    );
+  }
   await dialog.getByText("Preview and copy a request").click();
   await dialog.getByRole("button", { name: "Copy request" }).click();
   const request = await page.evaluate(() => navigator.clipboard.readText());
@@ -118,6 +143,10 @@ test("an unchecked property has the same direct residence path on a narrow phone
   ).toHaveAttribute("href", /County-School-Districts\/index.html/);
   await dialog.getByText("Preview and copy a request").click();
   await expect(dialog.locator(".request")).toContainText("366 Roundhill Dr");
+  await dialog.getByText("Residency and enrollment rules").click();
+  await expect(
+    dialog.getByRole("link", { name: /Evidence · §/ }),
+  ).toBeVisible();
   expect(await dialog.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(
     0,
   );
