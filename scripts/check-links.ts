@@ -81,6 +81,14 @@ for (const { district: d } of districtOptions) {
 // An unexpected change of host or locator ID needs a new source review.
 const redirects = new Map([
   [
+    "https://www.cv.k12.ca.us/242168_2",
+    "https://castro-valley-unified.schoolexplorerapp.com/",
+  ],
+  [
+    "https://www.vcusd.org/fs/resource-manager/view/3deb383a-d068-4ba3-9d7f-136e8eefc2da",
+    "https://locator.pea.powerschool.com/?studyId=172335",
+  ],
+  [
     "https://www.lasdschools.org/148556_3",
     "https://woolpertinc.maps.arcgis.com/apps/webappviewer/index.html?id=64149d5b54ac4f22b4210eb9345c066e",
   ],
@@ -102,6 +110,47 @@ const redirects = new Map([
     "https://wrightesd.asp.aeries.net/air/",
   ],
 ]);
+
+// Keep the original handoff from each district even when the family-facing
+// link goes straight to its confirmed locator. A working provider homepage
+// would not prove that the district still routes to the same study.
+for (const [published, locator] of [
+  [
+    "https://newexplorer.azurewebsites.net/",
+    "https://dublin-unified.schoolexplorerapp.com/",
+  ],
+  [
+    "https://losgatossaratogaunifiedexplorer.azurewebsites.net/",
+    "https://los-gatos-saratoga-union-high.schoolexplorerapp.com/",
+  ],
+  [
+    "https://betalocator.decisioninsite.com/?StudyID=214830",
+    "https://locator.pea.powerschool.com/?StudyID=214830",
+  ],
+  [
+    "https://fairfieldsuisununifiedschoolexplorer.azurewebsites.net/",
+    "https://fairfield-suisun-unified.schoolexplorerapp.com/",
+  ],
+  [
+    "https://vacavilleunifiedschoolexplorer.azurewebsites.net/",
+    "https://vacaville-unified.schoolexplorerapp.com/",
+  ],
+]) {
+  const ref = sites.get(new URL(locator).hostname)?.get(locator)?.[0];
+  if (!ref) throw new Error("Missing locator " + locator);
+  include(ref.title + " referral", published);
+  redirects.set(published, locator);
+}
+// Providers may host many districts on one domain. Check the full URL,
+// including the path, app ID, study ID or map ID, after every redirect.
+for (const [host, pages] of sites)
+  if (
+    /^(?:.*\.)?(?:schoolexplorerapp\.com|powerschool\.com|schoolsitelocator\.com|arcgis\.com|residency\.school|google\.com)$/.test(
+      host,
+    )
+  )
+    for (const url of pages.keys())
+      if (!redirects.has(url)) redirects.set(url, url);
 
 let count = 0,
   failures = 0;

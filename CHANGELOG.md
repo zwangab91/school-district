@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.20.0 · 2026-12-29
+
+- Add 17 agencies’ school locators, maps and street resources. There are now district-designated tools for 62 agencies and local enrollment or office references for all 166.
+- Show specific guidance from Berkeley, Dublin, Fremont Unified, Fremont Union High and San Francisco alongside their placement resources. Keep the tools separate from parcel evidence.
+- Verify district-specific IDs and paths after redirects on shared locator sites. Check the published handoffs for five more provider links. Cover distinct link labels, sources and local caveats in tests.
+
 ## 0.19.0 · 2026-12-29
 
 - Follow the selected grade layers in rental cards. Keep both districts for split middle grades and show the filtered agency first if it covers a visible band. Full grade evidence remains available from each card.

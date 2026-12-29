@@ -5,6 +5,34 @@
       "url": "https://alameda-unified.schoolexplorerapp.com/"
     }
   ],
+  "0161143": [
+    {
+      "label": "School zones",
+      "url": "https://www.berkeleyschools.net/admissions/find-your-busd-zone/"
+    }
+  ],
+  "0161150": [
+    {
+      "label": "School locator",
+      "url": "https://www.cv.k12.ca.us/242168_2"
+    }
+  ],
+  "0161168": [
+    {
+      "label": "Attendance addresses (PDF)",
+      "url": "https://www.emeryusd.org/uploads/1/0/7/8/107811929/emeryville_address_ranges_-_rev_2024-07-15__002__202501242304517272__1_.pdf"
+    }
+  ],
+  "0161176": [
+    {
+      "label": "School locator",
+      "url": "https://woolpertinc.maps.arcgis.com/apps/instant/lookup/index.html?appid=14e0706cb08a429180c9b35c958afb95"
+    },
+    {
+      "label": "New developments",
+      "url": "https://fremontunified.org/about/sped-student-support/student-support-services/enrollment-registration/new-developments-designation-unassigned/"
+    }
+  ],
   "0161192": [
     {
       "label": "School locator",
@@ -17,10 +45,34 @@
       "url": "https://resources.finalsite.net/images/v1788290180/livermoreschoolscom/r01kmfhrmad8szx2zzgk/StreetGuide12126.pdf"
     }
   ],
+  "0161242": [
+    {
+      "label": "School locator",
+      "url": "https://www.schoolsitelocator.com/apps/newhaven/"
+    }
+  ],
+  "0161259": [
+    {
+      "label": "School finder",
+      "url": "https://www.chooseousd.org/"
+    }
+  ],
+  "0161291": [
+    {
+      "label": "School locator",
+      "url": "https://www.slusd.us/schoollocator/"
+    }
+  ],
   "0161309": [
     {
       "label": "School locator",
       "url": "https://woolpertinc.maps.arcgis.com/apps/webappviewer/index.html?id=003f4f6207e5468584d52618757fc075"
+    }
+  ],
+  "0175093": [
+    {
+      "label": "School locator",
+      "url": "https://dublin-unified.schoolexplorerapp.com/"
     }
   ],
   "0761630": [
@@ -81,6 +133,16 @@
     {
       "label": "School locator",
       "url": "https://locator.pea.powerschool.com/?StudyID=235514"
+    }
+  ],
+  "3868478": [
+    {
+      "label": "School finder",
+      "url": "https://www.sfusd.edu/schools/enroll/discover/school-finder"
+    },
+    {
+      "label": "Attendance areas",
+      "url": "https://www.sfusd.edu/student-assignment-policy/tiebreakers/attendance-area"
     }
   ],
   "4168882": [
@@ -167,10 +229,26 @@
       "url": "https://locator.pea.powerschool.com/?studyId=236172"
     }
   ],
+  "4369427": [
+    {
+      "label": "District map",
+      "url": "https://www.google.com/maps/d/viewer?msa=0&mid=1X6iJJRO7_CchPs854PXvjTHW8iY"
+    }
+  ],
   "4369435": [
     {
       "label": "School locator",
       "url": "https://locator.pea.powerschool.com/?StudyID=235017"
+    }
+  ],
+  "4369468": [
+    {
+      "label": "Address check",
+      "url": "https://residency.school/v2/fuhsd/map"
+    },
+    {
+      "label": "Boundary guidance",
+      "url": "https://www.fuhsd.org/about-us/general-information/district-boundry-maps"
     }
   ],
   "4369484": [
@@ -191,6 +269,12 @@
       "url": "https://residency.school/v2/lgusd/map"
     }
   ],
+  "4369534": [
+    {
+      "label": "School locator",
+      "url": "https://los-gatos-saratoga-union-high.schoolexplorerapp.com/"
+    }
+  ],
   "4369575": [
     {
       "label": "School locator",
@@ -201,6 +285,12 @@
     {
       "label": "School locator",
       "url": "https://morgan-hill-unified.schoolexplorerapp.com/"
+    }
+  ],
+  "4369591": [
+    {
+      "label": "School locator",
+      "url": "https://locator.pea.powerschool.com/?StudyID=214830"
     }
   ],
   "4369609": [
@@ -243,16 +333,40 @@
       "url": "https://www.musd.org/243159_2"
     }
   ],
+  "4870540": [
+    {
+      "label": "School locator",
+      "url": "https://fairfield-suisun-unified.schoolexplorerapp.com/"
+    }
+  ],
   "4870565": [
     {
       "label": "School locator",
       "url": "https://travis-unified.schoolexplorerapp.com/"
     }
   ],
+  "4870573": [
+    {
+      "label": "School locator",
+      "url": "https://vacaville-unified.schoolexplorerapp.com/"
+    }
+  ],
+  "4870581": [
+    {
+      "label": "School locator",
+      "url": "https://www.vcusd.org/fs/resource-manager/view/3deb383a-d068-4ba3-9d7f-136e8eefc2da"
+    }
+  ],
   "4970862": [
     {
       "label": "Grades 7–12 street lookup",
       "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR0emX46a2ehN58C7FGlY42dVGAroMT7l8kTuLwBeFYH6MQgOa4e4Naq0LSRy4Nz_T-7SzUJr5fU3Q7/pubhtml"
+    }
+  ],
+  "4970896": [
+    {
+      "label": "District map",
+      "url": "https://www.google.com/maps/d/viewer?mid=1jDvZQdAmG4mYD-7FYOhrpcZiJ6cUWWY"
     }
   ],
   "4970912": [

@@ -16,6 +16,7 @@ import {
 import {
   districtLinks,
   districtResource,
+  placementNote,
   schoolTools,
 } from "../lib/enrollment.ts";
 import {
@@ -194,6 +195,10 @@ function BoundaryCheck({ parcel: p }: { parcel: Parcel }) {
   );
 }
 
+function PlacementNote({ d }: { d: District }) {
+  const note = placementNote(d.cds);
+  return note ? <p>{note}</p> : null;
+}
 function EnrollmentLink({ d }: { d: District }) {
   const tool = districtResource(d.cds);
   return (
@@ -340,6 +345,7 @@ export function Contacts({ parcel }: { parcel: Parcel }) {
           <span>
             {d.name} <small>· {span(range)}</small>
           </span>
+          <PlacementNote d={d} />
           <div>
             <EnrollmentLink d={d} />
             <SchoolLinks district={d} parcel={parcel} />
@@ -704,6 +710,7 @@ export function DistrictProfile({
       </button>
       <CountyDocuments districts={[d]} />
       <h3>District and enrollment</h3>
+      <PlacementNote d={d} />
       <div className="link-stack">
         <EnrollmentLink d={d} />
         <SchoolLinks district={d} />

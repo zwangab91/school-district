@@ -7,6 +7,7 @@ import {
   authorityHint,
   districtLinks,
   districtResource,
+  placementNote,
   schoolTools,
 } from "../src/lib/enrollment.ts";
 import tools from "../src/data/locators.json" with { type: "json" };
@@ -17,6 +18,13 @@ test("school tools belong to active education agencies and expose no parcel data
   for (const id of [...Object.keys(districtLinks), ...Object.keys(tools)])
     assert(active.has(id));
   for (const d of Object.values(districts)) {
+    const entries = [districtResource(d.cds)!, ...schoolTools(d)];
+    for (const field of ["label", "url"] as const)
+      assert.equal(
+        new Set(entries.map((t) => t[field])).size,
+        entries.length,
+        d.name + " " + field,
+      );
     for (const link of [
       districtLinks[d.cds] ?? districtSite(d),
       ...schoolTools(d).map((l) => l.url),
@@ -40,7 +48,6 @@ test("school tools belong to active education agencies and expose no parcel data
 test("a district tool stays distinct from the district or county contact", () => {
   assert.equal(districtResource("__proto__"), undefined);
   for (const [id, name] of [
-    ["0161176", "acoe.org"],
     ["4970722", "www.scoe.org"],
     ["4970813", "www.scoe.org"],
   ]) {
@@ -59,6 +66,24 @@ test("a district tool stays distinct from the district or county contact", () =>
       new URL(districtLinks[cds]).hostname,
     );
   }
+});
+
+test("local placement caveats stay with their district sources", () => {
+  assert.equal(placementNote("__proto__"), undefined);
+  assert.equal(placementNote("4369401"), undefined);
+  assert.match(placementNote("0161143")!, /outside the district/);
+  assert.match(placementNote("0175093")!, /Dublin/);
+  assert.match(placementNote("4369468")!, /Santa Clara County Office/);
+  assert.match(placementNote("3868478")!, /no geographic attendance areas/);
+  assert.equal(
+    districtResource("0161176")!.url,
+    "https://fremontunified.org/enroll",
+  );
+  assert.equal(
+    new URL(tools["0161176"][0].url).searchParams.get("appid"),
+    "14e0706cb08a429180c9b35c958afb95",
+  );
+  assert.match(placementNote("0161176")!, /no designated school/);
 });
 
 test("street shortcuts open the reviewed page of the original district PDF", () => {

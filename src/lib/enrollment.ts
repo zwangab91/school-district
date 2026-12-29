@@ -22,12 +22,34 @@ export const districtLinks: Record<string, string> = enrollment;
 // Name the resource on the receiving page. Some smaller districts publish
 // a staff list or a transfer policy instead of online enrollment.
 const resourceNames: Partial<Record<keyof typeof enrollment, string>> = {
+  "0161176": "Enrollment & capacity",
+  "0161192": "School boundaries",
+  "0161218": "Enrollment & residency",
+  "0161242": "Attendance areas",
+  "0161259": "Enrollment FAQ",
+  "0175093": "Boundaries & placement",
+  "0761697": "Enrollment on district site",
   "2175002": "Enrollment & residency",
   "2173361": "District office",
   "2866241": "Registration help",
   "3567504": "About the district",
+  "3868478": "Assignment policy",
   "4168916": "District schools",
   "4168940": "District office",
+  "4369401": "District boundaries",
+  "4369419": "District locator page",
+  "4369427": "Boundary guidance",
+  "4369468": "Enrollment center",
+  "4369534": "Enrollment",
+  "4369583": "Find your school",
+  "4369591": "Residency",
+  "4369617": "Street directory",
+  "4369625": "Registration help",
+  "4369682": "District boundaries",
+  "4369690": "Student enrollment",
+  "4870524": "Find your school",
+  "4870565": "District locator page",
+  "4870573": "School boundaries",
   "4970607": "Student transfers",
   "4970649": "Enrollment on district site",
   "4970656": "Parent & transfer information",
@@ -38,12 +60,31 @@ const resourceNames: Partial<Record<keyof typeof enrollment, string>> = {
   "4970789": "Enrollment & residency",
   "4970813": "County directory",
   "4970821": "Enrollment & transfers",
+  "4970854": "Find your school",
+  "4970862": "Find your school",
+  "4970896": "School finder",
   "4971035": "Online enrollment",
   "5772702": "Student services",
-  "0161176": "County directory",
-  "0161218": "Enrollment & residency",
-  "0761697": "Enrollment on district site",
 };
+
+// District-specific caveats are shown alongside the source. They never
+// participate in matching a parcel or calculating a grade range.
+const placementNotes: Partial<Record<keyof typeof locators, string>> = {
+  "0161143":
+    "Berkeley warns that the zone directory can include addresses outside the district. Confirm your address with the district.",
+  "0161176":
+    "Fremont may place students at another school if a grade is full. Some new developments have no designated school.",
+  "0175093":
+    "If the neighborhood school is full, Dublin may offer a place at another school.",
+  "3868478":
+    "Elementary attendance areas can affect placement. San Francisco has no geographic attendance areas for middle or high school.",
+  "4369468":
+    "Before buying or renting, Fremont Union High recommends checking the Santa Clara County Office of Education’s district locator.",
+};
+export function placementNote(cds: string) {
+  if (Object.hasOwn(placementNotes, cds))
+    return placementNotes[cds as keyof typeof placementNotes];
+}
 export function districtResource(cds: string) {
   if (!Object.hasOwn(enrollment, cds)) return;
   return {

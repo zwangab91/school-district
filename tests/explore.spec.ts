@@ -22,6 +22,41 @@ test.beforeEach(async ({ page }) => {
   await expect(page.locator(".map-label").first()).toBeVisible();
 });
 
+test("local enrollment rules are separated from a unified tax district", async ({
+  page,
+}) => {
+  await page.goto("/?county=38&apn=0649016");
+  const contact = page.locator(".detail .contact-row");
+  await expect(page.locator(".detail .grade-name")).toHaveText(
+    Array(3).fill("San Francisco Unified"),
+  );
+  await expect(contact).toHaveCount(1);
+  await expect(contact).toContainText(
+    "no geographic attendance areas for middle or high school",
+  );
+  for (const [label, path] of [
+    ["Assignment policy", "/schools/enroll/student-assignment-policy"],
+    ["School finder", "/schools/enroll/discover/school-finder"],
+    [
+      "Attendance areas",
+      "/student-assignment-policy/tiebreakers/attendance-area",
+    ],
+  ]) {
+    await expect(
+      contact.getByRole("link", { name: new RegExp(label) }),
+    ).toHaveAttribute("href", "https://www.sfusd.edu" + path);
+  }
+  await page.goto("/?county=01&apn=52-1521-21");
+  await expect(contact).toContainText("outside the district");
+  await expect(
+    contact.getByRole("link", { name: /School zones/ }),
+  ).toHaveAttribute(
+    "href",
+    "https://www.berkeleyschools.net/admissions/find-your-busd-zone/",
+  );
+  await expect(contact).not.toContainText("San Francisco");
+});
+
 test("compare independently selectable grades on the same map", async ({
   page,
 }) => {
