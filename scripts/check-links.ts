@@ -15,6 +15,7 @@ import {
   countyMap,
   directoryRecord,
   education,
+  lookupForms,
   officials,
   stateMap,
 } from "../src/lib/sources.ts";
@@ -57,6 +58,8 @@ for (const site of Object.values(siteSources)) {
 }
 for (const [code, { name }] of Object.entries(counties)) {
   include(name + " assessor", agency[code].url);
+  include(name + " parcel lookup", lookupForms[code].url);
+  include(name + " parcel lookup instructions", lookupForms[code].referral);
   include(name + " board", boardRecords[code]);
   include(name + " education", education[code].url);
   include(name + " tool", education[code].tool?.url);
@@ -110,6 +113,11 @@ const redirects = new Map([
     "https://wrightesd.asp.aeries.net/air/",
   ],
 ]);
+const referrals = new Map<string, string>();
+for (const { url, referral } of Object.values(lookupForms)) {
+  redirects.set(url, url);
+  if (referral) referrals.set(referral, url);
+}
 
 // Keep the original handoff from each district even when the family-facing
 // link goes straight to its confirmed locator. A working provider homepage
@@ -166,9 +174,9 @@ async function inspect(url: string, refs: Reference[]) {
   if (!reader) throw new Error("Empty response");
   let text = "";
   const decoder = new TextDecoder();
-  const htmlCheck = refs.some(
-    (t) => t.cds || t.fragment.startsWith("#fs-panel-"),
-  );
+  const htmlCheck =
+    referrals.has(url) ||
+    refs.some((t) => t.cds || t.fragment.startsWith("#fs-panel-"));
   const cap = htmlCheck ? 3_000_000 : 140_000;
   try {
     while (text.length < cap) {
@@ -181,6 +189,9 @@ async function inspect(url: string, refs: Reference[]) {
     await reader.cancel();
   }
   if (!text.trim()) throw new Error("Empty response");
+  const target = referrals.get(url);
+  if (target && !text.includes(target))
+    throw new Error("County no longer links to " + target);
   const title =
     text
       .match(/<title\b[^>]*>([^<]{1,350})<\/title>/i)?.[1]

@@ -48,6 +48,7 @@ import {
   directoryRecord,
   districtSite,
   education,
+  lookupForms,
   marinAddress,
   officials,
   parcelRecord,
@@ -161,6 +162,12 @@ function BoundaryCheck({ parcel: p }: { parcel: Parcel }) {
         superintendent to check this parcel against the boundary description on
         file.
       </p>
+      {p.county === "43" && (
+        <p>
+          Santa Clara’s education office directs families to the Assessor for a
+          parcel lookup and to the district for school placement.
+        </p>
+      )}
       <div className="record-links">
         <EducationLinks county={p.county} />
       </div>
@@ -435,6 +442,42 @@ function GradeSources({ rows }: { rows: Assignment[] }) {
   );
 }
 
+function CopyAPN({ parcel }: { parcel: Parcel }) {
+  // Keep the official string representation, including leading zeros and
+  // suffixes. The Marin bill form asks for the eight digits without dashes.
+  const marin = parcel.county === "21";
+  const value = marin ? parcel.apn.replaceAll("-", "") : parcel.apn;
+  const [result, setResult] = useState<{ value: string; copied: boolean }>();
+  const current = result?.value === value ? result : undefined;
+  return (
+    <>
+      <button
+        className="text-link copy-apn"
+        onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(value);
+            setResult({ value, copied: true });
+          } catch {
+            setResult({ value, copied: false });
+          }
+        }}
+      >
+        {current?.copied ? <Check size={15} /> : <Copy size={15} />}
+        <span aria-live="polite">
+          {current?.copied
+            ? "APN copied"
+            : "Copy APN" + (marin ? " " + parcel.apn : "")}
+        </span>
+      </button>
+      {current && !current.copied && (
+        <p className="manual-apn" role="status">
+          Select and copy the APN · <strong>{value}</strong>
+        </p>
+      )}
+    </>
+  );
+}
+
 export function MarinGuide({
   parcel,
   manual,
@@ -442,8 +485,6 @@ export function MarinGuide({
   parcel: Parcel;
   manual: () => void;
 }) {
-  const [copied, setCopied] = useState<"idle" | "copied" | "manual">("idle");
-  const id = parcel.apn.replaceAll("-", "");
   return (
     <div className="marin-guide">
       <p>
@@ -451,29 +492,9 @@ export function MarinGuide({
         rate area in section 3 of your county bill.
       </p>
       <div className="record-links">
-        <button
-          className="text-link"
-          onClick={async () => {
-            try {
-              await navigator.clipboard.writeText(id);
-              setCopied("copied");
-            } catch {
-              setCopied("manual");
-            }
-          }}
-        >
-          {copied === "copied" ? <Check size={15} /> : <Copy size={15} />}
-          <span aria-live="polite">
-            {copied === "copied" ? "APN copied" : "Copy APN " + parcel.apn}
-          </span>
-        </button>
+        <CopyAPN parcel={parcel} />
         <Link url={officials.marinBill}>Open county bill lookup</Link>
       </div>
-      {copied === "manual" && (
-        <p role="status">
-          Select and copy the APN · <strong>{id}</strong>
-        </p>
-      )}
       <button className="outline wide" onClick={manual}>
         <FileSearch size={16} />
         Look up a tax rate area
@@ -585,6 +606,7 @@ export function Record({
             <div className="record-links">
               <Link url={site.directory}>Assessor parcel files</Link>
               <Link url={countyPortal(p)}>County property records</Link>
+              <CopyAPN parcel={p} />
             </div>
           </li>
         ) : (
@@ -621,6 +643,7 @@ export function Record({
                 <Link url={officials.sanMateoFiles}>County download page</Link>
               )}
               <Link url={countyPortal(p)}>County lookup</Link>
+              <CopyAPN parcel={p} />
             </div>
           </li>
         )}
@@ -885,7 +908,14 @@ export function Sources({
           <div className="link-stack">
             <EducationLinks county={c} />
             <BoardLink county={c} />
-            <Link url={agency[c].url}>County property records</Link>
+            <Link url={countyPortal({ county: c })}>
+              County property records
+            </Link>
+            {lookupForms[c].referral && (
+              <Link url={lookupForms[c].referral}>
+                County lookup instructions
+              </Link>
+            )}
             {site && c === "07" && (
               <Link url={site.directory}>Assessor parcel files</Link>
             )}
@@ -1020,7 +1050,9 @@ export function AreaLookup({
           Find districts
         </button>
         <div className="link-stack">
-          <Link url={agency[c].url}>{counties[c].name} County records</Link>
+          <Link url={countyPortal({ county: c })}>
+            {counties[c].name} County records
+          </Link>
           {c === "21" && (
             <Link url={officials.marinGuide}>Find section 3 on your bill</Link>
           )}

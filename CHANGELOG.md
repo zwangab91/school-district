@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.21.0 · 2026-12-29
+
+- Copy parcel numbers directly from the verification view across all nine counties. Keep leading zeros, preserve official formatting and offer selectable text when clipboard access is unavailable.
+- Link county search forms without pre-filling property details. Check destination URLs and verify that the referring county pages still publish each link to a separate search service.
+- Replace the former Ross Valley registration site with the district’s current instructions, residence list and boundary guidance. There are now 63 agencies with district-designated tools.
+
 ## 0.20.0 · 2026-12-29
 
 - Add 17 agencies’ school locators, maps and street resources. There are now district-designated tools for 62 agencies and local enrollment or office references for all 166.

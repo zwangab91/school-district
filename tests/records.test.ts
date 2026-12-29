@@ -33,6 +33,7 @@ import {
   countyPortal,
   directoryRecord,
   districtSite,
+  lookupForms,
   marinAddress,
   parcelRecord,
   stateRecord,
@@ -183,8 +184,8 @@ test("public shards allow full address and exact APN lookup, with an audit link 
     "APN='30740036'",
   );
   assert.equal(
-    new URL(countyPortal(record)).searchParams.get("apnvalue"),
-    record.apn,
+    countyPortal(record),
+    "https://asr.santaclaracounty.gov/online-services/property-search/real-property",
   );
   assert.equal(
     new URL(stateRecord("43", record.area)).searchParams
@@ -286,6 +287,25 @@ test("a property suggestion retains house numbers, California streets, units and
     "3235 California Street, Berkeley CA 94702",
   ])
     assert.deepEqual(await findAddress(query, local), []);
+});
+
+test("county search forms do not send parcel identifiers or open a raw database", () => {
+  assert.deepEqual(
+    Object.keys(lookupForms).sort(),
+    Object.keys(counties).sort(),
+  );
+  for (const county of Object.keys(counties)) {
+    const form = new URL(countyPortal({ county }));
+    assert.equal(form.protocol, "https:");
+    assert.doesNotMatch(
+      form.href,
+      /FeatureServer|MapServer|\/datasets\/|apn=|parcel_number=|apnvalue=|address=/i,
+    );
+  }
+  for (const county of ["01", "28", "38", "48", "49"])
+    assert(lookupForms[county].referral?.startsWith("https://"));
+  assert.equal(lookupForms["28"].url.split("/").at(-2), "napa");
+  assert.equal(lookupForms["49"].url.split("/").at(-2), "SONOMA");
 });
 
 test("directory links and county maps are agency records", () => {

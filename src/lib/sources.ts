@@ -214,11 +214,40 @@ export function parcelRecord({ county, apn }: Pick<Parcel, "county" | "apn">) {
   const id = fields[county].split(",")[0];
   return query(url, id + "='" + apn + "'", fields[county]);
 }
-export function countyPortal({ county, apn }: Pick<Parcel, "county" | "apn">) {
-  return county === "43"
-    ? "https://asr.santaclaracounty.gov/online-services/property-search/real-property?apnvalue=" +
-        encodeURIComponent(apn)
-    : agency[county].url;
+// Public forms where people can paste the parcel number themselves. Keep
+// the referring county pages alongside vendor-hosted forms. Never pass a
+// parcel to a vendor, accept terms or read data from these entry points.
+export const lookupForms: Record<string, { url: string; referral?: string }> = {
+  "01": {
+    url: "https://propinfo.acgov.org/",
+    referral: "https://www.acassessor.org/homeowners/assessed-value-look-up/",
+  },
+  "07": { url: agency["07"].url },
+  "21": { url: agency["21"].url },
+  "28": {
+    url: "https://common1.mptsweb.com/mbap/napa/asr",
+    referral: "https://www.napacounty.gov/1055/Real-Property",
+  },
+  "38": {
+    url: "https://sfplanninggis.org/pim/?pub=true",
+    referral: "https://www.sf.gov/departments--assessor-recorder",
+  },
+  "41": { url: agency["41"].url },
+  "43": {
+    url: "https://asr.santaclaracounty.gov/online-services/property-search/real-property",
+  },
+  "48": {
+    url: "https://ca-solano.publicaccessnow.com/Assessor.aspx",
+    referral: "https://www.solanocounty.gov/government/assessorrecorder",
+  },
+  "49": {
+    url: "https://common1.mptsweb.com/mbap/SONOMA/asr",
+    referral:
+      "https://sonomacounty.gov/administrative-support-and-fiscal-services/clerk-recorder-assessor/assessor/real-property/search-parcel-info",
+  },
+};
+export function countyPortal({ county }: Pick<Parcel, "county">) {
+  return lookupForms[county].url;
 }
 export function stateMap(county: string) {
   return "https://www.arcgis.com/home/item.html?id=" + counties[county].item;

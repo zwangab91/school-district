@@ -37,7 +37,7 @@ import {
 } from "../lib/parcels.ts";
 import { authorityHint } from "../lib/enrollment.ts";
 import { zipArea } from "../lib/navigation.ts";
-import { agency, education } from "../lib/sources.ts";
+import { countyPortal, education } from "../lib/sources.ts";
 import { GuideLink, Link } from "./Records.tsx";
 
 export interface Navigation {
@@ -446,7 +446,7 @@ function Search({ name, go }: { name: string; go: Navigation }) {
                       <Link url={education[hint.county].url}>
                         {education[hint.county].office}
                       </Link>
-                      <Link url={agency[hint.county].url}>
+                      <Link url={countyPortal(hint)}>
                         County property records
                       </Link>
                     </div>

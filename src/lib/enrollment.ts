@@ -29,7 +29,7 @@ const resourceNames: Partial<Record<keyof typeof enrollment, string>> = {
   "0161259": "Enrollment FAQ",
   "0175093": "Boundaries & placement",
   "0761697": "Enrollment on district site",
-  "2175002": "Enrollment & residency",
+  "2175002": "New student registration",
   "2173361": "District office",
   "2866241": "Registration help",
   "3567504": "About the district",

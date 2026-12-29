@@ -321,6 +321,39 @@ test("district guide excerpts point to the original pages without proposing a pr
   ).toBe(true);
 });
 
+test("county forms are unfilled and users can copy exact APNs even without clipboard permission", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  const dialog = page.getByRole("dialog");
+  for (const [county, apn, url] of [
+    ["38", "0649016", "https://sfplanninggis.org/pim/?pub=true"],
+    ["01", "52-1521-21", "https://propinfo.acgov.org/"],
+  ]) {
+    await page.goto("/?county=" + county + "&apn=" + apn);
+    await button(page, "Verify records").click();
+    await expect(
+      dialog.getByRole("link", { name: /County lookup/ }),
+    ).toHaveAttribute("href", url);
+    await dialog.getByRole("button", { name: "Copy APN" }).click();
+    await expect(dialog.locator(".copy-apn")).toHaveText("APN copied");
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(apn);
+  }
+  await page.setViewportSize({ width: 320, height: 710 });
+  await page.goto("/?county=43&apn=30740036");
+  await page.evaluate(() =>
+    Object.defineProperty(navigator, "clipboard", { value: undefined }),
+  );
+  await button(page, "Verify records").click();
+  await expect(dialog).toContainText("directs families to the Assessor");
+  await dialog.getByRole("button", { name: "Copy APN" }).click();
+  await expect(dialog.locator(".manual-apn strong")).toHaveText("30740036");
+  expect(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+    true,
+  );
+});
+
 test("San Mateo unit records link to the county download and exact state rows", async ({
   page,
 }) => {

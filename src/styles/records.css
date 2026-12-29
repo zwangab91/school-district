@@ -207,8 +207,16 @@ button.wide {
 .marin-guide .record-links {
   align-items: center;
 }
-.marin-guide .record-links button {
+.record-links .copy-apn {
   font-size: 13px;
+}
+.record-links .manual-apn {
+  width: 100%;
+  order: 1;
+  margin: 0;
+}
+.manual-apn strong {
+  user-select: all;
 }
 .record-check {
   display: flex;
