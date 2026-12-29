@@ -3,8 +3,17 @@ import assert from "node:assert/strict";
 import samples from "./fixtures/agency.json" with { type: "json" };
 import { asParcel, rolls, type ParcelRow } from "../src/lib/parcels.ts";
 import { compareRecords } from "../src/lib/verify.ts";
-import { education, officials } from "../src/lib/sources.ts";
-import { counties } from "../src/lib/districts.ts";
+import {
+  boardRecords,
+  boundaryDocuments,
+  education,
+  officials,
+} from "../src/lib/sources.ts";
+import {
+  counties,
+  districts as catalog,
+  gradeSources,
+} from "../src/lib/districts.ts";
 
 // Selected fields retrieved from the linked public services on 2026-12-28.
 const scc = samples["43"];
@@ -20,6 +29,15 @@ const county = scc.county.features[0].attributes;
 const districts = scc.state.features;
 test("each county links to its education authority and the statutory record", () => {
   assert.deepEqual(Object.keys(education).sort(), Object.keys(counties).sort());
+  assert.deepEqual(
+    Object.keys(boardRecords).sort(),
+    Object.keys(counties).sort(),
+  );
+  for (const url of Object.values(boardRecords)) {
+    const board = new URL(url);
+    assert.equal(board.protocol, "https:");
+    assert.match(board.hostname, /(\.gov$|^www\.(smcgov|acgov)\.org$)/);
+  }
   assert.equal(
     new URL(officials.educationCode).searchParams.get("sectionNum"),
     "2600.",
@@ -27,6 +45,33 @@ test("each county links to its education authority and the statutory record", ()
   assert.equal(new URL(officials.taxAreas).hostname, "www.boe.ca.gov");
   for (const office of Object.values(education))
     assert.equal(new URL(office.url).protocol, "https:");
+});
+test("MCOE descriptions are county-specific and include their publishing page", () => {
+  const urls = new Set<string>();
+  const panels = new Set<string>();
+  for (const district of Object.values(catalog)) {
+    const files = boundaryDocuments(district);
+    if (district.county !== "21" || district.cds === "4970862") {
+      assert.equal(files, undefined);
+      continue;
+    }
+    assert(files);
+    for (const u of [files.description, files.map]) {
+      assert.match(
+        u,
+        /^https:\/\/www\.marinschools\.org\/fs\/resource-manager\/view\/[0-9a-f-]+$/,
+      );
+      urls.add(u);
+    }
+    assert.match(files.office, /marin-county-school-districts#fs-panel-\d+$/);
+    panels.add(files.office);
+  }
+  assert.equal(urls.size, 34);
+  assert.equal(panels.size, 17);
+  assert.match(boundaryDocuments(catalog["210185"])!.office, /33536$/);
+  assert.match(gradeSources["4970862"], /petalumacityschools.org/);
+  assert.match(gradeSources["4970920"], /srcschools.org/);
+  assert.match(gradeSources["0175119"], /sunol.k12.ca.us/);
 });
 test("a parcel check requires the same identifier, site, tax area and roll", async () => {
   assert.equal(

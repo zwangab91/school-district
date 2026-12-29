@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowUpRight,
   BookOpen,
@@ -30,6 +30,8 @@ import {
 import { parcelCount, rolls, type Parcel } from "../lib/parcels.ts";
 import {
   agency,
+  boardRecords,
+  boundaryDocuments,
   countyMap,
   countyPortal,
   directoryRecord,
@@ -79,6 +81,52 @@ export function EducationLinks({ county }: { county: string }) {
   );
 }
 
+function BoardLink({ county }: { county: string }) {
+  return (
+    <Link url={boardRecords[county]}>
+      {county === "01" ? "Board records request (PDF)" : "County board records"}
+    </Link>
+  );
+}
+
+function CountyDocuments({ districts }: { districts: District[] }) {
+  const entries = districts.flatMap((d) => {
+    const files = boundaryDocuments(d);
+    return files ? [{ d, files }] : [];
+  });
+  if (!entries.length) return null;
+  return (
+    <section className="county-documents">
+      <h3>Marin County boundary records</h3>
+      <p>
+        The county education office publishes these descriptions and maps. Ask
+        the office about later changes.
+      </p>
+      {entries.map(({ d, files }) => (
+        <div key={d.code}>
+          <Link url={files.office}>{d.name}</Link>
+          <div className="record-links">
+            <Link url={files.description}>Boundary description (PDF)</Link>
+            <Link url={files.map}>District map (PDF)</Link>
+          </div>
+          {d.cds === "2165318" && (
+            <p>The county files use the former name Dixie School District.</p>
+          )}
+          {d.cds === "2165466" && (
+            <p>The description uses Dixie for today’s Miller Creek district.</p>
+          )}
+          {d.cds === "2165367" && (
+            <p>The description uses the name Larkspur School District.</p>
+          )}
+          {(d.cds === "2165342" || d.cds === "2173361") && (
+            <p>Check the Marin County portion of this joint district here.</p>
+          )}
+        </div>
+      ))}
+    </section>
+  );
+}
+
 function BoundaryCheck({ parcel: p }: { parcel: Parcel }) {
   const [copy, setCopy] = useState<"new" | "copied" | "manual">("new");
   const request = [
@@ -119,6 +167,7 @@ function BoundaryCheck({ parcel: p }: { parcel: Parcel }) {
             </span>
           </button>
           <Link url={officials.educationCode}>Education Code § 2600</Link>
+          <BoardLink county={p.county} />
         </div>
         {copy === "manual" && (
           <p role="status">Select the text above to copy the request.</p>
@@ -154,6 +203,9 @@ function SchoolLinks({
   ));
 }
 export function GradeRows({ rows }: { rows: Assignment[] }) {
+  const gap = levels.some((level) =>
+    byLevel(rows, level.id).some((part) => !part.district),
+  );
   return (
     <div className="grade-rows">
       {levels.map((level) => (
@@ -170,7 +222,7 @@ export function GradeRows({ rows }: { rows: Assignment[] }) {
               if (!d)
                 return (
                   <span key="missing" className="muted">
-                    {prefix}No verified entry
+                    {prefix}No confirmed entry
                   </span>
                 );
               const { text } = districtColor(d);
@@ -196,6 +248,12 @@ export function GradeRows({ rows }: { rows: Assignment[] }) {
           </div>
         </div>
       ))}
+      {gap && (
+        <p className="grade-gap">
+          This tax area doesn’t list an active district for every grade. Ask the
+          county education office about the missing grades.
+        </p>
+      )}
     </div>
   );
 }
@@ -287,12 +345,18 @@ function StateEntry({
         codes as well as names.
       </p>
       <ul className="record-lines">
-        {rows.map(({ district: d, range }) => (
+        {rows.map(({ district: d }) => (
           <li key={d.code}>
             <span>
               {d.code.slice(2)} · {d.raw}
             </span>
-            <b>{span(range)}</b>
+            <b>
+              {d.kind === "high"
+                ? "High"
+                : d.kind === "unified"
+                  ? "Unified"
+                  : "Elementary"}
+            </b>
           </li>
         ))}
       </ul>
@@ -310,20 +374,25 @@ function StateEntry({
 }
 
 function GradeSources({ rows }: { rows: Assignment[] }) {
+  const seen = new Set<string>();
   return (
     <>
       <p>
-        The California Department of Education publishes district names and
-        contact details. Follow the district links for local grade policies.
+        The tax table identifies districts. Grade ranges come from the
+        California School Directory and local agencies. The directory can
+        include grades served by charter and alternative programs.
       </p>
-      {rows.map(({ district: d }) => (
-        <div className="record-links" key={d.code}>
-          <Link url={directoryRecord(d)}>{d.name}</Link>
-          {gradeSources[d.cds] && (
-            <Link url={gradeSources[d.cds]}>Grade information</Link>
-          )}
-        </div>
-      ))}
+      {rows.map(({ district: d }) => {
+        const source = gradeSources[d.cds];
+        const show = source && !seen.has(source);
+        if (source) seen.add(source);
+        return (
+          <div className="record-links" key={d.code}>
+            <Link url={directoryRecord(d)}>{d.name}</Link>
+            {show && <Link url={source}>Local grade information</Link>}
+          </div>
+        );
+      })}
     </>
   );
 }
@@ -453,17 +522,18 @@ export function DistrictProfile({
         Show district on map
         <ChevronRight size={17} />
       </button>
-      <h3>Official sources</h3>
+      <CountyDocuments districts={[d]} />
+      <h3>District and enrollment</h3>
       <div className="link-stack">
-        <EducationLinks county={d.county} />
-        <Link url={directoryRecord(d)}>California School Directory</Link>
-        <Link url={countyMap(d.county)}>State tax area map</Link>
-        <Link url={stateMap(d.county)}>State tax area data</Link>
-        {gradeSources[d.cds] && (
-          <Link url={gradeSources[d.cds]}>Local grade information</Link>
-        )}
         <EnrollmentLink d={d} />
         <SchoolLinks district={d} />
+        {gradeSources[d.cds] &&
+          gradeSources[d.cds] !== districtLinks[d.cds] &&
+          !schoolTools(d).some((t) => t.url === gradeSources[d.cds]) &&
+          gradeSources[d.cds] !== boundaryDocuments(d)?.office && (
+            <Link url={gradeSources[d.cds]}>Local grade information</Link>
+          )}
+        <Link url={directoryRecord(d)}>California School Directory</Link>
         {d.phone && (
           <a
             className="phone"
@@ -473,6 +543,15 @@ export function DistrictProfile({
             {d.phone}
           </a>
         )}
+      </div>
+      <h3>County and state records</h3>
+      <div className="link-stack">
+        <EducationLinks county={d.county} />
+        <BoardLink county={d.county} />
+        <div className="record-links">
+          <Link url={countyMap(d.county)}>State tax area map</Link>
+          <Link url={stateMap(d.county)}>State tax area data</Link>
+        </div>
       </div>
       <p className="fine-print">
         BOE district {d.code.slice(2)} · {d.raw}
@@ -601,6 +680,7 @@ export function Sources({
           )}
           <div className="link-stack">
             <EducationLinks county={c} />
+            <BoardLink county={c} />
             <Link url={agency[c].url}>County property records</Link>
             {roll && <Link url={roll.url}>County data source</Link>}
             <Link url={countyMap(c)}>{year} state tax area map</Link>
@@ -657,9 +737,16 @@ export function AreaLookup({
   const [c, choose] = useState(initial);
   const [area, setArea] = useState("");
   const [done, submit] = useState(false);
+  const outcome = useRef<HTMLElement>(null);
   const code = areaCode(area);
   const problem = conflicts.has(c + ":" + code);
   const rows = problem ? [] : assignments(c, code);
+  useEffect(() => {
+    if (done) {
+      outcome.current?.focus({ preventScroll: true });
+      outcome.current?.scrollIntoView({ block: "start" });
+    }
+  }, [done]);
   return (
     <div className="lookup">
       <span className="large-icon">
@@ -704,7 +791,13 @@ export function AreaLookup({
         </div>
       </form>
       {done && (!code || !rows.length) && (
-        <p role="alert">
+        <p
+          role="alert"
+          tabIndex={-1}
+          ref={(el) => {
+            outcome.current = el;
+          }}
+        >
           {problem
             ? "The state record differs from the snapshot. Check this tax area with your county."
             : !code
@@ -714,7 +807,12 @@ export function AreaLookup({
       )}
       {done && rows.length > 0 && (
         <div className="tax-result">
-          <h3>
+          <h3
+            tabIndex={-1}
+            ref={(el) => {
+              outcome.current = el;
+            }}
+          >
             {counties[c].name} County · {formatArea(code)}
           </h3>
           <p>
@@ -722,6 +820,11 @@ export function AreaLookup({
             property.
           </p>
           <GradeRows rows={rows} />
+          <CountyDocuments districts={rows.map((r) => r.district)} />
+          <details className="grade-sources">
+            <summary>Check local grade coverage</summary>
+            <GradeSources rows={rows} />
+          </details>
           <StateEntry county={c} area={code} />
           {rows.map(({ district: d }) => (
             <button

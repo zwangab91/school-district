@@ -84,6 +84,12 @@ test("a price pin, property details, direct records and stable back navigation",
     "Santa Clara County, APN 30740036",
   );
   await expect(
+    dialog.getByRole("link", { name: /County board records/ }),
+  ).toHaveAttribute(
+    "href",
+    /cob\.santaclaracounty\.gov.*public-meeting-body-records/,
+  );
+  await expect(
     dialog.getByRole("link", { name: /Education Code/ }),
   ).toHaveAttribute("href", /leginfo.legislature.ca.gov.*2600/);
   const county = new URL(
@@ -239,6 +245,51 @@ test("county coverage, manual TRA and split middle grades", async ({
   await button(page, "Find districts").click();
   await expect(dialog.getByRole("alert")).toBeVisible();
   await expect(dialog.locator(".grade-rows")).toHaveCount(0);
+});
+
+test("county descriptions, grade evidence and missing grades remain clear on phones", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await button(page, "Data sources").click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Look up a tax rate area" }).click();
+  async function lookup(county: string, code: string) {
+    await dialog
+      .getByRole("combobox", { name: "County", exact: true })
+      .selectOption(county);
+    await dialog.getByLabel("Tax rate area", { exact: true }).fill(code);
+    await button(page, "Find districts").click();
+    await expect(dialog.locator(".tax-result h3").first()).toBeFocused();
+    await expect(dialog.locator(".grade-rows")).toBeInViewport();
+    expect(await dialog.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(
+      0,
+    );
+  }
+  await lookup("21", "008004");
+  const docs = dialog.locator(".county-documents");
+  await expect(docs).toContainText("Miller Creek Elementary");
+  await expect(docs).toContainText("Dixie School District");
+  const descriptions = docs.getByRole("link", { name: /Boundary description/ });
+  await expect(descriptions).toHaveCount(2);
+  await expect(descriptions.first()).toHaveAttribute(
+    "href",
+    /marinschools\.org.*34dd7bc6/,
+  );
+  await expect(descriptions.last()).toHaveAttribute(
+    "href",
+    /marinschools\.org.*6568ac01/,
+  );
+  await lookup("01", "012145");
+  await expect(docs).toHaveCount(0);
+  await expect(dialog.locator(".grade-row").last()).toContainText(
+    "No confirmed entry",
+  );
+  await expect(dialog.locator(".grade-row").last().locator("a")).toHaveCount(0);
+  await dialog.getByText("Check local grade coverage").click();
+  await expect(
+    dialog.getByRole("link", { name: /Local grade information/ }),
+  ).toHaveAttribute("href", /sunol.k12.ca.us/);
 });
 
 test("filters, saved searches, saved homes and sorting persist as intended", async ({

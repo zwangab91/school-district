@@ -1,5 +1,6 @@
 import { counties, year, type District } from "./districts.ts";
 import { rolls, type Parcel } from "./parcels.ts";
+import marin from "../data/marin.json" with { type: "json" };
 
 // Links to the agencies' own interfaces, alongside the exact rows in their
 // public databases. The three counties without a parcel feed have a lookup
@@ -14,7 +15,7 @@ export const agency: Record<string, { name: string; url: string }> = {
     url: "https://www.contracosta.ca.gov/552/Maps-Property-Information",
   },
   "21": {
-    name: "Marin County Tax Collector",
+    name: "Marin County Assessor",
     url: "https://apps.marincounty.gov/TaxRollSearch/",
   },
   "28": {
@@ -67,6 +68,10 @@ export const education: Record<string, Authority> = {
   "28": {
     office: "Napa County Office of Education",
     url: "https://napacoe.org/districts/",
+    tool: {
+      label: "County office contact details",
+      url: "https://sd.cde.ca.gov/SchoolDirectory/details?cdscode=28102800000000",
+    },
   },
   "38": {
     office: "San Francisco Unified School District",
@@ -101,6 +106,27 @@ export const education: Record<string, Authority> = {
     },
   },
 };
+// Education Code § 2600 distinguishes the county superintendent's
+// transcript from the underlying records kept by the board of supervisors.
+export const boardRecords: Record<string, string> = {
+  "01": "https://www.acgov.org/clerk/forms/Public-Records-Request-Form-6-2024.pdf",
+  "07": "https://www.contracosta.ca.gov/6952/Clerk-of-the-Board-Document-Center",
+  "21": "https://www.marincounty.gov/departments/county-counsel/public-records",
+  "28": "https://www.napacounty.gov/3711/Board-of-Supervisors-Special-Districts-R",
+  "38": "https://www.sf.gov/department-office-of-the-clerk-of-the-board-of-supervisors",
+  "41": "https://www.smcgov.org/ceo/public-records-act-pra-request-form",
+  "43": "https://cob.santaclaracounty.gov/records-and-filings/public-meeting-body-records",
+  "48": "https://www.solanocounty.gov/government/clerk-board",
+  "49": "https://sonomacounty.gov/california-public-records-act-(cpra)-resource",
+};
+// County descriptions cover only that county's portion of a joint district.
+export function boundaryDocuments({
+  county,
+  cds,
+}: Pick<District, "county" | "cds">) {
+  if (county !== "21" || !Object.hasOwn(marin, cds)) return;
+  return marin[cds as keyof typeof marin];
+}
 export const officials = {
   gazetteer:
     "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html",

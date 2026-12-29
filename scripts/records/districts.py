@@ -212,16 +212,92 @@ CODES = {
     },
 }
 
-PETALUMA = "https://petalumacityschools.org/students-families/enroll/faqs"
-SONOMA = "https://www.scoe.org/directory/school-districts-and-schools"
+PETALUMA = (
+    "https://petalumacityschools.org/students-families/enroll/faqs#acc-block-357575"
+)
+SANTA_ROSA = "https://srla.srcschools.org/about-our-school/employment-opportunities"
 HUSD = "https://hjh.husd.com/"
 MOUNTAIN_HOUSE = "https://www.mtnhouse.k12.ca.us/"
 SOURCES = {
+    "0161218": MOUNTAIN_HOUSE,
+    "0175119": "https://www.sunol.k12.ca.us/new-student-enrollment",
+    "2165342": "https://www.marinschools.org/districts-schools/districts/marin-county-school-districts#fs-panel-33530",
+    "3976760": "https://mhhs.lammersvilleschooldistrict.net/apps/pages/index.jsp?uREC_ID=1260277&type=d&pREC_ID=1481123",
+    "4168916": "https://www.jsd.k12.ca.us/files/user/2781/file/BOUNDARY-BOOK-2026-2027%282%29.pdf",
+    "4369427": "https://www.esuhsd.org/International-Student-Program/Program-Overview/",
+    "4970599": "https://alexandervalleyusd.org/about-us/",
+    "4970854": PETALUMA,
     "4970862": PETALUMA,
-    "4970920": SONOMA,
+    "4970912": SANTA_ROSA,
+    "4970920": SANTA_ROSA,
+    "4971001": "https://www.westsideusd.org/apps/spotlightmessages/13179",
     "4975390": HUSD,
-    "3976760": MOUNTAIN_HOUSE,
 }
+
+# The state directory includes grades taught by charters, alternative
+# programs and adult schools. Its extremes can be broader than the regular
+# district coverage. Restrict exceptions to the reviewed agency pairs.
+SEVENTH = {"4970862", "4970920"}
+UPPER_ONLY = {
+    # A separate elementary district and a unified district in one TRA.
+    ("0161218", "3976760"): 9,
+    ("4970599", "4975390"): 7,
+    ("4971001", "4975390"): 7,
+}
+EXTRA_GRADES = {
+    "elementary": {
+        "0761663",
+        "4168916",
+        "4970722",
+        "4970730",
+        "4970797",
+        "4970854",
+        "4970870",
+        "4970904",
+        "4970961",
+    },
+    "high": {"4369427", "4970607"} | SEVENTH,
+}
+
+
+def grade_ranges(districts, codes):
+    active = [code for code in codes if code in districts]
+    elem = next((c for c in active if districts[c]["kind"] == "elementary"), None)
+    older = next((c for c in active if districts[c]["kind"] != "elementary"), None)
+    if not active or len(active) != int(bool(elem)) + int(bool(older)):
+        raise ValueError(f"Review ambiguous district combination {codes}")
+    spans = {}
+    if older:
+        secondary = districts[older]
+        cds = secondary["cds"]
+        if secondary["kind"] == "unified":
+            if elem:
+                pair = (districts[elem]["cds"], cds)
+                if pair not in UPPER_ONLY:
+                    raise ValueError(f"Review unified coverage for {pair}")
+                start = UPPER_ONLY[pair]
+            else:
+                start = 0
+        else:
+            if secondary["low"] != "9" and cds not in EXTRA_GRADES["high"]:
+                raise ValueError(f"Review secondary grade span for {cds}")
+            start = 7 if cds in SEVENTH else 9
+        stop = 8 if cds == "0175119" else 12
+        if secondary["high"] not in ({"12", "Adult"} if stop == 12 else {"8"}):
+            raise ValueError(f"Review upper grade for {cds}")
+        spans[older] = [start, stop]
+    if elem:
+        lower = districts[elem]
+        if (
+            lower["high"] not in {"6", "8"}
+            and lower["cds"] not in EXTRA_GRADES["elementary"]
+        ):
+            raise ValueError(f"Review elementary grade span for {elem}")
+        stop = spans[older][0] - 1 if older else 8
+        if stop not in (6, 8) or int(lower["high"]) < stop:
+            raise ValueError(f"Review elementary and secondary grade spans for {codes}")
+        spans[elem] = [0, stop]
+    return spans
 
 
 def fetch_directory():
@@ -298,26 +374,9 @@ def build_county(county):
     if set(CODES[county]) != {int(code[2:]) for code in data["districts"]}:
         raise ValueError(f"Review new/removed BOE districts in {county}")
     data["districts"] = districts
-    # Grade groups are local to the tax area. In SB 1537 territories the same
-    # unified district can coexist with a separate elementary district.
-
+    # A unified district can play different roles across tax rate areas.
     for tra, codes in data["lookup"].items():
-        active = [code for code in codes if code in districts]
-        spans = {}
-        elem = next((c for c in active if districts[c]["kind"] == "elementary"), None)
-        older = next((c for c in active if districts[c]["kind"] != "elementary"), None)
-        if older:
-            secondary = districts[older]
-            start = 7 if secondary["cds"] in ("4970862", "4970920") else 9
-            if secondary["kind"] == "unified":
-                start = (7 if secondary["cds"] == "4975390" else 9) if elem else 0
-            spans[older] = [start, 8 if secondary["high"] == "8" else 12]
-        if elem:
-            stop = 6 if districts[elem]["high"] == "6" else 8
-            if older:
-                stop = min(stop, spans[older][0] - 1)
-            spans[elem] = [0, stop]
-        data["lookup"][tra] = spans
+        data["lookup"][tra] = grade_ranges(districts, codes)
 
     for code, record in districts.items():
         record["ranges"] = sorted(

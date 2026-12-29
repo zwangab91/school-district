@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0 · 2026-12-29
+
+- Connect every county to the board clerk or records process. Add direct links to 17 Marin County boundary descriptions and 17 corresponding reference maps. Check their publications before rebuilding.
+- Separate state tax types from grade evidence, add local grade links and Petaluma’s street lookup, and flag the 21 tax areas with incomplete coverage.
+- Check elementary and unified district combinations during refresh and test coverage across all 7,083 tax areas. Take keyboard and phone users directly to a submitted TRA result or error.
+
 ## 0.8.0 · 2026-12-28
 
 - Find all 101 Bay Area cities and towns, 121 additional communities and 302 ZIP areas. Show local verification tools when there are no sample rentals.

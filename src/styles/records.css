@@ -265,7 +265,8 @@ button.wide {
 .boundary-check details {
   margin-top: 14px;
 }
-.boundary-check summary {
+.boundary-check summary,
+.grade-sources summary {
   cursor: pointer;
   font-size: 13.5px;
   color: var(--ink-2);
@@ -396,6 +397,41 @@ button.wide {
 .district-profile h3 {
   margin-top: 24px;
 }
+.grade-sources {
+  margin: 18px 0;
+}
+.grade-rows p.grade-gap {
+  padding: 12px 0;
+  border-top: 1px solid var(--edge);
+  font-size: 13px;
+}
+.county-documents {
+  background: #f5faf9;
+  border-radius: 14px;
+  margin: 19px 0;
+  padding: 16px 17px;
+}
+.county-documents h3 {
+  margin: 0;
+}
+.county-documents p {
+  font-size: 13px;
+  margin-top: 5px;
+}
+.county-documents > div {
+  padding-top: 13px;
+}
+.county-documents > div + div {
+  margin-top: 13px;
+  border-top: 1px solid var(--edge);
+}
+.county-documents > div > a.external {
+  color: var(--ink);
+  font-size: 14px;
+}
+.district-profile .link-stack .record-links {
+  margin-top: 0;
+}
 .form-field {
   display: flex;
   flex-direction: column;
@@ -427,6 +463,10 @@ button.wide {
 }
 .tax-result .grade-rows {
   margin: 14px 0;
+}
+.lookup [tabindex="-1"] {
+  scroll-margin-top: 20px;
+  padding-right: 25px;
 }
 .source-grid {
   display: grid;
