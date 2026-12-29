@@ -13,7 +13,6 @@ import { money, snapshot, type Detail } from "../lib/homes.ts";
 import { rolls } from "../lib/parcels.ts";
 import {
   countyPortal,
-  education,
   officials,
   marinAddress,
   parcelRecord,
@@ -145,9 +144,12 @@ export function Property({
             </button>
           )}
           <div className="confirm-line">
-            <Link url={education[p.county].url}>
-              Confirm district of residence with the county
-            </Link>
+            <button
+              className="text-link"
+              onClick={() => actions.modal({ kind: "residence", parcel: p })}
+            >
+              Confirm district of residence <ChevronRight size={15} />
+            </button>
           </div>
           {onShowDistricts && p.area && (
             <button

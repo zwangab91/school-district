@@ -51,6 +51,11 @@ test("each county links to its education authority and the statutory record", ()
   assert.equal(new URL(officials.taxAreas).hostname, "www.boe.ca.gov");
   for (const office of Object.values(education))
     assert.equal(new URL(office.url).protocol, "https:");
+  assert.equal(education["01"].url, "https://acoe.org/34593_3");
+  assert.equal(
+    education["07"].url,
+    "https://www.cccoe.k12.ca.us/For-Districts/County-School-Districts/index.html",
+  );
 });
 
 test("records requests point to county education offices and use parcel identifiers without assuming any district", () => {

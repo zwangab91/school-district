@@ -56,11 +56,11 @@ interface Authority {
 export const education: Record<string, Authority> = {
   "01": {
     office: "Alameda County Office of Education",
-    url: "https://acoe.org/contact",
+    url: "https://acoe.org/34593_3",
   },
   "07": {
     office: "Contra Costa County Office of Education",
-    url: "https://www.cccoe.k12.ca.us/For-Districts/District-Map/",
+    url: "https://www.cccoe.k12.ca.us/For-Districts/County-School-Districts/index.html",
   },
   "21": {
     office: "Marin County Office of Education",

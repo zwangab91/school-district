@@ -333,6 +333,7 @@ export type Detail = { parcel: Home["parcel"]; home?: Home };
 export type Modal =
   | { kind: "sources"; county?: string }
   | { kind: "record"; parcel: Home["parcel"] }
+  | { kind: "residence"; parcel: Home["parcel"] }
   | { kind: "district"; district: District }
   | { kind: "area"; county?: string }
   | { kind: "saved"; picking?: boolean }

@@ -188,9 +188,65 @@ function CountyDocuments({ districts }: { districts: District[] }) {
   );
 }
 
-function BoundaryCheck({ parcel: p }: { parcel: Parcel }) {
+function RequestText({ parcel }: { parcel: Parcel }) {
   const [copy, setCopy] = useState<"new" | "copied" | "manual">("new");
-  const request = boundaryRequest(p);
+  const request = boundaryRequest(parcel);
+  return (
+    <>
+      <p className="request">{request}</p>
+      <div className="record-links">
+        <button
+          className="text-link"
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(request);
+              setCopy("copied");
+            } catch {
+              setCopy("manual");
+            }
+          }}
+        >
+          {copy === "copied" ? <Check size={15} /> : <Copy size={15} />}
+          <span aria-live="polite">
+            {copy === "copied" ? "Copied" : "Copy request"}
+          </span>
+        </button>
+      </div>
+      {copy === "manual" && (
+        <p role="status">Select the text above to copy the request.</p>
+      )}
+      <p>Leave out student details. Nestline doesn’t send the request.</p>
+    </>
+  );
+}
+
+function RequestContacts({ county }: { county: string }) {
+  return (
+    <>
+      <div className="record-links">
+        <BoundaryLinks county={county} />
+      </div>
+      <p>{boundaryContacts[county].hint}</p>
+    </>
+  );
+}
+
+function BoardRecords({ county }: { county: string }) {
+  return (
+    <>
+      <p>
+        The county board of supervisors records boundary orders after approved
+        district reorganizations.
+      </p>
+      <div className="record-links">
+        <BoardLink county={county} />
+        <BoundaryLaw />
+      </div>
+    </>
+  );
+}
+
+function BoundaryCheck({ parcel: p }: { parcel: Parcel }) {
   return (
     <div className="boundary-check">
       <h3>Confirm the district of residence</h3>
@@ -210,40 +266,79 @@ function BoundaryCheck({ parcel: p }: { parcel: Parcel }) {
       </div>
       <details>
         <summary>What to ask the county</summary>
-        <p className="request">{request}</p>
+        <RequestText parcel={p} />
+        <RequestContacts county={p.county} />
+        <BoardRecords county={p.county} />
+      </details>
+    </div>
+  );
+}
+
+// Keep the legal record route available for every county, even when
+// the property has no TRA or a live check disagrees with the snapshot.
+export function ResidenceCheck({
+  parcel: p,
+  checks,
+}: {
+  parcel: Parcel;
+  checks: Checks;
+}) {
+  const county = p.county;
+  const mismatch = conflict(checks.ledger, p);
+  return (
+    <div className="boundary-check residence-check">
+      <Stamp label={counties[county].name + " County"} />
+      <h2 id="dialog-title">Confirm district of residence</h2>
+      <div className="residence-site">
+        <strong>
+          {p.street}, {p.city}, CA {p.zip}
+        </strong>
         <div className="record-links">
-          <button
-            className="text-link"
-            onClick={async () => {
-              try {
-                await navigator.clipboard.writeText(request);
-                setCopy("copied");
-              } catch {
-                setCopy("manual");
-              }
-            }}
-          >
-            {copy === "copied" ? <Check size={15} /> : <Copy size={15} />}
-            <span aria-live="polite">
-              {copy === "copied" ? "Copied" : "Copy request"}
-            </span>
-          </button>
-          <BoundaryLinks county={p.county} />
+          <span>APN {p.apn}</span>
+          <CopyAPN parcel={p} />
+          <Link url={countyPortal(p)}>
+            {county === "43"
+              ? "Assessor property search"
+              : "County property records"}
+          </Link>
         </div>
-        {copy === "manual" && (
-          <p role="status">Select the text above to copy the request.</p>
-        )}
-        <p>{boundaryContacts[p.county].hint}</p>
-        <p>Leave out student details. Nestline doesn’t send the request.</p>
+      </div>
+      {mismatch && (
+        <p className="conflict-note">
+          The agency records differ. Check the address and parcel number with
+          the county before using them.
+        </p>
+      )}
+      <section>
+        <h3>Check the address</h3>
         <p>
-          The county board of supervisors records boundary orders after approved
-          district reorganizations.
+          {county === "43"
+            ? "Santa Clara’s education office directs families to the Assessor for parcel details and to the school district for placement."
+            : "Check the full street address, unit and parcel number. For placement, contact the school district."}
         </p>
         <div className="record-links">
-          <BoardLink county={p.county} />
-          <BoundaryLaw />
+          <EducationLinks county={county} />
         </div>
-      </details>
+      </section>
+      <section>
+        <h3>Request the official boundary</h3>
+        <p>
+          Tax records and maps can differ from legal boundaries. Ask the county
+          superintendent to confirm the district for each grade at this address.
+        </p>
+        <RequestContacts county={county} />
+        <details>
+          <summary>Preview and copy a request</summary>
+          <RequestText parcel={p} />
+        </details>
+      </section>
+      <section>
+        <h3>Review the legal record</h3>
+        <BoardRecords county={county} />
+      </section>
+      {county === "21" && !mismatch && (
+        <ResidenceReference key={p.id} parcel={p} details />
+      )}
     </div>
   );
 }

@@ -58,6 +58,18 @@ const contactMarkers: Record<string, string[]> = {
 };
 const boundaryEvidence = new Map<string, string[]>([
   [
+    education["01"].url,
+    ["Alameda County School Districts", "Alameda Unified School District"],
+  ],
+  [
+    education["07"].url,
+    [
+      "SCHOOL DISTRICTS IN CONTRA COSTA COUNTY",
+      "Acalanes Union High",
+      "Liberty Union High",
+    ],
+  ],
+  [
     officials.educationCode,
     ["a full and correct transcript of the boundaries"],
   ],

@@ -14,6 +14,7 @@ import {
   Heart,
   GraduationCap,
   House,
+  Info,
   SearchX,
   MapPin,
   ShieldCheck,
@@ -564,6 +565,11 @@ export function Results({
     };
   }
   const fallback = noRentals();
+  const hasDistricts = homes.some(
+    ({ parcel }) =>
+      !conflict(actions.checks.ledger, parcel) &&
+      visibleAssignments(parcel.assignments, search.levels).length > 0,
+  );
   return (
     <div className="results">
       <div className="results-top">
@@ -577,6 +583,14 @@ export function Results({
             </b>
             <span className="as-of"> · {snapshot}</span>
           </div>
+          {hasDistricts && (
+            <button
+              className="results-sources"
+              onClick={() => actions.modal({ kind: "sources", county })}
+            >
+              Districts from tax records <Info size={14} />
+            </button>
+          )}
           {homes.length > 0 && <SortMenu sort={search.sort} choose={onSort} />}
         </div>
       </div>

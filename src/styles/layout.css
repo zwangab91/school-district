@@ -506,6 +506,7 @@ p[role="alert"] {
   padding: 23px clamp(18px, 1.65vw, 35px) 30px;
 }
 .results-top {
+  container-type: inline-size;
   margin-bottom: 18px;
 }
 .rental-coverage {
@@ -531,6 +532,31 @@ p[role="alert"] {
 .results-info b {
   font-weight: 550;
   color: #475468;
+}
+.results-sources {
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: inherit;
+  min-height: 26px;
+  white-space: nowrap;
+}
+.results-sources:hover {
+  color: var(--green);
+  text-decoration: underline;
+}
+@container (max-width: 535px) {
+  .results-info {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  .results-sources {
+    order: 1;
+    margin-right: auto;
+    flex-basis: 100%;
+    text-align: left;
+  }
 }
 .sort {
   position: relative;

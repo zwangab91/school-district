@@ -54,6 +54,77 @@ test("keyboard users can skip the map, edit a filter and return to the same list
   await expect(card).toBeInViewport();
 });
 
+test("rental labels explain tax records and the property leads directly to the legal record", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  const note = page.getByRole("button", { name: "Districts from tax records" });
+  await note.click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText(
+    "can differ from legal district boundaries",
+  );
+  await expect(
+    dialog.getByRole("link", { name: /State guidance on tax areas/ }),
+  ).toHaveAttribute("href", /boe\.ca\.gov\/proptaxes\/sprdcont/);
+  await page.keyboard.press("Escape");
+  await expect(note).toBeFocused();
+  await page.goto("/?county=43&apn=30740036");
+  const confirm = page.getByRole("button", {
+    name: "Confirm district of residence",
+  });
+  await confirm.focus();
+  await page.keyboard.press("Enter");
+  await expect(dialog).toHaveAccessibleName("Confirm district of residence");
+  await expect(dialog).toContainText("831 Gale Dr, Campbell");
+  await expect(dialog).toContainText(
+    "Tax records and maps can differ from legal boundaries",
+  );
+  await expect(
+    dialog.getByRole("link", {
+      name: /Santa Clara County Office of Education/,
+    }),
+  ).toHaveAttribute("href", /www\.sccoe\.org\/.*School-District-Locator/);
+  await expect(
+    dialog.getByRole("link", { name: /Education Code § 2600/ }),
+  ).toHaveAttribute("href", /leginfo\.legislature\.ca\.gov.*2600/);
+  await dialog.getByText("Preview and copy a request").click();
+  await dialog.getByRole("button", { name: "Copy request" }).click();
+  const request = await page.evaluate(() => navigator.clipboard.readText());
+  expect(request).toContain("Santa Clara County, APN 30740036");
+  expect(request).not.toContain("Moreland");
+  await scan(page);
+  await page.keyboard.press("Escape");
+  await expect(confirm).toBeFocused();
+});
+
+test("an unchecked property has the same direct residence path on a narrow phone", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  let outgoing = 0;
+  page.on("request", (req) => {
+    if (/cccoe|contra-?costa|legislature\.ca\.gov/.test(req.url())) outgoing++;
+  });
+  await page.goto("/?home=e7f04fbb-e");
+  await page
+    .getByRole("button", { name: "Confirm district of residence" })
+    .click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("APN 019-600-073-1");
+  await expect(
+    dialog.getByRole("link", { name: /Contra Costa County Office/ }),
+  ).toHaveAttribute("href", /County-School-Districts\/index.html/);
+  await dialog.getByText("Preview and copy a request").click();
+  await expect(dialog.locator(".request")).toContainText("366 Roundhill Dr");
+  expect(await dialog.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(
+    0,
+  );
+  expect(outgoing).toBe(0);
+  await scan(page);
+});
+
 test("map, search results and parcel evidence pass automated accessibility checks", async ({
   page,
 }) => {
@@ -94,6 +165,20 @@ test("district residence and county document links are accessible on a small pho
   await page.goto("/?county=21&apn=006-121-19");
   await expect(page.locator(".residence-reference")).toBeVisible();
   await scan(page);
+  const residence = page.getByRole("button", {
+    name: "Confirm district of residence",
+  });
+  await residence.click();
+  await expect(page.locator("dialog .county-documents")).toContainText(
+    "Marin County boundary records",
+  );
+  await expect(page.locator("dialog .residence-reference")).toContainText(
+    "Ross Valley School District",
+  );
+  await expect(page.locator("dialog .grade-name")).toHaveCount(0);
+  await scan(page);
+  await page.keyboard.press("Escape");
+  await expect(residence).toBeFocused();
   await page.getByRole("button", { name: "Verify records" }).click();
   await expect(page.locator(".county-documents")).toBeVisible();
   const dialog = page.getByRole("dialog");

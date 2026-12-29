@@ -11,7 +11,13 @@ import {
 import { levels, type District, type Level } from "../lib/districts.ts";
 import { type Modal, type SavedSearch, type Home } from "../lib/homes.ts";
 import { Photo, usePhotoSwipe, type HomeActions } from "./Results.tsx";
-import { AreaLookup, DistrictProfile, Record, Sources } from "./Records.tsx";
+import {
+  AreaLookup,
+  DistrictProfile,
+  Record,
+  ResidenceCheck,
+  Sources,
+} from "./Records.tsx";
 import { officials } from "../lib/sources.ts";
 import type { Pair } from "../lib/comparison.ts";
 import { Saved } from "./Saved.tsx";
@@ -80,6 +86,9 @@ export function Dialogs(props: DialogProps) {
               actions.modal({ kind: "area", county: m.parcel.county })
             }
           />
+        )}
+        {m.kind === "residence" && (
+          <ResidenceCheck parcel={m.parcel} checks={actions.checks} />
         )}
         {m.kind === "district" && (
           <DistrictProfile

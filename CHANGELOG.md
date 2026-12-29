@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.30.0 · 2026-12-29
+
+- Explain the tax source of district names above the rental cards. Open the underlying government sources from the same line.
+- Give every parcel a **Confirm district of residence** action. Include the county contacts, board records, statutes and a draft request even when tax records are missing or in dispute. For an exact Ross Valley residence reference, also link to the school district page and Marin County’s written description and map.
+- Use the Alameda and Contra Costa education offices’ district directories. Check their contents in the contact audit. Test keyboard return, clipboard privacy, narrow screens, source disagreements and unchecked properties.
+
 ## 0.29.0 · 2026-12-29
 
 - Use Ross Valley’s October 2026 residence list from its boundary page. Recheck the document, all 113,192 county address rows and each shortcut. Correct 256 page numbers and add 5 unique San Rafael addresses. The 8,157 references give no automatic assignments.

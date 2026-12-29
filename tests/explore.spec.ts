@@ -773,6 +773,13 @@ test("on-demand checks hide disputed associations across views and tolerate offl
   await expect(dialog.locator(".grade-name")).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(page.locator(".detail .grade-name")).toHaveCount(0);
+  await button(page, "Confirm district of residence").click();
+  await expect(dialog.locator(".conflict-note")).toContainText(
+    "records differ",
+  );
+  await expect(dialog).toContainText("APN 30740036");
+  await expect(dialog).not.toContainText("Moreland");
+  await page.keyboard.press("Escape");
   await button(page, "Back to results").click();
   const card = page.locator('[data-listing="west"] .card-district');
   await expect(card).toHaveText("Check records");
