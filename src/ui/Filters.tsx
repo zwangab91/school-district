@@ -500,6 +500,12 @@ export function FiltersBar({
             {open === "district" && (
               <>
                 <h3>School tax district</h3>
+                {mode === "rent" && (
+                  <p className="filter-coverage">
+                    Counts include only rentals matched to county and state tax
+                    records.
+                  </p>
+                )}
                 <label className="district-filter">
                   <Search size={17} />
                   <input
@@ -533,9 +539,10 @@ export function FiltersBar({
                       {d.cds === districts[f.district]?.cds ? (
                         <Check size={18} />
                       ) : (
-                        mode === "rent" && (
+                        mode === "rent" &&
+                        counts.has(d.cds) && (
                           <span className="district-count">
-                            {counts.get(d.cds) ?? 0}
+                            {counts.get(d.cds)}
                           </span>
                         )
                       )}

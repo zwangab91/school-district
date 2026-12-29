@@ -7,6 +7,7 @@ import {
   activeLevels,
   allLevels,
   counties,
+  districtGroup,
   districts,
   type Assignment,
   type District,
@@ -162,7 +163,12 @@ export function districtArea(
   source: BoundarySource = "education",
 ): SearchArea {
   const bounds = union(displayBounds(new Set([d.cds]), source));
-  return { label: d.name, title: d.name + " rentals", target: { bounds } };
+  return {
+    label: d.name,
+    title: d.name + " rentals",
+    county: districtGroup(d).records.length === 1 ? d.county : undefined,
+    target: { bounds },
+  };
 }
 // A manual TRA can frame agencies without acquiring a property or pin.
 export function assignmentFrame(

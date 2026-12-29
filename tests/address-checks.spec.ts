@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 import marin from "./fixtures/marin.json" with { type: "json" };
 import contra from "./fixtures/contra-costa.json" with { type: "json" };
 import { marinAddress, stateRecord, parcelRecord } from "../src/lib/sources.ts";
@@ -56,6 +57,104 @@ test("a Marin address check never assigns a school and hides the residence short
   await expect(dialog.locator(".residence-reference")).toBeVisible();
   await expect(page.locator(".grade-name")).toHaveCount(0);
   await expect(property).toContainText("Unconfirmed");
+});
+
+test("unknown districts stay out of the count and can be reviewed without losing the map or price range", async ({
+  page,
+}) => {
+  let sent = false;
+  page.on("request", (r) => {
+    if (r.url().includes("/api/contra-costa/")) sent = true;
+  });
+  await page.goto("/?map=tax");
+  await page.locator(".level-toggle").last().click();
+  await page.getByRole("button", { name: "Price", exact: true }).click();
+  await page.getByPlaceholder("No max").fill("3500");
+  await page.getByRole("button", { name: "Apply" }).click();
+  await page
+    .getByRole("button", { name: "School district", exact: true })
+    .click();
+  await expect(page.locator(".filter-coverage")).toContainText(
+    "county and state tax records",
+  );
+  await page.getByLabel("Find a district or county").fill("Brentwood Union");
+  const row = page.locator(".district-menu button");
+  await expect(row.locator(".district-count")).toHaveCount(0);
+  await row.click();
+  const results = page.locator(".results");
+  await expect(results).toContainText("0 matches");
+  await expect(results.locator("h2")).toContainText("to check");
+  await expect(page.locator(".home-card,.price-pin")).toHaveCount(0);
+  const n = parseInt(await results.locator("h2").innerText());
+  expect(n).toBeGreaterThan(0);
+  const dialog = page.getByRole("dialog");
+  await page.getByRole("button", { name: "View district sources" }).click();
+  await expect(
+    dialog.getByRole("link", { name: /Contra Costa County Office/ }),
+  ).toHaveAttribute("href", /cccoe\.k12\.ca\.us/);
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Look up a tax rate area" }).click();
+  await expect(dialog.locator("select")).toHaveValue("07");
+  await page.keyboard.press("Escape");
+  await results.getByRole("button", { name: "Remove district filter" }).click();
+  await expect(results.locator("h1")).toBeFocused();
+  await expect(page.locator(".home-card")).toHaveCount(n);
+  await expect(page.locator(".card-district").first()).toHaveText(
+    "Check county bill",
+  );
+  await expect(page.locator('[data-listing="e7f04fbb-e"]')).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Up to $3,500" }),
+  ).toBeVisible();
+  await expect(page.locator(".level-toggle").last()).toHaveAttribute(
+    "aria-pressed",
+    "false",
+  );
+  await expect(page.locator(".layer-name")).toContainText("Tax roll");
+  await page.locator('[data-filter="district"]').click();
+  await page.getByLabel("Find a district or county").fill("Brentwood Union");
+  await page.locator(".district-menu button").click();
+  await expect(page.locator(".home-card")).toHaveCount(0);
+  await page.locator('[data-filter="district"]').click();
+  await page.getByRole("button", { name: "All districts" }).click();
+  await expect(page.locator(".home-card")).toHaveCount(n);
+  await expect(results.locator("h1")).toHaveText("Rentals in map area");
+  expect(sent).toBe(false);
+});
+
+test("a narrow Marin district search separates unknown addresses from matches", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 675 });
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "School district", exact: true })
+    .click();
+  await page.getByLabel("Find a district or county").fill("Novato Unified");
+  await page.locator(".district-menu button").click();
+  const preview = page.locator(".mobile-preview");
+  await expect(preview).toContainText("No district matches");
+  await expect(preview).toContainText("3 homes to check");
+  await preview.getByRole("button", { name: "Review" }).click();
+  await expect(page.locator(".results h2")).toHaveText("3 homes to check");
+  await expect(page.locator(".home-card,.price-pin")).toHaveCount(0);
+  expect(
+    (await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id),
+  ).toEqual([]);
+  await page.getByRole("button", { name: "Remove district filter" }).click();
+  await expect(page.locator(".card-district")).toHaveText([
+    "County records",
+    "County records",
+    "County records",
+  ]);
+  await page.getByRole("button", { name: "Map", exact: true }).click();
+  await expect(page.locator(".price-pin")).toHaveCount(3);
+  await expect(
+    page.getByRole("button", { name: "School district", exact: true }),
+  ).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
 });
 
 test("an explicit bill check updates only its rental, filter and comparison and never persists", async ({
@@ -120,6 +219,10 @@ test("an explicit bill check updates only its rental, filter and comparison and 
   await expect(agency.locator(".district-count")).toHaveText("1");
   await agency.click();
   await expect(page.locator(".home-card")).toHaveCount(1);
+  await expect(page.locator(".results-info b")).toHaveText("1 match");
+  await expect(page.locator(".rental-coverage")).toContainText(
+    /other homes in this view/,
+  );
   await expect(trigger).toBeVisible();
   await card.locator(".card-open").click();
   const property = page.locator(".detail");
@@ -134,6 +237,8 @@ test("an explicit bill check updates only its rental, filter and comparison and 
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Back to results" }).click();
   await expect(page.locator(".home-card")).toHaveCount(0);
+  await expect(page.locator(".results-info b")).toHaveText("0 matches");
+  await expect(page.locator(".results h2")).toContainText("to check");
   expect(requests).toBe(2);
   expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain(
     bill.area,

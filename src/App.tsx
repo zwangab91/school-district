@@ -11,6 +11,7 @@ import {
   activeLevels,
   allLevels,
   visibleAssignments,
+  districtGroup,
   districts,
   type District,
   type DistrictView,
@@ -26,6 +27,7 @@ import {
   bayArea,
   districtArea,
   districtFrame,
+  type Filters,
   type SearchArea,
   type Modal,
   type SearchState,
@@ -188,14 +190,8 @@ export function App() {
     });
   }
   function clear() {
-    start(
-      {
-        ...search,
-        filters: initialFilters,
-        area: filters.district ? bayArea : area,
-      },
-      filters.district ? undefined : view,
-    );
+    if (filters.district) filterCurrentArea(initialFilters, true);
+    else start({ ...search, filters: initialFilters }, view);
   }
   function inspect(d: Selection) {
     routeRevision.current++;
@@ -458,6 +454,42 @@ export function App() {
       ),
     [view, filtered, search.sort],
   );
+  // Count only missing records in this window and the relevant counties.
+  // Do not intersect a property with a school outline to infer membership.
+  const unconfirmed = useMemo(() => {
+    const d = districts[filters.district];
+    if (!view || !d || mode !== "rent") return 0;
+    const counties = districtGroup(d).records.map((r) => r.county);
+    const other = { ...filters, district: "" };
+    return checkedHomes.filter(
+      (h) =>
+        counties.includes(h.parcel.county) &&
+        inside(h.point, view.bounds) &&
+        matches(h, other) &&
+        (!h.parcel.assignments.length || conflict(checks.ledger, h.parcel)),
+    ).length;
+  }, [view, checkedHomes, checks.ledger, filters, mode]);
+  function filterCurrentArea(next: Filters, focusResults = false) {
+    const camera = selection ? returnTo.current.camera : (view ?? area.target);
+    const nextSearch = {
+      ...search,
+      filters: next,
+      area: {
+        label: "Map area",
+        title: "Rentals in map area",
+        target: camera,
+        county: area.county,
+      },
+    };
+    if (selection) return start(nextSearch, camera);
+    setHover("");
+    setSearch(nextSearch);
+    scroller.current?.scrollTo(0, 0);
+    if (focusResults)
+      requestAnimationFrame(() =>
+        scroller.current?.querySelector("h1")?.focus({ preventScroll: true }),
+      );
+  }
   const actions: HomeActions = {
     checks,
     saved,
@@ -585,8 +617,7 @@ export function App() {
             )
           }
           onChange={(f) => {
-            if (!f.district && filters.district)
-              start({ ...search, area: bayArea, filters: f });
+            if (!f.district && filters.district) filterCurrentArea(f);
             else {
               if (detail)
                 start({ ...search, filters: f }, returnTo.current.camera);
@@ -659,6 +690,10 @@ export function App() {
             <Results
               search={current}
               homes={visible}
+              unconfirmed={unconfirmed}
+              onMapRentals={() =>
+                filterCurrentArea({ ...filters, district: "" }, true)
+              }
               districtView={districtView}
               actions={actions}
               onReset={clear}
@@ -733,9 +768,20 @@ export function App() {
                   </small>
                 </span>
               </button>
+            ) : unconfirmed ? (
+              <span>
+                No district matches
+                <small>
+                  {unconfirmed} {unconfirmed === 1 ? "home" : "homes"} to check
+                </small>
+              </span>
             ) : (
               <span>
-                {mode === "rent" ? "No rentals here" : "School districts"}
+                {mode === "districts"
+                  ? "School districts"
+                  : filters.district
+                    ? "No district matches"
+                    : "No rentals here"}
               </span>
             )}
             <button
@@ -747,9 +793,11 @@ export function App() {
                 ? "Compare"
                 : detail
                   ? "Details"
-                  : mode === "rent" && !emptyMap
-                    ? "List (" + visible.length + ")"
-                    : "Districts"}
+                  : unconfirmed && !first
+                    ? "Review"
+                    : mode === "rent" && !emptyMap
+                      ? "List (" + visible.length + ")"
+                      : "Districts"}
             </button>
           </div>
         )}

@@ -391,6 +391,8 @@ function SortMenu({ sort, choose }: { sort: Sort; choose: (s: Sort) => void }) {
 interface ResultsProps {
   search: SearchState;
   homes: Home[];
+  unconfirmed: number;
+  onMapRentals: () => void;
   districtView?: DistrictView;
   actions: HomeActions;
   onSort: (s: Sort) => void;
@@ -422,6 +424,8 @@ export function Empty({
 export function Results({
   search,
   homes,
+  unconfirmed,
+  onMapRentals,
   districtView,
   actions,
   onSort,
@@ -526,16 +530,54 @@ export function Results({
     );
   }
   const filtered = hasFilters(search.filters);
+  const byDistrict = !!search.filters.district;
+  function noRentals() {
+    if (unconfirmed)
+      return {
+        title: count(unconfirmed, "home") + " to check",
+        message:
+          "The district filter excludes homes with unconfirmed records. Remove it to check nearby rentals with the county.",
+        action: "Remove district filter",
+        run: onMapRentals,
+      };
+    if (filtered)
+      return {
+        title: byDistrict
+          ? "No district matches in view"
+          : "No matching rentals",
+        message: byDistrict
+          ? "No rentals in this view match the selected district in county and state tax records. Try moving the map or adjusting your filters."
+          : "Try removing filters or moving the map.",
+        action: "Clear filters",
+        run: onReset,
+      };
+    return {
+      title: "No rentals in this view",
+      message:
+        county === "07"
+          ? "Search for a street address or parcel number to check its tax bill. You can also explore the school districts here."
+          : resource
+            ? "Explore the district outlines here. For a property, check the local authority or enter a county tax rate area."
+            : "This snapshot covers selected rentals. You can still check a property by address or explore districts on the map.",
+      action: "Explore school districts",
+      run: onShowDistricts,
+    };
+  }
+  const fallback = noRentals();
   return (
     <div className="results">
       <div className="results-top">
         <h1 tabIndex={-1}>{search.area.title}</h1>
         <div className="results-info">
           <div aria-live="polite">
-            <b>{count(homes.length, "home")}</b>
+            <b>
+              {byDistrict
+                ? count(homes.length, "match", "matches")
+                : count(homes.length, "home")}
+            </b>
             <span className="as-of"> · {snapshot}</span>
           </div>
-          <SortMenu sort={search.sort} choose={onSort} />
+          {homes.length > 0 && <SortMenu sort={search.sort} choose={onSort} />}
         </div>
       </div>
       {homes.length ? (
@@ -554,24 +596,26 @@ export function Results({
       ) : (
         <Empty
           icon={filtered ? <SearchX /> : <MapPin />}
-          title={filtered ? "No matching rentals" : "No rentals in this view"}
-          message={
-            filtered
-              ? "Try removing filters or moving the map."
-              : county === "07"
-                ? "Search for a street address or parcel number to check its tax bill. You can also explore the school districts here."
-                : resource
-                  ? "Explore the district outlines here. For a property, check the local authority or enter a county tax rate area."
-                  : "This snapshot covers selected rentals. You can still check a property by address or explore districts on the map."
-          }
+          title={fallback.title}
+          message={fallback.message}
         >
-          <button
-            className="solid"
-            onClick={filtered ? onReset : onShowDistricts}
-          >
-            {filtered ? "Clear filters" : "Explore school districts"}
+          <button className="solid" onClick={fallback.run}>
+            {fallback.action}
           </button>
-          {office}
+          {byDistrict && (
+            <button
+              className="text-link"
+              onClick={() =>
+                actions.modal({
+                  kind: "district",
+                  district: districts[search.filters.district],
+                })
+              }
+            >
+              View district sources
+            </button>
+          )}
+          {!byDistrict && office}
           <button
             className="text-link"
             onClick={() => actions.modal({ kind: "area", county })}
@@ -584,6 +628,17 @@ export function Results({
             </button>
           )}
         </Empty>
+      )}
+      {homes.length > 0 && unconfirmed > 0 && (
+        <div className="rental-coverage">
+          <p>
+            {count(unconfirmed, "other home")} in this view{" "}
+            {unconfirmed === 1 ? "needs" : "need"} a district check.
+          </p>
+          <button className="text-link" onClick={onMapRentals}>
+            Remove district filter
+          </button>
+        </div>
       )}
       <div className="results-note">
         <p>

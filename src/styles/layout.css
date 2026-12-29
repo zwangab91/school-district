@@ -440,6 +440,12 @@ p[role="alert"] {
   color: var(--muted);
   cursor: default;
 }
+.filter-coverage {
+  margin: -6px 0 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
 .district-menu {
   max-height: min(365px, 46vh);
   overflow: auto;
@@ -501,6 +507,17 @@ p[role="alert"] {
 }
 .results-top {
   margin-bottom: 18px;
+}
+.rental-coverage {
+  margin: 18px 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 14px;
+}
+.rental-coverage .text-link {
+  margin-top: 5px;
 }
 .results-info {
   color: var(--muted);

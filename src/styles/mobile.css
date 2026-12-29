@@ -146,6 +146,12 @@
   .mobile-preview > span {
     font-weight: 650;
   }
+  .mobile-preview > span small {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-weight: 500;
+  }
   .preview-card {
     display: flex;
     align-items: center;

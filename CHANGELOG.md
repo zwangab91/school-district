@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.26.0 · 2026-12-29
+
+- Separate unknown districts from matched rentals in filter counts, on the map and in the results list. Offer nearby rentals for individual review by clearing the district filter without moving the map or losing other filters.
+- Use the selected district’s county for source links and tax area lookup where unambiguous. Link directly to district sources even when a rental search has no matches.
+- Test the count through a bill check and an unavailable recheck. Exercise the nearby rental flow with a price limit, selective grades, a tax map and a narrow phone.
+
 ## 0.25.0 · 2026-12-29
 
 - Map the districts listed in a tax rate area together, with independent grade controls, both government map sources, district records and enrollment contacts. Keep these lookups separate from property results.
