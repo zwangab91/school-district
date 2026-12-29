@@ -352,6 +352,69 @@ test("a community with no rental samples leads to the local authority and a post
   await expect(page.locator(".parcel-info")).toHaveCount(0);
 });
 
+test("a Marin address points to both primary sources and a separate manual tax area search", async ({
+  page,
+  context,
+}) => {
+  await page.setViewportSize({ width: 320, height: 735 });
+  await context.grantPermissions(["clipboard-write", "clipboard-read"]);
+  let sent = false;
+  page.on("request", (req) => {
+    if (
+      req.url().includes("marincounty.gov") ||
+      req.url().includes("/api/contra-costa")
+    )
+      sent = true;
+  });
+  await page.goto("/?county=21&apn=006-121-19");
+  const property = page.locator(".detail");
+  await expect(property).toContainText("25 Buena Vista");
+  await expect(property.locator(".grade-name")).toHaveCount(0);
+  await property.getByRole("button", { name: "Copy APN 006-121-19" }).click();
+  await expect(property).toContainText("APN copied");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    "00612119",
+  );
+  await property.getByRole("button", { name: "Verify records" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(
+    dialog.getByRole("link", { name: /Address row/ }),
+  ).toHaveAttribute("href", /Situs_Address_Points.*00612119/);
+  await expect(
+    dialog.getByRole("link", { name: /Parcel row/ }),
+  ).toHaveAttribute("href", /Parcels.*00612119/);
+  await expect(
+    dialog.getByRole("link", { name: /Open county bill lookup/ }),
+  ).toHaveAttribute("href", "https://apps.marincounty.gov/TaxBillOnline");
+  expect(await dialog.evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(
+    true,
+  );
+  await dialog.getByRole("button", { name: "Look up a tax rate area" }).click();
+  await expect(dialog.locator("select")).toHaveValue("21");
+  await dialog.getByLabel("Tax rate area", { exact: true }).fill("008-004");
+  await button(page, "Find districts").click();
+  await expect(dialog.locator(".tax-result")).toContainText(
+    "doesn’t verify a particular property",
+  );
+  await expect(dialog.locator(".tax-result")).toContainText("Miller Creek");
+  await page.keyboard.press("Escape");
+  await expect(property.locator(".grade-name")).toHaveCount(0);
+  await expect(property).toContainText("Unconfirmed");
+  expect(await property.evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(
+    true,
+  );
+  expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain(
+    "008004",
+  );
+  await page.goto("/?compare=21%3A006-121-19&compare=west");
+  await expect(page.locator(".comparison")).toContainText(
+    "Check the county bill",
+  );
+  await expect(page.locator(".pair-district")).toHaveCount(3);
+  await expect(page.locator(".comparison")).not.toContainText("Miller Creek");
+  expect(sent).toBe(false);
+});
+
 test("county coverage, manual TRA and split middle grades", async ({
   page,
 }) => {

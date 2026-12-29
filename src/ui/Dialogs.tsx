@@ -69,7 +69,13 @@ export function Dialogs(props: DialogProps) {
           <X />
         </button>
         {m.kind === "record" && (
-          <Record parcel={m.parcel} checks={actions.checks} />
+          <Record
+            parcel={m.parcel}
+            checks={actions.checks}
+            manual={() =>
+              actions.modal({ kind: "area", county: m.parcel.county })
+            }
+          />
         )}
         {m.kind === "district" && (
           <DistrictProfile

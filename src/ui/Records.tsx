@@ -32,6 +32,7 @@ import {
   type District,
 } from "../lib/districts.ts";
 import {
+  indexedCount,
   parcelCount,
   rolls,
   siteSources,
@@ -46,6 +47,7 @@ import {
   directoryRecord,
   districtSite,
   education,
+  marinAddress,
   officials,
   parcelRecord,
   stateMap,
@@ -427,7 +429,116 @@ function GradeSources({ rows }: { rows: Assignment[] }) {
   );
 }
 
-export function Record({ parcel, checks }: { parcel: Parcel; checks: Checks }) {
+export function MarinGuide({
+  parcel,
+  manual,
+}: {
+  parcel: Parcel;
+  manual: () => void;
+}) {
+  const [copied, setCopied] = useState<"idle" | "copied" | "manual">("idle");
+  const id = parcel.apn.replaceAll("-", "");
+  return (
+    <div className="marin-guide">
+      <p>
+        Marin’s address file doesn’t include tax areas. Find the six-digit tax
+        rate area in section 3 of your county bill.
+      </p>
+      <div className="record-links">
+        <button
+          className="text-link"
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(id);
+              setCopied("copied");
+            } catch {
+              setCopied("manual");
+            }
+          }}
+        >
+          {copied === "copied" ? <Check size={15} /> : <Copy size={15} />}
+          <span aria-live="polite">
+            {copied === "copied" ? "APN copied" : "Copy APN " + parcel.apn}
+          </span>
+        </button>
+        <Link url={officials.marinBill}>Open county bill lookup</Link>
+      </div>
+      {copied === "manual" && (
+        <p role="status">
+          Select and copy the APN · <strong>{id}</strong>
+        </p>
+      )}
+      <button className="outline wide" onClick={manual}>
+        <FileSearch size={16} />
+        Look up a tax rate area
+      </button>
+    </div>
+  );
+}
+
+function MarinProof({
+  parcel: p,
+  manual,
+}: {
+  parcel: Parcel;
+  manual: () => void;
+}) {
+  return (
+    <div className="evidence">
+      <Stamp />
+      <h2 id="dialog-title">Verify Marin County records</h2>
+      <p className="lead">
+        {p.street}, {p.city}, CA {p.zip}
+      </p>
+      <BoundaryCheck parcel={p} />
+      <h3 className="proof-heading">Trace the tax records</h3>
+      <ol className="proof">
+        <li>
+          <h4>Check the address and parcel</h4>
+          <p>
+            Compare <strong>{p.apn}</strong> in the two county records. Look for{" "}
+            <code>PropID</code> on the primary address row and{" "}
+            <code>Prop_ID</code> on the parcel.
+          </p>
+          <div className="record-links">
+            <Link url={marinAddress(p.apn)}>Address row</Link>
+            <Link url={parcelRecord(p)}>Parcel row</Link>
+          </div>
+        </li>
+        <li>
+          <h4>Check the county bill</h4>
+          <p>
+            Use your current secured bill. Check the APN in section 1 and
+            property address in section 4. The county asks you to review its
+            terms before viewing a bill.
+          </p>
+          <div className="record-links">
+            <Link url={officials.marinGuide}>Bill guide</Link>
+            <Link url={officials.marinAssessor}>Ask the Assessor</Link>
+          </div>
+          <MarinGuide parcel={p} manual={manual} />
+        </li>
+      </ol>
+      <p className="fine-print">
+        County records retrieved {siteSources["21"].fetched}. Entering a tax
+        area shows its state records and boundary documents. It cannot confirm
+        this property’s district.
+      </p>
+    </div>
+  );
+}
+
+export function Record({
+  parcel,
+  checks,
+  manual,
+}: {
+  parcel: Parcel;
+  checks: Checks;
+  manual: () => void;
+}) {
+  if (parcel.county === "21")
+    return <MarinProof parcel={parcel} manual={manual} />;
   const p = checkedParcel(checks.ledger, parcel);
   const site = siteSources[p.county];
   const roll = rolls[p.county] ?? { ...site, year };
@@ -727,9 +838,10 @@ export function Sources({
       <section className="source-coverage">
         <h3>Bay Area coverage</h3>
         <p>
-          Maps and tax areas cover all nine counties. Seven counties have{" "}
-          {parcelCount.toLocaleString("en-US")} parcels with a tax area. Contra
-          Costa offers an on-demand bill check.
+          Search {indexedCount.toLocaleString("en-US")} records across all nine
+          counties. Seven counties have {parcelCount.toLocaleString("en-US")}{" "}
+          parcels with a tax area. Contra Costa offers an on-demand bill check.
+          Marin requires a manual check.
         </p>
         <CountySelect value={c} choose={setCounty} />
         <div className="roll-info">
@@ -749,8 +861,11 @@ export function Sources({
                 {site.fetched}
               </p>
               <p>
-                The Assessor file omits tax areas. Choose a property to check
-                its current county bill against the {year} state table.
+                {c === "21"
+                  ? "Marin’s files identify the address and parcel only. Use section 3 of the county bill to look up the tax area."
+                  : "The Assessor file omits tax areas. Choose a property to check its current county bill against the " +
+                    year +
+                    " state table."}
               </p>
             </>
           ) : (
@@ -764,7 +879,22 @@ export function Sources({
             <EducationLinks county={c} />
             <BoardLink county={c} />
             <Link url={agency[c].url}>County property records</Link>
-            {site && <Link url={site.directory}>Assessor parcel files</Link>}
+            {site && c === "07" && (
+              <Link url={site.directory}>Assessor parcel files</Link>
+            )}
+            {c === "21" && (
+              <>
+                <Link url={site.directory}>County addresses and terms</Link>
+                <Link url={site.parcelDirectory!}>
+                  County parcels and terms
+                </Link>
+                <Link url={officials.marinBill}>Bill lookup</Link>
+                <Link url={officials.marinGuide}>How to read the bill</Link>
+                <Link url={officials.marinAssessor}>
+                  Ask the Assessor about a tax rate area
+                </Link>
+              </>
+            )}
             {c === "07" && (
               <>
                 <Link url={officials.contraCostaGuide}>
@@ -884,6 +1014,9 @@ export function AreaLookup({
         </button>
         <div className="link-stack">
           <Link url={agency[c].url}>{counties[c].name} County records</Link>
+          {c === "21" && (
+            <Link url={officials.marinGuide}>Find section 3 on your bill</Link>
+          )}
           <EducationLinks county={c} />
         </div>
       </form>

@@ -193,6 +193,23 @@ button.wide {
 .proof-heading {
   margin-top: 24px;
 }
+.marin-guide {
+  margin: 12px 0;
+}
+.marin-guide > p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.marin-guide .outline {
+  margin-top: 14px;
+}
+.marin-guide .record-links {
+  align-items: center;
+}
+.marin-guide .record-links button {
+  font-size: 13px;
+}
 .record-check {
   display: flex;
   gap: 10px 16px;

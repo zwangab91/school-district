@@ -12,6 +12,7 @@ import { findAPN, searchable, type ReadFile } from "./parcels.ts";
 // parcel from this snapshot. Never trust an assignment from localStorage.
 export function isParcelId(id: string) {
   if (id.startsWith("07:")) return /^07:\d{3}-\d{3}-\d{3}-\d$/.test(id);
+  if (id.startsWith("21:")) return /^21:\d{3}-\d{3}-\d{2}$/.test(id);
   return (
     /^\d{2}:[A-Za-z0-9][A-Za-z0-9 -]{2,35}$/.test(id) &&
     id === id.trim() &&

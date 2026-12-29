@@ -53,6 +53,29 @@
       "75",
       "79",
       "90"
+    ],
+    "marin": [
+      "00",
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "90",
+      "98"
     ]
   },
   "shards": 211,
@@ -66,6 +89,20 @@
       "name": "Contra Costa County Assessor \u00b7 November 2026",
       "sha256": "9dd80ff7038ad03d4dabc276079df4168fd30380054f475b2fa18537ad2e16de",
       "url": "https://gis.cccounty.us/Downloads/Assessor/Parcels_Public_November2026.zip"
+    },
+    "21": {
+      "accepted": 86166,
+      "count": 113192,
+      "directory": "https://www.arcgis.com/home/item.html?id=72f8b207d6d241618d66d983a14346ea",
+      "fetched": "2026-12-28",
+      "group": "marin",
+      "modified": 1798147991085,
+      "name": "Marin County \u00b7 Situs Address Points",
+      "parcelCount": 96226,
+      "parcelDirectory": "https://www.arcgis.com/home/item.html?id=b32c89cae86148b6b48ab4720a9cccbc",
+      "parcelModified": 1798150130283,
+      "parcelUrl": "https://services6.arcgis.com/T8eS7sop5hLmgRRH/arcgis/rest/services/Parcels/FeatureServer/0",
+      "url": "https://services6.arcgis.com/T8eS7sop5hLmgRRH/arcgis/rest/services/Situs_Address_Points/FeatureServer/0"
     }
   }
 }

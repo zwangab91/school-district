@@ -21,6 +21,8 @@ import {
   isParcelQuery,
   key,
   parcelCount,
+  indexedCount,
+  siteSources,
   rolls,
   streetName,
   type ReadFile,
@@ -30,6 +32,7 @@ import {
   countyPortal,
   directoryRecord,
   districtSite,
+  marinAddress,
   parcelRecord,
   stateRecord,
 } from "../src/lib/sources.ts";
@@ -39,6 +42,45 @@ const local: ReadFile = async <T>(path: string) => {
   const file = await readFile("public/records/" + path);
   return unpackData<T>(Uint8Array.from(file).buffer);
 };
+
+test("every Bay Area county has a parcel index and Marin links both identifiers without a tax area", async () => {
+  assert.equal(indexedCount, 2145155);
+  assert.equal(siteSources["21"].accepted, 86166);
+  assert.deepEqual(
+    Object.keys({ ...rolls, ...siteSources }).sort(),
+    Object.keys(counties).sort(),
+  );
+  const rows = await findAddress(
+    "25 Buena Vista, San Anselmo, CA 94960",
+    local,
+  );
+  assert.equal(rows.length, 1);
+  const p = rows[0];
+  assert.equal(p.id, "21:006-121-19");
+  assert.equal(p.area, "");
+  assert.deepEqual(p.assignments, []);
+  assert.deepEqual(
+    await findAPN("00612119", local).then((items) =>
+      items.filter((p) => p.county === "21"),
+    ),
+    rows,
+  );
+  for (const url of [marinAddress(p.apn), parcelRecord(p)]) {
+    assert.equal(new URL(url).hostname, "services6.arcgis.com");
+    assert.ok(
+      new URL(url).searchParams.get("where")?.includes("Parcel='00612119'"),
+    );
+  }
+  assert.match(
+    new URL(marinAddress(p.apn)).searchParams.get("where")!,
+    /PrimaryID='Y'/,
+  );
+  assert.throws(() => marinAddress("no number"));
+  assert.deepEqual(
+    await findAddress("25 Buena Vista #B, San Anselmo CA 94960", local),
+    [],
+  );
+});
 
 test("the exact TRA determines district membership, including unified and unrecorded levels", () => {
   assert.deepEqual(

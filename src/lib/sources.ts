@@ -1,5 +1,5 @@
 import { counties, year, type District } from "./districts.ts";
-import { rolls, type Parcel } from "./parcels.ts";
+import { rolls, siteSources, type Parcel } from "./parcels.ts";
 import { currentBill } from "./bill.ts";
 import marin from "../data/marin.json" with { type: "json" };
 
@@ -129,6 +129,11 @@ export function boundaryDocuments({
   return marin[cds as keyof typeof marin];
 }
 export const officials = {
+  marinBill: "https://apps.marincounty.gov/TaxBillOnline",
+  marinGuide:
+    "https://www.marincounty.gov/departments/finance/property-tax/how-read-your-secured-property-tax-bill",
+  marinAssessor:
+    "https://arcc.marincounty.gov/general-information/about-our-department/assessors-office/assessor-mapping-division",
   contraCostaGuide:
     "https://www.contracosta.ca.gov/DocumentCenter/View/45682/CCC_SecBill_How-To-Read?bidId=#page=2",
   contraCostaTerms:
@@ -176,7 +181,20 @@ function query(url: string, where: string, outFields: string) {
   );
 }
 
+function marinId(apn: string) {
+  if (!/^\d{3}-\d{3}-\d{2}$/.test(apn)) throw new Error("Invalid Marin APN");
+  return "Parcel='" + apn.replaceAll("-", "") + "'";
+}
+export function marinAddress(apn: string) {
+  return query(
+    siteSources["21"].url,
+    marinId(apn) + " AND PrimaryID='Y'",
+    "Parcel,PropID,Formatted,PrimaryID,MailCity,ZipCode,Unit,UnitCode",
+  );
+}
 export function parcelRecord({ county, apn }: Pick<Parcel, "county" | "apn">) {
+  if (county === "21")
+    return query(siteSources["21"].parcelUrl!, marinId(apn), "Parcel,Prop_ID");
   if (county === "07") return currentBill(apn);
   if (!rolls[county] || !/^[0-9A-Za-z -]{1,36}$/.test(apn))
     throw new Error("Invalid parcel");

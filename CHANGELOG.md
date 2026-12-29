@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.18.0 · 2026-12-29
+
+- Search 2,145,155 property records across all nine Bay Area counties. Add 86,166 primary Marin addresses after comparing both county parcel identifiers and excluding unsupported units and ambiguous records.
+- Link directly to both Marin County rows and the county’s own bill guide, bill lookup and Assessor help. Copy the APN without losing leading zeros.
+- Keep manual tax area results independent from Marin property records in search, saved links, map focus and comparisons.
+
 ## 0.17.0 · 2026-12-29
 
 - Add 362,466 Contra Costa County addresses with APNs and display points. Search 2,058,989 records across eight Bay Area counties.

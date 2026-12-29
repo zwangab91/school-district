@@ -51,8 +51,10 @@ function include(
 
 for (const [name, url] of Object.entries(officials))
   include(name, url, undefined, name === "contraCostaGuide");
-for (const site of Object.values(siteSources))
+for (const site of Object.values(siteSources)) {
   include(site.name, site.directory);
+  include(site.name + " parcel data", site.parcelDirectory);
+}
 for (const [code, { name }] of Object.entries(counties)) {
   include(name + " assessor", agency[code].url);
   include(name + " board", boardRecords[code]);

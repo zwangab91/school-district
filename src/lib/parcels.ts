@@ -31,6 +31,8 @@ export const siteSources: Record<
     name: string;
     url: string;
     directory: string;
+    parcelUrl?: string;
+    parcelDirectory?: string;
     accepted: number;
     fetched: string;
   }
@@ -40,6 +42,10 @@ export const searchable = (county: string) =>
 export const parcelCount = Object.values(rolls).reduce(
   (sum, r) => sum + r.accepted,
   0,
+);
+export const indexedCount = Object.values(siteSources).reduce(
+  (sum, r) => sum + r.accepted,
+  parcelCount,
 );
 
 const substitutions: Record<string, string> = {

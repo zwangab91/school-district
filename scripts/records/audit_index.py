@@ -31,6 +31,8 @@ def audit():
                     assert not area and not value and postal
                     if c == "07":
                         assert re.fullmatch(r"\d{3}-\d{3}-\d{3}-\d", apn)
+                    if c == "21":
+                        assert re.fullmatch(r"\d{3}-\d{3}-\d{2}", apn)
                 else:
                     assert manifest["sources"][c] and TRAS[c][area]
                 assert (c, apn) not in seen

@@ -33,7 +33,6 @@ import {
   isParcelQuery,
   addressMatch,
   addressQuery,
-  searchable,
   type Parcel,
 } from "../lib/parcels.ts";
 import { authorityHint } from "../lib/enrollment.ts";
@@ -220,7 +219,11 @@ function Search({ name, go }: { name: string; go: Navigation }) {
           counties[p.county].name +
           " County · APN " +
           p.apn +
-          (p.county === "07" ? " · Check bill" : ""),
+          (p.county === "07"
+            ? " · Check bill"
+            : p.county === "21"
+              ? " · Manual check"
+              : ""),
         complete: match === "complete",
         postalGap: match === "postalGap",
         action: () => go.inspect({ parcel: p }),
@@ -238,7 +241,6 @@ function Search({ name, go }: { name: string; go: Navigation }) {
     go.modal({ kind: "area", county: hint?.county });
   }
   const visible = options.slice(0, limit);
-  const manualCounty = hint && !searchable(hint.county);
   async function copyAddress() {
     try {
       await navigator.clipboard.writeText(q);
@@ -420,18 +422,12 @@ function Search({ name, go }: { name: string; go: Navigation }) {
             )}
             {status === "ready" && !visible.length && (
               <div className="search-note">
-                <b>
-                  {manualCounty
-                    ? "Check with " + counties[hint.county].name + " County"
-                    : "No matching records"}
-                </b>
+                <b>No matching records</b>
                 {hint ? (
                   <>
                     <p>
                       {hint.guide ? (
                         "Check the published street guide for 2026–27 and confirm residence with the county."
-                      ) : manualCounty ? (
-                        "This county’s parcels aren’t in Nestline. Use a county lookup or enter the tax rate area from your tax bill."
                       ) : (
                         <>
                           For {counties[hint.county].name} County, check the
@@ -463,7 +459,7 @@ function Search({ name, go }: { name: string; go: Navigation }) {
                 ) : (
                   <p>
                     Try a street number and street name, or an assessor’s parcel
-                    number (APN). Some counties only support tax area lookups.
+                    number (APN). Some parcels are outside this snapshot.
                   </p>
                 )}
               </div>

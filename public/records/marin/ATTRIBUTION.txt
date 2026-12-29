@@ -1,0 +1,28 @@
+Marin County primary address index
+
+Situs Address Points
+Marin County Community Development Agency, City Planning and Public Works Departments
+https://www.arcgis.com/home/item.html?id=72f8b207d6d241618d66d983a14346ea
+
+Parcels
+Marin County Community Development Agency, Marin County Assessor Office
+https://www.arcgis.com/home/item.html?id=b32c89cae86148b6b48ab4720a9cccbc
+
+This California Bay Area prototype includes a selected and reformatted subset
+of county address points matched to county parcel identifiers. No endorsement
+by the County of Marin is implied.
+
+County of Marin terms of use
+
+'County of Marin makes no representation or warranties, express or implied,
+with respect to the use or reuse of the data provided herewith, regardless
+of its format or the means of its transmission. THE DATA IS PROVIDED 'AS IS'
+WITH NO GUARANTEE OR REPRESENTATION ABOUT THE ACCURACY, CURRENCY,
+SUITABILITY, PERFORMANCE, MERCHANTABILITY, RELIABILITY, OR FITNESS OF THE
+DATA FOR ANY PARTICULAR PURPOSE. Most data, especially parcels and
+administrative boundaries, are not survey precise. County of Marin shall not
+be liable for any direct, indirect, special, incidental, compensatory or
+consequential damages or third party claims resulting from the use of this
+data, even if County of Marin has been advised of the possibility of such
+potential loss or damage. This data may not be used in states that do not
+allow the exclusion or limitation of incidental or consequential damages.'

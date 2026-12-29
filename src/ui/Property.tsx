@@ -15,6 +15,7 @@ import {
   countyPortal,
   education,
   officials,
+  marinAddress,
   parcelRecord,
 } from "../lib/sources.ts";
 import {
@@ -24,7 +25,7 @@ import {
   Stats,
   type HomeActions,
 } from "./Results.tsx";
-import { Contacts, GradeRows, Link } from "./Records.tsx";
+import { Contacts, GradeRows, Link, MarinGuide } from "./Records.tsx";
 import { conflict, RecordCheck } from "./RecordCheck.tsx";
 
 interface Props {
@@ -120,7 +121,12 @@ export function Property({
               The ZIP code comes from the listing. The county file omits it.
             </p>
           )}
-          {!p.area ? (
+          {p.county === "21" ? (
+            <MarinGuide
+              parcel={p}
+              manual={() => actions.modal({ kind: "area", county: "21" })}
+            />
+          ) : !p.area ? (
             <RecordCheck parcel={p} checks={actions.checks} />
           ) : problem ? (
             <p className="conflict-note">
@@ -186,6 +192,9 @@ export function Property({
             </dl>
             <div className="record-links">
               <Link url={countyPortal(p)}>County lookup</Link>
+              {p.county === "21" && (
+                <Link url={marinAddress(p.apn)}>Address record</Link>
+              )}
               {p.county === "07" ? (
                 <Link url={parcelRecord(p)}>Public bill with tax details</Link>
               ) : p.county === "41" ? (
