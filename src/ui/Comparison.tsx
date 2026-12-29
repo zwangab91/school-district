@@ -20,6 +20,7 @@ import { snapshot } from "../lib/homes.ts";
 import { districtColor } from "../map/areas.ts";
 import { Photo, Price, type HomeActions } from "./Results.tsx";
 import { Link } from "./Records.tsx";
+import { PinNotice } from "./PinNotice.tsx";
 
 export function ComparisonBar({
   back,
@@ -141,6 +142,14 @@ export function Comparison({
           );
         })}
       </div>
+      {items.slice(0, oneParcel ? 1 : 2).map(({ detail, label }) => (
+        <PinNotice
+          key={label}
+          parcel={detail.parcel}
+          reviews={actions.pins}
+          label={oneParcel ? undefined : label}
+        />
+      ))}
       {levels.map((level) => {
         const { cells, outcome } = bandComparison(items, level.id);
         return (

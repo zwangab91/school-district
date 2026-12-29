@@ -138,6 +138,33 @@
   background: white;
   border-radius: 50%;
 }
+.property-pin[data-review] {
+  color: #9e4a10;
+}
+.property-pin[data-review] i {
+  z-index: 201;
+  top: 12px;
+  left: 16px;
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  font: 800 14px/16px var(--display);
+}
+.map .leaflet-nestline-pane > .compare-marker[data-review]::after {
+  content: "!";
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  font-size: 13px;
+  width: 18px;
+  height: 18px;
+  line-height: 18px;
+  border-radius: 50%;
+  color: white;
+  background: #9e4a10;
+  border: 2px solid white;
+}
 .map-label {
   gap: 5px;
   line-height: 1.16;

@@ -49,9 +49,11 @@ import { conflict, type Checks } from "./RecordCheck.tsx";
 import { education } from "../lib/sources.ts";
 import { rolls } from "../lib/parcels.ts";
 import { Link } from "./Records.tsx";
+import type { PinReviews } from "./PinNotice.tsx";
 
 export interface HomeActions {
   checks: Checks;
+  pins: PinReviews;
   saved: string[];
   toggle: (id: string) => void;
   inspect: (d: Detail) => void;

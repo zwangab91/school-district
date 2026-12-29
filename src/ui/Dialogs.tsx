@@ -81,6 +81,7 @@ export function Dialogs(props: DialogProps) {
         {m.kind === "record" && (
           <Record
             parcel={m.parcel}
+            pins={actions.pins}
             checks={actions.checks}
             manual={() =>
               actions.modal({ kind: "area", county: m.parcel.county })
@@ -88,7 +89,11 @@ export function Dialogs(props: DialogProps) {
           />
         )}
         {m.kind === "residence" && (
-          <ResidenceCheck parcel={m.parcel} checks={actions.checks} />
+          <ResidenceCheck
+            parcel={m.parcel}
+            checks={actions.checks}
+            pins={actions.pins}
+          />
         )}
         {m.kind === "district" && (
           <DistrictProfile

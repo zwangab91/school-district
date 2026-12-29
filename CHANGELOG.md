@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.31.0 · 2026-12-29
+
+- Flag parcel pins outside their recorded districts’ education or tax outlines. Name the affected map and district in property details, comparisons and the verification flow. Link to both agency maps. Keep tax records independent from every visual check.
+- Add a recovery path when a map file is missing. Keep warnings for available maps. Skip checks for missing tax areas and disputed agency records.
+- Repeat the check independently with Shapely over all 1,696,523 county records with published tax areas. Test both layers, holes, islands, disconnected polygons, grade splits, rentals, mobile comparisons and one-sided failures.
+
 ## 0.30.0 · 2026-12-29
 
 - Explain the tax source of district names above the rental cards. Open the underlying government sources from the same line.

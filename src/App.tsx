@@ -7,6 +7,8 @@ import { Results, Photo, Price, type HomeActions } from "./ui/Results.tsx";
 import { Property } from "./ui/Property.tsx";
 import { Dialogs } from "./ui/Dialogs.tsx";
 import { checkedParcel, conflict, useRecordChecks } from "./ui/RecordCheck.tsx";
+import { usePinReviews } from "./ui/PinNotice.tsx";
+import { pinWarning } from "./map/pinCheck.ts";
 import {
   activeLevels,
   allLevels,
@@ -89,6 +91,7 @@ export function App() {
     [pair],
   );
   const [popup, setPopup] = useState<Modal | null>(null);
+  const pins = usePinReviews(detail, compared, popup, checks.ledger);
   const [expanded, setExpanded] = useState(false);
   const [overview, setOverview] = useState(false);
   const toggleOverview = useCallback(
@@ -497,6 +500,7 @@ export function App() {
   }
   const actions: HomeActions = {
     checks,
+    pins,
     saved,
     toggle,
     inspect,
@@ -668,6 +672,7 @@ export function App() {
           onLevels={(levels) => setSearch({ ...search, levels })}
           detail={detail}
           comparison={compared}
+          pins={pins}
           onCenter={centerOn}
           hideDistrictFocus={disputed}
           district={districts[filters.district]}
@@ -757,7 +762,11 @@ export function App() {
                 {detail.home && <Photo home={detail.home} />}
                 <span>
                   <strong>{detail.parcel.street}</strong>
-                  <small>View property details</small>
+                  <small>
+                    {pinWarning(pins.get(detail.parcel))
+                      ? "Check district boundary"
+                      : "View property details"}
+                  </small>
                 </span>
               </button>
             ) : mode === "rent" && first ? (

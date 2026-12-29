@@ -77,6 +77,7 @@ import {
 import type { StreetExcerpt } from "../lib/streetGuides.ts";
 import { readResidencePage } from "../lib/residence.ts";
 import { AreaMap } from "./AreaMap.tsx";
+import { PinNotice, type PinReviews } from "./PinNotice.tsx";
 import "../styles/area-map.css";
 
 export function Link({
@@ -279,9 +280,11 @@ function BoundaryCheck({ parcel: p }: { parcel: Parcel }) {
 export function ResidenceCheck({
   parcel: p,
   checks,
+  pins,
 }: {
   parcel: Parcel;
   checks: Checks;
+  pins: PinReviews;
 }) {
   const county = p.county;
   const mismatch = conflict(checks.ledger, p);
@@ -303,6 +306,7 @@ export function ResidenceCheck({
           </Link>
         </div>
       </div>
+      <PinNotice parcel={checkedParcel(checks.ledger, p)} reviews={pins} />
       {mismatch && (
         <p className="conflict-note">
           The agency records differ. Check the address and parcel number with
@@ -782,10 +786,12 @@ function MarinProof({
 export function Record({
   parcel,
   checks,
+  pins,
   manual,
 }: {
   parcel: Parcel;
   checks: Checks;
+  pins: PinReviews;
   manual: () => void;
 }) {
   if (parcel.county === "21")
@@ -801,6 +807,14 @@ export function Record({
       <p className="lead">
         {p.street}, {p.city}, CA {p.zip}
       </p>
+      <PinNotice parcel={p} reviews={pins}>
+        <div className="record-links">
+          <Link url={educationMap.source}>
+            Education map · {educationMap.edition}
+          </Link>
+          <Link url={stateMap(p.county)}>Tax map · {year}</Link>
+        </div>
+      </PinNotice>
       {p.area && !problem && <GradeRows rows={p.assignments} />}
       <RecordCheck parcel={p} checks={checks} />
       <BoundaryCheck parcel={p} />

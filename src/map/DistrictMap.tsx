@@ -49,6 +49,8 @@ import {
   type BoundarySource,
 } from "../lib/geography.ts";
 import { BoundaryChoice } from "../ui/BoundaryChoice.tsx";
+import type { PinReviews } from "../ui/PinNotice.tsx";
+import { pinWarning } from "./pinCheck.ts";
 import type { Box } from "./packing.ts";
 import {
   activeLevels,
@@ -81,6 +83,7 @@ interface MapProps {
   levels: Level[];
   detail: Detail | null;
   comparison?: Compared[];
+  pins?: PinReviews;
   reference?: Assignment[];
   onCenter?: (item: Compared) => void;
   hideDistrictFocus: boolean;
@@ -114,6 +117,7 @@ export function DistrictMap(props: MapProps) {
   const wasOverview = useRef(props.overview);
   change.current = props.onView;
   const { detail, comparison, source } = props;
+  const detailWarning = detail && pinWarning(props.pins?.get(detail.parcel));
   // Controls change size with fonts, grade selections and available width.
   // Keep a precise exclusion for each button group instead of reserving a
   // full strip across the map.
@@ -551,6 +555,7 @@ export function DistrictMap(props: MapProps) {
             {layout.letters.map(({ x, y, item, tip }) => {
               const key = "home:" + item.label;
               const active = props.hover === key;
+              const warning = pinWarning(props.pins?.get(item.detail.parcel));
               return (
                 <Fragment key={key}>
                   <span
@@ -570,7 +575,11 @@ export function DistrictMap(props: MapProps) {
                     aria-label={
                       "Center on home " + item.label + ", " + item.street
                     }
-                    title={item.street}
+                    title={
+                      warning ? item.street + " · " + warning : item.street
+                    }
+                    aria-description={warning}
+                    data-review={warning ? true : undefined}
                     onMouseEnter={() => props.onHover(key)}
                     onMouseLeave={() => props.onHover("")}
                     onFocus={() => props.onHover(key)}
@@ -586,11 +595,14 @@ export function DistrictMap(props: MapProps) {
               <button
                 className="property-pin"
                 aria-label={"Center on " + detail.parcel.street}
+                aria-description={detailWarning || undefined}
+                title={detailWarning || undefined}
+                data-review={detailWarning ? true : undefined}
                 style={{ left: layout.location.x, top: layout.location.y }}
                 onClick={recenter}
               >
                 <MapPin fill="currentColor" size={48} />
-                <i />
+                <i aria-hidden="true">{detailWarning ? "!" : null}</i>
               </button>
             )}
           </>,

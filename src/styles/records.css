@@ -300,6 +300,34 @@ button.wide {
   margin-top: 23px;
   padding-bottom: 20px;
 }
+.pin-notice {
+  display: flex;
+  gap: 9px;
+  margin: 13px 0;
+  padding: 12px 14px;
+  background: #fff6e7;
+  color: #824613;
+  border-radius: 12px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  text-align: left;
+}
+.pin-notice svg {
+  flex: none;
+  margin-top: 1px;
+}
+.pin-notice > div > p {
+  color: #653c1e;
+  line-height: 1.5;
+  margin: 3px 0 0;
+  font-size: 13.5px;
+}
+.pin-notice .text-link {
+  color: inherit;
+  min-height: 26px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .boundary-check p {
   font-size: 13.5px;
   margin-top: 5px;

@@ -26,6 +26,7 @@ import {
 } from "./Results.tsx";
 import { Contacts, GradeRows, Link, MarinGuide } from "./Records.tsx";
 import { conflict, RecordCheck } from "./RecordCheck.tsx";
+import { PinNotice } from "./PinNotice.tsx";
 
 interface Props {
   detail: Detail;
@@ -121,6 +122,7 @@ export function Property({
               The ZIP code comes from the listing. The county file omits it.
             </p>
           )}
+          <PinNotice parcel={p} reviews={actions.pins} />
           {p.county === "21" ? (
             <MarinGuide
               parcel={p}
@@ -220,7 +222,7 @@ export function Property({
         {p.area && !problem && <Contacts parcel={p} />}
         <p className="fine-print">
           {p.area && !problem
-            ? "Districts are based on the parcel recorded at " +
+            ? "Tax districts come from records for the parcel at " +
               p.street +
               ", " +
               p.city +
