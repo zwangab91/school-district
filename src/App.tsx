@@ -26,33 +26,26 @@ import {
   districtArea,
   districtFrame,
   type SearchArea,
-  type Detail,
   type Modal,
   type SearchState,
   type View,
   type Target,
 } from "./lib/homes.ts";
+import { readSavedIds, readSavedSearches, stored, store } from "./lib/saved.ts";
 import {
-  readSavedIds,
-  readSavedSearches,
-  resolveDetail,
-  stored,
-  store,
-} from "./lib/saved.ts";
+  comparisonFrame,
+  homesTarget,
+  resolveSelection,
+  selectionURL,
+  type Selection,
+  type Compared,
+} from "./lib/comparison.ts";
+import { Comparison, ComparisonBar } from "./ui/Comparison.tsx";
 import "./styles/layout.css";
+import "./styles/compare.css";
 import "./styles/records.css";
 import "./styles/mobile.css";
 
-function locationURL(detail: Detail | null) {
-  const url = new URL(window.location.href);
-  url.search = "";
-  if (detail?.home) url.searchParams.set("home", detail.home.id);
-  else if (detail) {
-    url.searchParams.set("county", detail.parcel.county);
-    url.searchParams.set("apn", detail.parcel.apn);
-  }
-  return url;
-}
 const empty: never[] = [];
 
 export function App() {
@@ -61,10 +54,34 @@ export function App() {
   const [view, setView] = useState<View>();
   const [districtView, setDistrictView] = useState<DistrictView>();
   const [target, setTarget] = useState<Target>(initialState.area.target);
-  const [detail, setDetail] = useState<Detail | null>(null);
+  const [selection, setSelection] = useState<Selection | null>(null);
+  const pair = Array.isArray(selection) ? selection : null;
+  const detail = Array.isArray(selection) ? null : selection;
+  const compared = useMemo(
+    () =>
+      pair?.map((d, i): Compared => ({
+        label: i ? "B" : "A",
+        detail: d,
+        street: d.home?.street ?? d.parcel.street,
+        withheld: !!conflict(checks.ledger, d.parcel),
+      })),
+    [pair, checks.ledger],
+  );
+  const pairTarget = useMemo(
+    () => (pair ? homesTarget(pair) : undefined),
+    [pair],
+  );
   const [popup, setPopup] = useState<Modal | null>(null);
   const [expanded, setExpanded] = useState(false);
   const [overview, setOverview] = useState(false);
+  const toggleOverview = useCallback(
+    (active: boolean) => {
+      setOverview(active);
+      // After an individual close-up, "Both homes" must still frame both pins.
+      if (pairTarget && !active) setTarget({ ...pairTarget });
+    },
+    [pairTarget],
+  );
   const [list, setList] = useState(false);
   const [hover, setHover] = useState("");
   const [saved, setSaved] = useState(() => readSavedIds(stored("homes")));
@@ -99,8 +116,12 @@ export function App() {
   const disputed = !!detail && !!conflict(checks.ledger, detail.parcel);
   const frame = useMemo(
     () =>
-      detail && !disputed ? districtFrame(detail.parcel, levels) : undefined,
-    [detail, disputed, levels],
+      compared
+        ? comparisonFrame(compared, levels)
+        : detail && !disputed
+          ? districtFrame(detail.parcel, levels)
+          : undefined,
+    [detail, compared, disputed, levels],
   );
 
   const notify = useCallback((message: string) => {
@@ -115,12 +136,12 @@ export function App() {
     setOverview(false);
     setExpanded(false);
     setList(false);
-    setDetail(null);
+    setSelection(null);
     setPopup(null);
     setHover("");
     returnTo.current = { camera: area.target, list: false };
-    if (detail || window.location.search)
-      history.replaceState(null, "", locationURL(null));
+    if (selection || window.location.search)
+      history.replaceState(null, "", selectionURL(window.location.href, null));
     scroller.current?.scrollTo(0, 0);
   }
   function start(s: SearchState, camera?: Target) {
@@ -149,10 +170,10 @@ export function App() {
       filters.district ? undefined : view,
     );
   }
-  function inspect(d: Detail) {
+  function inspect(d: Selection) {
     routeRevision.current++;
     setOverview(false);
-    if (!detail) {
+    if (!selection) {
       const focus = document.activeElement;
       returnTo.current = {
         camera: view ?? area.target,
@@ -163,25 +184,42 @@ export function App() {
             : undefined,
       };
     }
-    setDetail(d);
+    setSelection(d);
     setExpanded(false);
     setHover("");
     setList(true);
     setPopup(null);
     setCopied(false);
-    setTarget({
-      center: d.parcel.point,
-      zoom: Math.min(15.8, Math.max(14.1, view?.zoom ?? 14.1)),
-    });
-    history[detail ? "replaceState" : "pushState"](
-      { fromSearch: true },
+    setTarget(
+      Array.isArray(d)
+        ? homesTarget(d)
+        : {
+            center: d.parcel.point,
+            zoom: Math.min(15.8, Math.max(14.1, view?.zoom ?? 14.1)),
+          },
+    );
+    const fromComparison = !!pair && !Array.isArray(d);
+    const replace = selection && !fromComparison;
+    history[replace ? "replaceState" : "pushState"](
+      {
+        fromSearch: !replace || !!history.state?.fromSearch,
+        fromComparison:
+          fromComparison ||
+          (!Array.isArray(d) && !!history.state?.fromComparison),
+      },
       "",
-      locationURL(d),
+      selectionURL(window.location.href, d),
     );
   }
-  function closeDetail() {
+  function centerOn(home: Compared) {
     setOverview(false);
-    setDetail(null);
+    setList(false);
+    setTarget({ center: home.detail.parcel.point, zoom: 14.5 });
+  }
+  function closeDetail() {
+    setExpanded(false);
+    setOverview(false);
+    setSelection(null);
     setTarget({ ...returnTo.current.camera });
     setHover("");
     setList(returnTo.current.list);
@@ -211,31 +249,12 @@ export function App() {
       const ticket = ++routeRevision.current;
       setPopup(null);
       const params = new URLSearchParams(window.location.search);
-      const county = params.get("county"),
-        apn = params.get("apn"),
-        home = params.get("home");
-      const single = ["home", "county", "apn"].every(
-        (k) => params.getAll(k).length <= 1,
+      const requested = ["home", "county", "apn", "compare"].some((k) =>
+        params.has(k),
       );
-      const requested = home !== null || apn !== null || county !== null;
-      let d: Detail | undefined;
+      let d: Selection | undefined;
       try {
-        if (
-          single &&
-          home &&
-          county === null &&
-          apn === null &&
-          !home.includes(":")
-        )
-          d = await resolveDetail(home);
-        else if (
-          single &&
-          county &&
-          apn &&
-          !county.includes(":") &&
-          home === null
-        )
-          d = await resolveDetail(county + ":" + apn);
+        d = await resolveSelection(params);
       } catch {
         if (ticket === routeRevision.current) {
           closeDetail();
@@ -246,12 +265,23 @@ export function App() {
       if (ticket !== routeRevision.current) return;
       if (d) {
         setOverview(false);
-        setDetail(d);
-        setTarget({ center: d.parcel.point, zoom: 14.5 });
+        setSelection(d);
+        setTarget(
+          Array.isArray(d)
+            ? homesTarget(d)
+            : { center: d.parcel.point, zoom: 14.5 },
+        );
+        setExpanded(false);
+        setHover("");
         setList(true);
         setCopied(false);
       } else {
-        if (requested) notify("This property is outside the current snapshot.");
+        if (requested)
+          notify(
+            params.has("compare")
+              ? "Both homes must be in this snapshot."
+              : "This property is outside the current snapshot.",
+          );
         closeDetail();
       }
     }
@@ -263,16 +293,18 @@ export function App() {
     };
   }, [notify]);
   useEffect(() => {
-    document.title = detail
-      ? detail.parcel.street + " · Nestline"
-      : "Nestline · Bay Area rentals and school districts";
-    if (detail) detailsHeading.current?.focus({ preventScroll: true });
-  }, [detail]);
+    document.title = pair
+      ? "Compare homes · Nestline"
+      : detail
+        ? detail.parcel.street + " · Nestline"
+        : "Nestline · Bay Area rentals and school districts";
+    if (selection) detailsHeading.current?.focus({ preventScroll: true });
+  }, [selection]);
 
   function back() {
     if (history.state?.fromSearch) history.back();
     else {
-      history.replaceState(null, "", locationURL(null));
+      history.replaceState(null, "", selectionURL(window.location.href, null));
       closeDetail();
     }
   }
@@ -286,18 +318,20 @@ export function App() {
       )
         return;
       if (expanded) setExpanded(false);
-      else if (detail) back();
+      else if (selection) back();
     }
     document.addEventListener("keydown", escape);
     return () => document.removeEventListener("keydown", escape);
   });
   async function copy() {
     try {
-      await navigator.clipboard.writeText(locationURL(detail).href);
+      await navigator.clipboard.writeText(
+        selectionURL(window.location.href, selection).href,
+      );
       setCopied(true);
-      notify("Property link copied");
+      notify(pair ? "Comparison link copied" : "Property link copied");
     } catch {
-      notify("Copy the property link from your address bar.");
+      notify("Copy the link from your address bar.");
     }
   }
   function toggle(id: string) {
@@ -321,15 +355,13 @@ export function App() {
         ...search,
         name,
         id: Date.now().toString(36),
-        camera: detail ? undefined : view,
+        camera: selection ? undefined : view,
       },
       ...searches,
     ];
     setSearches(next);
     notify(
-      store("searches", next)
-        ? "Search saved"
-        : "Saved for this session only",
+      store("searches", next) ? "Search saved" : "Saved for this session only",
     );
     setPopup(null);
   }
@@ -345,11 +377,11 @@ export function App() {
   const onView = useCallback(
     (v: View) => {
       // Preserve the results and their scroll position while inspecting a home.
-      if (detail) return;
+      if (selection) return;
       setView(v);
       setHover("");
     },
-    [detail],
+    [selection],
   );
   const counts = useMemo(() => {
     const byAgency = new Map<string, number>();
@@ -407,7 +439,8 @@ export function App() {
     scroller.current?.scrollTo(0, 0);
   }
   const first = visible[0];
-  const emptyMap = !detail && mode === "rent" && !first && !hasFilters(filters);
+  const emptyMap =
+    !selection && mode === "rent" && !first && !hasFilters(filters);
   const moved =
     view &&
     !filters.district &&
@@ -420,11 +453,13 @@ export function App() {
           ],
       view.bounds,
     );
-  const displayName = detail
-    ? detail.parcel.street + ", " + detail.parcel.city
-    : moved
-      ? "Map area"
-      : area.label;
+  const displayName = pair
+    ? "Compare homes"
+    : detail
+      ? detail.parcel.street + ", " + detail.parcel.city
+      : moved
+        ? "Map area"
+        : area.label;
   const current = moved
     ? {
         ...search,
@@ -436,7 +471,9 @@ export function App() {
         },
       }
     : search;
-  const suggestedCounty = detail?.parcel.county ?? current.area.county;
+  const suggestedCounty = pair
+    ? pair[0].parcel.county
+    : (detail?.parcel.county ?? current.area.county);
   const go: Navigation = {
     area: goArea,
     inspect,
@@ -460,7 +497,11 @@ export function App() {
           );
         }}
       >
-        {detail ? "Skip to property details" : "Skip to results"}
+        {pair
+          ? "Skip to comparison"
+          : detail
+            ? "Skip to property details"
+            : "Skip to results"}
       </button>
       <Header
         name={displayName}
@@ -468,41 +509,56 @@ export function App() {
         count={saved.length}
         reset={() => start(initialState)}
       />
-      <FiltersBar
-        search={search}
-        counts={counts}
-        onSave={() => setPopup({ kind: "save" })}
-        mapButton={
-          list && (
-            <button className="view-switch" onClick={() => setList(false)}>
-              <MapIcon size={17} />
-              Map
-            </button>
-          )
-        }
-        onChange={(f) => {
-          if (!f.district && filters.district)
-            start({ ...search, area: bayArea, filters: f });
-          else {
-            if (detail)
-              start({ ...search, filters: f }, returnTo.current.camera);
+      {pair ? (
+        <ComparisonBar
+          back={back}
+          copy={copy}
+          copied={copied}
+          list={list}
+          flip={() => setList(!list)}
+          swap={
+            saved.length >= 2
+              ? () => setPopup({ kind: "saved", picking: true })
+              : undefined
+          }
+        />
+      ) : (
+        <FiltersBar
+          search={search}
+          counts={counts}
+          onSave={() => setPopup({ kind: "save" })}
+          mapButton={
+            list && (
+              <button className="view-switch" onClick={() => setList(false)}>
+                <MapIcon size={17} />
+                Map
+              </button>
+            )
+          }
+          onChange={(f) => {
+            if (!f.district && filters.district)
+              start({ ...search, area: bayArea, filters: f });
             else {
-              setSearch({ ...search, filters: f });
+              if (detail)
+                start({ ...search, filters: f }, returnTo.current.camera);
+              else {
+                setSearch({ ...search, filters: f });
+                scroller.current?.scrollTo(0, 0);
+              }
+            }
+          }}
+          onMode={(m) => {
+            const next = { ...search, mode: m };
+            if (detail) start(next, returnTo.current.camera);
+            else {
+              setSearch(next);
               scroller.current?.scrollTo(0, 0);
             }
-          }
-        }}
-        onMode={(m) => {
-          const next = { ...search, mode: m };
-          if (detail) start(next, returnTo.current.camera);
-          else {
-            setSearch(next);
-            scroller.current?.scrollTo(0, 0);
-          }
-        }}
-        onDistrict={goDistrict}
-        onArea={() => setPopup({ kind: "area", county: suggestedCounty })}
-      />
+          }}
+          onDistrict={goDistrict}
+          onArea={() => setPopup({ kind: "area", county: suggestedCounty })}
+        />
+      )}
       <main
         className={
           "workspace" +
@@ -513,17 +569,19 @@ export function App() {
         <DistrictMap
           list={list}
           overview={!!frame && overview}
-          onOverview={frame ? setOverview : undefined}
+          onOverview={frame ? toggleOverview : undefined}
           onDistrictView={
-            mode === "districts" && !detail ? setDistrictView : undefined
+            mode === "districts" && !selection ? setDistrictView : undefined
           }
           target={overview && frame ? frame : target}
-          fallback={area.target}
+          fallback={pairTarget ?? area.target}
           onView={onView}
-          homes={detail ? empty : filtered}
+          homes={selection ? empty : filtered}
           levels={levels}
           onLevels={(levels) => setSearch({ ...search, levels })}
           detail={detail}
+          comparison={compared}
+          onCenter={centerOn}
           hideDistrictFocus={disputed}
           district={districts[filters.district]}
           onHome={(h) => inspect({ home: h, parcel: h.parcel })}
@@ -537,9 +595,15 @@ export function App() {
         />
         <section
           className="side"
-          aria-label={detail ? "Property details" : "Search results"}
+          aria-label={
+            pair
+              ? "Compare homes"
+              : detail
+                ? "Property details"
+                : "Search results"
+          }
         >
-          <div className="scroll" ref={scroller} hidden={!!detail}>
+          <div className="scroll" ref={scroller} hidden={!!selection}>
             <Results
               search={current}
               homes={visible}
@@ -552,6 +616,17 @@ export function App() {
               onSort={(sort) => setSearch({ ...search, sort })}
             />
           </div>
+          {compared && (
+            <Comparison
+              key={compared
+                .map((item) => item.detail.home?.id ?? item.detail.parcel.id)
+                .join(" ")}
+              items={compared}
+              actions={actions}
+              heading={detailsHeading}
+              center={centerOn}
+            />
+          )}
           {detail && (
             <Property
               key={detail.home?.id ?? detail.parcel.id}
@@ -566,6 +641,7 @@ export function App() {
                     }
               }
               onBack={back}
+              fromComparison={!!history.state?.fromComparison}
               actions={actions}
               onCopy={copy}
               copied={copied}
@@ -575,7 +651,16 @@ export function App() {
         </section>
         {!list && (
           <div className="mobile-preview">
-            {detail ? (
+            {compared ? (
+              <div className="pair-caption">
+                {compared.map((item) => (
+                  <button key={item.label} onClick={() => centerOn(item)}>
+                    <b>{item.label}</b>
+                    <span>{item.street}</span>
+                  </button>
+                ))}
+              </div>
+            ) : detail ? (
               <button className="preview-card" onClick={() => setList(true)}>
                 {detail.home && <Photo home={detail.home} />}
                 <span>
@@ -606,11 +691,13 @@ export function App() {
               onClick={emptyMap ? showDistricts : () => setList(true)}
             >
               <List size={17} />
-              {detail
-                ? "Details"
-                : mode === "rent" && !emptyMap
-                  ? "List (" + visible.length + ")"
-                  : "Districts"}
+              {pair
+                ? "Compare"
+                : detail
+                  ? "Details"
+                  : mode === "rent" && !emptyMap
+                    ? "List (" + visible.length + ")"
+                    : "Districts"}
             </button>
           </div>
         )}
@@ -620,6 +707,7 @@ export function App() {
           modal={popup}
           close={() => setPopup(null)}
           actions={actions}
+          onCompare={inspect}
           searches={searches}
           saveSearch={saveSearch}
           onRestore={(s) => start({ ...s }, s.camera)}

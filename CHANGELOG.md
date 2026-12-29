@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0 · 2026-12-29
+
+- Compare any two saved homes or county parcels on one map. Identify shared, different and partially shared districts grade by grade. Leave comparisons incomplete on any missing or disputed grade.
+- Keep separate A and B markers for units on the same parcel, and link each column to its own county, state and education records.
+- Share a comparison, inspect individual homes and return. Reject ambiguous and incomplete links.
+
 ## 0.10.0 · 2026-12-29
 
 - Save any indexed county parcel alongside rentals. Store only the identifying key and read the current property record on demand.

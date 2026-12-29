@@ -34,6 +34,7 @@ npm run dev
 - **Check tax records** is optional. It sends the parcel number to the county’s data service and the TRA to the state. It compares the recorded address and parcel identifiers, roll and active status where available, and the complete set of matching parent districts by type, code and name. On disagreement the affected results are hidden for the session until a successful check. An outage is shown separately. No request to an education office is sent.
 - Open **Data sources** to check coverage by county or enter a TRA from a tax bill. Try **San Mateo, 001-001** or **Sonoma, 138-000**. The latter splits grades 6–8 across two districts.
 - Heart a rental or a county property record to save it on this browser. Only a listing ID or a county and APN is saved for each home. Opening **Saved** reads that parcel again from the local snapshot. A failed read can be retried and a missing parcel can be removed. Saved searches keep the chosen area, map view, filters and grades. Property links can be shared. The map does not send addresses to an external geocoder.
+- Save two homes, open **Saved** and choose **Compare districts**. With more homes saved, choose two in order. The comparison follows each grade, including grade 6 where the middle band is split. A and B identify the homes in the table and on the same map. Choose **Verify A** or **Verify B** to see each official source. **Copy link** includes both listing IDs or county parcel numbers in the URL. Share it only with people who should see both addresses.
 
 ## Build and test
 

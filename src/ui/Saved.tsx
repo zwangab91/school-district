@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Bookmark, Heart, MapPinned, Trash2 } from "lucide-react";
+import { Bookmark, Columns2, Heart, MapPinned, Trash2 } from "lucide-react";
 import { counties, levels } from "../lib/districts.ts";
 import type { Detail } from "../lib/homes.ts";
 import { isParcelId, rentalDetail, resolveDetail } from "../lib/saved.ts";
@@ -59,11 +59,17 @@ function SavedHome({
   entry,
   actions,
   retry,
+  pick,
+  selected,
+  full,
 }: {
   id: string;
   entry?: Result;
   actions: HomeActions;
   retry: (id: string) => void;
+  pick?: () => void;
+  selected: number;
+  full: boolean;
 }) {
   if (!entry || typeof entry === "string") {
     const [county, apn] = id.split(":");
@@ -91,8 +97,12 @@ function SavedHome({
   }
   const { home: h, parcel: p } = entry;
   return (
-    <div className="saved-home">
-      <button onClick={() => actions.inspect(entry)}>
+    <div className={"saved-home" + (pick ? " choosing" : "")}>
+      <button
+        onClick={pick ?? (() => actions.inspect(entry))}
+        aria-pressed={pick ? selected !== -1 : undefined}
+        disabled={!!pick && full && selected === -1}
+      >
         {h ? (
           <>
             <Photo home={h} />
@@ -118,8 +128,13 @@ function SavedHome({
             </div>
           </>
         )}
+        {pick && (
+          <span aria-hidden className="pick-indicator">
+            {["A", "B"][selected]}
+          </span>
+        )}
       </button>
-      <SaveHeart home={h ?? p} actions={actions} />
+      {!pick && <SaveHeart home={h ?? p} actions={actions} />}
     </div>
   );
 }
@@ -130,26 +145,79 @@ export function Saved({
   onRestore,
   onRemove,
   close,
+  onCompare,
+  modal,
 }: DialogProps) {
   const [tab, choose] = useState(
     actions.saved.length || !searches.length ? "homes" : "searches",
   );
   const [remove, ask] = useState("");
   const { entries, retry } = useSavedHomes(actions.saved, tab === "homes");
+  const [picking, setPicking] = useState(
+    modal.kind === "saved" && !!modal.picking,
+  );
+  const [choices, setChoices] = useState<string[]>([]);
+  const ready = new Map<string, Detail>();
+  for (const id of actions.saved) {
+    const entry = entries[id] ?? rentalDetail(id);
+    if (entry && typeof entry !== "string") ready.set(id, entry);
+  }
+  const picked = choices.filter((id) => ready.has(id));
+  const selecting = picking && actions.saved.length >= 2;
+  function compare() {
+    if (!selecting && actions.saved.length > 2) {
+      setPicking(true);
+      return;
+    }
+    const [a, b] = selecting
+      ? picked.map((id) => ready.get(id))
+      : [...ready.values()];
+    if (a && b) onCompare([a, b]);
+  }
   return (
     <div className="saved-items">
-      <h2 id="dialog-title">Saved</h2>
-      <div className="saved-tabs">
-        <button aria-pressed={tab === "homes"} onClick={() => choose("homes")}>
-          Homes ({actions.saved.length})
-        </button>
-        <button
-          aria-pressed={tab === "searches"}
-          onClick={() => choose("searches")}
-        >
-          Searches ({searches.length})
-        </button>
-      </div>
+      <h2 id="dialog-title">{selecting ? "Choose two homes" : "Saved"}</h2>
+      {!selecting && (
+        <div className="saved-tabs">
+          <button
+            aria-pressed={tab === "homes"}
+            onClick={() => choose("homes")}
+          >
+            Homes ({actions.saved.length})
+          </button>
+          <button
+            aria-pressed={tab === "searches"}
+            onClick={() => choose("searches")}
+          >
+            Searches ({searches.length})
+          </button>
+        </div>
+      )}
+      {tab === "homes" && actions.saved.length >= 2 && (
+        <div className="compare-cta">
+          {selecting && (
+            <button
+              className="text-link"
+              onClick={() => {
+                setPicking(false);
+                setChoices([]);
+              }}
+            >
+              Cancel
+            </button>
+          )}
+          <button
+            className={selecting ? "solid" : "outline"}
+            disabled={selecting ? picked.length !== 2 : ready.size < 2}
+            onClick={compare}
+          >
+            <Columns2 size={17} />
+            {selecting
+              ? "Compare (" + picked.length + "/2)"
+              : "Compare districts"}
+          </button>
+        </div>
+      )}
       {tab === "homes" &&
         (actions.saved.length ? (
           actions.saved.map((id) => (
@@ -159,6 +227,18 @@ export function Saved({
               entry={entries[id] ?? rentalDetail(id)}
               actions={actions}
               retry={retry}
+              pick={
+                selecting
+                  ? () =>
+                      setChoices(
+                        picked.includes(id)
+                          ? picked.filter((k) => k !== id)
+                          : [...picked, id],
+                      )
+                  : undefined
+              }
+              full={picked.length === 2}
+              selected={picked.indexOf(id)}
             />
           ))
         ) : (

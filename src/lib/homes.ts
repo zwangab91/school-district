@@ -314,7 +314,7 @@ export type Modal =
   | { kind: "record"; parcel: Home["parcel"] }
   | { kind: "district"; district: District }
   | { kind: "area"; county?: string }
-  | { kind: "saved" }
+  | { kind: "saved"; picking?: boolean }
   | { kind: "save" }
   | { kind: "key" }
   | { kind: "gallery"; home: Home; index: number };

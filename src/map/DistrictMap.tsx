@@ -36,7 +36,13 @@ import {
   styleFor,
   type Region,
 } from "./areas.ts";
-import { positionLabels, positionPins, pinLabel } from "./layout.ts";
+import {
+  positionLabels,
+  positionPins,
+  pinLabel,
+  comparisonPins,
+} from "./layout.ts";
+import type { Compared } from "../lib/comparison.ts";
 import type { Box } from "./packing.ts";
 import {
   activeLevels,
@@ -66,6 +72,8 @@ interface MapProps {
   homes: Home[];
   levels: Level[];
   detail: Detail | null;
+  comparison?: Compared[];
+  onCenter: (item: Compared) => void;
   hideDistrictFocus: boolean;
   district?: District;
   hover: string;
@@ -94,7 +102,7 @@ export function DistrictMap(props: MapProps) {
   const start = useRef(props.target);
   const applied = useRef(props.target);
   change.current = props.onView;
-  const { detail } = props;
+  const { detail, comparison } = props;
   // Controls change size with fonts, grade selections and available width.
   // Keep a precise exclusion for each button group instead of reserving a
   // full strip across the map.
@@ -133,6 +141,7 @@ export function DistrictMap(props: MapProps) {
     return () => observer.disconnect();
   }, [
     detail,
+    comparison,
     props.expanded,
     props.list,
     props.overview,
@@ -228,27 +237,45 @@ export function DistrictMap(props: MapProps) {
       incomplete: missing.some((c) => errors.includes(c)),
     });
   }, [visible, view, props.levels, needed, regions, errors, onDistrictView]);
+  const assignments = useMemo(
+    () =>
+      comparison
+        ? comparison.flatMap((item) =>
+            item.withheld ? [] : item.detail.parcel.assignments,
+          )
+        : props.hideDistrictFocus
+          ? []
+          : (detail?.parcel.assignments ?? []),
+    [detail, comparison, props.hideDistrictFocus],
+  );
   const focus = useMemo(
     () =>
-      props.hideDistrictFocus
-        ? []
-        : detail
-          ? detail.parcel.assignments
-              .filter((a) => activeLevels([a.range], props.levels).length)
-              .map((a) => a.district.cds)
-          : props.district
-            ? [props.district.cds]
-            : [],
-    [detail, props.district, props.hideDistrictFocus, props.levels],
+      detail || comparison
+        ? [
+            ...new Set(
+              assignments
+                .filter((a) => activeLevels([a.range], props.levels).length)
+                .map((a) => a.district.cds),
+            ),
+          ]
+        : props.district
+          ? [props.district.cds]
+          : [],
+    [detail, comparison, assignments, props.district, props.levels],
   );
 
-  const emphasis = useMemo(
-    () =>
-      props.hover.startsWith("district:") && !detail
-        ? [props.hover.slice(9)]
-        : focus,
-    [props.hover, detail, focus],
-  );
+  const emphasis = useMemo(() => {
+    if (props.hover.startsWith("district:") && !detail)
+      return [props.hover.slice(9)];
+    const active = comparison?.find(
+      (item) => props.hover === "home:" + item.label,
+    );
+    if (active && !active.withheld)
+      return active.detail.parcel.assignments
+        .filter((a) => activeLevels([a.range], props.levels).length)
+        .map((a) => a.district.cds);
+    return focus;
+  }, [props.hover, detail, comparison, props.levels, focus]);
   useLayoutEffect(() => {
     if (!map || !view) return;
     const cache = paths.current;
@@ -292,27 +319,31 @@ export function DistrictMap(props: MapProps) {
       props.homes.filter((h) => h.parcel.id !== detail?.parcel.id),
       blocked,
     );
-    const propertyGrades = Object.fromEntries(
-      (props.hideDistrictFocus ? [] : (detail?.parcel.assignments ?? [])).map(
-        (a) => [a.district.cds, span(a.range)],
-      ),
-    );
+    const letters = comparisonPins(map, comparison ?? [], blocked);
+    const propertyGrades: Record<string, string> = {};
+    for (const { district, range } of assignments) {
+      const previous = propertyGrades[district.cds];
+      propertyGrades[district.cds] =
+        previous !== undefined && previous !== span(range) ? "" : span(range);
+    }
     const labels = positionLabels(
       map,
       visible,
       blocked,
       focus,
-      props.overview,
+      props.overview || !!comparison,
       !!onDistrictView,
       propertyGrades,
     );
-    return { pins, labels, location };
+    return { pins, labels, location, letters };
   }, [
     map,
     view,
     visible,
     props.homes,
     detail,
+    comparison,
+    assignments,
     focus,
     occluded,
     props.hideDistrictFocus,
@@ -382,7 +413,7 @@ export function DistrictMap(props: MapProps) {
                   title={r.district.name + " district information"}
                   className={
                     "map-label" +
-                    (props.overview ? " overview" : "") +
+                    (props.overview || comparison ? " overview" : "") +
                     (r.dashed ? " upper" : "") +
                     (emphasis.length && !emphasis.includes(r.district.cds)
                       ? " dim"
@@ -465,6 +496,40 @@ export function DistrictMap(props: MapProps) {
                       <Heart size={12} fill="currentColor" strokeWidth={2.6} />
                     )}
                     {label}
+                  </button>
+                </Fragment>
+              );
+            })}
+            {layout.letters.map(({ x, y, item, tip }) => {
+              const key = "home:" + item.label;
+              const active = props.hover === key;
+              return (
+                <Fragment key={key}>
+                  <span
+                    className={"pin-leader" + (active ? " active" : "")}
+                    aria-hidden="true"
+                    style={{
+                      left: tip[0],
+                      top: tip[1],
+                      width: Math.hypot(x - tip[0], y - tip[1]),
+                      transform:
+                        "rotate(" + Math.atan2(y - tip[1], x - tip[0]) + "rad)",
+                    }}
+                  />
+                  <button
+                    className={"compare-marker" + (active ? " active" : "")}
+                    style={{ left: x, top: y }}
+                    aria-label={
+                      "Center on home " + item.label + ", " + item.street
+                    }
+                    title={item.street}
+                    onMouseEnter={() => props.onHover(key)}
+                    onMouseLeave={() => props.onHover("")}
+                    onFocus={() => props.onHover(key)}
+                    onBlur={() => props.onHover("")}
+                    onClick={() => props.onCenter(item)}
+                  >
+                    {item.label}
                   </button>
                 </Fragment>
               );
@@ -569,12 +634,18 @@ export function DistrictMap(props: MapProps) {
             onClick={() => props.onOverview?.(!props.overview)}
             title={
               props.overview
-                ? "Center the map on this property"
+                ? comparison
+                  ? "Show both homes"
+                  : "Center the map on this property"
                 : "Fit the property's school tax districts to the map"
             }
           >
             {props.overview ? <House size={17} /> : <Scan size={17} />}
-            {props.overview ? "Home" : "Fit districts"}
+            {props.overview
+              ? comparison
+                ? "Both homes"
+                : "Home"
+              : "Fit districts"}
           </button>
         )}
       </div>

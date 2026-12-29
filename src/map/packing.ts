@@ -29,6 +29,62 @@ export function touches(a: Box, b: Box, margin = 5) {
 }
 const clamp = (a: number, v: number, b: number) => Math.max(a, Math.min(v, b));
 
+// Comparison markers must stay distinct, including for two units on
+// one parcel. Keep each exact site and draw a leader to its letter.
+export function comparePins<T>(
+  sites: Site<T>[],
+  size: Viewport,
+  blocked: Box[],
+  minRadius = 24,
+) {
+  const points = sites.map((s) => box(s.x, s.y, 7, 7));
+  const letters = sites.map((site) => {
+    const at = { x: site.x, y: site.y };
+    let center: Viewport | undefined;
+    const safe = (x: number, y: number) => {
+      if (
+        x < 21 ||
+        x > size.x - 21 ||
+        y < 21 ||
+        y > size.y - 21 ||
+        blocked.some((b) => touches(b, box(x, y, 36, 36))) ||
+        points.some((p) => touches(p, box(x, y, 36, 36), 2))
+      )
+        return false;
+      center = { x, y };
+      return true;
+    };
+    // Try the closest ring first. In a group, the next letter falls
+    // to the opposite side of the shared point.
+    const directions = [
+      -Math.PI / 2,
+      Math.PI / 2,
+      0,
+      Math.PI,
+      -Math.PI / 4,
+      (-3 * Math.PI) / 4,
+      Math.PI / 4,
+      (3 * Math.PI) / 4,
+    ];
+    for (let r = minRadius; !center && r < Math.max(size.x, size.y); r += 10) {
+      if (
+        directions.some((a) =>
+          safe(
+            Math.round(site.x + Math.cos(a) * r),
+            Math.round(site.y + Math.sin(a) * r),
+          ),
+        )
+      )
+        break;
+    }
+    const slot: Viewport = center ?? at;
+    blocked.push(box(slot.x, slot.y, 36, 36));
+    return { item: site.item, ...slot, tip: [at.x, at.y] as Point };
+  });
+  blocked.push(...points);
+  return letters;
+}
+
 // Work entirely in screen pixels. A mark either points at its original site,
 // has a leader back to that site, or belongs to a count that zooms to its
 // members. Reserve room for count text so merging can't cover another mark.

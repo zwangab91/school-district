@@ -13,7 +13,7 @@ import { type Modal, type SavedSearch, type Home } from "../lib/homes.ts";
 import { Photo, type HomeActions } from "./Results.tsx";
 import { AreaLookup, DistrictProfile, Record, Sources } from "./Records.tsx";
 import { officials } from "../lib/sources.ts";
-
+import type { Pair } from "../lib/comparison.ts";
 import { Saved } from "./Saved.tsx";
 
 export interface DialogProps {
@@ -28,6 +28,7 @@ export interface DialogProps {
   onDistrict: (d: District) => void;
   levels: Level[];
   onAllLevels: () => void;
+  onCompare: (homes: Pair) => void;
 }
 export function Dialogs(props: DialogProps) {
   const { modal: m, close, actions, onDistrict } = props;

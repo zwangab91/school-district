@@ -1,0 +1,437 @@
+.compare-cta,
+.compare-bar,
+.compare-bar > div,
+.compare-bar button,
+.pair-caption button,
+.result-type {
+  display: flex;
+  align-items: center;
+}
+.compare-cta {
+  justify-content: space-between;
+  padding: 9px 0;
+  gap: 12px;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.compare-cta button:last-child {
+  flex: 1;
+  min-height: 42px;
+}
+.saved-home.choosing > button {
+  padding: 7px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+}
+.saved-home.choosing > button[aria-pressed="true"] {
+  border-color: var(--green);
+  background: #f1fbf8;
+}
+.saved-home.choosing button:disabled {
+  opacity: 0.62;
+}
+.pick-indicator {
+  display: grid;
+  place-items: center;
+  height: 25px;
+  width: 25px;
+  margin-left: auto;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  font-size: 13px;
+  flex: none;
+}
+[aria-pressed="true"] .pick-indicator {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+.compare-bar {
+  flex: none;
+  min-height: 58px;
+  padding-inline: var(--gutter);
+  justify-content: space-between;
+  border-bottom: 1px solid var(--edge);
+}
+.compare-bar > div {
+  gap: 23px;
+}
+.compare-bar button {
+  font-size: 14px;
+  min-height: 38px;
+  gap: 6px;
+  color: var(--ink-2);
+}
+.compare-bar > button {
+  gap: 4px;
+}
+.compare-bar button:hover {
+  color: var(--green);
+}
+.compare-bar .pair-toggle {
+  display: none;
+}
+.comparison {
+  padding: 24px clamp(19px, 2vw, 32px) 32px;
+  overflow-wrap: anywhere;
+}
+.comparison h1 {
+  font-size: 26px;
+  letter-spacing: -0.045em;
+  outline: none;
+}
+.pair-district span {
+  text-wrap: balance;
+}
+.comparison .pair-subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 5px 0 19px;
+}
+.pair-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.pair-homes {
+  margin-bottom: 14px;
+}
+.pair-open {
+  width: 100%;
+  display: block;
+  border-radius: 12px;
+  text-align: left;
+}
+.pair-photo {
+  height: clamp(100px, 14.2vh, 163px);
+  background: var(--pale);
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  position: relative;
+  border-radius: 13px;
+  overflow: hidden;
+  margin-bottom: 11px;
+}
+.pair-photo img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+}
+.pair-photo b,
+.pair-caption b,
+.map .leaflet-nestline-pane > .compare-marker {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: white;
+  background: #1e2c41;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 7px #17294124;
+  font-weight: 750;
+  font-size: 15px;
+  border: 2px solid white;
+}
+.pair-photo b {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+}
+.map .leaflet-nestline-pane > .compare-marker {
+  width: 36px;
+  height: 36px;
+  z-index: 6;
+  font-size: 17px;
+}
+.map
+  .leaflet-nestline-pane
+  > .compare-marker:is(:hover, :focus-visible, .active),
+.highlight .pair-photo b {
+  background: var(--green);
+}
+.pair-open:hover strong {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pair-open .parcel-label {
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 15px;
+  display: flex;
+  height: 26px;
+  align-items: center;
+}
+.pair-open span.price {
+  font-size: 21px;
+}
+.pair-open strong {
+  font-size: 15px;
+  display: block;
+  margin: 6px 0 2px;
+}
+.pair-open > small {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 13px;
+  display: block;
+}
+.pair-homes .text-link {
+  font-size: 13px;
+  padding: 7px 0 3px;
+  min-height: 30px;
+}
+.pair-level,
+.pair-evidence {
+  border-top: 1px solid var(--edge);
+  padding: 15px 0 17px;
+}
+.pair-level .section-title h2,
+.pair-evidence h2 {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+.pair-level .section-title h2 span {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+.result-type {
+  gap: 4px;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 650;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: var(--soft);
+}
+.result-type.same {
+  background: var(--pale);
+  color: var(--dark);
+}
+.result-type.incomplete {
+  color: #884315;
+  background: #fff3dc;
+}
+.pair-level .pair-grid,
+.pair-evidence .pair-grid {
+  margin-top: 10px;
+}
+.pair-value {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+.pair-value small {
+  color: var(--muted);
+}
+.pair-district {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.36;
+  font-weight: 700;
+  text-decoration: none;
+}
+.pair-district:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pair-district > svg {
+  flex: none;
+  margin-top: 1px;
+}
+.pair-district span svg {
+  display: inline;
+  vertical-align: -1px;
+}
+.pair-evidence .pair-grid > div {
+  background: var(--soft);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  gap: 5px;
+  padding: 12px;
+  color: var(--ink-2);
+}
+.pair-evidence b {
+  color: var(--ink);
+  font-size: 14px;
+}
+.pair-evidence .outline {
+  margin-top: 6px;
+  font-size: 13px;
+  min-height: 36px;
+}
+.pair-evidence p {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.pair-caption {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.pair-caption button {
+  min-height: 26px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 650;
+  gap: 6px;
+}
+.pair-caption span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pair-caption b {
+  flex: none;
+  font-size: 11px;
+  width: 22px;
+  height: 22px;
+  border-width: 1px;
+}
+@media (max-width: 880px) {
+  .compare-bar {
+    min-height: 54px;
+  }
+  .compare-bar .pair-toggle {
+    display: flex;
+    font-size: 14px;
+    color: var(--green);
+    padding: 0 12px;
+  }
+  .pair-photo {
+    height: auto;
+    aspect-ratio: 1.7;
+  }
+}
+@media (max-width: 580px) {
+  .compare-bar {
+    margin: 0;
+    padding-inline: 14px;
+  }
+  .compare-bar > div {
+    gap: 9px;
+  }
+  .compare-bar > div button:not(.outline) {
+    width: 35px;
+    justify-content: center;
+  }
+  .compare-bar > button span,
+  .compare-bar > div button span {
+    display: none;
+  }
+  .compare-bar > div svg {
+    width: 19px;
+    height: 19px;
+  }
+  .comparison {
+    padding: 17px 15px 24px;
+  }
+  .comparison h1 {
+    font-size: 22px;
+  }
+  .comparison .pair-subtitle {
+    margin: 3px 0 15px;
+    font-size: 13px;
+  }
+  .pair-grid {
+    gap: 11px;
+  }
+  .pair-photo {
+    aspect-ratio: 1.48;
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+  .pair-photo b {
+    height: 26px;
+    width: 26px;
+    font-size: 13px;
+    left: 5px;
+    top: 5px;
+  }
+  .pair-open span.price {
+    font-size: clamp(16px, 4.7vw, 20px);
+  }
+  .pair-open .parcel-label {
+    height: 22px;
+    font-size: 14px;
+  }
+  .pair-open .price small {
+    font-size: 12px;
+  }
+  .pair-open strong {
+    font-size: 13px;
+    line-height: 1.25;
+    margin-top: 4px;
+  }
+  .pair-open > small,
+  .pair-homes .text-link {
+    font-size: 12px;
+  }
+  .pair-level,
+  .pair-evidence {
+    padding: 12px 0 14px;
+  }
+  .pair-level .section-title h2,
+  .pair-evidence h2 {
+    font-size: 15px;
+  }
+  .pair-level .section-title h2 span {
+    font-size: 13px;
+  }
+  .pair-district {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .pair-district > svg {
+    width: 15px;
+  }
+  .pair-evidence .pair-grid > div {
+    font-size: 12px;
+    padding: 10px 9px;
+  }
+  .pair-evidence b {
+    font-size: 13px;
+  }
+  .pair-evidence .outline {
+    padding: 0 4px;
+  }
+  .result-type {
+    font-size: 11px;
+  }
+  .saved-home.choosing img,
+  .saved-home.choosing .parcel-icon,
+  .saved-home.choosing .photo-unavailable {
+    width: 52px;
+    height: 62px;
+  }
+}
+@media (max-width: 370px) {
+  .comparison {
+    padding-inline: 12px;
+  }
+  .pair-grid {
+    gap: 8px;
+  }
+  .pair-district > svg,
+  .saved-home.choosing .stats {
+    display: none;
+  }
+  .pair-district span svg {
+    width: 11px;
+  }
+  .pair-evidence .pair-grid > div {
+    font-size: 11.5px;
+  }
+}

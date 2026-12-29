@@ -4,7 +4,8 @@ import { latLng } from "./base.ts";
 import { type Shape, type Drawing } from "./areas.ts";
 import { span, type District, type Point } from "../lib/districts.ts";
 
-import { box, touches, packPins, type Box } from "./packing.ts";
+import { box, touches, packPins, comparePins, type Box } from "./packing.ts";
+import type { Compared } from "../lib/comparison.ts";
 
 type Slot = { x: number; y: number };
 export type Label = Slot & {
@@ -16,6 +17,29 @@ export type Label = Slot & {
 };
 export function pinLabel(h: Home) {
   return money(h.price) + (h.starting ? "+" : "");
+}
+
+export function comparisonPins(map: L.Map, items: Compared[], blocked: Box[]) {
+  if (!items.length) return [];
+  const origin = map.containerPointToLayerPoint([0, 0]);
+  const sites = items.flatMap((item) => {
+    const point = latLng(item.detail.parcel.point);
+    if (!map.getBounds().contains(point)) return [];
+    const { x, y } = map.latLngToContainerPoint(point);
+    return [{ x, y, item }];
+  });
+  // At regional scale leave space around the point for the district itself.
+  return comparePins(
+    sites,
+    map.getSize(),
+    blocked,
+    map.getZoom() < 11 ? 42 : 24,
+  ).map((pin) => ({
+    ...pin,
+    x: pin.x + origin.x,
+    y: pin.y + origin.y,
+    tip: [pin.tip[0] + origin.x, pin.tip[1] + origin.y] as Point,
+  }));
 }
 export function positionPins(map: L.Map, homes: Home[], blocked: Box[]) {
   const origin = map.containerPointToLayerPoint([0, 0]);
@@ -60,7 +84,7 @@ function project(shape: Shape) {
 // Label anchors are inside the displayed BOE polygon. A scan line through all
 // shells and holes yields candidate interior spans without changing the
 // underlying geometry or moving a label across a district boundary.
-function spans(shape: Shape, map: L.Map) {
+function spans(shape: Shape, map: L.Map, exact = false) {
   const scale = map.getZoomScale(map.getZoom(), 0);
   const offset = map.getPixelBounds().min!;
   const size = map.getSize();
@@ -76,7 +100,7 @@ function spans(shape: Shape, map: L.Map) {
       ),
     )
     .filter((r) => r.length > 2)
-    .map((r) => L.LineUtil.simplify(r, 0.55));
+    .map((r) => (exact ? r : L.LineUtil.simplify(r, 0.55)));
   return (y: number) => {
     const xs: number[] = [];
     for (const ring of rings) {
@@ -165,11 +189,41 @@ function findLabel(
   }
   return placement;
 }
+// At Bay Area scale a whole district can be smaller than one marker.
+// Search for a visible point on the displayed polygon with space for the
+// leader tip. Do not use a parcel point as a proxy for the district.
+function smallAnchor(map: L.Map, r: Drawing, blocked: Box[]) {
+  const [west, south, east, north] = r.district.bounds;
+  const top = Math.max(5, map.latLngToContainerPoint([north, west]).y);
+  const bottom = Math.min(
+    map.getSize().y - 5,
+    map.latLngToContainerPoint([south, east]).y,
+  );
+  const get = spans(r.feature, map, true);
+  let best = 1;
+  let anchor: Slot | undefined;
+  for (let y = top; y <= bottom; y += Math.max(1, (bottom - top) / 35)) {
+    for (const [a, b] of get(y)) {
+      for (const f of [0.5, 0.25, 0.75]) {
+        const x = a + (b - a) * f;
+        const clearance = Math.min(b - x, x - a, bottom - y, y - top);
+        if (
+          clearance <= best ||
+          blocked.some((rect) => touches(rect, box(x, y, 6, 6), 1))
+        )
+          continue;
+        best = clearance;
+        anchor = { x, y };
+      }
+    }
+  }
+  return anchor;
+}
 // Small districts may not have room for their own name next to a parcel pin.
-// In the fitted overview only, keep a visible leader to an interior anchor.
+// In a fitted view or comparison, keep a leader to an interior anchor.
 function callout(map: L.Map, r: Drawing, blocked: Box[], w: number, h: number) {
   const anchor =
-    findLabel(map, r, blocked, 8, 7) ?? findLabel(map, r, [], 6, 6);
+    findLabel(map, r, blocked, 8, 7) ?? smallAnchor(map, r, blocked);
   if (!anchor) return;
   const size = map.getSize();
   const left = w / 2 + 8,
@@ -209,7 +263,7 @@ export function positionLabels(
       return (
         (focus.includes(r.district.cds) ? 10 : 0) +
         (r.dashed ? 0 : 2) +
-        (e - w) * (n - s)
+        (overview ? -1 : 1) * (e - w) * (n - s)
       );
     }
     return priority(b) - priority(a);

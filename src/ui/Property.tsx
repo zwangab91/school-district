@@ -26,6 +26,7 @@ interface Props {
   detail: Detail;
   actions: HomeActions;
   onBack: () => void;
+  fromComparison: boolean;
   onCopy: () => void;
   onShowDistricts?: () => void;
   copied: boolean;
@@ -35,6 +36,7 @@ export function Property({
   detail,
   actions,
   onBack,
+  fromComparison,
   onCopy,
   onShowDistricts,
   copied,
@@ -48,7 +50,7 @@ export function Property({
       <div className="detail-nav">
         <button onClick={onBack}>
           <ArrowLeft size={18} />
-          Back to results
+          {fromComparison ? "Back to comparison" : "Back to results"}
         </button>
         <div>
           <button onClick={onCopy} className="copy">
