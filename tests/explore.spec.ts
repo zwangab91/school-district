@@ -278,6 +278,26 @@ test("San Mateo unit records link to the county download and exact state rows", 
   await expect(dialog.locator(".grade-name")).toHaveCount(3);
 });
 
+test("a San Mateo rental separates manager details from the county parcel", async ({
+  page,
+}) => {
+  await page.goto("/?home=55c4b93f-a");
+  const property = page.locator(".detail");
+  await expect(property).toContainText("3200 Countryside Dr #1");
+  await expect(property).toContainText("doesn’t list unit 1 separately");
+  await expect(property).toContainText("ZIP code comes from the listing");
+  await expect(property.locator(".grade-name")).toHaveText([
+    "San Mateo-Foster City",
+    "San Mateo-Foster City",
+    "San Mateo Union High",
+  ]);
+  await expect(property.locator(".trail")).toContainText("041263060");
+  await expect(property.locator(".trail")).toContainText("012-009");
+  await expect(
+    property.getByRole("link", { name: /Check availability/ }),
+  ).toHaveAttribute("href", /capitalrg\.appfolio\.com/);
+});
+
 test("a pasted query waits for its own result and discloses an unavailable ZIP", async ({
   page,
 }) => {
@@ -304,20 +324,22 @@ test("a pasted query waits for its own result and discloses an unavailable ZIP",
   await expect(page).toHaveURL(/county=38&apn=0649016/);
 });
 
-test("a city with no rental samples leads to the local authority and a postal search only moves the map", async ({
+test("a community with no rental samples leads to the local authority and a postal search only moves the map", async ({
   page,
 }) => {
-  await search(page, "San Mateo");
+  await search(page, "Pescadero");
   await page
     .getByRole("option")
-    .filter({ hasText: "San Mateo, CA" })
+    .filter({ hasText: "Pescadero, CA" })
     .first()
     .click();
   await expect(
     page.getByRole("link", { name: /School district locator/ }),
   ).toHaveAttribute("href", /smcoe-cla\.maps\.arcgis/);
   await button(page, "Explore school districts").click();
-  await expect(page.locator(".district-list")).toContainText("San Mateo");
+  await expect(page.locator(".district-list")).toContainText(
+    "La Honda-Pescadero Unified",
+  );
   await button(page, "Look up a tax rate area").click();
   await expect(page.locator("dialog select")).toHaveValue("41");
   await page.keyboard.press("Escape");

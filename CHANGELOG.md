@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.0 · 2026-12-29
+
+- Add six manager listings on six San Mateo County parcels across five communities. Explain where a listing supplies a unit or ZIP code absent from the county record.
+- Name school tax districts directly on the grade controls and in the filter. Keep all three grades within reach at phone widths.
+
 ## 0.15.0 · 2026-12-29
 
 - Include 202,101 exact San Mateo County property records from the daily Active Parcels file. Search by address or APN in seven counties. Keep repeated identifiers and secondary address fields out of the San Mateo index.

@@ -410,7 +410,7 @@ export function DistrictMap(props: MapProps) {
                 )}
                 <button
                   data-district={r.district.cds}
-                  title={r.district.name + " district information"}
+                  title={r.district.name + " · school tax district and sources"}
                   className={
                     "map-label" +
                     (props.overview || comparison ? " overview" : "") +
@@ -551,15 +551,16 @@ export function DistrictMap(props: MapProps) {
       <div
         className="layer-control float"
         role="group"
-        aria-label="School district layers"
+        aria-label="School tax district layers"
       >
         <button
           className="layer-name"
-          aria-label="Districts and grade layers explained"
+          aria-label="School tax districts and grade layers explained"
+          title="How school tax districts relate to legal boundaries"
           onClick={props.onKey}
         >
           <GraduationCap size={20} />
-          <span>Districts</span>
+          <span>School tax districts</span>
           <Info size={14} />
         </button>
         {levels.map((level) => {

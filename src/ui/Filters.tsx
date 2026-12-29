@@ -499,7 +499,7 @@ export function FiltersBar({
             )}
             {open === "district" && (
               <>
-                <h3>School district</h3>
+                <h3>School tax district</h3>
                 <label className="district-filter">
                   <Search size={17} />
                   <input

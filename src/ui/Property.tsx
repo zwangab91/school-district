@@ -110,6 +110,11 @@ export function Property({
               separately.
             </p>
           )}
+          {h && h.zip && !p.zip && (
+            <p className="summary-note">
+              The ZIP code comes from the listing. The county file omits it.
+            </p>
+          )}
           {problem ? (
             <p className="conflict-note">
               The agency records differ. Confirm this parcel with the county.

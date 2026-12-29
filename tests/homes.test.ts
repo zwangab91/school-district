@@ -48,9 +48,9 @@ test("cities, towns, communities and postal navigation have distinct search labe
 });
 
 test("every rental has an identifiable source and district records independent of listing claims", () => {
-  assert.equal(homes.length, 170);
-  assert.equal(new Set(homes.map((h) => h.parcel.id)).size, 160);
-  assert.equal(new Set(homes.map((h) => h.county + ":" + h.city)).size, 34);
+  assert.equal(homes.length, 176);
+  assert.equal(new Set(homes.map((h) => h.parcel.id)).size, 166);
+  assert.equal(new Set(homes.map((h) => h.county + ":" + h.city)).size, 39);
   assert.equal(new Set(homes.map((h) => h.id)).size, homes.length);
   for (const h of homes) {
     assert.equal(h.parcel.apn, h.apn);

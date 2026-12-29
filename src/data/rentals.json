@@ -4010,6 +4010,148 @@
         "https://images.cdn.appfolio.com/legacypg/images/5b3d1157-aed2-4b7b-916c-eb1a68c260c2/large.jpg"
       ],
       "listingAddress": "1893 Stardust Ct, Santa Clara, CA 95050"
+    },
+    {
+      "id": "55c4b93f-a",
+      "county": "41",
+      "apn": "041263060",
+      "street": "3200 COUNTRYSIDE DR",
+      "city": "SAN MATEO",
+      "zip": "94403",
+      "type": "Apartment",
+      "price": 3095,
+      "beds": 2,
+      "baths": 1.0,
+      "sqft": 817,
+      "url": "https://capitalrg.appfolio.com/listings/detail/55c4b93f-a0d4-4104-9551-361e18d74f65",
+      "photos": [
+        "https://images.cdn.appfolio.com/capitalrg/images/b4657a97-040e-47d7-8dd2-16347f81f9c4/large.jpeg",
+        "https://images.cdn.appfolio.com/capitalrg/images/c128185a-a97b-4b9e-9068-99abba69c713/large.jpeg",
+        "https://images.cdn.appfolio.com/capitalrg/images/5a6f3d31-4009-40fe-a9ce-0734002d9cc3/large.jpeg",
+        "https://images.cdn.appfolio.com/capitalrg/images/39079e76-0be7-47cb-8364-a3123d45ef1e/large.jpeg",
+        "https://images.cdn.appfolio.com/capitalrg/images/583a6ef0-da61-4632-97a6-55513501cf90/large.jpeg",
+        "https://images.cdn.appfolio.com/capitalrg/images/c205d6b3-4428-4772-9725-0b31758e1847/large.jpeg"
+      ],
+      "unit": "1",
+      "listingAddress": "3200 Countryside Dr - 1, San Mateo, CA 94403"
+    },
+    {
+      "id": "002d6876-0",
+      "county": "41",
+      "apn": "034372250",
+      "street": "1225 EDINBURGH ST",
+      "city": "SAN MATEO",
+      "zip": "94402",
+      "type": "House",
+      "price": 6950,
+      "beds": 3,
+      "baths": 2.0,
+      "sqft": 1440,
+      "url": "https://heritagerealty.appfolio.com/listings/detail/002d6876-0c44-40f0-af41-906ab76fcab2",
+      "photos": [
+        "https://images.cdn.appfolio.com/heritagerealty/images/35d5c3e5-4a42-4f7a-a2e6-042394656713/large.jpg",
+        "https://images.cdn.appfolio.com/heritagerealty/images/fb6ec285-5169-496e-9c4e-54f1852cac89/large.jpg",
+        "https://images.cdn.appfolio.com/heritagerealty/images/bb73b46c-4f2f-4856-828f-dd13cbab54d4/large.jpg",
+        "https://images.cdn.appfolio.com/heritagerealty/images/8ff13713-e1c6-465f-a155-867f1bf6947c/large.jpg",
+        "https://images.cdn.appfolio.com/heritagerealty/images/110353a1-8c13-49ef-b3d1-e58dcc3502ec/large.jpg"
+      ],
+      "listingAddress": "1225 Edinburgh Street, San Mateo, CA 94402"
+    },
+    {
+      "id": "30f1a1d9-0",
+      "county": "41",
+      "apn": "055371230",
+      "street": "610 HAMILTON AVE",
+      "city": "MENLO PARK",
+      "zip": "94025",
+      "type": "House",
+      "price": 4700,
+      "beds": 2,
+      "baths": 1.0,
+      "sqft": 910,
+      "url": "https://legacypg.appfolio.com/listings/detail/30f1a1d9-0510-4180-84c9-c922244bcf46",
+      "photos": [
+        "https://images.cdn.appfolio.com/legacypg/images/68d2f624-f574-4e07-ac41-5832dddcf902/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/d379a010-0b5d-4c8a-900d-54cedc1ba5e4/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/4fbe84ab-75af-4073-80fa-baba733aab07/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/eab8be97-734e-45db-9188-c2a0c144bc85/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/dd6231c7-4f99-451c-9bd9-0928af8f52b9/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/899f3bf9-2c90-4f1d-b832-a6cc04aac84b/large.jpg"
+      ],
+      "listingAddress": "610 Hamilton Ave. , Menlo Park, CA 94025",
+      "availableFrom": "2027-01-04"
+    },
+    {
+      "id": "dafc4256-f",
+      "county": "41",
+      "apn": "011302200",
+      "street": "1059 GRAND AVE",
+      "city": "SOUTH SAN FRANCISCO",
+      "zip": "94080",
+      "type": "Apartment",
+      "price": 2695,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 600,
+      "url": "https://orvick.appfolio.com/listings/detail/dafc4256-f7d8-4f74-99ec-8a630fe0c147",
+      "photos": [
+        "https://images.cdn.appfolio.com/orvick/images/b8d6f471-77b4-4558-a557-80fb3933c311/large.jpeg",
+        "https://images.cdn.appfolio.com/orvick/images/e4f8af03-d058-4e62-8424-9f173562e33d/large.jpeg",
+        "https://images.cdn.appfolio.com/orvick/images/a1211693-9374-48cb-abb9-bb63ece224bb/large.jpeg",
+        "https://images.cdn.appfolio.com/orvick/images/3b209335-aa39-4688-8df1-9f61feb853ad/large.jpeg",
+        "https://images.cdn.appfolio.com/orvick/images/8b13a647-38ed-452f-b91a-19680f7e232f/large.jpeg",
+        "https://images.cdn.appfolio.com/orvick/images/e4473793-f215-4a76-9e42-4d656e3b3e63/large.jpeg"
+      ],
+      "unit": "8",
+      "listingAddress": "1059 Grand Ave #8, South San Francisco, CA 94080"
+    },
+    {
+      "id": "e108a770-c",
+      "county": "41",
+      "apn": "057184190",
+      "street": "616 CANYON RD",
+      "city": "REDWOOD CITY",
+      "zip": "94062",
+      "type": "Apartment",
+      "price": 3595,
+      "beds": 2,
+      "baths": 1.0,
+      "sqft": 975,
+      "url": "https://twobliving.appfolio.com/listings/detail/e108a770-c37d-4655-a217-8836ff13ab6f",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/8839ab38-d17d-41e5-9aa0-e9c5408a8848/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/b2483fc5-2b49-4bd0-aa99-a4f26de6c1ad/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/73c90ca5-c4cb-4376-aed8-8df2a8a56a33/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/1d637473-5999-4626-9a14-b2478cd33be7/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/d310b2db-c56d-40a3-ba96-4169c9e18f81/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/9a5e8460-7389-4313-b032-9dfe1dc124cf/large.jpg"
+      ],
+      "unit": "108",
+      "listingAddress": "616 Canyon Road, Unit 108, Redwood City, CA 94062"
+    },
+    {
+      "id": "6a8ebb03-5",
+      "county": "41",
+      "apn": "049331370",
+      "street": "17 DEVONSHIRE BLVD",
+      "city": "SAN CARLOS",
+      "zip": "94070",
+      "type": "Apartment",
+      "price": 4495,
+      "beds": 2,
+      "baths": 2.0,
+      "sqft": 800,
+      "url": "https://twobliving.appfolio.com/listings/detail/6a8ebb03-5a06-496a-881d-1e9e21b5001c",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/914c6f78-5a73-4dd9-808e-4f5fda2d8d0a/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/9807210d-89db-4ffb-a7bb-a5ceb4917ef2/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/82a37151-c353-4162-95eb-c21f1225b2e6/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/d0418bf2-7c71-414e-8b57-0703543a67d4/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/342a56b1-e854-48d4-9242-614444ae1aa4/large.png",
+        "https://images.cdn.appfolio.com/twobliving/images/651dbb6f-8a6d-48b1-bfc0-2702370e4eb2/large.jpg"
+      ],
+      "unit": "05",
+      "listingAddress": "17 Devonshire Boulevard, Unit 05, San Carlos, CA 94070"
     }
   ]
 }

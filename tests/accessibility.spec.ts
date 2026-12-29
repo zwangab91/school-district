@@ -125,7 +125,7 @@ test("narrow phones keep grade controls, filters and the results list accessible
   await fits();
   await page.getByRole("button", { name: "Filter by school district" }).click();
   await expect(
-    sheet.getByRole("heading", { name: "School district" }),
+    sheet.getByRole("heading", { name: "School tax district" }),
   ).toBeVisible();
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Map", exact: true }).click();
