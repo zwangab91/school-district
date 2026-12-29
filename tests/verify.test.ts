@@ -8,8 +8,10 @@ import {
   boundaryContacts,
   boundaryDocuments,
   boundaryRequest,
+  currentSchoolYearStart,
   education,
   officials,
+  schoolYearLabel,
 } from "../src/lib/sources.ts";
 import {
   counties,
@@ -49,6 +51,10 @@ test("each county links to its education authority and the statutory record", ()
   assert.equal(order.searchParams.get("lawCode"), "EDC");
   assert.equal(order.searchParams.get("sectionNum"), "35765.");
   for (const [href, section] of [
+    [officials.completion, "35530."],
+    [officials.effectiveDate, "35534."],
+    [officials.orderEvidence, "35766."],
+    [officials.schoolYear, "37200."],
     [officials.residency, "48200."],
     [officials.residencyExceptions, "48204."],
     [officials.residencyEvidence, "48204.1."],
@@ -59,6 +65,19 @@ test("each county links to its education authority and the statutory record", ()
     assert.equal(statute.searchParams.get("sectionNum"), section);
   }
   assert.equal(new URL(officials.taxAreas).hostname, "www.boe.ca.gov");
+  for (const [url, section] of [
+    [officials.filingContents, "54901."],
+    [officials.filingOffices, "54902."],
+  ]) {
+    const law = new URL(url);
+    assert.equal(law.origin, "https://leginfo.legislature.ca.gov");
+    assert.equal(law.searchParams.get("lawCode"), "GOV");
+    assert.equal(law.searchParams.get("sectionNum"), section);
+  }
+  assert.equal(
+    officials.boeRecords,
+    "https://www.boe.ca.gov/info/publicrecords.htm",
+  );
   for (const office of Object.values(education))
     assert.equal(new URL(office.url).protocol, "https:");
   assert.equal(education["01"].url, "https://acoe.org/34593_3");
@@ -121,6 +140,24 @@ test("records requests point to county education offices and use parcel identifi
       "25 Buena Vista, San Anselmo, CA (Marin County, APN 006-121-19)",
     ),
   );
+});
+test("a boundary request follows the California school year across time zones, including the exact July rollover", () => {
+  for (const [date, start] of [
+    ["2026-07-01T06:59:59.999Z", 2025],
+    ["2026-07-01T07:00:00Z", 2026],
+    ["2027-01-01T12:00:00-06:00", 2026],
+    ["2028-02-29T12:00:00+12:00", 2027],
+    ["2028-07-01T14:30:00+08:00", 2027],
+  ] as const)
+    assert.equal(currentSchoolYearStart(new Date(date)), start);
+  assert.equal(schoolYearLabel(2099), "2099–00");
+  const request = boundaryRequest(parcel, 2027);
+  assert.match(
+    request,
+    /2027–28 school year \(July 1, 2027 through June 30, 2028\)/,
+  );
+  assert.match(request, /approved changes and effective dates/);
+  assert.doesNotMatch(request, /2026|Moreland|Campbell Union High/);
 });
 test("MCOE descriptions are county-specific and include their publishing page", () => {
   const urls = new Set<string>();

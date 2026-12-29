@@ -207,14 +207,39 @@ export const boundaryContacts: Record<
   },
 };
 
+// § 37200 uses July 1 through June 30, including when the family is
+// searching from outside California. District classroom calendars vary.
+export function currentSchoolYearStart(now = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Los_Angeles",
+    year: "numeric",
+    month: "numeric",
+  }).formatToParts(now);
+  const year = Number(parts.find((part) => part.type === "year")!.value);
+  const month = Number(parts.find((part) => part.type === "month")!.value);
+  return month < 7 ? year - 1 : year;
+}
+
+export function schoolYearLabel(start: number) {
+  return start + "–" + String(start + 1).slice(-2);
+}
+
 export function boundaryRequest(
   p: Pick<Parcel, "street" | "city" | "zip" | "apn" | "county">,
+  start = currentSchoolYearStart(),
 ) {
   return [
-    "Please send the current school district boundary descriptions for",
+    "Please send the school district boundary records for",
     p.street + ", " + p.city + ", CA" + (p.zip ? " " + p.zip : ""),
-    "(" + counties[p.county].name + " County, APN " + p.apn + ").",
-    "Please include the relevant part of the superintendent’s transcript and any applicable board orders, maps, amendments and effective dates for K–5, 6–8 and 9–12, including grade splits (California Education Code §§ 2600 and 35765).",
+    "(" + counties[p.county].name + " County, APN " + p.apn + ")",
+    "for the " +
+      schoolYearLabel(start) +
+      " school year (July 1, " +
+      start +
+      " through June 30, " +
+      (start + 1) +
+      ").",
+    "Please include the relevant part of the superintendent’s transcript and any applicable board orders, maps, approved changes and effective dates for K–5, 6–8 and 9–12, including grade splits (California Education Code §§ 2600 and 35765).",
   ].join(" ");
 }
 // County descriptions cover only that county's portion of a joint district.
@@ -225,6 +250,15 @@ export function boundaryDocuments({
   if (county !== "21" || !Object.hasOwn(marin, cds)) return;
   return marin[cds as keyof typeof marin];
 }
+function statute(section: string, code: "EDC" | "GOV" = "EDC") {
+  return (
+    "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=" +
+    section +
+    ".&lawCode=" +
+    code
+  );
+}
+
 export const officials = {
   marinBill: "https://apps.marincounty.gov/TaxBillOnline",
   marinGuide:
@@ -238,16 +272,18 @@ export const officials = {
   sanMateoFiles: "https://www.smcgov.org/tsd/gis-data-download",
   gazetteer:
     "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html",
-  educationCode:
-    "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=2600.&lawCode=EDC",
-  boundaryOrders:
-    "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=35765.&lawCode=EDC",
-  residency:
-    "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=48200.&lawCode=EDC",
-  residencyExceptions:
-    "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=48204.&lawCode=EDC",
-  residencyEvidence:
-    "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=48204.1.&lawCode=EDC",
+  educationCode: statute("2600"),
+  boundaryOrders: statute("35765"),
+  orderEvidence: statute("35766"),
+  completion: statute("35530"),
+  effectiveDate: statute("35534"),
+  schoolYear: statute("37200"),
+  residency: statute("48200"),
+  residencyExceptions: statute("48204"),
+  residencyEvidence: statute("48204.1"),
+  filingContents: statute("54901", "GOV"),
+  filingOffices: statute("54902", "GOV"),
+  boeRecords: "https://www.boe.ca.gov/info/publicrecords.htm",
   napaHandbook:
     "https://napacoe.org/wp-content/uploads/2026/06/ncoe_governance_team_handbook_final_jJune_2026.pdf#page=7",
   taxAreas: "https://www.boe.ca.gov/proptaxes/sprdcont.htm",

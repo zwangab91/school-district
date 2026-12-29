@@ -51,6 +51,7 @@ import {
   boundaryRequest,
   countyMap,
   countyPortal,
+  currentSchoolYearStart,
   directoryRecord,
   districtSite,
   education,
@@ -58,6 +59,7 @@ import {
   marinAddress,
   officials,
   parcelRecord,
+  schoolYearLabel,
   stateMap,
   stateRecord,
   taxField,
@@ -210,8 +212,33 @@ function CountyDocuments({ districts }: { districts: District[] }) {
 }
 
 function RequestText({ parcel }: { parcel: Parcel }) {
+  const [current] = useState(() => currentSchoolYearStart());
+  const [start, setStart] = useState(current);
+  const request = boundaryRequest(parcel, start);
+  return (
+    <>
+      <label className="form-field request-year">
+        School year for this request
+        <select
+          value={start}
+          onChange={(e) => setStart(Number(e.target.value))}
+        >
+          {[-1, 0, 1, 2].map((offset) => (
+            <option key={offset} value={current + offset}>
+              {schoolYearLabel(current + offset)}
+              {offset === 0 && " · Current"}
+            </option>
+          ))}
+        </select>
+      </label>
+      <p>Only the draft changes. The map and tax records keep their dates.</p>
+      <RequestCopy key={request} request={request} />
+    </>
+  );
+}
+
+function RequestCopy({ request }: { request: string }) {
   const [copy, setCopy] = useState<"new" | "copied" | "manual">("new");
-  const request = boundaryRequest(parcel);
   return (
     <>
       <p className="request">{request}</p>
@@ -232,6 +259,7 @@ function RequestText({ parcel }: { parcel: Parcel }) {
             {copy === "copied" ? "Copied" : "Copy request"}
           </span>
         </button>
+        <Link url={officials.schoolYear}>School year dates · § 37200</Link>
       </div>
       {copy === "manual" && (
         <p role="status">Select the text above to copy the request.</p>
@@ -263,6 +291,29 @@ function BoardRecords({ county }: { county: string }) {
         <BoardLink county={county} />
         <BoundaryLaw />
       </div>
+      <details>
+        <summary>When does a boundary change take effect?</summary>
+        <p>
+          A reorganization generally takes effect on July 1 of the year after
+          the board issues its order. Exceptions apply. Check the effective date
+          for your address with the county.
+        </p>
+        <div className="record-links">
+          <Link url={officials.completion}>Completion · § 35530</Link>
+          <Link url={officials.effectiveDate}>Effective date · § 35534</Link>
+          <Link url={officials.orderEvidence}>Legal effect · § 35766</Link>
+        </div>
+        <p>
+          For changes that require a state filing, you can also ask the county
+          assessor or the State Board of Equalization for the original filing,
+          including the legal description and map.
+        </p>
+        <div className="record-links">
+          <Link url={officials.filingContents}>Filing contents · § 54901</Link>
+          <Link url={officials.filingOffices}>Where filed · § 54902</Link>
+          <Link url={officials.boeRecords}>State records request</Link>
+        </div>
+      </details>
       <details>
         <summary>Residency and enrollment rules</summary>
         <p>

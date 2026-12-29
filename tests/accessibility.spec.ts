@@ -115,13 +115,55 @@ test("rental labels explain tax records and the property leads directly to the l
     );
   }
   await dialog.getByText("Preview and copy a request").click();
+  const year = dialog.getByRole("combobox", {
+    name: "School year for this request",
+  });
+  const current = Number(await year.inputValue());
+  await expect(dialog.locator(".request")).toContainText("July 1, " + current);
+  await expect(
+    dialog.getByRole("link", { name: /School year dates/ }),
+  ).toHaveAttribute(
+    "href",
+    /leginfo\.legislature\.ca\.gov.*37200\.&lawCode=EDC$/,
+  );
   await dialog.getByRole("button", { name: "Copy request" }).click();
   const request = await page.evaluate(() => navigator.clipboard.readText());
   expect(request).toContain("Santa Clara County, APN 30740036");
   expect(request).not.toContain("Moreland");
+  await expect(
+    dialog.getByRole("button", { name: "Copied", exact: true }),
+  ).toBeVisible();
+  const address = page.url();
+  await year.selectOption(String(current + 1));
+  await expect(dialog.locator(".request")).toContainText(
+    "July 1, " + (current + 1) + " through June 30, " + (current + 2),
+  );
+  await dialog.getByRole("button", { name: "Copy request" }).click();
+  const future = await page.evaluate(() => navigator.clipboard.readText());
+  expect(future).toBe(await dialog.locator(".request").innerText());
+  expect(future).not.toBe(request);
+  expect(page.url()).toBe(address);
+  await dialog.getByText("When does a boundary change take effect?").click();
+  await expect(
+    dialog.getByRole("link", { name: /Effective date · §/ }),
+  ).toHaveAttribute("href", /35534\.&lawCode=EDC$/);
+  await expect(
+    dialog.getByRole("link", { name: /Where filed · §/ }),
+  ).toHaveAttribute("href", /54902\.&lawCode=GOV$/);
+  await expect(
+    dialog.getByRole("link", { name: /State records request/ }),
+  ).toHaveAttribute("href", "https://www.boe.ca.gov/info/publicrecords.htm");
   await scan(page);
   await page.keyboard.press("Escape");
   await expect(confirm).toBeFocused();
+  await expect(page.locator(".detail .grade-name")).toHaveText([
+    "Moreland",
+    "Moreland",
+    "Campbell Union High",
+  ]);
+  await confirm.click();
+  await dialog.getByText("Preview and copy a request").click();
+  await expect(year).toHaveValue(String(current));
 });
 
 test("an unchecked property has the same direct residence path on a narrow phone", async ({
@@ -143,6 +185,10 @@ test("an unchecked property has the same direct residence path on a narrow phone
   ).toHaveAttribute("href", /County-School-Districts\/index.html/);
   await dialog.getByText("Preview and copy a request").click();
   await expect(dialog.locator(".request")).toContainText("366 Roundhill Dr");
+  await dialog
+    .getByRole("combobox", { name: "School year for this request" })
+    .selectOption({ index: 3 });
+  await dialog.getByText("When does a boundary change take effect?").click();
   await dialog.getByText("Residency and enrollment rules").click();
   await expect(
     dialog.getByRole("link", { name: /Evidence · §/ }),

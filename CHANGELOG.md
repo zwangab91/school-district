@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.34.0 · 2026-12-29
+
+- Let families choose a school year for a county boundary request. Include its exact start and end dates, ask for approved changes and reset the copy confirmation when the year changes. Keep this choice in the draft only.
+- Link to the legal rules for completion, effective dates and the effect of a board order, along with the state’s filing requirements and records request instructions. Check all 30 legal and contact pages against their published text.
+- Test California’s July rollover, leap years, requests across time zones, clipboard contents and a 320-pixel phone layout.
+
 ## 0.33.0 · 2026-12-29
 
 - Link to the boundary committees in Marin, Santa Clara and Solano, and to Napa’s education board and its 2026 governance handbook. Ask for final orders and effective dates when reviewing a proposal.

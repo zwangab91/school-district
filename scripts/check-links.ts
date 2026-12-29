@@ -95,6 +95,42 @@ const boundaryEvidence = new Map<string, string[]>([
     ],
   ],
   [
+    officials.completion,
+    ["complete when the board of supervisors makes the order"],
+  ],
+  [
+    officials.effectiveDate,
+    ["effective for all purposes on July 1 of the calendar year following"],
+  ],
+  [
+    officials.orderEvidence,
+    [
+      "one year from the date of the order",
+      "the order shall be conclusive evidence",
+    ],
+  ],
+  [
+    officials.schoolYear,
+    [
+      "school year begins on the first day of July and ends on the last day of June",
+    ],
+  ],
+  [
+    officials.filingContents,
+    [
+      "a certified copy of the ordinance or resolution",
+      "a legal description of said boundaries",
+    ],
+  ],
+  [
+    officials.filingOffices,
+    ["filed with each assessor", "State Board of Equalization in Sacramento"],
+  ],
+  [
+    officials.boeRecords,
+    ["Public Records Act request", "BOEPRARequests@boe.ca.gov"],
+  ],
+  [
     officials.residency,
     ["the residency of either the parent or legal guardian"],
   ],
@@ -368,6 +404,8 @@ async function inspect(url: string, refs: Reference[]) {
     // Napa's heading wraps each word in a separate inline span.
     const normalized = text
       .replace(/<\/?span\b[^>]*>/gi, " ")
+      // The BOE encodes the at sign in its records request address.
+      .replace(/&#(?:0*64|x0*40);/gi, "@")
       .replace(/\s+/g, " ")
       .toLowerCase();
     if (

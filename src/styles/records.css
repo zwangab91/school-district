@@ -603,6 +603,18 @@ button.wide {
 .form-field select {
   cursor: pointer;
 }
+.form-field.request-year {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 10px;
+}
+.request-year select {
+  width: auto;
+  max-width: 100%;
+  min-height: 44px;
+}
 .tax-result {
   border-top: 1px solid var(--edge);
   padding-top: 20px;
