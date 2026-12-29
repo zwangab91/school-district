@@ -11,23 +11,25 @@ from download import BASE, client
 # Page positions change across editions. A different PDF needs review before
 # linking directly to its pages. No attendance assignments are copied.
 EDITIONS = {
-    "0161200": (
-        "Elementary",
-        28,
-        "f1124a66883cc7da8d6f1119f3fd85ff0a33df9ec6ddc3d5e79a2ea24111ea60",
-    ),
-    "4369369": (
-        "Type",
-        26,
-        "b10eaa9f3f04d6aa6797110cf76062b3def59cec6fba0a7b5cceef9f89791fbc",
-    ),
-    "4168916": (
-        "ZIP",
-        18,
-        "7ec03d4f47121b113370278a5d0767477194f5a9b77da727af0c90087859d036",
-    ),
+    "0161200": ("Elementary", 28),
+    "4369369": ("Type", 26),
+    "4168916": ("ZIP", 18),
 }
 DATA = BASE / "src" / "data"
+PINS = json.loads((BASE / "scripts/records/guide-pins.json").read_text())
+
+
+def text_from_pdf(cds, url):
+    response = client().get(url, timeout=40)
+    response.raise_for_status()
+    if hashlib.sha256(response.content).hexdigest() != PINS[cds]:
+        raise ValueError(f"Review new guide for {cds}")
+    return subprocess.run(
+        ["pdftotext", "-layout", "-", "-"],
+        input=response.content,
+        capture_output=True,
+        check=True,
+    ).stdout.decode("utf-8")
 
 
 def pages(content, header, count):
@@ -127,20 +129,11 @@ def build():
     tools = json.loads((DATA / "locators.json").read_text())
     output = {}
     references = {}
-    for cds, (header, count, sha) in EDITIONS.items():
+    for cds, (header, count) in EDITIONS.items():
         (link,) = tools[cds]
         if link["label"] != "Street guide":
             raise ValueError(f"Review the source for {cds}")
-        response = client().get(link["url"], timeout=40)
-        response.raise_for_status()
-        if hashlib.sha256(response.content).hexdigest() != sha:
-            raise ValueError(f"Review new guide for {cds}")
-        content = subprocess.run(
-            ["pdftotext", "-layout", "-", "-"],
-            input=response.content,
-            capture_output=True,
-            check=True,
-        ).stdout.decode("utf-8")
+        content = text_from_pdf(cds, link["url"])
         output[cds] = pages(content, header, count)
         if cds == "4369369":
             references[cds] = alum_rock(content)

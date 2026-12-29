@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.23.0 · 2026-12-29
+
+- Link 8,152 unique Marin primary addresses to exact pages in Ross Valley School District’s 2024 residence list. Show the registration guidance and county education office documents alongside the records. Leave school placement and tax areas independent of this reference.
+- Show the state boundary record in parcel verification. For the six districts with records in two Bay Area counties, offer both counties’ contacts, documents and tax codes in one profile.
+- Check the complete files against the reviewed editions for 34 county documents and four district street guides. Add a map screenshot and an example property to the quick start.
+
 ## 0.22.0 · 2026-12-29
 
 - Draw the California Department of Education’s 2025–26 district boundaries for all 166 active agencies by default. Compare the 2026 school tax areas on the same map. Switch either source without changing grades, rental filters or parcel results.

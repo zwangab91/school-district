@@ -81,6 +81,18 @@ test("map, search results and parcel evidence pass automated accessibility check
   await scan(page);
 });
 
+test("district residence and county document links are accessible on a small phone", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 735 });
+  await page.goto("/?county=21&apn=006-121-19");
+  await expect(page.locator(".residence-reference")).toBeVisible();
+  await scan(page);
+  await page.getByRole("button", { name: "Verify records" }).click();
+  await expect(page.locator(".county-documents")).toBeVisible();
+  await scan(page);
+});
+
 test("narrow phones keep grade controls, filters and the results list accessible", async ({
   page,
 }) => {

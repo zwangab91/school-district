@@ -475,6 +475,12 @@ test("a Marin address points to both primary sources and a separate manual tax a
   await page.goto("/?county=21&apn=006-121-19");
   const property = page.locator(".detail");
   await expect(property).toContainText("25 Buena Vista");
+  await expect(
+    property.getByRole("link", { name: /Residence list · p. 30/ }),
+  ).toHaveAttribute("href", /Revised2024\.pdf#page=30$/);
+  await expect(
+    property.getByRole("link", { name: /Registration guidance/ }),
+  ).toHaveAttribute("href", /rossvalleyschools.org\/student-registration/);
   await expect(property.locator(".grade-name")).toHaveCount(0);
   await property.getByRole("button", { name: "Copy APN 006-121-19" }).click();
   await expect(property).toContainText("APN copied");
@@ -483,6 +489,15 @@ test("a Marin address points to both primary sources and a separate manual tax a
   );
   await property.getByRole("button", { name: "Verify records" }).click();
   const dialog = page.getByRole("dialog");
+  await expect(
+    dialog.getByRole("link", { name: /Residence list · p. 30/ }),
+  ).toHaveAttribute("href", /Revised2024\.pdf#page=30$/);
+  await expect(
+    dialog.getByRole("link", { name: /Boundary description/ }),
+  ).toHaveAttribute(
+    "href",
+    /marinschools.org\/fs\/resource-manager\/view\/5d51ea86/,
+  );
   await expect(
     dialog.getByRole("link", { name: /Address row/ }),
   ).toHaveAttribute("href", /Situs_Address_Points.*00612119/);

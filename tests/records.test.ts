@@ -39,11 +39,49 @@ import {
   stateRecord,
 } from "../src/lib/sources.ts";
 import areas from "../src/data/tax-areas.json" with { type: "json" };
+import { residencePage } from "../src/lib/residence.ts";
 
 const local: ReadFile = async <T>(path: string) => {
   const file = await readFile("public/records/" + path);
   return unpackData<T>(Uint8Array.from(file).buffer);
 };
+
+test("Ross Valley page references require the exact county address and edition", async () => {
+  const p = (await findAPN("00612119", local)).find((p) => p.county === "21")!;
+  const book = await local<{
+    url: string;
+    modified: number;
+    rows: Record<string, unknown[]>;
+  }>("marin/ross-valley.gz");
+  assert.equal(Object.keys(book.rows).length, 8152);
+  const ref = residencePage(p, book);
+  assert.equal(ref?.page, 30);
+  assert.match(
+    ref!.url,
+    /Residence_Listings_for_School_of_ResidenceRevised2024\.pdf#page=30$/,
+  );
+  assert.match(
+    ref!.instructions,
+    /rossvalleyschools.org\/student-registration/,
+  );
+  for (const other of [
+    { county: "43" },
+    { apn: "006-121-20" },
+    { area: "008004" },
+    { zip: "94901" },
+    { situs: { ...p.situs, street: "25 1/2 BUENA VISTA" } },
+    { situs: { ...p.situs, city: "FAIRFAX" } },
+  ])
+    assert.equal(residencePage({ ...p, ...other }, book), undefined);
+  for (const other of [
+    { url: "https://example.com" },
+    { modified: book.modified - 1 },
+    { rows: null },
+    { rows: { [p.apn]: [...book.rows[p.apn].slice(0, 3), 247] } },
+  ])
+    assert.equal(residencePage(p, { ...book, ...other }), undefined);
+  assert.deepEqual(p.assignments, []);
+});
 
 test("every Bay Area county has a parcel index and Marin links both identifiers without a tax area", async () => {
   assert.equal(indexedCount, 2145155);

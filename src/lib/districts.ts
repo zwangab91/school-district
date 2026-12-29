@@ -59,8 +59,16 @@ export const districtOptions = Array.from(agencies.values(), (records) => {
       .map((d) => counties[d.county].name)
       .sort()
       .join(" & ") + (records.length === 1 ? " County" : " counties");
-  return { district, countyNames };
+  return { district, countyNames, records };
 });
+const agencyDirectory = new Map(
+  districtOptions.map((group) => [group.district.cds, group]),
+);
+export function districtGroup(d: District) {
+  const group = agencyDirectory.get(d.cds);
+  if (!group) throw new Error("Unknown district");
+  return group;
+}
 const areas = taxAreas as unknown as Record<
   string,
   Record<string, Record<string, Range>>

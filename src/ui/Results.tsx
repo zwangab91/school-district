@@ -26,6 +26,7 @@ import {
   type Level,
   visibleAssignments,
   counties,
+  districtGroup,
   span,
   districts,
 } from "../lib/districts.ts";
@@ -490,6 +491,11 @@ export function Results({
         {visible.map((d) => (
           <DistrictRow
             d={d}
+            location={
+              search.outlines === "education"
+                ? districtGroup(d).countyNames
+                : counties[d.county].name + " County"
+            }
             hover={actions.hover}
             onHover={actions.onHover}
             onClick={() => actions.modal({ kind: "district", district: d })}
@@ -586,11 +592,13 @@ export function Results({
 }
 function DistrictRow({
   d,
+  location,
   onClick,
   hover,
   onHover,
 }: {
   d: District;
+  location: string;
   onClick: () => void;
   hover: string;
   onHover: (value: string) => void;
@@ -620,8 +628,7 @@ function DistrictRow({
       <span>
         <strong>{d.name}</strong>
         <small>
-          {counties[d.county].name} County · Grades{" "}
-          {d.ranges.map(span).join(" / ")}
+          {location} · Grades {d.ranges.map(span).join(" / ")}
         </small>
       </span>
       <ChevronRight size={18} />

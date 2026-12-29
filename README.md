@@ -2,6 +2,21 @@
 
 A Bay Area home search with district boundaries for elementary, middle and high school. Trace each parcel’s school tax districts to the county and state records.
 
+## Run the app
+
+Use Node.js 24.5+ and a current browser. The district tables, parcel indexes and street map ship with the app. Live checks and rental photos need a network connection. No map key, account, database or geocoding service is required.
+
+```sh
+npm ci
+npm run dev
+```
+
+Try **831 Gale Dr, Campbell** and select **Fit districts**. All three grade bands start together. Use **Verify records** to check the county parcel, tax area and individual district sources. [Explore more examples](#explore-nestline) · [Review coverage](#parcel-records) · [Run tests](#build-and-test) · [Version history](CHANGELOG.md)
+
+![Nestline showing the Moreland and Campbell Union High boundaries, all grade bands, and verification links for a Campbell parcel](docs/district-map.png)
+
+[California Department of Education district map](https://data.ca.gov/@california-department-of-education/california-school-district-areas-2025-26) · [Protomaps](https://protomaps.com) · [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+
 ## Which authority answers which question?
 
 **Where is the legal school district line?** [California Education Code § 2600](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=2600.&lawCode=EDC) directs the county superintendent to maintain a transcript of the boundaries in the board of supervisors’ records. Ask the education office to confirm the current description for the parcel and date in question. **Verify records** includes a local contact, links to education-office tools where available and a copyable request. Nestline cannot certify a district of residence.
@@ -20,18 +35,13 @@ Some districts have special placement rules. [San Francisco](https://www.sfusd.e
 
 Street-guide shortcuts open the original district PDFs. A page link alone cannot establish residence or imply that a house number is in range. Check all directions, number ranges, ZIP codes and odd/even rules in the linked guide.
 
+- **25 Buena Vista, San Anselmo** links to [page 30 of the Ross Valley School District residence list](https://resources.finalsite.net/images/v1761073344/rossvalleyschoolsorg/a2jtodyk8mac1lxv079p/Residence_Listings_for_School_of_ResidenceRevised2024.pdf#page=30). The [district’s registration instructions](https://www.rossvalleyschools.org/student-registration/new-student-registration) direct families to this 2024 document. The link requires an exact, unique street and town in the document and the full county address file, including secondary addresses when checking for duplicates. The published index contains 8,152 primary addresses. It skips records with only a ZIP in the town column. This shortcut cannot establish a current assignment.
 - For a parcel in the Alum Rock school tax area, **Confirm school placement** can also show a printed number range. The reference requires a unique row for the city, street, direction, type, number, side and ZIP. Try **600 S Sunset Ave, San Jose** and see page 23. Livermore uses street-name page links because its directional and grade-specific instructions require interpretation.
 - In the absence of an indexed parcel, a city name can suggest a county resource. For Daly City and Colma, search may also show a page and number-column entry in [Jefferson Elementary’s 2026–27 guide](https://www.jsd.k12.ca.us/files/user/2781/file/BOUNDARY-BOOK-2026-2027%282%29.pdf). Try **499 Abbot Ave, Daly City** to see an explicit gap. Unsupported expressions or overlapping rules never select a range. The guide text is a reading aid. No campus data is imported. Neither address guide determines the district or changes any map geometry.
 
-## Run the app
+## Explore Nestline
 
-Use Node.js 24.5+ and a current browser. The district tables, parcel indexes and street map ship with the app. Live checks and rental photos need a network connection. No map key, account, database or geocoding service is required.
-
-```sh
-npm ci
-npm run dev
-```
-
+- Open a district name on the education map to check its California boundary record. Six districts have records in two Bay Area counties. Try **Shoreline Unified** and choose Marin or Sonoma under **County of the property** for the corresponding office, board, maps and tax district number.
 - Start near Campbell. Zoom or pan to update the rentals. Switch **For rent** to **Districts only** to browse the boundary layer without prices.
 - Turn on K–5, 6–8 and 9–12 together or separately. Shared districts have one outline. A separate upper district uses a dashed outline when combined with a lower layer. Open **Map key** for details. The source selector and the map key both let you switch between California’s education and tax outlines. Grade settings stay in place. Saved searches, property and comparison links keep the map source. Searches saved before v0.22 open the original tax layer.
 - Rental cards follow the selected grades. Hover or focus a card or a single price pin to highlight its outlines for its recorded districts. Choose the district name on a card to review all grades, including any split within a grade band.
@@ -120,7 +130,7 @@ The district build with `--fetch` refreshes the CDE geography before assigning c
 
 Reassess identifiers, coverage exceptions and grade ranges before changing roll years. Sources are live government services and can change after a release.
 
-To reproduce just the PDF page index, install Poppler's `pdftotext` and run `.venv/bin/python scripts/records/guides.py`. The script checks each edition's digest, layout and page count. Review any changed PDF and its sponsoring district page before updating the fingerprints or publishing new page links.
+To reproduce just the PDF page index, install Poppler's `pdftotext` and run `.venv/bin/python scripts/records/guides.py`. Run `.venv/bin/python scripts/records/ross_valley.py` after the Marin address build to refresh the exact residence links. The scripts check each edition's digest, layout and page count. Review any changed PDF and its sponsoring district page before updating the fingerprints or publishing new page links.
 
 Run `.venv/bin/python scripts/records/marin.py` to match the official boundary documents to the county's district headings. The script checks all 34 PDFs against [reviewed digests](scripts/records/marin-pins.json) before writing any links.
 
@@ -175,7 +185,7 @@ The default live audit checks all nine state map pages and a sample across the s
 
 ## Review source links
 
-Run `npm run audit:links` to check the public pages linked for counties, district resources, locators and local grade references. Include `-- --directory` to also check every agency’s exact state directory ID and education boundary record, including ID, year, name and type. Append `--verbose` after the separator for a list of destinations. These checks run on demand, send no property details and flag unexpected changes of host, locator destinations, missing sections and PDF responses.
+Run `npm run audit:links` to check the public pages linked for counties, district resources, locators and local grade references. Include `-- --directory` to also check every agency’s exact state directory ID and education boundary record, including ID, year, name and type. Append `--verbose` after the separator for a list of destinations. The check compares 34 Marin County documents and four district guides to the original file digests. Use `npm run audit:links -- --documents` to check just these 38 documents. These checks run on demand, send no property details and flag unexpected changes of host, locator destinations, missing sections and PDF responses.
 
 [County search forms](src/lib/sources.ts) include the Assessor’s referral where a separate service provides the lookup. The audit checks for each specific search URL on the linked [Alameda](https://www.acassessor.org/homeowners/assessed-value-look-up/), [Napa](https://www.napacounty.gov/1055/Real-Property), [San Francisco](https://www.sf.gov/departments--assessor-recorder), [Solano](https://www.solanocounty.gov/government/assessorrecorder) and [Sonoma](https://sonomacounty.gov/administrative-support-and-fiscal-services/clerk-recorder-assessor/assessor/real-property/search-parcel-info) pages. A consumer lookup never supplies a school assignment to the app.
 

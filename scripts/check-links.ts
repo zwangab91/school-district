@@ -1,6 +1,10 @@
 // Optional reachability audit of the exact public links used by the application.
 // No property identifiers, household addresses, or locator queries are sent.
 import { setTimeout as pause } from "node:timers/promises";
+import { createHash } from "node:crypto";
+import guidePins from "./records/guide-pins.json" with { type: "json" };
+import marinPins from "./records/marin-pins.json" with { type: "json" };
+import marinDocuments from "../src/data/marin.json" with { type: "json" };
 import {
   counties,
   districtOptions,
@@ -123,6 +127,22 @@ const redirects = new Map([
 ]);
 const referrals = new Map<string, string>();
 referrals.set(educationMap.source, educationMap.item + "_0");
+
+// A revised street guide can move a residence to another page, even if the
+// published URL stays the same. Check each original document in full.
+const indexedDocuments = new Map<string, string>();
+for (const cds of Object.keys(marinPins) as (keyof typeof marinPins)[]) {
+  for (const field of ["description", "map"] as const)
+    indexedDocuments.set(marinDocuments[cds][field], marinPins[cds][field]);
+}
+for (const [cds, digest] of Object.entries(guidePins)) {
+  const d = districtOptions.find((v) => v.district.cds === cds)!.district;
+  const pdf = schoolTools(d).find(
+    (v) => v.label === "Street guide" || v.label === "Residence list (PDF)",
+  )!;
+  indexedDocuments.set(new URL(pdf.url).href, digest);
+  if (cds === "2175002") referrals.set(districtResource(cds)!.url, pdf.url);
+}
 for (const { url, referral } of Object.values(lookupForms)) {
   redirects.set(url, url);
   if (referral) referrals.set(referral, url);
@@ -183,20 +203,31 @@ async function inspect(url: string, refs: Reference[]) {
   if (!reader) throw new Error("Empty response");
   let text = "";
   const decoder = new TextDecoder();
+  const expected = indexedDocuments.get(url);
+  const digest = expected ? createHash("sha256") : undefined;
+  let bytes = 0;
   const htmlCheck =
     referrals.has(url) ||
     refs.some((t) => t.cds || t.fragment.startsWith("#fs-panel-"));
   const cap = htmlCheck ? 3_000_000 : 140_000;
   try {
-    while (text.length < cap) {
+    while (digest || text.length < cap) {
       const { done, value } = await reader.read();
       if (done) break;
+      if (digest) {
+        bytes += value.byteLength;
+        if (bytes > 16_000_000) throw new Error("Review source document size");
+        digest.update(value);
+        if (text.length >= 5) continue;
+      }
       text += decoder.decode(value, { stream: true });
-      if (text.startsWith("%PDF-")) break;
+      if (!digest && text.startsWith("%PDF-")) break;
     }
   } finally {
     await reader.cancel();
   }
+  if (digest && digest.digest("hex") !== expected)
+    throw new Error("Source document changed, review the linked edition");
   if (!text.trim()) throw new Error("Empty response");
   const target = referrals.get(url);
   if (target && !text.includes(target))
@@ -268,6 +299,18 @@ async function checkPage(url: string, refs: Reference[]) {
     console.warn("RETRY", url, error.message);
     await pause(1500);
     await inspect(url, refs);
+  }
+}
+
+// A PDF with an updated URL needs review even if it still downloads.
+for (const url of indexedDocuments.keys())
+  if (!sites.get(new URL(url).hostname)?.has(url))
+    throw new Error("Missing pinned document in source audit: " + url);
+if (process.argv.includes("--documents")) {
+  for (const [host, pages] of sites) {
+    for (const url of pages.keys())
+      if (!indexedDocuments.has(url)) pages.delete(url);
+    if (!pages.size) sites.delete(host);
   }
 }
 

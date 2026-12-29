@@ -93,6 +93,14 @@
 button.wide {
   margin-top: 18px;
 }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .external,
 .phone {
   color: var(--green);
@@ -192,6 +200,23 @@ button.wide {
 }
 .proof-heading {
   margin-top: 24px;
+}
+.residence-reference {
+  margin: 14px 0;
+  background: var(--soft);
+  padding: 15px 16px;
+  border-radius: 14px;
+}
+.residence-reference h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  margin: 0 0 6px;
+}
+.residence-reference h3 svg {
+  flex-shrink: 0;
+  color: var(--green);
 }
 .marin-guide {
   margin: 12px 0;

@@ -6,6 +6,7 @@ import {
   counties,
   districts,
   districtOptions,
+  districtGroup,
   allLevels,
 } from "../src/lib/districts.ts";
 import { homesById, districtFrame } from "../src/lib/homes.ts";
@@ -23,6 +24,20 @@ async function asset(key: string) {
     Uint8Array.from(buffer).buffer,
   );
 }
+
+test("joint district contacts retain each county's distinct records", () => {
+  const groups = districtOptions.filter((g) => g.records.length > 1);
+  assert.equal(groups.length, 6);
+  for (const group of groups) {
+    assert.equal(new Set(group.records.map((d) => d.county)).size, 2);
+    for (const d of group.records) {
+      assert.equal(districtGroup(d), group);
+      assert.ok(group.countyNames.includes(counties[d.county].name));
+      assert.deepEqual(d.ranges, group.district.ranges);
+      assert.equal(d.name, group.district.name);
+    }
+  }
+});
 
 test("two separately identified maps cover the same active agencies without assigning by location", async () => {
   const agencies = new Set(districtOptions.map((d) => d.district.cds));

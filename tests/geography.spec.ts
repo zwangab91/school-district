@@ -15,6 +15,11 @@ test("switch official map sources while preserving the selected property and gra
   const grades = page.locator(".detail .grade-name");
   const names = ["Moreland", "Moreland", "Campbell Union High"];
   await expect(grades).toHaveText(names);
+  await page.getByRole("button", { name: "Verify records" }).click();
+  await expect(
+    page.getByRole("link", { name: /boundary record for Moreland/ }),
+  ).toHaveAttribute("href", /DistrictAreas2526.*4369575/);
+  await page.keyboard.press("Escape");
   await expect(select).toContainText("2025–26");
   await page.getByRole("button", { name: "Fit districts" }).click();
   await expect(page.locator(".map-label.overview")).toHaveCount(2);
@@ -93,6 +98,47 @@ test("a missing state file cannot cause the other outlines to appear under the w
   await error.click();
   await expect(moreland).toBeVisible();
   await expect(error).toHaveCount(0);
+});
+
+test("a joint education district opens each county’s own record links", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "For rent", exact: true }).click();
+  await page.getByRole("button", { name: /Districts only/ }).click();
+  const search = page.getByRole("combobox", { name: /Search address/ });
+  await search.fill("Shoreline Unified");
+  await page
+    .getByRole("option")
+    .filter({ hasText: "Shoreline Unified" })
+    .click();
+  const row = page.locator('.district-option[data-district="2173361"]');
+  await expect(row).toContainText("Marin & Sonoma counties");
+  await row.click();
+  const dialog = page.getByRole("dialog");
+  const choose = dialog.getByRole("combobox", {
+    name: "County of the property",
+  });
+  await expect(choose).toHaveValue("210047");
+  await expect(
+    dialog.getByRole("link", { name: /Boundary description/ }),
+  ).toHaveAttribute("href", /marinschools.org.*e711ff36/);
+  const title = dialog.getByRole("heading", { name: "Shoreline Unified" });
+  const map = dialog.getByRole("link", { name: "State tax area data" });
+  const oldUrl = await map.getAttribute("href");
+  await choose.selectOption("490118");
+  await expect(
+    dialog.getByRole("link", { name: /Sonoma County Office of Education/ }),
+  ).toBeVisible();
+  await expect(
+    dialog.getByRole("link", { name: /Boundary description/ }),
+  ).toHaveCount(0);
+  await expect(dialog).toContainText("BOE district 0118");
+  await expect(map).not.toHaveAttribute("href", oldUrl!);
+  await expect(title).toBeVisible();
+  await choose.selectOption("210047");
+  await expect(map).toHaveAttribute("href", oldUrl!);
+  await expect(dialog).toContainText("BOE district 0047");
 });
 
 test("both choices stay on screen on a small phone", async ({ page }) => {

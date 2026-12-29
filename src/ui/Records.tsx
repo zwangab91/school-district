@@ -23,6 +23,7 @@ import {
   assignments,
   byLevel,
   counties,
+  districtGroup,
   levels,
   span,
   year,
@@ -69,19 +70,23 @@ import {
   type Checks,
 } from "./RecordCheck.tsx";
 import type { StreetExcerpt } from "../lib/streetGuides.ts";
+import { readResidencePage } from "../lib/residence.ts";
 
 export function Link({
   url,
   children,
+  context,
   className = "external",
 }: {
   url: string;
   children: ReactNode;
+  context?: string;
   className?: string;
 }) {
   return (
     <a className={className} target="_blank" rel="noreferrer" href={url}>
       {children}
+      {context && <span className="sr-only"> {context}</span>}
       <ArrowUpRight size={15} aria-label="Opens in a new tab" />
     </a>
   );
@@ -163,9 +168,9 @@ function BoundaryCheck({ parcel: p }: { parcel: Parcel }) {
     <div className="boundary-check">
       <h3>Confirm the district of residence</h3>
       <p>
-        These tax records don’t establish the legal boundary. Ask the county
-        superintendent to check this parcel against the boundary description on
-        file.
+        {p.area ? "These tax records don’t establish the legal boundary. " : ""}
+        Ask the county superintendent to check this parcel against the boundary
+        description on file.
       </p>
       {p.county === "43" && (
         <p>
@@ -439,6 +444,9 @@ function GradeSources({ rows }: { rows: Assignment[] }) {
         return (
           <div className="record-links" key={d.code}>
             <Link url={directoryRecord(d)}>{d.name}</Link>
+            <Link url={educationRecord(d.cds)} context={"for " + d.name}>
+              {educationMap.edition} boundary record
+            </Link>
             {show && <Link url={source}>Local grade information</Link>}
           </div>
         );
@@ -483,7 +491,61 @@ function CopyAPN({ parcel }: { parcel: Parcel }) {
   );
 }
 
+function ResidenceReference({
+  parcel,
+  details,
+}: {
+  parcel: Parcel;
+  details?: boolean;
+}) {
+  const [match, setMatch] =
+    useState<Awaited<ReturnType<typeof readResidencePage>>>();
+  useEffect(() => {
+    let current = true;
+    void readResidencePage(parcel).then((ref) => {
+      if (current) setMatch(ref);
+    });
+    return () => {
+      current = false;
+    };
+  }, [parcel]);
+  if (!match) return null;
+  return (
+    <>
+      <div className="residence-reference">
+        <h3>
+          <BookOpen size={17} /> Ross Valley School District
+        </h3>
+        <p>
+          The district’s 2024 residence list includes {parcel.street},{" "}
+          {parcel.city}. Confirm current boundaries with the county.
+        </p>
+        <div className="record-links">
+          <Link url={match.url}>Residence list · p. {match.page}</Link>
+          <Link url={match.instructions}>Registration guidance</Link>
+        </div>
+      </div>
+      {details && <CountyDocuments districts={[match.issuer]} />}
+    </>
+  );
+}
+
 export function MarinGuide({
+  parcel,
+  manual,
+}: {
+  parcel: Parcel;
+  manual: () => void;
+}) {
+  return (
+    <>
+      <ResidenceReference key={parcel.id} parcel={parcel} />
+      <MarinTaxLookup parcel={parcel} manual={manual} />
+    </>
+  );
+}
+
+function MarinTaxLookup({
   parcel,
   manual,
 }: {
@@ -522,6 +584,7 @@ function MarinProof({
       <p className="lead">
         {p.street}, {p.city}, CA {p.zip}
       </p>
+      <ResidenceReference key={p.id} parcel={p} details />
       <BoundaryCheck parcel={p} />
       <h3 className="proof-heading">Trace the tax records</h3>
       <ol className="proof">
@@ -548,7 +611,7 @@ function MarinProof({
             <Link url={officials.marinGuide}>Bill guide</Link>
             <Link url={officials.marinAssessor}>Ask the Assessor</Link>
           </div>
-          <MarinGuide parcel={p} manual={manual} />
+          <MarinTaxLookup parcel={p} manual={manual} />
         </li>
       </ol>
       <p className="fine-print">
@@ -697,7 +760,7 @@ export function Record({
 }
 
 export function DistrictProfile({
-  d,
+  d: selected,
   source,
   onChoose,
 }: {
@@ -705,7 +768,11 @@ export function DistrictProfile({
   source: BoundarySource;
   onChoose: () => void;
 }) {
+  const { records, countyNames } = districtGroup(selected);
+  const [code, setCode] = useState(selected.code);
+  const d = records.find((r) => r.code === code) ?? selected;
   const color = districtColor(d);
+  const outside = !Object.hasOwn(counties, d.cds.slice(0, 2));
   return (
     <div className="district-profile">
       <span
@@ -716,7 +783,7 @@ export function DistrictProfile({
       </span>
       <h2 id="dialog-title">{d.name}</h2>
       <p className="lead">
-        {counties[d.county].name} County ·{" "}
+        {countyNames} ·{" "}
         {d.kind === "high"
           ? "High school"
           : d.kind === "unified"
@@ -731,6 +798,10 @@ export function DistrictProfile({
       </div>
       <p>
         {d.ranges.length > 1 ? "Grade coverage varies by tax rate area. " : ""}
+        {outside &&
+          "Grades and records are for the " +
+            counties[d.county].name +
+            " County portion. "}
         {source === "education"
           ? "The map shows California’s " +
             educationMap.edition +
@@ -743,7 +814,6 @@ export function DistrictProfile({
         Show district on map
         <ChevronRight size={17} />
       </button>
-      <CountyDocuments districts={[d]} />
       <h3>District and enrollment</h3>
       <PlacementNote d={d} />
       <div className="link-stack">
@@ -767,6 +837,19 @@ export function DistrictProfile({
         )}
       </div>
       <h3>County and state records</h3>
+      {records.length > 1 && (
+        <label className="form-field">
+          County of the property
+          <select value={d.code} onChange={(e) => setCode(e.target.value)}>
+            {records.map((r) => (
+              <option value={r.code} key={r.code}>
+                {counties[r.county].name} County
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      <CountyDocuments districts={[d]} />
       <div className="link-stack">
         <div className="record-links">
           <Link url={educationMap.source}>
