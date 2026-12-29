@@ -28,11 +28,12 @@ import {
 } from "lucide-react";
 import { openMap, moveTo, camera, latLng, bounds } from "./base.ts";
 import {
-  addBoundary,
   drawings,
   districtColor,
   getRegions,
+  layerGrades,
   neededFiles,
+  overlappingLayers,
   styleFor,
   type Region,
 } from "./areas.ts";
@@ -110,7 +111,9 @@ export function DistrictMap(props: MapProps) {
   const [attempt, setAttempt] = useState(0);
   const [cluster, setCluster] = useState<Home[]>([]);
   const [occluded, setOccluded] = useState<Box[]>([]);
-  const paths = useRef(new Map<Region["feature"], L.GeoJSON>());
+  const paths = useRef(
+    new Map<Region["feature"], { line: L.GeoJSON; casing?: L.GeoJSON }>(),
+  );
   const change = useRef(props.onView);
   const start = useRef(props.target);
   const applied = useRef(props.target);
@@ -295,10 +298,22 @@ export function DistrictMap(props: MapProps) {
     referenceRows,
   ]);
 
+  const companions = useMemo(
+    () =>
+      props.district && focus.length && !detail && !comparison && !referenceRows
+        ? overlappingLayers(source, props.district.cds, visible)
+        : [],
+    [props.district, focus, detail, comparison, referenceRows, source, visible],
+  );
   const emphasis = useMemo(() => {
     if (props.hoverDistricts.length) return props.hoverDistricts;
-    if (props.hover.startsWith("district:") && !detail)
-      return [props.hover.slice(9)];
+    if (props.hover.startsWith("district:") && !detail) {
+      const id = props.hover.slice(9);
+      // Keep a mixed-grade search legible even when a source menu closes
+      // over a neighboring district or the pointer crosses its label.
+      if (!companions.length) return [id];
+      return [...new Set([...focus, ...companions, id])];
+    }
     const active = comparison?.find(
       (item) => props.hover === "home:" + item.label,
     );
@@ -306,7 +321,7 @@ export function DistrictMap(props: MapProps) {
       return active.detail.parcel.assignments
         .filter((a) => activeLevels([a.range], props.levels).length)
         .map((a) => a.district.cds);
-    return focus;
+    return [...focus, ...companions];
   }, [
     props.hover,
     props.hoverDistricts,
@@ -314,6 +329,7 @@ export function DistrictMap(props: MapProps) {
     comparison,
     props.levels,
     focus,
+    companions,
   ]);
   useLayoutEffect(() => {
     if (!map || !view) return;
@@ -321,20 +337,35 @@ export function DistrictMap(props: MapProps) {
     const present = new Set(visible.map((r) => r.feature));
     for (const [f, path] of cache) {
       if (!present.has(f)) {
-        path.remove();
+        path.line.remove();
+        path.casing?.remove();
         cache.delete(f);
       }
     }
-    for (const region of visible) {
+    // Within each group drawings are solid first, dashed second. A dimmed
+    // neighbor must never paint over a highlighted shared border.
+    const priority = (r: Region) => Number(emphasis.includes(r.district.cds));
+    for (const region of [...visible].sort(
+      (a, b) => priority(a) - priority(b),
+    )) {
+      const add = () =>
+        L.geoJSON(region.feature, { interactive: false }).addTo(map);
       let path = cache.get(region.feature);
       if (!path) {
-        path = addBoundary(region);
+        path = { line: add() };
         cache.set(region.feature, path);
-        path.addTo(map);
       }
-      path.setStyle(styleFor(region, emphasis, view.zoom));
+      const { line, casing } = styleFor(region, emphasis, view.zoom);
+      if (casing) {
+        path.casing ??= add();
+        path.casing.setStyle(casing).bringToFront();
+      } else if (path.casing) {
+        path.casing.remove();
+        delete path.casing;
+      }
+      path.line.setStyle(line);
       if (region.dashed || emphasis.includes(region.district.cds))
-        path.bringToFront();
+        path.line.bringToFront();
     }
   }, [visible, map, view, emphasis]);
 
@@ -359,11 +390,17 @@ export function DistrictMap(props: MapProps) {
       blocked,
     );
     const letters = comparisonPins(map, comparison ?? [], blocked);
-    const propertyGrades: Record<string, string> = {};
+    const labelGrades: Record<string, string> = {};
     for (const { district, range } of assignments) {
-      const previous = propertyGrades[district.cds];
-      propertyGrades[district.cds] =
+      const previous = labelGrades[district.cds];
+      labelGrades[district.cds] =
         previous !== undefined && previous !== span(range) ? "" : span(range);
+    }
+    if (companions.length) {
+      for (const { district } of visible) {
+        if (focus.includes(district.cds) || companions.includes(district.cds))
+          labelGrades[district.cds] = layerGrades(district, props.levels) ?? "";
+      }
     }
     const labels = positionLabels(
       map,
@@ -372,7 +409,8 @@ export function DistrictMap(props: MapProps) {
       focus,
       props.overview || !!comparison,
       !!onDistrictView,
-      propertyGrades,
+      labelGrades,
+      companions,
     );
     return { pins, labels, location, letters };
   }, [
@@ -384,6 +422,8 @@ export function DistrictMap(props: MapProps) {
     comparison,
     assignments,
     focus,
+    companions,
+    props.levels,
     occluded,
     props.hideDistrictFocus,
     props.overview,
@@ -437,62 +477,72 @@ export function DistrictMap(props: MapProps) {
         layout &&
         createPortal(
           <>
-            {layout.labels.map(({ x, y, r, lines, width, grades, anchor }) => (
-              <Fragment key={r.district.code}>
-                {anchor && (
-                  <span
-                    className="pin-leader"
-                    aria-hidden="true"
+            {layout.labels.map(
+              ({ x, y, r, lines, width, grades, anchor, paired }) => (
+                <Fragment key={r.district.code}>
+                  {anchor && (
+                    <span
+                      className="pin-leader"
+                      aria-hidden="true"
+                      style={{
+                        background: districtColor(r.district).text,
+                        left: anchor.x,
+                        top: anchor.y,
+                        width: Math.hypot(x - anchor.x, y - anchor.y),
+                        transform:
+                          "rotate(" +
+                          Math.atan2(y - anchor.y, x - anchor.x) +
+                          "rad)",
+                      }}
+                    />
+                  )}
+                  <button
+                    data-district={r.district.cds}
+                    aria-description={
+                      paired
+                        ? (r.dashed ? "Dashed" : "Solid") +
+                          " boundary. Open district records and sources."
+                        : undefined
+                    }
+                    title={
+                      r.district.name +
+                      " · district records and boundary sources"
+                    }
+                    className={
+                      "map-label" +
+                      (props.overview || comparison ? " overview" : "") +
+                      (paired ? " paired" : "") +
+                      (anchor ? " callout" : "") +
+                      (r.dashed ? " upper" : "") +
+                      (emphasis.length && !emphasis.includes(r.district.cds)
+                        ? " dim"
+                        : "")
+                    }
                     style={{
-                      background: districtColor(r.district).text,
-                      left: anchor.x,
-                      top: anchor.y,
-                      width: Math.hypot(x - anchor.x, y - anchor.y),
-                      transform:
-                        "rotate(" +
-                        Math.atan2(y - anchor.y, x - anchor.x) +
-                        "rad)",
+                      left: x,
+                      top: y,
+                      width,
+                      color: districtColor(r.district).text,
                     }}
-                  />
-                )}
-                <button
-                  data-district={r.district.cds}
-                  title={
-                    r.district.name + " · district records and boundary sources"
-                  }
-                  className={
-                    "map-label" +
-                    (props.overview || comparison ? " overview" : "") +
-                    (anchor ? " callout" : "") +
-                    (r.dashed ? " upper" : "") +
-                    (emphasis.length && !emphasis.includes(r.district.cds)
-                      ? " dim"
-                      : "")
-                  }
-                  style={{
-                    left: x,
-                    top: y,
-                    width,
-                    color: districtColor(r.district).text,
-                  }}
-                  onMouseEnter={() =>
-                    props.onHover("district:" + r.district.cds)
-                  }
-                  onMouseLeave={() => props.onHover("")}
-                  onFocus={() => props.onHover("district:" + r.district.cds)}
-                  onBlur={() => props.onHover("")}
-                  onClick={() => props.onDistrict(r.district)}
-                >
-                  <GraduationCap size={17} strokeWidth={2.5} />
-                  <span>
-                    {lines.map((line) => (
-                      <span key={line}>{line}</span>
-                    ))}
-                    {grades && <small>{grades}</small>}
-                  </span>
-                </button>
-              </Fragment>
-            ))}
+                    onMouseEnter={() =>
+                      props.onHover("district:" + r.district.cds)
+                    }
+                    onMouseLeave={() => props.onHover("")}
+                    onFocus={() => props.onHover("district:" + r.district.cds)}
+                    onBlur={() => props.onHover("")}
+                    onClick={() => props.onDistrict(r.district)}
+                  >
+                    <GraduationCap size={17} strokeWidth={2.5} />
+                    <span>
+                      {lines.map((line) => (
+                        <span key={line}>{line}</span>
+                      ))}
+                      {grades && <small>{grades}</small>}
+                    </span>
+                  </button>
+                </Fragment>
+              ),
+            )}
             {layout.pins.map(({ items, x, y, offset, below, leader, tip }) => {
               const first = items[0];
               const active = items.some((h) => h.id === props.hover);

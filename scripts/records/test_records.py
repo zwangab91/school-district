@@ -2,13 +2,27 @@ import json
 import unittest
 
 from areas import COUNTIES, crosswalk
-from colors import colors, neighbors
+from colors import colors, layer_overlaps, neighbors
 from districts import EXTRA_GRADES, SOURCES, UPPER_ONLY, grade_ranges
 from download import BASE, records
 from shapely.geometry import shape
 
 
 class DistrictTest(unittest.TestCase):
+    def test_cross_grade_layers_follow_the_selected_map(self):
+        stored = json.loads((BASE / "src/data/layer-overlaps.json").read_text())
+        self.assertEqual(stored, layer_overlaps())
+        for pairs in stored.values():
+            self.assertTrue(all(lower != upper for lower, upper in pairs))
+            self.assertEqual(
+                {lower for lower, upper in pairs if upper == "4369468"},
+                {"4369419", "4369690"},  # Cupertino Union and Sunnyvale
+            )
+        # San Mateo-Foster City and Sequoia Union High share a tax area.
+        # Their education outlines have no positive-area intersection.
+        self.assertIn(["4169039", "4169062"], stored["tax"])
+        self.assertNotIn(["4169039", "4169062"], stored["education"])
+
     def test_adjacent_districts_have_distinct_colors(self):
         graph = neighbors()
         palette = json.loads((BASE / "src/map/palette.json").read_text())

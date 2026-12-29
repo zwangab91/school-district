@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.35.1 · 2026-12-29
+
+- Keep overlapping grade layers visible when a district filter is active. Searching for Cupertino Union and adding K–5 to 9–12 preserves Fremont Union High’s outline, including the stretch north into Sunnyvale.
+- Draw the upper district with contrasting dashes on the shared border. Show each district’s active grades, with compact labels on phones and fewer callouts in crowded areas.
+- Check overlaps independently for the education and tax maps. The display change leaves rental filters, parcel records and source links intact. Test the rendered border, source changes, keyboard focus and narrow screens.
+
 ## 0.35.0 · 2026-12-29
 
 - Wait for the opening map bounds before building rental cards. In the 1440 × 900 Campbell test, the first render creates 14 cards instead of all 216.

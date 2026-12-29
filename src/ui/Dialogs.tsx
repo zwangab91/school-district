@@ -189,8 +189,9 @@ function MapKey({
         <div>
           <h3>Overlapping upper grades</h3>
           <p>
-            A dashed line shows a separate upper district alongside lower
-            grades. In some areas the change happens at grade 7.
+            Dashes mark a separate upper district. Where borders coincide, the
+            lower district’s color shows between the dashes. Some upper
+            districts start at grade 7.
           </p>
         </div>
         <GraduationCap size={23} />

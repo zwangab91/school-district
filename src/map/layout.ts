@@ -14,6 +14,7 @@ export type Label = Slot & {
   width: number;
   grades?: string;
   anchor?: Slot;
+  paired: boolean;
 };
 export function pinLabel(h: Home) {
   return money(h.price) + (h.starting ? "+" : "");
@@ -118,11 +119,11 @@ function spans(shape: Shape, map: L.Map, exact = false) {
     return runs;
   };
 }
-function labelLines(d: District, focused: boolean) {
+function labelLines(d: District, focused: boolean, wrapAt = 17) {
   const short = focused
     ? d.name
     : d.name.replace(/ Union Elementary$/, " Union");
-  if (short.length <= 17) return [short];
+  if (short.length <= wrapAt) return [short];
   const words = short.split(" ");
   let result = [short];
   let best = short.length;
@@ -194,7 +195,7 @@ function findLabel(
 // At Bay Area scale a whole district can be smaller than one marker.
 // Search for a visible point on the displayed polygon with space for the
 // leader tip. Do not use a parcel point as a proxy for the district.
-function smallAnchor(map: L.Map, r: Drawing, blocked: Box[]) {
+function interiorAnchors(map: L.Map, r: Drawing, blocked: Box[]) {
   const [west, south, east, north] = r.district.bounds;
   const top = Math.max(5, map.latLngToContainerPoint([north, west]).y);
   const bottom = Math.min(
@@ -202,49 +203,73 @@ function smallAnchor(map: L.Map, r: Drawing, blocked: Box[]) {
     map.latLngToContainerPoint([south, east]).y,
   );
   const get = spans(r.feature, map, true);
-  let best = 1;
-  let anchor: Slot | undefined;
+  const anchors: (Slot & { clearance: number })[] = [];
   for (let y = top; y <= bottom; y += Math.max(1, (bottom - top) / 35)) {
     for (const [a, b] of get(y)) {
       for (const f of [0.5, 0.25, 0.75]) {
         const x = a + (b - a) * f;
         const clearance = Math.min(b - x, x - a, bottom - y, y - top);
         if (
-          clearance <= best ||
+          clearance <= 1 ||
           blocked.some((rect) => touches(rect, box(x, y, 6, 6), 1))
         )
           continue;
-        best = clearance;
-        anchor = { x, y };
+        anchors.push({ x, y, clearance });
       }
     }
   }
-  return anchor;
+  return anchors.sort((a, b) => b.clearance - a.clearance);
 }
 // Small districts may not have room for their own name next to a parcel pin.
 // Keep a leader to an interior anchor for selected districts.
-function callout(map: L.Map, r: Drawing, blocked: Box[], w: number, h: number) {
-  const anchor =
-    findLabel(map, r, blocked, 8, 7) ?? smallAnchor(map, r, blocked);
-  if (!anchor) return;
+function callout(
+  map: L.Map,
+  r: Drawing,
+  blocked: Box[],
+  w: number,
+  h: number,
+  paired: boolean,
+) {
+  // In overlapping areas the first name may block the best anchor for
+  // the second. Try other points in that same polygon before giving up.
+  const center = findLabel(map, r, blocked, 8, 7);
+  const anchors: Slot[] =
+    paired || !center ? interiorAnchors(map, r, blocked) : [];
+  if (center) anchors.unshift(center);
+  if (!anchors.length) return;
   const size = map.getSize();
   const left = w / 2 + 8,
     right = size.x - left,
     top = h / 2 + 8,
     bottom = size.y - top;
-  for (let radius = Math.max(h / 2 + 16, 39); radius <= 155; radius += 10) {
-    for (let i = 0; i < 16; i++) {
-      const a = (i * Math.PI) / 8;
-      const x = anchor.x + Math.sin(a) * radius,
-        y = anchor.y - Math.cos(a) * radius;
-      if (x < left || x > right || y < top || y > bottom) continue;
-      const rect = box(x, y, w, h);
-      if (
-        touches(rect, box(anchor.x, anchor.y, 5, 5), 9) ||
-        blocked.some((b) => touches(rect, b, 8))
-      )
-        continue;
-      return { x, y, anchor };
+  for (
+    let radius = Math.max(h / 2 + 16, 39);
+    radius <= 155;
+    radius += paired ? 4 : 10
+  ) {
+    for (const anchor of anchors) {
+      for (let i = 0; i < 16; i++) {
+        const a = (i * Math.PI) / 8;
+        const x = anchor.x + Math.sin(a) * radius,
+          y = anchor.y - Math.cos(a) * radius;
+        if (x < left || x > right || y < top || y > bottom) continue;
+        const rect = box(x, y, w, h);
+        if (
+          touches(rect, box(anchor.x, anchor.y, 5, 5), 9) ||
+          blocked.some((b) => touches(rect, b, paired ? 5 : 8))
+        )
+          continue;
+        if (paired) {
+          const leader = box(
+            (x + anchor.x) / 2,
+            (y + anchor.y) / 2,
+            Math.abs(x - anchor.x),
+            Math.abs(y - anchor.y),
+          );
+          if (blocked.some((b) => touches(leader, b, 2))) continue;
+        }
+        return { x, y, anchor };
+      }
     }
   }
 }
@@ -255,15 +280,20 @@ export function positionLabels(
   focus: string[],
   overview: boolean,
   showGrades: boolean,
-  propertyGrades: Record<string, string>,
+  labelGrades: Record<string, string>,
+  companions: string[],
 ) {
   const labels: Label[] = [];
   const origin = map.containerPointToLayerPoint([0, 0]);
+  const phone = window.matchMedia(
+    "(max-width: 640px), (max-height: 575px) and (max-width: 880px)",
+  ).matches;
   const ordered = [...regions].sort((a, b) => {
     function priority(r: Drawing) {
       const [w, s, e, n] = r.district.bounds;
       return (
         (focus.includes(r.district.cds) ? 10 : 0) +
+        (companions.includes(r.district.cds) ? 5 : 0) +
         (r.dashed ? 0 : 2) +
         (overview ? -1 : 1) * (e - w) * (n - s)
       );
@@ -276,28 +306,35 @@ export function positionLabels(
     if (seen.has(d.cds)) continue;
     if (overview && !focus.includes(d.cds)) continue;
     const focused = focus.includes(d.cds);
-    const lines = labelLines(d, focused);
+    // A high-school district can overlap ten smaller districts. Keep all
+    // their colors, but let names fit naturally instead of blanketing a
+    // crowded map with callouts. A pair or trio can be labelled together.
+    const paired =
+      companions.length > 0 &&
+      (focused || (companions.length <= 2 && companions.includes(d.cds)));
+    const compact = paired && phone;
+    const lines = labelLines(d, focused || paired, compact ? 12 : 17);
     const grades =
-      propertyGrades[d.cds] ??
+      labelGrades[d.cds] ??
       (showGrades && d.ranges.length === 1 ? span(d.ranges[0]) : undefined);
     const length = Math.max(...lines.map((t) => t.length));
     const height = lines.length * 17 + 10 + (grades ? 16 : 0);
-    let h = height + (overview ? 7 : 0);
-    let w = overview
-      ? length * 8 + 47
-      : focused
-        ? length * 8 + 32
-        : length * 7.2 + 25;
+    const badgeWidth = length * 8 + (compact ? 23 : 47);
+    const badgeHeight = height + (compact ? 0 : 7);
+    const badge = overview || paired;
+    let h = badge ? badgeHeight : height;
+    let w = badge ? badgeWidth : focused ? length * 8 + 32 : length * 7.2 + 25;
     let p = findLabel(map, r, blocked, w, h);
     let anchor: Slot | undefined;
-    if (!p && focused) {
+    if (!p && (focused || paired)) {
       // A long name can be wider than a narrow district, especially on a
       // phone. Reserve a solid backdrop so the leader stays behind the text.
-      h = height + 7;
-      w = length * 8 + 47;
-      const off = callout(map, r, blocked, w, h);
+      h = badgeHeight;
+      w = badgeWidth;
+      const off = callout(map, r, blocked, w, h, paired);
       if (off) {
         p = off;
+        if (paired) blocked.push(box(off.anchor.x, off.anchor.y, 10, 10));
         anchor = { x: off.anchor.x + origin.x, y: off.anchor.y + origin.y };
       }
     }
@@ -310,8 +347,9 @@ export function positionLabels(
         width: w,
         grades,
         anchor,
+        paired,
       });
-      blocked.push(box(p.x, p.y, w, h + 18));
+      blocked.push(box(p.x, p.y, w, h + (paired ? 4 : 18)));
       seen.add(d.cds);
     }
   }

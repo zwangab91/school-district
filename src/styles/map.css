@@ -191,7 +191,7 @@
   font-size: 12px;
   font-weight: 750;
 }
-.map-label:is(.overview, .callout) {
+.map-label:is(.overview, .callout, .paired) {
   background: #fffffff5;
   border: 1.5px solid currentColor;
   border-radius: 10px;
@@ -200,7 +200,7 @@
   gap: 6px;
   z-index: 2;
 }
-.map-label:is(.overview, .callout).upper {
+.map-label:is(.overview, .callout, .paired).upper {
   border-style: dashed;
 }
 .map-label svg {

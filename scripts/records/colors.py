@@ -58,6 +58,43 @@ def add_edges(geo, ids, graph):
                 graph[ids[i]].add(ids[j])
 
 
+def layer_overlaps():
+    """Visual emphasis only. Keep each map's overlapping grades independent."""
+    catalog = json.loads((DATA / "catalog.json").read_text())["counties"]
+    areas = json.loads((DATA / "tax-areas.json").read_text())
+    pairs = {"education": set(), "tax": set()}
+    upper, lower = [], []
+    for county, data in catalog.items():
+        districts = data["districts"]
+        # Tax outlines are unions of TRAs. Read the contributing agencies
+        # directly so rounding along a shared edge cannot add a neighbor.
+        for codes in areas[county].values():
+            if len(codes) == 2:
+                a, b = sorted(codes, key=lambda k: codes[k][0])
+                pairs["tax"].add((districts[a]["cds"], districts[b]["cds"]))
+
+        # Compare CDE polygons with one another, never with a parcel or a
+        # tax outline. Joint districts may be stored in different counties.
+        for f in records(BASE / f"public/records/education-{county}.gz")["features"]:
+            props = f["properties"]
+            d = districts[props["code"]]
+            grades = d["ranges"]
+            if grades == [[0, 12]]:
+                continue
+            split = len(grades) > 1
+            is_upper = not props.get("lower") and (split or grades[0][0] >= 7)
+            (upper if is_upper else lower).append((shape(f["geometry"]), d["cds"]))
+
+    tree = STRtree([polygon for polygon, _ in upper])
+    for polygon, a in lower:
+        for j in tree.query(polygon):
+            other, b = upper[j]
+            # A positive-area intersection excludes shared edges and corners.
+            if a != b and polygon.relate_pattern(other, "2********"):
+                pairs["education"].add((a, b))
+    return {key: [list(pair) for pair in sorted(rows)] for key, rows in pairs.items()}
+
+
 def colors(graph):
     palette = json.loads((BASE / "src/map/palette.json").read_text())
     lines = [bytes.fromhex(line[1:]) for line, _, _ in palette]
@@ -90,6 +127,7 @@ def colors(graph):
 def build():
     graph = neighbors()
     write_json(DATA / "district-colors.json", colors(graph))
+    write_json(DATA / "layer-overlaps.json", layer_overlaps(), compact=True)
     print(
         len(graph), "districts,", sum(map(len, graph.values())) // 2, "adjacent pairs"
     )

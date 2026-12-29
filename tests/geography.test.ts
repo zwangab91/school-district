@@ -13,6 +13,13 @@ import {
 } from "../src/lib/districts.ts";
 import { homesById, districtFrame, assignmentFrame } from "../src/lib/homes.ts";
 import {
+  drawings,
+  layerGrades,
+  overlappingLayers,
+  styleFor,
+} from "../src/map/areas.ts";
+import { regionalBounds } from "../src/map/archive.ts";
+import {
   educationMap,
   educationRecord,
   mappedAgencies,
@@ -27,6 +34,68 @@ async function asset(key: string) {
     Uint8Array.from(buffer).buffer,
   );
 }
+
+test("a district search highlights only its visible, directly overlapping grade layers", async () => {
+  const cupertino = "4369419",
+    fremont = "4369468",
+    sunnyvale = "4369690";
+  for (const source of ["education", "tax"] as const) {
+    const key = source === "education" ? "education-43" : "boundaries-43";
+    const regions = unpackRegions(key, await asset(key));
+    for (let mask = 0; mask < 8; mask++) {
+      const bands = allLevels.filter((_, i) => mask & (1 << i));
+      const showBoth =
+        bands.includes("high") && bands.some((b) => b !== "high");
+      const visible = drawings(regions, bands, regionalBounds);
+      const related = overlappingLayers(source, cupertino, visible);
+      assert.deepEqual(related, showBoth ? [fremont] : []);
+      assert.deepEqual(
+        overlappingLayers(source, fremont, visible),
+        showBoth ? [cupertino, sunnyvale] : [],
+      );
+      if (!showBoth) continue;
+      const find = (id: string) => visible.find((r) => r.district.cds === id)!;
+      const focus = [cupertino, ...related];
+      const lower = styleFor(find(cupertino), focus, 12);
+      const upper = styleFor(find(fremont), focus, 12);
+      assert.equal(lower.line.opacity, 1);
+      assert.equal(upper.line.opacity, 1);
+      assert.equal(lower.line.dashArray, undefined);
+      assert.ok(upper.line.dashArray);
+      assert.equal(upper.casing?.dashArray, upper.line.dashArray);
+      assert.ok(upper.casing!.weight! > upper.line.weight!);
+      assert.equal(upper.casing?.fill, false);
+      assert.ok(styleFor(find(sunnyvale), focus, 12).line.opacity! < 1);
+      assert.deepEqual(
+        overlappingLayers(source, cupertino, [find(fremont)]),
+        [],
+      );
+    }
+  }
+});
+
+test("overlapping labels respect grade 7 splits, gaps and agencies with separate footprints", async () => {
+  const key = "education-49";
+  const regions = unpackRegions(key, await asset(key));
+  const healdsburg = "4975390";
+  const primary = drawings(regions, ["primary"], regionalBounds);
+  const middle = drawings(regions, ["middle"], regionalBounds);
+  assert.deepEqual(overlappingLayers("education", healdsburg, primary), []);
+  assert.ok(
+    overlappingLayers("education", healdsburg, middle).includes("4970599"),
+  );
+  assert.deepEqual(overlappingLayers("education", "4970854", middle), [
+    "4970862",
+  ]);
+  assert.equal(layerGrades(mappedAgencies["4970854"], ["middle"]), "6");
+  assert.equal(layerGrades(mappedAgencies["4970862"], ["middle"]), "7–8");
+  assert.equal(layerGrades(mappedAgencies["4970862"], allLevels), "7–12");
+  assert.equal(layerGrades(mappedAgencies[healdsburg], allLevels), undefined);
+  assert.equal(
+    layerGrades(mappedAgencies["3868478"], ["high", "primary"]),
+    "K–5, 9–12",
+  );
+});
 
 test("a manual tax area frames only the published rows, including a split within one district", async () => {
   const split = assignments("49", "051007");
