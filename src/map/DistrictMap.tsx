@@ -77,6 +77,7 @@ interface MapProps {
   hideDistrictFocus: boolean;
   district?: District;
   hover: string;
+  hoverDistricts: string[];
   saved: string[];
   expanded: boolean;
   onExpand: () => void;
@@ -258,13 +259,15 @@ export function DistrictMap(props: MapProps) {
                 .map((a) => a.district.cds),
             ),
           ]
-        : props.district
+        : props.district &&
+            activeLevels(props.district.ranges, props.levels).length
           ? [props.district.cds]
           : [],
     [detail, comparison, assignments, props.district, props.levels],
   );
 
   const emphasis = useMemo(() => {
+    if (props.hoverDistricts.length) return props.hoverDistricts;
     if (props.hover.startsWith("district:") && !detail)
       return [props.hover.slice(9)];
     const active = comparison?.find(
@@ -275,7 +278,14 @@ export function DistrictMap(props: MapProps) {
         .filter((a) => activeLevels([a.range], props.levels).length)
         .map((a) => a.district.cds);
     return focus;
-  }, [props.hover, detail, comparison, props.levels, focus]);
+  }, [
+    props.hover,
+    props.hoverDistricts,
+    detail,
+    comparison,
+    props.levels,
+    focus,
+  ]);
   useLayoutEffect(() => {
     if (!map || !view) return;
     const cache = paths.current;
@@ -488,8 +498,10 @@ export function DistrictMap(props: MapProps) {
                     }
                     data-home={first.id}
                     data-count={items.length}
-                    onMouseEnter={() => props.onHover(first.id)}
+                    onMouseEnter={() => props.onHover(single ? first.id : "")}
                     onMouseLeave={() => props.onHover("")}
+                    onFocus={() => props.onHover(single ? first.id : "")}
+                    onBlur={() => props.onHover("")}
                     onClick={() => openPin(items)}
                   >
                     {liked && (

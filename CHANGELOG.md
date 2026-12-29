@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.19.0 · 2026-12-29
+
+- Follow the selected grade layers in rental cards. Keep both districts for split middle grades and show the filtered agency first if it covers a visible band. Full grade evidence remains available from each card.
+- Highlight a rental’s recorded districts on card or price marker focus and hover. Skip ambiguous clusters and disputed results.
+- Retry a timed-out source check once. Content changes and access errors still require review.
+
 ## 0.18.0 · 2026-12-29
 
 - Search 2,145,155 property records across all nine Bay Area counties. Add 86,166 primary Marin addresses after comparing both county parcel identifiers and excluding unsupported units and ambiguous records.

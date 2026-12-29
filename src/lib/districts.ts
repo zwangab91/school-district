@@ -108,6 +108,26 @@ export function assignments(county: string, area: string): Assignment[] {
     .sort((a, b) => a.range[0] - b.range[0]);
 }
 
+// Keep the same grade semantics in a search card and on the map. A single
+// district can span several selected bands. A middle band can also be split
+// across districts, so selecting it must keep both rows.
+export function visibleAssignments(
+  rows: Assignment[],
+  selected: Level[],
+  priority?: District,
+) {
+  const choices = rows.filter(
+    ({ range }) => activeLevels([range], selected).length,
+  );
+  if (priority)
+    choices.sort(
+      (a, b) =>
+        Number(b.district.cds === priority.cds) -
+        Number(a.district.cds === priority.cds),
+    );
+  return choices;
+}
+
 // Preserve splits and explicit gaps even within a single school level.
 export function byLevel(rows: Assignment[], level: Level) {
   const band = levels.find((l) => l.id === level)!;

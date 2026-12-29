@@ -23,6 +23,8 @@ import {
 import {
   type District,
   type DistrictView,
+  type Level,
+  visibleAssignments,
   counties,
   span,
   districts,
@@ -241,21 +243,32 @@ export function HomeCard({
   home: h,
   actions,
   eager,
+  levels,
+  priority,
 }: {
   home: Home;
   actions: HomeActions;
   eager: boolean;
+  levels: Level[];
+  priority?: District;
 }) {
   const rows = conflict(actions.checks.ledger, h.parcel)
     ? []
-    : h.parcel.assignments;
+    : visibleAssignments(h.parcel.assignments, levels, priority);
   const first = rows[0]?.district;
+  const caption =
+    first?.name ?? (levels.length ? "Check records" : "School tax records");
+  const description = rows
+    .map((r) => span(r.range) + " · " + r.district.name)
+    .join(" / ");
   return (
     <article
       data-listing={h.id}
       className={"home-card" + (actions.hover === h.id ? " hovered" : "")}
       onMouseEnter={() => actions.onHover(h.id)}
       onMouseLeave={() => actions.onHover("")}
+      onFocus={() => actions.onHover(h.id)}
+      onBlur={() => actions.onHover("")}
     >
       <Carousel home={h} actions={actions} eager={eager} />
       <div className="card-copy">
@@ -283,19 +296,21 @@ export function HomeCard({
           className="card-district"
           onClick={() => actions.modal({ kind: "record", parcel: h.parcel })}
           aria-label={
-            (first?.name || "Check records") +
+            caption +
             (rows.length > 1 ? " +" + (rows.length - 1) : "") +
             ", verify school tax districts for " +
             h.street
           }
+          aria-description={description || undefined}
           title={
-            "Tax records · " +
-            rows.map((r) => span(r.range) + " · " + r.district.name).join(" / ")
+            description
+              ? "Tax records · " + description
+              : "Verify school tax records"
           }
           style={{ color: first ? districtColor(first).text : undefined }}
         >
           <GraduationCap size={17} />
-          <span>{first?.name || "Check records"}</span>
+          <span>{caption}</span>
           {rows.length > 1 && <small>+{rows.length - 1}</small>}
         </button>
       </div>
@@ -507,7 +522,14 @@ export function Results({
       {homes.length ? (
         <div className="grid">
           {homes.map((h, i) => (
-            <HomeCard key={h.id} home={h} actions={actions} eager={i < 4} />
+            <HomeCard
+              key={h.id}
+              home={h}
+              actions={actions}
+              eager={i < 4}
+              levels={search.levels}
+              priority={districts[search.filters.district]}
+            />
           ))}
         </div>
       ) : (

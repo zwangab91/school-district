@@ -106,7 +106,6 @@ const redirects = new Map([
 let count = 0,
   failures = 0;
 async function inspect(url: string, refs: Reference[]) {
-  count++;
   const r = await fetch(url, { signal: AbortSignal.timeout(25000) });
   if (!r.ok) {
     await r.body?.cancel();
@@ -175,6 +174,28 @@ async function inspect(url: string, refs: Reference[]) {
     );
 }
 
+async function checkPage(url: string, refs: Reference[]) {
+  count++;
+  try {
+    await inspect(url, refs);
+  } catch (error) {
+    // A single short retry for transport failures. Never retry a changed
+    // host, missing directory ID, changed document, 404 or access denial.
+    if (
+      !(error instanceof Error) ||
+      !(
+        error.name === "TimeoutError" ||
+        error.message === "fetch failed" ||
+        /^HTTP 50[234]$/.test(error.message)
+      )
+    )
+      throw error;
+    console.warn("RETRY", url, error.message);
+    await pause(1500);
+    await inspect(url, refs);
+  }
+}
+
 // Serialize reads from each host, even when several districts use it.
 const queue = [...sites.values()].sort((a, b) => b.size - a.size);
 async function worker() {
@@ -185,7 +206,7 @@ async function worker() {
       if (!first) await pause(550);
       first = false;
       try {
-        await inspect(url, refs);
+        await checkPage(url, refs);
       } catch (error) {
         failures++;
         console.error(

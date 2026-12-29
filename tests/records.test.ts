@@ -7,6 +7,7 @@ import {
   areaCode,
   assignments,
   byLevel,
+  visibleAssignments,
   counties,
   districts,
   span,
@@ -107,11 +108,40 @@ test("a middle grade band can span two school tax districts", () => {
   )!;
   const parts = byLevel(assignments("49", area), "middle");
   assert.deepEqual(
+    visibleAssignments(assignments("49", area), ["middle"]).map(
+      ({ district }) => district.code,
+    ),
+    ["490059", "490104"],
+  );
+  assert.deepEqual(
     parts.map((r) => [r.district?.code, span(r.range)]),
     [
       ["490059", "6"],
       ["490104", "7–8"],
     ],
+  );
+});
+
+test("selected levels and a district filter determine the summary, leaving the source in grade order", () => {
+  const home = assignments("43", "010025");
+  const high = home[1].district;
+  assert.deepEqual(visibleAssignments(home, ["high"]), [home[1]]);
+  assert.deepEqual(visibleAssignments(home, ["primary", "middle"], high), [
+    home[0],
+  ]);
+  assert.deepEqual(visibleAssignments(home, allLevels, high), [
+    home[1],
+    home[0],
+  ]);
+  assert.deepEqual(visibleAssignments(home, []), []);
+  assert.equal(home[0].district.name, "Campbell Union");
+  assert.deepEqual(
+    visibleAssignments(assignments("01", "012145"), ["high"]),
+    [],
+  );
+  assert.equal(
+    visibleAssignments(assignments("38", "001000"), allLevels).length,
+    1,
   );
 });
 

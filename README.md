@@ -30,6 +30,7 @@ npm run dev
 
 - Start near Campbell. Zoom or pan to update the rentals. Switch **For rent** to **Districts only** to browse the boundary layer without prices.
 - Turn on K–5, 6–8 and 9–12 together or separately. Shared districts have one outline. A separate upper district uses a dashed outline when combined with a lower layer. Open **Map key** for details.
+- Rental cards follow the selected grades. Hover or focus a card or a single price pin to highlight its matching tax district outlines. Choose the district name on a card to review all grades, including any split within a grade band.
 - Open a property and choose **Fit districts** on the map. On a phone you can also choose **Show district boundaries on map** in the property summary. This frames the tax district outlines for the selected grades. Choose **Home** to return to the property. In **Districts only**, hover or focus a row to highlight its outline. The list checks the map window against the polygons, including any holes or islands.
 - On phones, use **Filters** to set rent, beds, baths and home type. Use the adjacent district filter to search by district or county. On a keyboard, the first Tab offers **Skip to results**. Escape returns from a dialog or property.
 - Try **831 Gale Dr, Campbell** or **APN 307-40-036**. Pick the county parcel and select **Verify records**. The county and state links open the original records. Each district name links to its California Department of Education entry.

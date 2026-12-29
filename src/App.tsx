@@ -10,6 +10,7 @@ import { checkedParcel, conflict, useRecordChecks } from "./ui/RecordCheck.tsx";
 import {
   activeLevels,
   allLevels,
+  visibleAssignments,
   districts,
   type District,
   type DistrictView,
@@ -433,6 +434,14 @@ export function App() {
     onHover: setHover,
     hover,
   };
+  const hoverDistricts = useMemo(() => {
+    if (!hover || selection || popup) return empty;
+    const home = visible.find((h) => h.id === hover);
+    if (!home || conflict(checks.ledger, home.parcel)) return empty;
+    return visibleAssignments(home.parcel.assignments, levels).map(
+      ({ district }) => district.cds,
+    );
+  }, [hover, selection, popup, visible, checks.ledger, levels]);
   function showAll() {
     start({ ...initialState, mode, area: bayArea });
   }
@@ -593,6 +602,7 @@ export function App() {
           district={districts[filters.district]}
           onHome={(h) => inspect({ home: h, parcel: h.parcel })}
           hover={hover}
+          hoverDistricts={hoverDistricts}
           saved={saved}
           onHover={setHover}
           expanded={expanded}

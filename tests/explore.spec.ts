@@ -58,6 +58,44 @@ test("compare independently selectable grades on the same map", async ({
   );
 });
 
+test("cards and outlines track visible grades, keyboard focus and single listing pins", async ({
+  page,
+}) => {
+  const card = page.locator('[data-listing="west"]');
+  const district = card.locator(".card-district");
+  const pin = page.locator('.price-pin[data-home="west"]');
+  const emphasized = page.locator(".map-label:not(.dim)");
+  const toggle = page.locator(".level-toggle");
+  await expect(district).toHaveText("Moreland+1");
+  await card.locator(".card-open").focus();
+  await expect(pin).toHaveClass(/active/);
+  await expect(emphasized).toHaveCount(2);
+  await expect(emphasized.filter({ hasText: "Moreland" })).toBeVisible();
+  await expect(emphasized.filter({ hasText: /Campbell.*High/ })).toBeVisible();
+  await toggle.nth(0).click();
+  await toggle.nth(1).click();
+  await expect(district).toHaveText("Campbell Union High");
+  await expect(district).toHaveAccessibleName(/^Campbell Union High/);
+  await expect(district).toHaveAccessibleDescription(
+    /9–12.*Campbell Union High/,
+  );
+  await pin.hover();
+  await expect(emphasized).toHaveCount(1);
+  await expect(card).toHaveClass(/hovered/);
+  await pin.focus();
+  await expect(emphasized).toContainText("Campbell");
+  await toggle.nth(2).click();
+  await expect(district).toHaveText("School tax records");
+  await toggle.nth(1).click();
+  await expect(district).toHaveText("Moreland");
+  await district.click();
+  await expect(page.locator("dialog .grade-name")).toHaveText([
+    "Moreland",
+    "Moreland",
+    "Campbell Union High",
+  ]);
+});
+
 test("a price pin, property details, direct records and stable back navigation", async ({
   page,
 }) => {
