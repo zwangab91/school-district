@@ -563,11 +563,12 @@ function ResidenceReference({
           <BookOpen size={17} /> Ross Valley School District
         </h3>
         <p>
-          The district’s 2024 residence list includes {parcel.street},{" "}
+          The district’s October 2026 residence list includes {parcel.street},{" "}
           {parcel.city}. Confirm current boundaries with the county.
         </p>
         <div className="record-links">
           <Link url={match.url}>Residence list · p. {match.page}</Link>
+          <Link url={match.source}>District boundary guidance</Link>
           <Link url={match.instructions}>Registration guidance</Link>
         </div>
       </div>

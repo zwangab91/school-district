@@ -10,6 +10,9 @@ const ross = districts["210034"];
 const guide = schoolTools(ross).find(
   (item) => item.label === "Residence list (PDF)",
 );
+const publisher = schoolTools(ross).find(
+  (item) => item.label === "School boundaries",
+);
 
 export function residencePage(p: Parcel, book: unknown) {
   if (
@@ -17,6 +20,7 @@ export function residencePage(p: Parcel, book: unknown) {
     p.area ||
     ross.cds !== "2175002" ||
     !guide ||
+    !publisher ||
     !book ||
     typeof book !== "object" ||
     !("url" in book) ||
@@ -45,6 +49,7 @@ export function residencePage(p: Parcel, book: unknown) {
     issuer: ross,
     page: page as number,
     url: guide.url + "#page=" + page,
+    source: publisher.url,
     instructions: districtLinks[ross.cds],
   };
 }

@@ -3,6 +3,7 @@
 import json
 import re
 from collections import Counter, defaultdict
+from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 from download import BASE, client, records, write_zip
@@ -23,7 +24,7 @@ def read_pages(document):
     if len(pages) != 246:
         raise ValueError("Review the length of the residence book")
     entries = defaultdict(list)
-    without_town = 0
+    towns = Counter()
     for page, text in enumerate(pages, 1):
         lines = [" ".join(r.split()) for r in text.splitlines() if r.strip()]
         if lines[:3] != [
@@ -34,17 +35,14 @@ def read_pages(document):
             raise ValueError(f"Review residence table on page {page}")
         for line in lines[3:]:
             row = re.fullmatch(
-                r"([0-9].*?) (Fairfax|San Anselmo|94901) (?:Wade Thomas|Manor|Hidden Valley|Brookside) School",
+                r"([0-9].*?) (Fairfax|San Anselmo|San Rafael) (?:Wade Thomas|Manor|Hidden Valley|Brookside) School",
                 line,
             )
             if not row:
                 raise ValueError(f"Check residence entry on page {page}")
-            if row[2] == "94901":
-                # These 21 entries print a ZIP in place of a town name.
-                without_town += 1
-                continue
+            towns[row[2]] += 1
             entries[address_key(*row.groups())].append(page)
-    if without_town != 21 or sum(len(v) for v in entries.values()) != 9299:
+    if towns != {"Fairfax": 3446, "San Anselmo": 5856, "San Rafael": 21}:
         raise ValueError("Review the residence book's town column")
     return entries
 
@@ -69,15 +67,29 @@ def index(entries, addresses, sites):
 
 
 def build():
-    district = json.loads((DATA / "enrollment.json").read_text())[CDS]
+    # The registration page still links to the earlier 2024 guide. Read
+    # the district's Attendance Boundary Information page for the revision.
+    route = json.loads((BASE / "scripts/records/locator-redirects.json").read_text())[
+        CDS
+    ]
     tools = json.loads((DATA / "locators.json").read_text())[CDS]
-    (url,) = [t["url"] for t in tools if t["label"] == "Residence list (PDF)"]
+    (district,) = [t["url"] for t in tools if t["label"] == route["source"]]
+    (url,) = [t["url"] for t in tools if t["label"] == route["tool"]]
     response = client().get(district, timeout=45)
     response.raise_for_status()
     info = BeautifulSoup(response.content, "html.parser")
-    link = info.find("a", href=url)
-    if not link or "street listing" not in link.get_text(" ", strip=True).lower():
-        raise ValueError("Review the residence list on the registration page")
+    links = [
+        a
+        for a in info.select("a[href]")
+        if urljoin(response.url, a["href"]) == route["url"]
+        and a.get_text(" ", strip=True) == "Residence Listing"
+    ]
+    if response.url != district or len(links) != 1:
+        raise ValueError("Review the residence list on the district boundary page")
+    with client().get(route["url"], timeout=45, stream=True) as target:
+        target.raise_for_status()
+        if target.url != url:
+            raise ValueError("Review revised residence list URL")
     entries = read_pages(text_from_pdf(CDS, url))
     manifest = json.loads((DATA / "sites.json").read_text())
     source = manifest["sources"]["21"]
@@ -88,7 +100,7 @@ def build():
     if len(sites) != source["accepted"]:
         raise ValueError("Incomplete parcel index")
     result = index(entries, addresses, sites)
-    if len(result) != 8152 or result.get("006-121-19") != [
+    if len(result) != 8157 or result.get("006-121-19") != [
         "25 BUENA VISTA",
         "SAN ANSELMO",
         "94960",

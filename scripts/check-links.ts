@@ -10,6 +10,7 @@ import {
   districtOptions,
   gradeSources,
 } from "../src/lib/districts.ts";
+import { publishedLinks, schoolPublications } from "./published-tools.ts";
 import { districtResource, schoolTools } from "../src/lib/enrollment.ts";
 import { siteSources } from "../src/lib/parcels.ts";
 import {
@@ -139,6 +140,19 @@ for (const { district: d } of districtOptions) {
 // Some districts provide a stable URL that forwards to a designated provider.
 // An unexpected change of host or locator ID needs a new source review.
 const redirects = new Map([
+  ["https://www.chooseousd.org/", "https://www.chooseousd.org/en"],
+  [
+    "https://fremontunified.org/enroll",
+    "https://fremontunified.org/about/sped-student-support/student-support-services/enrollment-registration/",
+  ],
+  [
+    "https://www.scsdk8.org/apps/pages/index.jsp?uREC_ID=1122061&type=d&pREC_ID=1394610",
+    "https://www.scsdk8.org/apps/pages/School-Boundaries",
+  ],
+  [
+    "https://www.srcschools.org/families/find-my-school",
+    "https://www.srcschools.org/2026-2027-enrollment/registration-information/find-my-school",
+  ],
   [
     "https://www.cv.k12.ca.us/242168_2",
     "https://castro-valley-unified.schoolexplorerapp.com/",
@@ -171,25 +185,6 @@ const redirects = new Map([
 ]);
 const referrals = new Map<string, string>();
 referrals.set(educationMap.source, educationMap.item + "_0");
-referrals.set(
-  districtResource("4369393")!.url,
-  "https://campbell-union.schoolexplorerapp.com",
-);
-referrals.set(
-  districtResource("4369401")!.url,
-  "https://campbell-union-high.schoolexplorerapp.com/",
-);
-referrals.set(
-  districtResource("4369575")!.url,
-  "locator.decisioninsite.com/?StudyID=162014",
-);
-referrals.set(
-  districtResource("4369468")!.url.split("#")[0],
-  schoolTools(
-    districtOptions.find((g) => g.district.cds === "4369468")!.district,
-  )[0].url,
-);
-
 // A revised street guide can move a residence to another page, even if the
 // published URL stays the same. Check each original document in full.
 const indexedDocuments = new Map<string, string>();
@@ -203,43 +198,48 @@ for (const [cds, digest] of Object.entries(guidePins)) {
     (v) => v.label === "Street guide" || v.label === "Residence list (PDF)",
   )!;
   indexedDocuments.set(new URL(pdf.url).href, digest);
-  if (cds === "2175002") referrals.set(districtResource(cds)!.url, pdf.url);
 }
 for (const { url, referral } of Object.values(lookupForms)) {
   redirects.set(url, url);
   if (referral) referrals.set(referral, url);
 }
 
-// Keep the original handoff from each district even when the family-facing
-// link goes straight to its confirmed locator. A working provider homepage
-// would not prove that the district still routes to the same study.
-for (const [published, locator] of [
-  [
-    "https://newexplorer.azurewebsites.net/",
-    "https://dublin-unified.schoolexplorerapp.com/",
-  ],
-  [
-    "https://losgatossaratogaunifiedexplorer.azurewebsites.net/",
-    "https://los-gatos-saratoga-union-high.schoolexplorerapp.com/",
-  ],
-  [
-    "https://betalocator.decisioninsite.com/?StudyID=214830",
-    "https://locator.pea.powerschool.com/?StudyID=214830",
-  ],
-  [
-    "https://fairfieldsuisununifiedschoolexplorer.azurewebsites.net/",
-    "https://fairfield-suisun-unified.schoolexplorerapp.com/",
-  ],
-  [
-    "https://vacavilleunifiedschoolexplorer.azurewebsites.net/",
-    "https://vacaville-unified.schoolexplorerapp.com/",
-  ],
-]) {
-  const ref = sites.get(new URL(locator).hostname)?.get(locator)?.[0];
-  if (!ref) throw new Error("Missing locator " + locator);
-  include(ref.title + " referral", published);
-  redirects.set(published, locator);
+// Check both the school's actual link and the final tool. San Jose has
+// separate locators for two school years. Checking only one would miss
+// changes to the other.
+const toolPages = new Set<string>();
+const publishedTargets = new Map<string, Set<string>>();
+const guidance = new Map<string, string>();
+for (const { cds, source, published, target, title } of schoolPublications()) {
+  toolPages.add(target);
+  toolPages.add(source);
+  if (!redirects.has(source)) redirects.set(source, source);
+  if (!redirects.has(target)) redirects.set(target, target);
+  if (!published) {
+    if (cds === "2165482")
+      guidance.set(target, "exception of Larkspur Landing");
+    if (cds === "3868478")
+      guidance.set(
+        target,
+        "Middle and high schools do not have attendance areas",
+      );
+    continue;
+  }
+  const urls = publishedTargets.get(source) ?? new Set<string>();
+  urls.add(published);
+  publishedTargets.set(source, urls);
+  if (published !== target) {
+    include(title + " referral", published);
+    toolPages.add(published);
+    redirects.set(published, target);
+  }
 }
+// The district FAQ explains both Petaluma grade bands and links to the
+// county service for confirming district of residence.
+const petaluma = districtResource("4970854")!.url.split("#")[0];
+publishedTargets.get(petaluma)!.add(education["49"].tool!.url);
+guidance.set(petaluma, "for general guidance only");
+
 // Providers may host many districts on one domain. Check the full URL,
 // including the path, app ID, study ID or map ID, after every redirect.
 for (const [host, pages] of sites)
@@ -271,6 +271,8 @@ async function inspect(url: string, refs: Reference[]) {
   const htmlCheck =
     boundaryEvidence.has(url) ||
     referrals.has(url) ||
+    publishedTargets.has(url) ||
+    toolPages.has(url) ||
     refs.some((t) => t.cds || t.fragment.startsWith("#fs-panel-"));
   const cap = htmlCheck ? 3_000_000 : 140_000;
   try {
@@ -313,6 +315,17 @@ async function inspect(url: string, refs: Reference[]) {
         throw new Error("Missing contact section " + fragment);
     }
   }
+  const tools = publishedTargets.get(url);
+  if (tools) {
+    const links = publishedLinks(final.href, text);
+    for (const expectedLink of tools) {
+      if (!links.has(expectedLink))
+        throw new Error("District no longer links to " + expectedLink);
+    }
+  }
+  const rule = guidance.get(url);
+  if (rule && !text.includes(rule))
+    throw new Error("District guidance changed, review " + rule);
   const target = referrals.get(url);
   if (target && !text.includes(target))
     throw new Error("Agency no longer links to " + target);
@@ -338,7 +351,9 @@ async function inspect(url: string, refs: Reference[]) {
       throw new Error("Missing directory ID " + cds);
     if (pdf && !text.startsWith("%PDF-")) throw new Error("Expected PDF");
     if (
-      (fragment.startsWith("#fs-panel-") || fragment.startsWith("#fsEl_")) &&
+      (fragment.startsWith("#fs-panel-") ||
+        fragment.startsWith("#fsEl_") ||
+        fragment.startsWith("#acc-block-")) &&
       !text.includes(fragment.slice(1))
     )
       throw new Error("Missing section " + fragment);
@@ -393,6 +408,12 @@ async function checkPage(url: string, refs: Reference[]) {
 for (const url of indexedDocuments.keys())
   if (!sites.get(new URL(url).hostname)?.has(url))
     throw new Error("Missing pinned document in source audit: " + url);
+if (process.argv.includes("--tools")) {
+  for (const [host, pages] of sites) {
+    for (const url of pages.keys()) if (!toolPages.has(url)) pages.delete(url);
+    if (!pages.size) sites.delete(host);
+  }
+}
 if (process.argv.includes("--contacts")) {
   for (const [host, pages] of sites) {
     for (const url of pages.keys())

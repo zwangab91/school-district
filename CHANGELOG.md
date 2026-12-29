@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.29.0 · 2026-12-29
+
+- Use Ross Valley’s October 2026 residence list from its boundary page. Recheck the document, all 113,192 county address rows and each shortcut. Correct 256 page numbers and add 5 unique San Rafael addresses. The 8,157 references give no automatic assignments.
+- Link Petaluma’s enrollment FAQ, elementary school map and grades 7–12 street guide. Distinguish county district lookup from guidance on individual schools.
+- Check 71 school resources for 65 districts. Inspect links from district pages, including separate school years, redirected and embedded tools and a published navigation menu. Add a focused `--tools` audit and tests for changed or unrelated links.
+
 ## 0.28.0 · 2026-12-29
 
 - Show full education outlines for joint districts that extend beyond the Bay Area. Load surrounding streets on demand, keeping the original Campbell map requests unchanged.

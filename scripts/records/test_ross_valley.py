@@ -7,12 +7,16 @@ from ross_valley import MARIN, address_key, index
 class ResidenceLinksTest(TestCase):
     def test_exact_entries_only(self):
         rows = records(MARIN / "ross-valley.gz")["rows"]
-        self.assertEqual(len(rows), 8152)
+        self.assertEqual(len(rows), 8157)
         self.assertEqual(
             rows["006-121-19"], ["25 BUENA VISTA", "SAN ANSELMO", "94960", 30]
         )
+        self.assertEqual(rows["001-025-14"], ["62 REDWOOD RD", "FAIRFAX", "94930", 163])
+        self.assertEqual(
+            rows["006-201-22"], ["226 ALEXANDER AVE", "SAN RAFAEL", "94901", 3]
+        )
         for street, town, postal, page in rows.values():
-            self.assertIn(town, ["SAN ANSELMO", "FAIRFAX"])
+            self.assertIn(town, ["SAN ANSELMO", "FAIRFAX", "SAN RAFAEL"])
             self.assertTrue(street and postal and 1 <= page <= 246)
 
     def test_uniqueness_and_exact_address(self):

@@ -53,12 +53,16 @@ test("Ross Valley page references require the exact county address and edition",
     modified: number;
     rows: Record<string, unknown[]>;
   }>("marin/ross-valley.gz");
-  assert.equal(Object.keys(book.rows).length, 8152);
+  assert.equal(Object.keys(book.rows).length, 8157);
   const ref = residencePage(p, book);
   assert.equal(ref?.page, 30);
+  assert.equal(
+    ref?.source,
+    "https://www.rossvalleyschools.org/about-rvsd/school-boundaries",
+  );
   assert.match(
     ref!.url,
-    /Residence_Listings_for_School_of_ResidenceRevised2024\.pdf#page=30$/,
+    /Residence_Listings_for_School_of_ResidenceRevised1026\.pdf#page=30$/,
   );
   assert.match(
     ref!.instructions,
@@ -81,6 +85,14 @@ test("Ross Valley page references require the exact county address and edition",
   ])
     assert.equal(residencePage(p, { ...book, ...other }), undefined);
   assert.deepEqual(p.assignments, []);
+  for (const [id, page] of [
+    ["00102514", 163],
+    ["00620122", 3],
+  ] as const) {
+    const parcel = (await findAPN(id, local)).find((q) => q.county === "21")!;
+    assert.equal(residencePage(parcel, book)?.page, page);
+    assert.deepEqual(parcel.assignments, []);
+  }
 });
 
 test("every Bay Area county has a parcel index and Marin links both identifiers without a tax area", async () => {

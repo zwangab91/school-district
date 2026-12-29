@@ -1,0 +1,91 @@
+{
+  "0161119": {
+    "tool": "School locator",
+    "url": "https://alamedaunifiedschoolexplorer.azurewebsites.net/"
+  },
+  "0161200": {
+    "tool": "Street guide",
+    "url": "https://www.livermoreschools.org/fs/resource-manager/view/aac1ead4-21f2-43f0-a467-fdc109858b26"
+  },
+  "0161291": {
+    "tool": "School locator",
+    "url": "https://www.slusd.us/schoollocator"
+  },
+  "0175093": {
+    "tool": "School locator",
+    "url": "https://newexplorer.azurewebsites.net/"
+  },
+  "0761648": {
+    "tool": "School locator",
+    "url": "https://antiochunifiedschoolexplorer.azurewebsites.net/"
+  },
+  "0761655": {
+    "tool": "School locator",
+    "url": "https://brentwoodunionschoolexplorer.azurewebsites.net/"
+  },
+  "0761796": {
+    "tool": "School locator",
+    "url": "https://westcontracostaunifiedschoolexplorer.azurewebsites.net/"
+  },
+  "2175002": {
+    "tool": "Residence list (PDF)",
+    "source": "School boundaries",
+    "url": "https://www.rossvalleyschools.org/fs/resource-manager/view/d4df60b2-9316-407e-956c-381b8fe688cb"
+  },
+  "4168882": {
+    "tool": "School locator",
+    "url": "https://burlingameschoolexplorer.azurewebsites.net/"
+  },
+  "4168965": {
+    "tool": "School locator",
+    "url": "https://locator.decisioninsite.com/?studyID=113757"
+  },
+  "4369369": {
+    "tool": "Street guide",
+    "url": "https://www.arusd.org/fs/resource-manager/view/1b19557b-4de6-449c-a85c-d03f20d469dd"
+  },
+  "4369385": {
+    "tool": "School locator",
+    "url": "https://cambrianschooldistrictexplorer.azurewebsites.net/"
+  },
+  "4369419": {
+    "tool": "School locator",
+    "url": "https://locator.decisioninsite.com/?studyId=236172"
+  },
+  "4369484": {
+    "tool": "School locator",
+    "url": "https://locator.decisioninsite.com/?StudyID=234322"
+  },
+  "4369534": {
+    "tool": "School locator",
+    "url": "https://losgatossaratogaunifiedexplorer.azurewebsites.net/"
+  },
+  "4369575": {
+    "tool": "School locator",
+    "url": "https://locator.decisioninsite.com/?StudyID=162014"
+  },
+  "4369583": {
+    "tool": "School locator",
+    "url": "https://morganhillunifiedexplorer.azurewebsites.net/"
+  },
+  "4369591": {
+    "tool": "School locator",
+    "url": "https://betalocator.decisioninsite.com/?StudyID=214830"
+  },
+  "4369708": {
+    "tool": "School locator",
+    "url": "https://unionschooldistrictexplorer.azurewebsites.net/"
+  },
+  "4870540": {
+    "tool": "School locator",
+    "url": "https://fairfieldsuisununifiedschoolexplorer.azurewebsites.net/"
+  },
+  "4870565": {
+    "tool": "School locator",
+    "url": "https://travisunifiedschoolexplorer.azurewebsites.net/"
+  },
+  "4870573": {
+    "tool": "School locator",
+    "url": "https://vacavilleunifiedschoolexplorer.azurewebsites.net/"
+  }
+}

@@ -481,9 +481,16 @@ test("a Marin address points to both primary sources and a separate manual tax a
   await page.goto("/?county=21&apn=006-121-19");
   const property = page.locator(".detail");
   await expect(property).toContainText("25 Buena Vista");
+  await expect(property).toContainText("October 2026 residence list");
+  await expect(
+    property.getByRole("link", { name: "District boundary guidance" }),
+  ).toHaveAttribute(
+    "href",
+    "https://www.rossvalleyschools.org/about-rvsd/school-boundaries",
+  );
   await expect(
     property.getByRole("link", { name: /Residence list · p. 30/ }),
-  ).toHaveAttribute("href", /Revised2024\.pdf#page=30$/);
+  ).toHaveAttribute("href", /Revised1026\.pdf#page=30$/);
   await expect(
     property.getByRole("link", { name: /Registration guidance/ }),
   ).toHaveAttribute("href", /rossvalleyschools.org\/student-registration/);
@@ -497,7 +504,7 @@ test("a Marin address points to both primary sources and a separate manual tax a
   const dialog = page.getByRole("dialog");
   await expect(
     dialog.getByRole("link", { name: /Residence list · p. 30/ }),
-  ).toHaveAttribute("href", /Revised2024\.pdf#page=30$/);
+  ).toHaveAttribute("href", /Revised1026\.pdf#page=30$/);
   await expect(
     dialog.getByRole("link", { name: /Boundary description/ }),
   ).toHaveAttribute(

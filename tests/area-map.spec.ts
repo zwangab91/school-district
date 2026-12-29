@@ -93,6 +93,22 @@ test("map both halves of a split middle band and open the official sources on a 
   await dialog.getByText("District enrollment and contacts").click();
   await expect(dialog.locator(".contact-row")).toHaveCount(2);
   await expect(dialog.locator(".contact-row .phone")).toHaveCount(2);
+  const rows = dialog.locator(".contact-row");
+  await expect(rows.first()).toContainText("Sonoma County’s lookup");
+  await expect(rows.last()).toContainText("street list is for guidance");
+  await expect(
+    rows.first().getByRole("link", { name: "Elementary school map" }),
+  ).toHaveAttribute("href", /viewer\?mid=1bFcKV1rqhlnbbLH2_dHybg8URwdGeNo$/);
+  await expect(
+    rows.last().getByRole("link", { name: "Grades 7–12 street lookup" }),
+  ).toHaveAttribute("href", /^https:\/\/docs.google.com\/spreadsheets\//);
+  for (const row of await rows.all())
+    await expect(
+      row.getByRole("link", { name: "District enrollment FAQ" }),
+    ).toHaveAttribute(
+      "href",
+      /petalumacityschools.org.*faqs#acc-block-357575$/,
+    );
   await expect(
     dialog
       .locator(".contact-row")

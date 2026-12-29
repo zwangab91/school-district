@@ -60,8 +60,8 @@ const resourceNames: Partial<Record<keyof typeof enrollment, string>> = {
   "4970789": "Enrollment & residency",
   "4970813": "County directory",
   "4970821": "Enrollment & transfers",
-  "4970854": "Find your school",
-  "4970862": "Find your school",
+  "4970854": "District enrollment FAQ",
+  "4970862": "District enrollment FAQ",
   "4970896": "School finder",
   "4971035": "Online enrollment",
   "5772702": "Student services",
@@ -78,6 +78,8 @@ const placementNotes: Partial<Record<keyof typeof locators, string>> = {
     "If the neighborhood school is full, Dublin may offer a place at another school.",
   "2165482":
     "Tamalpais Union High lists an exception for Larkspur Landing. Confirm your full address with the district.",
+  "2175002":
+    "Use the October 2026 residence list on the district’s School Boundaries page. The registration page links to an older list.",
   "3868478":
     "Elementary attendance areas can affect placement. San Francisco has no geographic attendance areas for middle or high school.",
   "4369393":
@@ -86,6 +88,10 @@ const placementNotes: Partial<Record<keyof typeof locators, string>> = {
     "Campbell Union High identifies its own school locator as the only official source for a student’s school of residence.",
   "4369468":
     "Fremont Union High provides Address Check through its enrollment center. For a parcel lookup, the Santa Clara County Office of Education directs families to the Assessor.",
+  "4970854":
+    "Petaluma directs families to Sonoma County’s lookup for district of residence. The elementary map helps locate a neighborhood school.",
+  "4970862":
+    "Petaluma’s grades 7–12 street list is for guidance. Confirm school placement with the district office.",
 };
 export function placementNote(cds: string) {
   if (Object.hasOwn(placementNotes, cds))
