@@ -24,15 +24,15 @@ import {
   Heart,
   MapPin,
   X,
-  Info,
   ChevronRight,
 } from "lucide-react";
-import { openMap, moveTo, camera, latLng } from "./base.ts";
+import { openMap, moveTo, camera, latLng, bounds } from "./base.ts";
 import {
   addBoundary,
   drawings,
   districtColor,
   getRegions,
+  neededFiles,
   styleFor,
   type Region,
 } from "./areas.ts";
@@ -43,6 +43,8 @@ import {
   comparisonPins,
 } from "./layout.ts";
 import type { Compared } from "../lib/comparison.ts";
+import { educationMap, type BoundarySource } from "../lib/geography.ts";
+import { BoundaryChoice } from "../ui/BoundaryChoice.tsx";
 import type { Box } from "./packing.ts";
 import {
   activeLevels,
@@ -53,9 +55,7 @@ import {
   type Level,
 } from "../lib/districts.ts";
 import {
-  countyExtents,
   extentOf,
-  overlaps,
   type Detail,
   type Home,
   type View,
@@ -63,6 +63,8 @@ import {
 } from "../lib/homes.ts";
 
 interface MapProps {
+  source: BoundarySource;
+  onSource: (source: BoundarySource) => void;
   list: boolean;
   overview: boolean;
   onOverview?: (active: boolean) => void;
@@ -102,8 +104,9 @@ export function DistrictMap(props: MapProps) {
   const change = useRef(props.onView);
   const start = useRef(props.target);
   const applied = useRef(props.target);
+  const wasOverview = useRef(props.overview);
   change.current = props.onView;
-  const { detail, comparison } = props;
+  const { detail, comparison, source } = props;
   // Controls change size with fonts, grade selections and available width.
   // Keep a precise exclusion for each button group instead of reserving a
   // full strip across the map.
@@ -180,20 +183,25 @@ export function DistrictMap(props: MapProps) {
     };
   }, []);
   useLayoutEffect(() => {
+    const compareInPlace = props.overview && wasOverview.current;
+    wasOverview.current = props.overview;
     if (map && props.target !== applied.current) {
       applied.current = props.target;
+      // Keep a stable frame while comparing grades or map editions. Avoid
+      // rebuilding the street tiles for an outline already fully visible.
+      if (
+        compareInPlace &&
+        "bounds" in props.target &&
+        map.getBounds().pad(-0.05).contains(bounds(props.target.bounds))
+      )
+        return;
       moveTo(map, props.target);
     }
-  }, [map, props.target]);
+  }, [map, props.target, props.overview]);
 
   const needed = useMemo(
-    () =>
-      view
-        ? Object.keys(countyExtents).filter((c) =>
-            overlaps(countyExtents[c], view.bounds),
-          )
-        : [],
-    [view],
+    () => (view ? neededFiles(source, view.bounds) : []),
+    [view, source],
   );
   useEffect(() => {
     if (!props.levels.length) return;
@@ -420,7 +428,9 @@ export function DistrictMap(props: MapProps) {
                 )}
                 <button
                   data-district={r.district.cds}
-                  title={r.district.name + " · school tax district and sources"}
+                  title={
+                    r.district.name + " · district records and boundary sources"
+                  }
                   className={
                     "map-label" +
                     (props.overview || comparison ? " overview" : "") +
@@ -563,18 +573,9 @@ export function DistrictMap(props: MapProps) {
       <div
         className="layer-control float"
         role="group"
-        aria-label="School tax district layers"
+        aria-label="School district layers"
       >
-        <button
-          className="layer-name"
-          aria-label="School tax districts and grade layers explained"
-          title="How school tax districts relate to legal boundaries"
-          onClick={props.onKey}
-        >
-          <GraduationCap size={20} />
-          <span>School tax districts</span>
-          <Info size={14} />
-        </button>
+        <BoundaryChoice source={source} onSource={props.onSource} />
         {levels.map((level) => {
           const active = props.levels.includes(level.id);
           return (
@@ -650,7 +651,7 @@ export function DistrictMap(props: MapProps) {
                 ? comparison
                   ? "Show both homes"
                   : "Center the map on this property"
-                : "Fit the property's school tax districts to the map"
+                : "Fit the districts in this property's records to the map"
             }
           >
             {props.overview ? <House size={17} /> : <Scan size={17} />}
@@ -675,9 +676,19 @@ export function DistrictMap(props: MapProps) {
           © OpenStreetMap
         </a>{" "}
         ·{" "}
-        <a href="https://www.boe.ca.gov/maps/" target="_blank" rel="noreferrer">
-          CA BOE tax areas
-        </a>
+        {source === "education" ? (
+          <a href={educationMap.source} target="_blank" rel="noreferrer">
+            CA Dept. of Education
+          </a>
+        ) : (
+          <a
+            href="https://www.boe.ca.gov/maps/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            CA BOE tax areas
+          </a>
+        )}
       </div>
       {props.levels.length > 0 &&
         errors.some((c) => needed.includes(c) && !regions[c]) && (

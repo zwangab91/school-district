@@ -29,16 +29,26 @@ START = {
 
 
 def neighbors():
-    geo, ids, graph = [], [], {}
+    graph = {}
     catalog = json.loads((DATA / "catalog.json").read_text())["counties"]
-    for county, data in catalog.items():
+    for data in catalog.values():
         for d in data["districts"].values():
             graph[d["cds"]] = set()
-        path = BASE / f"public/records/boundaries-{county}.gz"
-        for feature in records(path)["features"]:
-            geo.append(shape(feature["geometry"]))
-            code = feature["properties"]["code"]
-            ids.append(data["districts"][code]["cds"])
+    # Keep the same colors when switching the map source. Build adjacency
+    # separately to avoid comparing polygons from different editions.
+    for family in ("boundaries", "education"):
+        geo, ids = [], []
+        for county, data in catalog.items():
+            path = BASE / f"public/records/{family}-{county}.gz"
+            for feature in records(path)["features"]:
+                geo.append(shape(feature["geometry"]))
+                code = feature["properties"]["code"]
+                ids.append(data["districts"][code]["cds"])
+        add_edges(geo, ids, graph)
+    return graph
+
+
+def add_edges(geo, ids, graph):
     tree = STRtree(geo)
     for i, area in enumerate(geo):
         # Include boundaries separated by small rounding/repair gaps (<12 m).
@@ -46,7 +56,6 @@ def neighbors():
         for j in tree.query(area, predicate="dwithin", distance=0.0001):
             if ids[i] != ids[j]:
                 graph[ids[i]].add(ids[j])
-    return graph
 
 
 def colors(graph):

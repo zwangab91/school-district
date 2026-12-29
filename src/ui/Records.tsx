@@ -58,6 +58,11 @@ import {
 } from "../lib/sources.ts";
 import { districtColor } from "../map/areas.ts";
 import {
+  educationMap,
+  educationRecord,
+  type BoundarySource,
+} from "../lib/geography.ts";
+import {
   checkedParcel,
   conflict,
   RecordCheck,
@@ -693,9 +698,11 @@ export function Record({
 
 export function DistrictProfile({
   d,
+  source,
   onChoose,
 }: {
   d: District;
+  source: BoundarySource;
   onChoose: () => void;
 }) {
   const color = districtColor(d);
@@ -724,8 +731,13 @@ export function DistrictProfile({
       </div>
       <p>
         {d.ranges.length > 1 ? "Grade coverage varies by tax rate area. " : ""}
-        The map follows school tax areas. Check the district of residence with
-        the county education office before relying on a boundary.
+        {source === "education"
+          ? "The map shows California’s " +
+            educationMap.edition +
+            " education boundaries. "
+          : "The map follows school tax areas. "}
+        Check the district of residence with the county education office before
+        relying on a boundary.
       </p>
       <button className="solid wide" onClick={onChoose}>
         Show district on map
@@ -756,6 +768,12 @@ export function DistrictProfile({
       </div>
       <h3>County and state records</h3>
       <div className="link-stack">
+        <div className="record-links">
+          <Link url={educationMap.source}>
+            Education map · {educationMap.edition}
+          </Link>
+          <Link url={educationRecord(d.cds)}>District boundary record</Link>
+        </div>
         <EducationLinks county={d.county} />
         <BoardLink county={d.county} />
         <div className="record-links">
@@ -821,10 +839,24 @@ export function Sources({
       </span>
       <h2 id="dialog-title">Data sources</h2>
       <p className="lead">
-        Explore school districts recorded for property taxes. Confirm legal
+        Explore district boundaries and school tax records. Confirm legal
         boundaries with the county and school placement with the district.
       </p>
       <div className="source-grid">
+        <div>
+          <GraduationCap />
+          <div>
+            <h3>California Department of Education</h3>
+            <p>
+              The education map shows boundaries for {educationMap.edition}.
+              Grade ranges use state and local records. Changing the map never
+              changes a property’s tax record.
+            </p>
+            <div className="record-links">
+              <Link url={educationMap.source}>School district areas</Link>
+            </div>
+          </div>
+        </div>
         <div>
           <Building2 />
           <div>

@@ -2,7 +2,12 @@ import { roads, streetLabels } from "./roads.ts";
 import { PMTiles } from "pmtiles";
 import { StreetArchive } from "./archive.ts";
 import L from "leaflet";
-import { leafletLayer, paintRules, labelRules } from "protomaps-leaflet";
+import {
+  leafletLayer,
+  paintRules,
+  labelRules,
+  type Labelers,
+} from "protomaps-leaflet";
 import { namedFlavor } from "@protomaps/basemaps";
 import type { Extent, Point } from "../lib/districts.ts";
 import type { Target, View } from "../lib/homes.ts";
@@ -90,7 +95,21 @@ export function openMap(node: HTMLElement) {
     tileDelay: 0,
     noWrap: true,
     bounds: bounds(region),
-  }) as unknown as L.GridLayer;
+  }) as unknown as L.GridLayer & { labelers: Labelers };
+  // At the archive's native detail, every visible 256px tile has its own
+  // label index entry. If a visible tile is evicted, adjacent road labels
+  // can keep invalidating each other. Cover the fractional zoom viewport,
+  // both partial edges and Leaflet's two-tile buffer on each side.
+  const resizeLabels = () => {
+    const size = map.getSize();
+    const across = (px: number) => Math.ceil((px * Math.SQRT2) / 256) + 6;
+    const count = across(size.x) * across(size.y);
+    const cache = layer.labelers;
+    cache.maxLabeledTiles = count;
+    for (const z of cache.labelers.values()) z.index.maxLabeledTiles = count;
+  };
+  resizeLabels();
+  map.on("resize", resizeLabels);
   layer.addTo(map);
   return map;
 }

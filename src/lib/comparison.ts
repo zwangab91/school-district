@@ -1,4 +1,5 @@
 import { byLevel, type Level } from "./districts.ts";
+import type { BoundarySource } from "./geography.ts";
 import {
   districtFrame,
   extentOf,
@@ -18,7 +19,11 @@ export interface Compared {
   withheld: boolean;
 }
 
-export function selectionURL(base: string, value: Selection | null) {
+export function selectionURL(
+  base: string,
+  value: Selection | null,
+  source: BoundarySource = "education",
+) {
   const url = new URL(base);
   url.search = "";
   if (Array.isArray(value)) {
@@ -28,6 +33,7 @@ export function selectionURL(base: string, value: Selection | null) {
     url.searchParams.set("county", value.parcel.county);
     url.searchParams.set("apn", value.parcel.apn);
   }
+  if (value && source === "tax") url.searchParams.set("map", "tax");
   return url;
 }
 
@@ -69,9 +75,10 @@ export function homesTarget(pair: Pair): Target {
 export function comparisonFrame(
   rows: Compared[],
   levels: Level[],
+  source: BoundarySource = "education",
 ): Target | undefined {
   const extents = rows.flatMap(({ detail, withheld }) => {
-    const t = !withheld && districtFrame(detail.parcel, levels);
+    const t = !withheld && districtFrame(detail.parcel, levels, source);
     return t && "bounds" in t ? [t.bounds] : [];
   });
   if (!extents.length) return;

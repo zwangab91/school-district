@@ -1,12 +1,14 @@
 # Nestline
 
-A Bay Area home search with independently traceable school tax district records.
+A Bay Area home search with district boundaries for elementary, middle and high school. Trace each parcel’s school tax districts to the county and state records.
 
 ## Which authority answers which question?
 
 **Where is the legal school district line?** [California Education Code § 2600](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=2600.&lawCode=EDC) directs the county superintendent to maintain a transcript of the boundaries in the board of supervisors’ records. Ask the education office to confirm the current description for the parcel and date in question. **Verify records** includes a local contact, links to education-office tools where available and a copyable request. Nestline cannot certify a district of residence.
 
-**Which school districts appear in the tax records?** The app connects county parcel records to state tax rate area tables. It uses those areas to illustrate district geography. The [Board of Equalization explains](https://www.boe.ca.gov/proptaxes/sprdcont.htm) that the areas support tax assessment and can differ from the legal boundaries. We never infer a property result from the drawing. A tax-record match covers only the identified roll.
+**What are the colored outlines?** The default map uses the [California Department of Education’s 2025–26 boundaries](https://data.ca.gov/@california-department-of-education/california-school-district-areas-2025-26). Open the dated control above the map to switch to the 2026 school tax areas. The layers represent different records and times. Neither one assigns a property by its location.
+
+**Which school districts appear in the tax records?** The app connects county parcel records to state tax rate area tables. The optional tax layer draws those areas on the same map. The [Board of Equalization explains](https://www.boe.ca.gov/proptaxes/sprdcont.htm) that the areas support tax assessment and can differ from the legal boundaries. We never infer a property result from the drawing. A tax-record match covers only the identified roll.
 
 **Which school can a student attend?** Use the district’s own enrollment office and school locator. A grade band in this app identifies the corresponding district in the tax data, without assigning a particular campus or promising placement.
 
@@ -31,9 +33,9 @@ npm run dev
 ```
 
 - Start near Campbell. Zoom or pan to update the rentals. Switch **For rent** to **Districts only** to browse the boundary layer without prices.
-- Turn on K–5, 6–8 and 9–12 together or separately. Shared districts have one outline. A separate upper district uses a dashed outline when combined with a lower layer. Open **Map key** for details.
-- Rental cards follow the selected grades. Hover or focus a card or a single price pin to highlight its matching tax district outlines. Choose the district name on a card to review all grades, including any split within a grade band.
-- Open a property and choose **Fit districts** on the map. On a phone you can also choose **Show district boundaries on map** in the property summary. This frames the tax district outlines for the selected grades. Choose **Home** to return to the property. In **Districts only**, hover or focus a row to highlight its outline. The list checks the map window against the polygons, including any holes or islands.
+- Turn on K–5, 6–8 and 9–12 together or separately. Shared districts have one outline. A separate upper district uses a dashed outline when combined with a lower layer. Open **Map key** for details. The source selector and the map key both let you switch between California’s education and tax outlines. Grade settings stay in place. Saved searches, property and comparison links keep the map source. Searches saved before v0.22 open the original tax layer.
+- Rental cards follow the selected grades. Hover or focus a card or a single price pin to highlight its outlines for its recorded districts. Choose the district name on a card to review all grades, including any split within a grade band.
+- Open a property and choose **Fit districts** on the map. On a phone you can also choose **Show district boundaries on map** in the property summary. This frames the district outlines for the selected grades. Choose **Home** to return to the property. In **Districts only**, hover or focus a row to highlight its outline. The list checks the map window against the polygons, including any holes or islands.
 - On phones, use **Filters** to set rent, beds, baths and home type. Use the adjacent district filter to search by district or county. On a keyboard, the first Tab offers **Skip to results**. Escape returns from a dialog or property.
 - Try **831 Gale Dr, Campbell** or **APN 307-40-036**. Pick the county parcel and select **Verify records**. The county and state links open the original records. Each district name links to its California Department of Education entry.
 - From **Verify records**, choose **Copy APN** to paste the county parcel number into **County lookup**. The search pages open without sending the APN. For Santa Clara, use **Search by APN** and review the county’s terms. If the browser blocks clipboard access, select the displayed text. The county database link is separate and requests the exact public record.
@@ -82,14 +84,24 @@ pmtiles verify public/maps/bay.pmtiles
 
 ## District data
 
+### Education boundaries
+
+California lists the [CDE school district areas](https://data.ca.gov/@california-department-of-education/california-school-district-areas-2025-26) as its geographic source for 2025–26. The [state data service](https://www.arcgis.com/home/item.html?id=48870daecfe14c6ab376f6a673491914) credits the CDE, US Census Bureau and National Center for Education Statistics. This edition covers an earlier school year. Confirm changes with the county superintendent. Select a district label to see its exact state feature record and local contacts.
+
+- The [builder](scripts/records/education.py) checks the California catalog, ArcGIS item, edition, revision and source digest. It requires a unique state district code, name and type matching each of the 166 active education agencies in this prototype. The [manifest](src/data/education.json) gives their state object IDs. The data ships in nine local files for on-demand display. A joint district keeps its state outline across county lines. The viewer focuses on the Bay Area and shows Bay Area grades.
+- Grade controls use the same locally reviewed ranges on both maps. The state's Census fields alone would give different results for Sunol Glen, Howell Mountain, Pope Valley and the Alameda portion of Lammersville. For Healdsburg’s lower grades the app removes the published K–6 areas for Alexander Valley and West Side from the CDE unified district outline. Upper grades keep the full area. The reviewed GeoJSON exports for Sunnyvale and Los Gatos-Saratoga encode holes as separate nested shells. The builder restores those rings with even-odd linework.
+- Local maps and the CDE data can differ. For example, in the [San Mateo County education report](https://www.smcoe.org/about/county-office/report), seven named features linked to dashboard IDs for other districts when reviewed. Its [district locator](https://www.smcoe.org/schools/school-districts) uses different layers. Neither service is a source of property results. Use the county and district contacts to resolve discrepancies.
+
+### Parcel and school tax records
+
 The [California State Board of Equalization](https://www.boe.ca.gov/maps/santaclaraco.htm) publishes a table of districts for each county's tax rate areas (TRAs) and a separate polygon layer. This project uses the table for lookups and the polygons for display. The joint key includes the county, roll year and six-digit TRA. A district name, city, ZIP code, or position on the map can never establish a property's tax district.
 
 - The 2026 snapshot covers Alameda, Contra Costa, Marin, Napa, San Francisco, San Mateo, Santa Clara, Solano and Sonoma. It contains 7,083 TRA records. The [catalog](src/data/catalog.json) gives the exact BOE service URL, source item, edit timestamps, original agency labels, grade ranges, and unmapped areas for each county.
 - BOE categories 02, 03 and 04 are elementary, high and unified districts. We retain parent entries and explicitly exclude bond-only areas and school facilities improvement districts. A BOE name which cannot be reconciled to an active district is withheld. In particular, the 2026 table contains a Kashia row while the [CDE directory](https://sd.cde.ca.gov/SchoolDirectory/details?cdscode=49708880000000) records it as closed.
 - The [California Department of Education](https://www.cde.ca.gov/ds/si/ds/pubschls.asp) supplies active status, display names, contact data, and grade metadata. The reviewed identifier table in [districts.py](scripts/records/districts.py) disambiguates joint districts, taxing names and district types. Reporting grades can include charter or alternative programs. Where the elementary and high school districts meet at grade 7, see [Petaluma City Schools](https://petalumacityschools.org/students-families/enroll/faqs) and [Sonoma County Office of Education](https://www.scoe.org/directory/school-districts-and-schools). The lower and upper grade footprints for Healdsburg differ.
 - The BOE table itself contains no grade spans. [Santa Rosa](https://srla.srcschools.org/about-our-school/employment-opportunities) also identifies a K–6 and 7–12 split. The [Healdsburg junior high](https://hjh.husd.com/) serves grades 6–8, while [West Side](https://www.westsideusd.org/apps/spotlightmessages/13179) and [Alexander Valley](https://alexandervalleyusd.org/about-us/) cover grade 6 locally. The app preserves all 21 TRAs with incomplete K–12 coverage. For example, Alameda 012-145 lists [Sunol Glen Unified](https://www.sunol.k12.ca.us/new-student-enrollment), serving TK–8. It gives no high school district for this area.
-- District geography is dissolved from the published BOE polygons. We retain islands and holes and repair invalid rings using even-odd linework. The agencies publish some table entries with no matching polygon and vice versa. We do not fill these gaps. Boundaries support browsing and are subject to the BOE's accuracy limitations.
-- The [palette builder](scripts/records/colors.py) checks 636 neighboring or overlapping pairs in this snapshot. Each district uses one color across counties and different colors from its neighbors. A small distance tolerance in the color selection avoids assigning similar lines the same color across narrow gaps. It never modifies the underlying geography.
+- The optional tax outlines are dissolved from the published BOE polygons. We retain islands and holes and repair invalid rings using even-odd linework. The agencies publish some table entries with no matching polygon and vice versa. We do not fill these gaps. Boundaries support browsing and are subject to the BOE's accuracy limitations.
+- The [palette builder](scripts/records/colors.py) checks 646 neighboring or overlapping pairs across the two maps. Each district uses one color across counties and different colors from its neighbors. A small distance tolerance in the color selection avoids assigning similar lines the same color across narrow gaps. It never modifies the underlying geography.
 - A district is distinct from a particular school, admission, transfer, enrollment eligibility, or an available seat. The [Santa Clara County Office of Education](https://www.sccoe.org/resources/families/Pages/School-District-Locator.aspx) refers families to the assessor for district identification and to the district for school placement.
 
 ## Rebuild the boundary snapshot
@@ -103,6 +115,8 @@ python3 -m venv .venv
 .venv/bin/python scripts/records/districts.py --fetch
 .venv/bin/python -m unittest discover -s scripts/records
 ```
+
+The district build with `--fetch` refreshes the CDE geography before assigning colors. To refresh only the education layer, run `.venv/bin/python scripts/records/education.py`, then `.venv/bin/python scripts/records/colors.py`.
 
 Reassess identifiers, coverage exceptions and grade ranges before changing roll years. Sources are live government services and can change after a release.
 
@@ -161,7 +175,7 @@ The default live audit checks all nine state map pages and a sample across the s
 
 ## Review source links
 
-Run `npm run audit:links` to check the public pages linked for counties, district resources, locators and local grade references. Include `-- --directory` to also check the exact district ID in each state directory entry. Append `--verbose` after the separator for a list of destinations. These checks run on demand, send no property details and flag unexpected changes of host, locator destinations, missing sections and PDF responses.
+Run `npm run audit:links` to check the public pages linked for counties, district resources, locators and local grade references. Include `-- --directory` to also check every agency’s exact state directory ID and education boundary record, including ID, year, name and type. Append `--verbose` after the separator for a list of destinations. These checks run on demand, send no property details and flag unexpected changes of host, locator destinations, missing sections and PDF responses.
 
 [County search forms](src/lib/sources.ts) include the Assessor’s referral where a separate service provides the lookup. The audit checks for each specific search URL on the linked [Alameda](https://www.acassessor.org/homeowners/assessed-value-look-up/), [Napa](https://www.napacounty.gov/1055/Real-Property), [San Francisco](https://www.sf.gov/departments--assessor-recorder), [Solano](https://www.solanocounty.gov/government/assessorrecorder) and [Sonoma](https://sonomacounty.gov/administrative-support-and-fiscal-services/clerk-recorder-assessor/assessor/real-property/search-parcel-info) pages. A consumer lookup never supplies a school assignment to the app.
 

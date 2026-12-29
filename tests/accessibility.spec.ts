@@ -59,6 +59,10 @@ test("map, search results and parcel evidence pass automated accessibility check
 }) => {
   test.setTimeout(60000);
   await scan(page);
+  await page.locator(".layer-name").click();
+  await scan(page);
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".layer-name")).toBeFocused();
   await page.locator(".home-card .save-heart").first().click();
   await page
     .getByRole("button", { name: "School district", exact: true })
@@ -96,6 +100,11 @@ test("narrow phones keep grade controls, filters and the results list accessible
       );
     expect(clipped).toEqual([]);
   };
+  await fits();
+  await scan(page);
+  await page.locator(".layer-name").click();
+  await scan(page);
+  await page.locator(".source-options button").last().click();
   await fits();
   await scan(page);
   const filters = page.getByRole("button", { name: "Filters", exact: true });

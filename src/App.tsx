@@ -33,6 +33,7 @@ import {
   type Target,
 } from "./lib/homes.ts";
 import { readSavedIds, readSavedSearches, stored, store } from "./lib/saved.ts";
+import type { BoundarySource } from "./lib/geography.ts";
 import {
   comparisonFrame,
   homesTarget,
@@ -51,7 +52,13 @@ const empty: never[] = [];
 
 export function App() {
   const checks = useRecordChecks();
-  const [search, setSearch] = useState<SearchState>(initialState);
+  const [search, setSearch] = useState<SearchState>(() => ({
+    ...initialState,
+    outlines:
+      new URLSearchParams(location.search).get("map") === "tax"
+        ? "tax"
+        : "education",
+  }));
   const [view, setView] = useState<View>();
   const [districtView, setDistrictView] = useState<DistrictView>();
   const [target, setTarget] = useState<Target>(initialState.area.target);
@@ -120,16 +127,16 @@ export function App() {
   const noticeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const detailsHeading = useRef<HTMLHeadingElement>(null);
   const [copied, setCopied] = useState(false);
-  const { area, levels, mode, filters } = search;
+  const { area, levels, mode, filters, outlines } = search;
   const disputed = !!detail && !!conflict(checks.ledger, detail.parcel);
   const frame = useMemo(
     () =>
       compared
-        ? comparisonFrame(compared, levels)
+        ? comparisonFrame(compared, levels, outlines)
         : detail && !disputed
-          ? districtFrame(detail.parcel, levels)
+          ? districtFrame(detail.parcel, levels, outlines)
           : undefined,
-    [detail, compared, disputed, levels],
+    [detail, compared, disputed, levels, outlines],
   );
 
   const notify = useCallback((message: string) => {
@@ -160,10 +167,22 @@ export function App() {
   function goArea(a: SearchArea) {
     start({ ...search, area: a, filters: { ...filters, district: "" } });
   }
+  function changeOutlines(next: BoundarySource) {
+    if (next === outlines) return;
+    setSearch((s) => ({ ...s, outlines: next }));
+    setDistrictView(undefined);
+    setCopied(false);
+    if (selection)
+      history.replaceState(
+        history.state,
+        "",
+        selectionURL(window.location.href, selection, next),
+      );
+  }
   function goDistrict(d: District) {
     start({
       ...search,
-      area: districtArea(d),
+      area: districtArea(d, outlines),
       filters: { ...filters, district: d.code },
       levels: activeLevels(d.ranges, levels).length ? levels : allLevels,
     });
@@ -216,7 +235,7 @@ export function App() {
           (!Array.isArray(d) && !!history.state?.fromComparison),
       },
       "",
-      selectionURL(window.location.href, d),
+      selectionURL(window.location.href, d, outlines),
     );
   }
   function centerOn(home: Compared) {
@@ -272,6 +291,10 @@ export function App() {
       }
       if (ticket !== routeRevision.current) return;
       if (d) {
+        setSearch((s) => ({
+          ...s,
+          outlines: params.get("map") === "tax" ? "tax" : "education",
+        }));
         setOverview(false);
         setSelection(d);
         setTarget(
@@ -334,7 +357,7 @@ export function App() {
   async function copy() {
     try {
       await navigator.clipboard.writeText(
-        selectionURL(window.location.href, selection).href,
+        selectionURL(window.location.href, selection, outlines).href,
       );
       setCopied(true);
       notify(pair ? "Comparison link copied" : "Property link copied");
@@ -443,7 +466,7 @@ export function App() {
     );
   }, [hover, selection, popup, visible, checks.ledger, levels]);
   function showAll() {
-    start({ ...initialState, mode, area: bayArea });
+    start({ ...initialState, mode, outlines, area: bayArea });
   }
   function showDistricts() {
     setSearch({
@@ -583,6 +606,8 @@ export function App() {
         }
       >
         <DistrictMap
+          source={outlines}
+          onSource={changeOutlines}
           list={list}
           overview={!!frame && overview}
           onOverview={frame ? toggleOverview : undefined}
@@ -721,6 +746,8 @@ export function App() {
       </main>
       {popup && (
         <Dialogs
+          source={outlines}
+          onSource={changeOutlines}
           modal={popup}
           close={() => setPopup(null)}
           actions={actions}

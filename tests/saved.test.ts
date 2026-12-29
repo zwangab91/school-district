@@ -49,6 +49,7 @@ test("saved parcel lookup requires the exact county and raw parcel number", asyn
 test("bad storage data cannot restore invalid map coordinates or district filters", () => {
   const saved = { ...initialState, id: "a", name: "My area" };
   const invalid = [
+    { ...saved, outlines: "bogus" },
     { ...saved, area: { ...saved.area, county: "45" } },
     {
       ...saved,
@@ -66,4 +67,7 @@ test("bad storage data cannot restore invalid map coordinates or district filter
     "area",
   ];
   assert.deepEqual(readSavedSearches([saved, ...invalid]), [saved]);
+  const prior: Partial<typeof saved> = { ...saved };
+  delete prior.outlines;
+  assert.deepEqual(readSavedSearches([prior]), [{ ...saved, outlines: "tax" }]);
 });

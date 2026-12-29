@@ -64,10 +64,13 @@ function target(t: SavedSearch["area"]["target"]) {
 }
 function validSearch(input: unknown): input is SavedSearch {
   if (!input || typeof input !== "object") return false;
-  const { area, levels, mode, filters, sort, camera, name, id } =
+  const { area, levels, mode, filters, sort, camera, name, id, outlines } =
     input as SavedSearch;
   return (
     typeof id === "string" &&
+    (outlines === undefined ||
+      outlines === "tax" ||
+      outlines === "education") &&
     typeof name === "string" &&
     !!name.trim() &&
     typeof area?.label === "string" &&
@@ -96,7 +99,10 @@ function validSearch(input: unknown): input is SavedSearch {
   );
 }
 export function readSavedSearches(values: unknown[]) {
-  return values.filter(validSearch);
+  // Searches saved before the education map used tax areas exclusively.
+  return values
+    .filter(validSearch)
+    .map((s) => ({ ...s, outlines: s.outlines ?? "tax" }));
 }
 
 export function stored(key: "searches" | "homes"): unknown[] {

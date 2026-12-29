@@ -269,6 +269,10 @@ export function Saved({
                           .map((l) => levels.find((v) => v.id === l)?.grades)
                           .join(", ")
                       : "Boundaries off"}
+                    {s.levels.length > 0 &&
+                      (s.outlines === "education"
+                        ? " · Education map"
+                        : " · Tax areas")}
                   </small>
                 </span>
               </button>

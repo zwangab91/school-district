@@ -432,8 +432,9 @@ def build_county(county):
     return data
 
 
-def build():
+def build(refresh_education=False):
     from colors import build as assign_colors
+    from education import build as education_map
 
     directory = BASE / "src" / "data"
     directory.mkdir(exist_ok=True, parents=True)
@@ -447,6 +448,8 @@ def build():
         {"year": YEAR, "counties": catalog, "gradeSources": SOURCES},
     )
     write_json(directory / "tax-areas.json", lookup, compact=True)
+    if refresh_education:
+        education_map()
     assign_colors()
 
 
@@ -455,4 +458,4 @@ if __name__ == "__main__":
 
     if "--fetch" in sys.argv:
         fetch_directory()
-    build()
+    build(refresh_education="--fetch" in sys.argv)

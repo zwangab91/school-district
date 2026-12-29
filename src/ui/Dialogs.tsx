@@ -15,8 +15,12 @@ import { AreaLookup, DistrictProfile, Record, Sources } from "./Records.tsx";
 import { officials } from "../lib/sources.ts";
 import type { Pair } from "../lib/comparison.ts";
 import { Saved } from "./Saved.tsx";
+import { educationMap, type BoundarySource } from "../lib/geography.ts";
+import { BoundaryOptions } from "./BoundaryChoice.tsx";
 
 export interface DialogProps {
+  source: BoundarySource;
+  onSource: (source: BoundarySource) => void;
   modal: Modal;
   close: () => void;
   actions: HomeActions;
@@ -80,6 +84,7 @@ export function Dialogs(props: DialogProps) {
         {m.kind === "district" && (
           <DistrictProfile
             d={m.district}
+            source={props.source}
             onChoose={() => onDistrict(m.district)}
           />
         )}
@@ -108,6 +113,8 @@ export function Dialogs(props: DialogProps) {
 }
 
 function MapKey({
+  source,
+  onSource,
   levels: selected,
   actions,
   onAllLevels,
@@ -120,8 +127,31 @@ function MapKey({
       </span>
       <h2 id="dialog-title">Map key</h2>
       <p className="lead">
-        Select any combination of grade levels. Colors distinguish neighboring
-        school districts on the tax area map.
+        Choose a boundary source and any combination of grades. Each district
+        keeps its color across both maps.
+      </p>
+      <BoundaryOptions source={source} onSource={onSource} />
+      <p className="fine-print">
+        {source === "education" ? (
+          <>
+            The{" "}
+            <a href={educationMap.source} target="_blank" rel="noreferrer">
+              California Department of Education
+            </a>{" "}
+            publishes these outlines for {educationMap.edition}. Grades follow
+            state and local school records.
+          </>
+        ) : (
+          <>
+            These{" "}
+            <a href={officials.taxAreas} target="_blank" rel="noreferrer">
+              state tax areas
+            </a>{" "}
+            can differ from legal district boundaries.
+          </>
+        )}{" "}
+        Both maps use the same parcel records. Confirm residence with the
+        county.
       </p>
       <div className="key-levels">
         {levels.map((l) => (
@@ -134,7 +164,7 @@ function MapKey({
       <div className="legend">
         <span className="sample-line" />
         <div>
-          <h3>School tax district</h3>
+          <h3>District boundary</h3>
           <p>
             Levels served by the same district share one outline. An elementary
             district often includes middle school.
@@ -157,14 +187,6 @@ function MapKey({
           </p>
         </div>
       </div>
-      <p className="fine-print">
-        The map shows{" "}
-        <a href={officials.taxAreas} target="_blank" rel="noreferrer">
-          state tax areas
-        </a>
-        . Legal district boundaries can differ. Select a property to see its tax
-        records and the local education office.
-      </p>
       <button
         className="solid wide"
         onClick={() => {

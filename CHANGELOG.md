@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.22.0 · 2026-12-29
+
+- Draw the California Department of Education’s 2025–26 district boundaries for all 166 active agencies by default. Compare the 2026 school tax areas on the same map. Switch either source without changing grades, rental filters or parcel results.
+- Link each education map record and its publishing agency. Check the edition, identity, geographic coverage, exceptions and distinct colors for 646 neighboring or overlapping agencies. Preserve prior saved searches on their original tax map.
+- Keep the current map frame during grade changes when the districts already fit. Size the street label cache to prevent repeated redraws in larger views.
+
 ## 0.21.0 · 2026-12-29
 
 - Copy parcel numbers directly from the verification view across all nine counties. Keep leading zeros, preserve official formatting and offer selectable text when clipboard access is unavailable.

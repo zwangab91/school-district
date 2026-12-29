@@ -231,7 +231,96 @@
   margin-right: 5px;
   gap: 7px;
   font-size: 14px;
-  padding: 7px 0;
+  padding: 2px 0;
+}
+.layer-source {
+  display: flex;
+}
+.layer-name span {
+  text-align: left;
+}
+.layer-name em {
+  font-style: normal;
+}
+.layer-name strong,
+.layer-name small {
+  display: block;
+}
+.layer-name strong::first-letter {
+  text-transform: uppercase;
+}
+.layer-name small {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+  font-weight: 600;
+}
+.source-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: min(335px, 100%);
+  max-height: min(320px, calc(100dvh - 236px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  box-shadow: var(--pop-shadow);
+}
+.map > .layer-control:has(.source-popover) {
+  z-index: 690;
+}
+.source-popover h2 {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.source-popover p {
+  margin: 12px 0 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.source-popover .external {
+  font-size: 13px;
+}
+.source-options {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+}
+.source-options button {
+  text-align: left;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  line-height: 1.3;
+  gap: 8px;
+  font-weight: 700;
+  white-space: normal;
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--edge);
+}
+.source-options button small {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  font-weight: 500;
+  margin-top: 3px;
+}
+.source-options button svg {
+  flex-shrink: 0;
+  stroke-width: 2.6;
+}
+.source-options button[aria-pressed="true"] {
+  color: var(--dark);
+  border-color: #81c5b7;
+  background: var(--pale);
+}
+.source-options button:hover {
+  border-color: var(--green);
 }
 .layer-name svg:first-child {
   stroke-width: 2.1;

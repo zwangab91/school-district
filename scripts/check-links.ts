@@ -9,6 +9,11 @@ import {
 import { districtResource, schoolTools } from "../src/lib/enrollment.ts";
 import { siteSources } from "../src/lib/parcels.ts";
 import {
+  educationMap,
+  educationRecord,
+  matchesEducationRecord,
+} from "../src/lib/geography.ts";
+import {
   agency,
   boardRecords,
   boundaryDocuments,
@@ -50,6 +55,7 @@ function include(
   sites.set(url.hostname, pages);
 }
 
+include("Department of Education district areas", educationMap.source);
 for (const [name, url] of Object.entries(officials))
   include(name, url, undefined, name === "contraCostaGuide");
 for (const site of Object.values(siteSources)) {
@@ -70,8 +76,10 @@ for (const { district: d } of districtOptions) {
   include(d.name + " resource", districtResource(d.cds)?.url);
   include(d.name + " grades", gradeSources[d.cds]);
   for (const t of schoolTools(d)) include(d.name + " " + t.label, t.url);
-  if (process.argv.includes("--directory"))
+  if (process.argv.includes("--directory")) {
     include(d.name + " state directory", directoryRecord(d), d.cds);
+    include(d.name + " education boundary", educationRecord(d.cds), d.cds);
+  }
   const local = boundaryDocuments(d);
   if (local) {
     include(d.name + " description", local.description, undefined, true);
@@ -114,6 +122,7 @@ const redirects = new Map([
   ],
 ]);
 const referrals = new Map<string, string>();
+referrals.set(educationMap.source, educationMap.item + "_0");
 for (const { url, referral } of Object.values(lookupForms)) {
   redirects.set(url, url);
   if (referral) referrals.set(referral, url);
@@ -191,7 +200,7 @@ async function inspect(url: string, refs: Reference[]) {
   if (!text.trim()) throw new Error("Empty response");
   const target = referrals.get(url);
   if (target && !text.includes(target))
-    throw new Error("County no longer links to " + target);
+    throw new Error("Agency no longer links to " + target);
   const title =
     text
       .match(/<title\b[^>]*>([^<]{1,350})<\/title>/i)?.[1]
@@ -204,6 +213,12 @@ async function inspect(url: string, refs: Reference[]) {
   )
     throw new Error(title);
   for (const { cds, fragment, pdf } of refs) {
+    if (
+      cds &&
+      url.startsWith(educationMap.service + "/query?") &&
+      !matchesEducationRecord(cds, JSON.parse(text).features)
+    )
+      throw new Error("Education record changed for " + cds);
     if (cds && !text.includes(cds + "0000000"))
       throw new Error("Missing directory ID " + cds);
     if (pdf && !text.startsWith("%PDF-")) throw new Error("Expected PDF");

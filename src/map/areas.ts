@@ -2,46 +2,54 @@ import palette from "./palette.json" with { type: "json" };
 import colorIds from "../data/district-colors.json" with { type: "json" };
 import L from "leaflet";
 import {
-  districts,
   activeLevels,
   type District,
   type Level,
   type Extent,
 } from "../lib/districts.ts";
 import { fetchData } from "../lib/data.ts";
-import { overlaps } from "../lib/homes.ts";
+import { countyExtents, overlaps } from "../lib/homes.ts";
+import {
+  mappedAgencies,
+  unpackRegions,
+  type BoundarySource,
+  type Region,
+  type MapShape,
+} from "../lib/geography.ts";
 import { inViewport } from "./viewport.ts";
 
-export type Shape = GeoJSON.Feature<
-  GeoJSON.MultiPolygon | GeoJSON.Polygon,
-  { code: string; lower?: boolean }
->;
-export interface Region {
-  feature: Shape;
-  district: District;
-  lower: boolean;
-}
+export type { Region, MapShape as Shape };
 export type Drawing = Region & { dashed: boolean };
 const loaded = new Map<string, Promise<Region[]>>();
-export function getRegions(county: string) {
-  if (!loaded.has(county)) {
+
+export function neededFiles(source: BoundarySource, box: Extent) {
+  if (source === "tax")
+    return Object.keys(countyExtents)
+      .filter((c) => overlaps(countyExtents[c], box))
+      .map((c) => "boundaries-" + c);
+  // CDE shapes cross county lines. Their file group is just a storage key.
+  return [
+    ...new Set(
+      Object.values(mappedAgencies)
+        .filter((d) => overlaps(d.bounds, box))
+        .map((d) => "education-" + d.county),
+    ),
+  ];
+}
+
+export function getRegions(key: string) {
+  if (!loaded.has(key)) {
     loaded.set(
-      county,
-      fetchData<{ features: Shape[] }>("boundaries-" + county + ".gz")
-        .then(({ features }) =>
-          features.map((feature) => ({
-            feature,
-            district: districts[feature.properties.code],
-            lower: !!feature.properties.lower,
-          })),
-        )
+      key,
+      fetchData<{ features: MapShape[] }>(key + ".gz")
+        .then((data) => unpackRegions(key, data))
         .catch((e) => {
-          loaded.delete(county);
+          loaded.delete(key);
           throw e;
         }),
     );
   }
-  return loaded.get(county)!;
+  return loaded.get(key)!;
 }
 
 const colors: Record<string, number> = colorIds;

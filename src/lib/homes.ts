@@ -2,6 +2,7 @@ import inventory from "../data/rentals.json" with { type: "json" };
 import records from "../data/listing-parcels.json" with { type: "json" };
 import { asParcel, type ParcelRow } from "./parcels.ts";
 import { localities } from "./navigation.ts";
+import { mappedAgencies, type BoundarySource } from "./geography.ts";
 import {
   activeLevels,
   allLevels,
@@ -150,12 +151,16 @@ export const countyExtents = Object.fromEntries(
     union(Object.values(counties[county].districts).map((d) => d.bounds)),
   ]),
 );
-export function districtArea(d: District): SearchArea {
-  const bounds = union(
-    Object.values(districts)
-      .filter((r) => r.cds === d.cds)
-      .map((r) => r.bounds),
-  );
+function displayBounds(ids: Set<string>, source: BoundarySource) {
+  return Object.values(source === "education" ? mappedAgencies : districts)
+    .filter((d) => ids.has(d.cds))
+    .map((d) => d.bounds);
+}
+export function districtArea(
+  d: District,
+  source: BoundarySource = "education",
+): SearchArea {
+  const bounds = union(displayBounds(new Set([d.cds]), source));
   return { label: d.name, title: d.name + " rentals", target: { bounds } };
 }
 // Fit the property and every county part of the selected agencies. Start
@@ -163,15 +168,14 @@ export function districtArea(d: District): SearchArea {
 export function districtFrame(
   parcel: Home["parcel"],
   levels: Level[],
+  source: BoundarySource = "education",
 ): Target | undefined {
   const active = new Set(
     parcel.assignments
       .filter((r) => activeLevels([r.range], levels).length)
       .map((r) => r.district.cds),
   );
-  const extents = Object.values(districts)
-    .filter((d) => active.has(d.cds))
-    .map((d) => d.bounds);
+  const extents = displayBounds(active, source);
   if (!extents.length) return;
   const [x, y] = parcel.point;
   return { bounds: union([...extents, [x, y, x, y]]), frame: true };
@@ -289,6 +293,7 @@ export const places: SearchArea[] = [
 ];
 
 export interface SearchState {
+  outlines: BoundarySource;
   area: SearchArea;
   filters: Filters;
   mode: Mode;
@@ -297,6 +302,7 @@ export interface SearchState {
 }
 
 export const initialState: SearchState = {
+  outlines: "education",
   area: initialArea,
   filters: initialFilters,
   mode: "rent",
