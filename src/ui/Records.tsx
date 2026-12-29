@@ -46,7 +46,9 @@ import {
 import {
   agency,
   boardRecords,
+  boundaryContacts,
   boundaryDocuments,
+  boundaryRequest,
   countyMap,
   countyPortal,
   directoryRecord,
@@ -129,6 +131,25 @@ function BoardLink({ county }: { county: string }) {
   );
 }
 
+function BoundaryLinks({ county }: { county: string }) {
+  const { url, label, changes } = boundaryContacts[county];
+  return (
+    <>
+      <Link url={url}>{label}</Link>
+      {changes && <Link url={changes.url}>{changes.label}</Link>}
+    </>
+  );
+}
+
+function BoundaryLaw() {
+  return (
+    <>
+      <Link url={officials.educationCode}>Education Code § 2600</Link>
+      <Link url={officials.boundaryOrders}>Board orders · § 35765</Link>
+    </>
+  );
+}
+
 function CountyDocuments({ districts }: { districts: District[] }) {
   const entries = districts.flatMap((d) => {
     const files = boundaryDocuments(d);
@@ -169,12 +190,7 @@ function CountyDocuments({ districts }: { districts: District[] }) {
 
 function BoundaryCheck({ parcel: p }: { parcel: Parcel }) {
   const [copy, setCopy] = useState<"new" | "copied" | "manual">("new");
-  const request = [
-    "Please confirm the current school district of residence by grade (K–5, 6–8 and 9–12) for",
-    p.street + ", " + p.city + ", CA" + (p.zip ? " " + p.zip : ""),
-    "(" + counties[p.county].name + " County, APN " + p.apn + ").",
-    "Could you provide the applicable district boundary record under California Education Code § 2600 and its effective date?",
-  ].join(" ");
+  const request = boundaryRequest(p);
   return (
     <div className="boundary-check">
       <h3>Confirm the district of residence</h3>
@@ -212,12 +228,21 @@ function BoundaryCheck({ parcel: p }: { parcel: Parcel }) {
               {copy === "copied" ? "Copied" : "Copy request"}
             </span>
           </button>
-          <Link url={officials.educationCode}>Education Code § 2600</Link>
-          <BoardLink county={p.county} />
+          <BoundaryLinks county={p.county} />
         </div>
         {copy === "manual" && (
           <p role="status">Select the text above to copy the request.</p>
         )}
+        <p>{boundaryContacts[p.county].hint}</p>
+        <p>Leave out student details. Nestline doesn’t send the request.</p>
+        <p>
+          The county board of supervisors records boundary orders after approved
+          district reorganizations.
+        </p>
+        <div className="record-links">
+          <BoardLink county={p.county} />
+          <BoundaryLaw />
+        </div>
       </details>
     </div>
   );
@@ -898,6 +923,7 @@ export function DistrictProfile({
           <Link url={educationRecord(d.cds)}>District boundary record</Link>
         </div>
         <EducationLinks county={d.county} />
+        <BoundaryLinks county={d.county} />
         <BoardLink county={d.county} />
         <div className="record-links">
           <Link url={countyMap(d.county)}>State tax area map</Link>
@@ -1014,7 +1040,7 @@ export function Sources({
               district’s enrollment office.
             </p>
             <div className="record-links">
-              <Link url={officials.educationCode}>Education Code § 2600</Link>
+              <BoundaryLaw />
               <Link url={officials.directory}>State directory</Link>
             </div>
           </div>
@@ -1062,6 +1088,7 @@ export function Sources({
           )}
           <div className="link-stack">
             <EducationLinks county={c} />
+            <BoundaryLinks county={c} />
             <BoardLink county={c} />
             <Link url={countyPortal({ county: c })}>
               County property records

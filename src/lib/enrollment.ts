@@ -85,7 +85,7 @@ const placementNotes: Partial<Record<keyof typeof locators, string>> = {
   "4369401":
     "Campbell Union High identifies its own school locator as the only official source for a student’s school of residence.",
   "4369468":
-    "Before buying or renting, Fremont Union High recommends checking the Santa Clara County Office of Education’s district locator.",
+    "Fremont Union High provides Address Check through its enrollment center. For a parcel lookup, the Santa Clara County Office of Education directs families to the Assessor.",
 };
 export function placementNote(cds: string) {
   if (Object.hasOwn(placementNotes, cds))

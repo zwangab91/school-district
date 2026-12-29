@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.27.0 · 2026-12-29
+
+- Link to the nine education offices’ records instructions, forms or contacts alongside the county board records. Include the San Mateo territory transfer archive and Sonoma committee meetings. Update both sets of links when changing counties in a joint district.
+- Reference Education Code §§ 2600 and 35765 when requesting the superintendent’s transcript and applicable board orders. Keep the request local and avoid assuming a district or school.
+- Check the contact sections and statutory text in the live audit. Test the request clipboard, county changes, narrow phone layout and privacy.
+- Point directly at the Fremont Union High enrollment center’s Address Check section and verify its referral to the district’s locator.
+
 ## 0.26.0 · 2026-12-29
 
 - Separate unknown districts from matched rentals in filter counts, on the map and in the results list. Offer nearby rentals for individual review by clearing the district filter without moving the map or losing other filters.

@@ -120,6 +120,13 @@ test("a joint education district opens each county’s own record links", async 
     name: "County of the property",
   });
   await expect(choose).toHaveValue("210047");
+  const form = dialog.getByRole("link", {
+    name: /County education records form/,
+  });
+  await expect(form).toHaveAttribute(
+    "href",
+    /marinschools\.org\/public-records-request2\/public-records-request-form$/,
+  );
   await expect(
     dialog.getByRole("link", { name: /Boundary description/ }),
   ).toHaveAttribute("href", /marinschools.org.*e711ff36/);
@@ -127,6 +134,19 @@ test("a joint education district opens each county’s own record links", async 
   const map = dialog.getByRole("link", { name: "State tax area data" });
   const oldUrl = await map.getAttribute("href");
   await choose.selectOption("490118");
+  await expect(form).toHaveCount(0);
+  await expect(
+    dialog.getByRole("link", { name: /Superintendent’s office/ }),
+  ).toHaveAttribute(
+    "href",
+    /scoe\.org\/about-scoe\/county-superintendent#fsEl_6457$/,
+  );
+  await expect(
+    dialog.getByRole("link", { name: /County committee meetings/ }),
+  ).toHaveAttribute(
+    "href",
+    /scoe\.org\/about-scoe\/school-district-organization$/,
+  );
   await expect(
     dialog.getByRole("link", { name: /Sonoma County Office of Education/ }),
   ).toBeVisible();
@@ -137,6 +157,7 @@ test("a joint education district opens each county’s own record links", async 
   await expect(map).not.toHaveAttribute("href", oldUrl!);
   await expect(title).toBeVisible();
   await choose.selectOption("210047");
+  await expect(form).toBeVisible();
   await expect(map).toHaveAttribute("href", oldUrl!);
   await expect(dialog).toContainText("BOE district 0047");
 });

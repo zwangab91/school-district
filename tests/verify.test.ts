@@ -5,7 +5,9 @@ import { asParcel, rolls, type ParcelRow } from "../src/lib/parcels.ts";
 import { compareRecords } from "../src/lib/verify.ts";
 import {
   boardRecords,
+  boundaryContacts,
   boundaryDocuments,
+  boundaryRequest,
   education,
   officials,
 } from "../src/lib/sources.ts";
@@ -42,9 +44,62 @@ test("each county links to its education authority and the statutory record", ()
     new URL(officials.educationCode).searchParams.get("sectionNum"),
     "2600.",
   );
+  const order = new URL(officials.boundaryOrders);
+  assert.equal(order.hostname, "leginfo.legislature.ca.gov");
+  assert.equal(order.searchParams.get("lawCode"), "EDC");
+  assert.equal(order.searchParams.get("sectionNum"), "35765.");
   assert.equal(new URL(officials.taxAreas).hostname, "www.boe.ca.gov");
   for (const office of Object.values(education))
     assert.equal(new URL(office.url).protocol, "https:");
+});
+
+test("records requests point to county education offices and use parcel identifiers without assuming any district", () => {
+  const offices: Record<string, string> = {
+    "01": "acoe.org",
+    "07": "www.cccoe.k12.ca.us",
+    "21": "www.marinschools.org",
+    "28": "napacoe.org",
+    "38": "www.sfusd.edu",
+    "41": "www.smcoe.org",
+    "43": "www.sccoe.org",
+    "48": "www.solanocoe.net",
+    "49": "www.scoe.org",
+  };
+  assert.deepEqual(
+    Object.keys(boundaryContacts).sort(),
+    Object.keys(counties).sort(),
+  );
+  for (const [code, contact] of Object.entries(boundaryContacts)) {
+    assert.ok(contact.label && contact.hint);
+    for (const link of [contact, contact.changes]) {
+      if (!link) continue;
+      const u = new URL(link.url);
+      assert.equal(u.protocol, "https:");
+      assert.equal(u.hostname, offices[code]);
+      assert.equal(u.search, "");
+    }
+  }
+  const request = boundaryRequest(parcel);
+  assert.ok(request.includes(parcel.street));
+  assert.ok(request.includes(parcel.city));
+  assert.ok(request.includes("Santa Clara County, APN " + parcel.apn));
+  assert.match(request, /K–5, 6–8 and 9–12/);
+  assert.match(request, /board orders.*effective dates.*2600 and 35765/);
+  assert.ok(!request.includes(parcel.area));
+  for (const { district } of parcel.assignments)
+    assert.ok(!request.includes(district.name));
+  const marin = boundaryRequest({
+    county: "21",
+    apn: "006-121-19",
+    zip: "",
+    street: "25 Buena Vista",
+    city: "San Anselmo",
+  });
+  assert.ok(
+    marin.includes(
+      "25 Buena Vista, San Anselmo, CA (Marin County, APN 006-121-19)",
+    ),
+  );
 });
 test("MCOE descriptions are county-specific and include their publishing page", () => {
   const urls = new Set<string>();

@@ -153,6 +153,12 @@ test("a price pin, property details, direct records and stable back navigation",
     /sccoe.org.*School-District-Locator/,
   );
   await dialog.getByText("What to ask the county").click();
+  await expect(
+    dialog.getByRole("link", { name: /County education records request/ }),
+  ).toHaveAttribute(
+    "href",
+    "https://www.sccoe.org/depts/public-affairs/Pages/CPRA.aspx#headingTwo",
+  );
   await expect(dialog.locator(".request")).toContainText(
     "Santa Clara County, APN 30740036",
   );

@@ -78,6 +78,14 @@ test("local placement caveats stay with their district sources", () => {
   assert.match(placementNote("0161143")!, /outside the district/);
   assert.match(placementNote("0175093")!, /Dublin/);
   assert.match(placementNote("4369468")!, /Santa Clara County Office/);
+  assert.equal(
+    districtResource("4369468")!.url,
+    "https://www.fuhsd.org/departments/enrollment#fsEl_39355",
+  );
+  assert.equal(
+    tools["4369468"][0].url,
+    "https://residency.school/v2/fuhsd/map",
+  );
   assert.match(placementNote("3868478")!, /no geographic attendance areas/);
   assert.equal(
     districtResource("0161176")!.url,

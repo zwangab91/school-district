@@ -120,6 +120,83 @@ export const boardRecords: Record<string, string> = {
   "48": "https://www.solanocounty.gov/government/clerk-board",
   "49": "https://sonomacounty.gov/california-public-records-act-(cpra)-resource",
 };
+
+// The superintendent's transcript and the board's original orders are
+// separate records. These links contain no parcel or family information.
+export const boundaryContacts: Record<
+  string,
+  {
+    label: string;
+    url: string;
+    hint: string;
+    changes?: { label: string; url: string };
+  }
+> = {
+  "01": {
+    label: "Superintendent’s office",
+    url: "https://acoe.org/superintendent#stack_content_601844",
+    hint: "Under General Inquiries, use Contact Us to reach the superintendent’s office.",
+  },
+  "07": {
+    label: "Boundary committee contacts",
+    url: "https://www.cccoe.k12.ca.us/About-CCCOE/County-Board-of-Education/County-Committee-on-School-District-Organization/index.html",
+    hint: "Use Public Records Request at the bottom of the page. If the portal is unavailable, call the listed staff contact.",
+  },
+  "21": {
+    label: "County education records form",
+    url: "https://www.marinschools.org/public-records-request2/public-records-request-form",
+    hint: "Paste this into the description of public records on the education office’s form.",
+  },
+  "28": {
+    label: "Superintendent’s office",
+    url: "https://napacoe.org/about/about-the-superintendent/#custom_html-32",
+    hint: "Use Contact Details to reach the county superintendent’s office.",
+  },
+  "38": {
+    label: "SFUSD records instructions",
+    url: "https://www.sfusd.edu/about-sfusd/contact-us#30671",
+    hint: "Expand Requesting Public Records for the email address and contact details to include.",
+  },
+  "41": {
+    label: "Superintendent’s office",
+    url: "https://www.smcoe.org/about/county-office/superintendent#fsEl_24786",
+    hint: "See Superintendent’s Office Staff for contacts. The county committee also lists recent territory transfers.",
+    changes: {
+      label: "Territory transfer archive",
+      url: "https://www.smcoe.org/schools/school-districts/district-boundaries-ccsdo",
+    },
+  },
+  "43": {
+    label: "County education records request",
+    url: "https://www.sccoe.org/depts/public-affairs/Pages/CPRA.aspx#headingTwo",
+    hint: "Open “How do I make a request?” for the email address and required details.",
+  },
+  "48": {
+    label: "County education records request",
+    url: "https://www.solanocoe.net/Community-Engagement/#61cba4ba6b774c60b0001c65a14cf0bc",
+    hint: "See Public Records Requests for the education office’s email address.",
+  },
+  "49": {
+    label: "Superintendent’s office",
+    url: "https://www.scoe.org/about-scoe/county-superintendent#fsEl_6457",
+    hint: "See Contacts for the superintendent’s office. Boundary changes appear in the committee’s meeting records.",
+    changes: {
+      label: "County committee meetings",
+      url: "https://www.scoe.org/about-scoe/school-district-organization",
+    },
+  },
+};
+
+export function boundaryRequest(
+  p: Pick<Parcel, "street" | "city" | "zip" | "apn" | "county">,
+) {
+  return [
+    "Please send the current school district boundary descriptions for",
+    p.street + ", " + p.city + ", CA" + (p.zip ? " " + p.zip : ""),
+    "(" + counties[p.county].name + " County, APN " + p.apn + ").",
+    "Please include the relevant part of the superintendent’s transcript and any applicable board orders, maps, amendments and effective dates for K–5, 6–8 and 9–12, including grade splits (California Education Code §§ 2600 and 35765).",
+  ].join(" ");
+}
 // County descriptions cover only that county's portion of a joint district.
 export function boundaryDocuments({
   county,
@@ -143,6 +220,8 @@ export const officials = {
     "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html",
   educationCode:
     "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=2600.&lawCode=EDC",
+  boundaryOrders:
+    "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=35765.&lawCode=EDC",
   taxAreas: "https://www.boe.ca.gov/proptaxes/sprdcont.htm",
   directory: "https://www.cde.ca.gov/ds/si/ds/pubschls.asp",
   state: "https://www.boe.ca.gov/maps/",

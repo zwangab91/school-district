@@ -20,6 +20,7 @@ import {
 import {
   agency,
   boardRecords,
+  boundaryContacts,
   boundaryDocuments,
   countyMap,
   directoryRecord,
@@ -36,6 +37,37 @@ interface Reference {
   pdf: boolean;
 }
 const sites = new Map<string, Map<string, Reference[]>>();
+// A live home page isn't sufficient evidence that a contact or public
+// records instruction is still present. Exact section anchors are checked
+// separately. These markers are taken from the publishing office's page.
+const contactMarkers: Record<string, string[]> = {
+  "01": ["General Inquiries", "superintendent@acoe.org"],
+  "07": [
+    "changes in school district boundaries",
+    "Public Records Request",
+    "cccoe.nextrequest.com",
+  ],
+  "21": ["Description of public records you are requesting"],
+  "28": ["Contact Details", "County Superintendent"],
+  "38": ["Requesting Public Records", "publicinfo@sfusd.edu"],
+  "41": ["Office Staff", "Executive Assistant to the Superintendent"],
+  "43": ["How do I make a request", "PRA@sccoe.org"],
+  "48": ["Public Records Requests", "publicrecordsrequest@solanocoe.net"],
+  "49": ["Questions may be directed to", "Superintendent of Schools"],
+};
+const boundaryEvidence = new Map<string, string[]>([
+  [
+    officials.educationCode,
+    ["a full and correct transcript of the boundaries"],
+  ],
+  [
+    officials.boundaryOrders,
+    [
+      "board of supervisors shall make an order",
+      "legal description of each district",
+    ],
+  ],
+]);
 function include(
   title: string,
   href: string | undefined,
@@ -73,6 +105,18 @@ for (const [code, { name }] of Object.entries(counties)) {
   include(name + " board", boardRecords[code]);
   include(name + " education", education[code].url);
   include(name + " tool", education[code].tool?.url);
+  const contact = boundaryContacts[code];
+  include(name + " superintendent", contact.url);
+  boundaryEvidence.set(contact.url.split("#")[0], contactMarkers[code]);
+  if (contact.changes) {
+    include(name + " boundary changes", contact.changes.url);
+    boundaryEvidence.set(
+      contact.changes.url,
+      code === "41"
+        ? ["Recent Territory Transfers"]
+        : ["Public Hearing Notice"],
+    );
+  }
   include(name + " BOE", countyMap(code));
   include(name + " tax areas", stateMap(code));
 }
@@ -138,6 +182,12 @@ referrals.set(
 referrals.set(
   districtResource("4369575")!.url,
   "locator.decisioninsite.com/?StudyID=162014",
+);
+referrals.set(
+  districtResource("4369468")!.url.split("#")[0],
+  schoolTools(
+    districtOptions.find((g) => g.district.cds === "4369468")!.district,
+  )[0].url,
 );
 
 // A revised street guide can move a residence to another page, even if the
@@ -219,6 +269,7 @@ async function inspect(url: string, refs: Reference[]) {
   const digest = expected ? createHash("sha256") : undefined;
   let bytes = 0;
   const htmlCheck =
+    boundaryEvidence.has(url) ||
     referrals.has(url) ||
     refs.some((t) => t.cds || t.fragment.startsWith("#fs-panel-"));
   const cap = htmlCheck ? 3_000_000 : 140_000;
@@ -241,6 +292,27 @@ async function inspect(url: string, refs: Reference[]) {
   if (digest && digest.digest("hex") !== expected)
     throw new Error("Source document changed, review the linked edition");
   if (!text.trim()) throw new Error("Empty response");
+  const markers = boundaryEvidence.get(url);
+  if (markers) {
+    // Napa's heading wraps each word in a separate inline span.
+    const normalized = text
+      .replace(/<\/?span\b[^>]*>/gi, " ")
+      .replace(/\s+/g, " ")
+      .toLowerCase();
+    if (
+      !markers.length ||
+      markers.some((phrase) => !normalized.includes(phrase.toLowerCase()))
+    )
+      throw new Error("Boundary record instructions changed");
+    for (const { fragment } of refs) {
+      if (
+        fragment &&
+        !text.includes('id="' + fragment.slice(1) + '"') &&
+        !text.includes("id='" + fragment.slice(1) + "'")
+      )
+        throw new Error("Missing contact section " + fragment);
+    }
+  }
   const target = referrals.get(url);
   if (target && !text.includes(target))
     throw new Error("Agency no longer links to " + target);
@@ -265,7 +337,10 @@ async function inspect(url: string, refs: Reference[]) {
     if (cds && !text.includes(cds + "0000000"))
       throw new Error("Missing directory ID " + cds);
     if (pdf && !text.startsWith("%PDF-")) throw new Error("Expected PDF");
-    if (fragment.startsWith("#fs-panel-") && !text.includes(fragment.slice(1)))
+    if (
+      (fragment.startsWith("#fs-panel-") || fragment.startsWith("#fsEl_")) &&
+      !text.includes(fragment.slice(1))
+    )
       throw new Error("Missing section " + fragment);
   }
   const changed =
@@ -318,12 +393,28 @@ async function checkPage(url: string, refs: Reference[]) {
 for (const url of indexedDocuments.keys())
   if (!sites.get(new URL(url).hostname)?.has(url))
     throw new Error("Missing pinned document in source audit: " + url);
+if (process.argv.includes("--contacts")) {
+  for (const [host, pages] of sites) {
+    for (const url of pages.keys())
+      if (!boundaryEvidence.has(url)) pages.delete(url);
+    if (!pages.size) sites.delete(host);
+  }
+}
 if (process.argv.includes("--documents")) {
   for (const [host, pages] of sites) {
     for (const url of pages.keys())
       if (!indexedDocuments.has(url)) pages.delete(url);
     if (!pages.size) sites.delete(host);
   }
+}
+
+// Recheck one published host after an outage without contacting every
+// other school agency again. The argument cannot introduce a new URL.
+const hostArgument = process.argv.find((v) => v.startsWith("--host="));
+if (hostArgument) {
+  const host = hostArgument.slice("--host=".length).toLowerCase();
+  if (!sites.has(host)) throw new Error("No source links for this host");
+  for (const key of sites.keys()) if (key !== host) sites.delete(key);
 }
 
 // Serialize reads from each host, even when several districts use it.

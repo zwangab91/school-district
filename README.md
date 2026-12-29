@@ -19,7 +19,7 @@ Try **831 Gale Dr, Campbell** and select **Fit districts**. All three grade band
 
 ## Which authority answers which question?
 
-**Where is the legal school district line?** [California Education Code § 2600](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=2600.&lawCode=EDC) directs the county superintendent to maintain a transcript of the boundaries in the board of supervisors’ records. Ask the education office to confirm the current description for the parcel and date in question. **Verify records** includes a local contact, links to education-office tools where available and a copyable request. Nestline cannot certify a district of residence.
+**Where is the legal school district line?** [California Education Code § 2600](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=2600.&lawCode=EDC) directs the county superintendent to maintain a transcript of the boundaries in the board of supervisors’ records. [Education Code § 35765](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=35765.&lawCode=EDC) describes the board’s order establishing or changing boundaries after an approved reorganization. Ask the education office to confirm the current description for the parcel and date in question. Nestline cannot certify a district of residence.
 
 **What are the colored outlines?** The default map uses the [California Department of Education’s 2025–26 boundaries](https://data.ca.gov/@california-department-of-education/california-school-district-areas-2025-26). Open the dated control above the map to switch to the 2026 school tax areas. The layers represent different records and times. Neither one assigns a property by its location.
 
@@ -31,7 +31,23 @@ All 166 education agencies have a [local resource](src/data/enrollment.json). Li
 
 Some districts have special placement rules. [San Francisco](https://www.sfusd.edu/student-assignment-policy/tiebreakers/attendance-area) uses elementary attendance areas for placement preferences and has no geographic attendance areas for middle or high schools. [Berkeley](https://www.berkeleyschools.net/admissions/find-your-busd-zone/) warns that its zone directory can include addresses outside the district. [Fremont Unified](https://fremontunified.org/enroll) describes how capacity can affect placement. [Campbell Union](https://www.campbellusd.org/findschool) asks families to check special TK–8 eligibility. [Campbell Union High](https://www.cuhsd.org/apps/pages/DistrictBoundaries) designates its locator as the only official source for a student's school of residence. [Tamalpais Union High](https://www.tamdistrict.org/about-us/about-us/cities-in-the-tuhsd) identifies an exception for Larkspur Landing. The app displays these cautions alongside the relevant district links. A city or ZIP cannot determine an individual property’s district.
 
-**Where can I see the written record?** Each county has a link to its board of supervisors' records, clerk or request process. Select **What to ask the county** in a parcel's verification view. The [Marin County Office of Education](https://www.marinschools.org/districts-schools/districts/marin-county-school-districts) also publishes individual descriptions and reference maps for 17 K–12 agencies. Try **Marin, 008-004** in the tax area search. The [Miller Creek document](https://www.marinschools.org/fs/resource-manager/view/34dd7bc6-ea17-47f5-94aa-b9384f4aa42e) uses the former name Dixie School District. The documents are linked only for the Marin portion of a district. Confirm later changes with the county. The app never digitizes the scans or treats them as a parcel match.
+**Where can I see the written record?** Select **Verify records → What to ask the county**. Copy a request for the boundary descriptions, orders, maps, amendments and effective dates covering the parcel. It contains the public address and parcel number. Review the text and the receiving office’s instructions before sending. Leave out student information. Nestline never submits the request.
+
+The app links to the education office and separately to the county board’s records or request process. The nine [education office contacts](src/lib/sources.ts) are also available here.
+
+| County | Published destination |
+| --- | --- |
+| Alameda | [Superintendent’s office, General Inquiries](https://acoe.org/superintendent#stack_content_601844) |
+| Contra Costa | [Boundary committee and staff](https://www.cccoe.k12.ca.us/About-CCCOE/County-Board-of-Education/County-Committee-on-School-District-Organization/index.html) · See Public Records Request in the footer or contact staff if the portal is unavailable. |
+| Marin | [Public records request form](https://www.marinschools.org/public-records-request2/public-records-request-form) |
+| Napa | [Superintendent’s office, Contact Details](https://napacoe.org/about/about-the-superintendent/#custom_html-32) |
+| San Francisco | [SFUSD, Requesting Public Records](https://www.sfusd.edu/about-sfusd/contact-us#30671) |
+| San Mateo | [Superintendent’s office staff](https://www.smcoe.org/about/county-office/superintendent#fsEl_24786) · [Recent territory transfers](https://www.smcoe.org/schools/school-districts/district-boundaries-ccsdo) |
+| Santa Clara | [Public records instructions](https://www.sccoe.org/depts/public-affairs/Pages/CPRA.aspx#headingTwo) |
+| Solano | [Public Records Requests](https://www.solanocoe.net/Community-Engagement/#61cba4ba6b774c60b0001c65a14cf0bc) |
+| Sonoma | [Superintendent’s office contacts](https://www.scoe.org/about-scoe/county-superintendent#fsEl_6457) · [Committee meetings](https://www.scoe.org/about-scoe/school-district-organization) |
+
+The [Marin County Office of Education](https://www.marinschools.org/districts-schools/districts/marin-county-school-districts) also publishes individual descriptions and reference maps for 17 K–12 agencies. Try **Marin, 008-004** in the tax area search. The [Miller Creek document](https://www.marinschools.org/fs/resource-manager/view/34dd7bc6-ea17-47f5-94aa-b9384f4aa42e) uses the former name Dixie School District. The documents are linked only for the Marin portion of a district. Confirm later changes with the county. The app never digitizes the scans or treats them as a parcel match.
 
 Street-guide shortcuts open the original district PDFs. A page link alone cannot establish residence or imply that a house number is in range. Check all directions, number ranges, ZIP codes and odd/even rules in the linked guide.
 
@@ -188,6 +204,10 @@ npm run audit:sources -- --listings
 The default live audit checks all nine state map pages, the seven parcel sources that publish tax areas and both Marin address sources. The second command includes the rental parcels for those eight counties, reusing identical agency queries within the run. Add `--bill` after the separator to explicitly check the Brentwood bill sample. Add `--listing-bills` to check all 32 Contra Costa rental parcels against their public bills and the state, one at a time. Neither the audit nor the app retains bills or payment information. The offline tests include selected public fields from the December 2026 snapshot. Government agencies can replace dated files. Review each new Assessor edition before changing an archive name or checksum.
 
 ## Review source links
+
+Run `npm run audit:links -- --contacts` to check the nine education office destinations, two committee pages and both sections of the Education Code. The audit checks the published instructions or contact markers as well as the section anchors. It reads the Contra Costa office’s own referral page without opening its separate request portal.
+
+For a temporary outage, repeat only the affected host with `npm run audit:links -- --host=www.fuhsd.org --verbose`. The audit only accepts hosts already in the source list. For Fremont Union High it checks both the [Address Check section](https://www.fuhsd.org/departments/enrollment#fsEl_39355) and the district’s link to [its address tool](https://residency.school/v2/fuhsd/map).
 
 Run `npm run audit:links` to check the public pages linked for counties, district resources, locators and local grade references. Include `-- --directory` to also check every agency’s exact state directory ID and education boundary record, including ID, year, name and type. Append `--verbose` after the separator for a list of destinations. The check compares 34 Marin County documents and four district guides to the original file digests. Use `npm run audit:links -- --documents` to check just these 38 documents. These checks run on demand, send no property details and flag unexpected changes of host, locator destinations, missing sections and PDF responses.
 

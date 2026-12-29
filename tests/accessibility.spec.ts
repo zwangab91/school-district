@@ -83,13 +83,38 @@ test("map, search results and parcel evidence pass automated accessibility check
 
 test("district residence and county document links are accessible on a small phone", async ({
   page,
+  context,
 }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  let officeRequests = 0;
+  page.on("request", (r) => {
+    if (r.url().includes("marinschools.org")) officeRequests++;
+  });
   await page.setViewportSize({ width: 320, height: 735 });
   await page.goto("/?county=21&apn=006-121-19");
   await expect(page.locator(".residence-reference")).toBeVisible();
   await scan(page);
   await page.getByRole("button", { name: "Verify records" }).click();
   await expect(page.locator(".county-documents")).toBeVisible();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByText("What to ask the county").click();
+  const request = await dialog.locator(".request").innerText();
+  expect(request).toContain("Marin County, APN 006-121-19");
+  await dialog.getByRole("button", { name: "Copy request" }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    request,
+  );
+  await expect(
+    dialog.getByRole("link", { name: /County education records form/ }),
+  ).toHaveAttribute(
+    "href",
+    "https://www.marinschools.org/public-records-request2/public-records-request-form",
+  );
+  await expect(
+    dialog.getByRole("link", { name: /Board orders/ }),
+  ).toHaveAttribute("href", /leginfo\.legislature\.ca\.gov.*35765/);
+  expect(await dialog.evaluate((e) => e.scrollWidth - e.clientWidth)).toBe(0);
+  expect(officeRequests).toBe(0);
   await scan(page);
 });
 
