@@ -574,6 +574,9 @@ export function Results({
     };
   }
   const fallback = noRentals();
+  // On phones the grid is initially hidden. The visible map preview
+  // loads its own photo and lazy grid images follow when the list opens.
+  const eagerCards = window.matchMedia("(max-width: 880px)").matches ? 0 : 4;
   const hasDistricts = homes.some(
     ({ parcel }) =>
       !conflict(actions.checks.ledger, parcel) &&
@@ -615,7 +618,7 @@ export function Results({
               key={h.id}
               home={h}
               actions={actions}
-              eager={i < 4}
+              eager={i < eagerCards}
               levels={search.levels}
               priority={districts[search.filters.district]}
             />

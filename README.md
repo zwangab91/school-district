@@ -6,7 +6,7 @@ A Bay Area home search with district boundaries for elementary, middle and high 
 
 Use Node.js 24.5+ and a current browser. The district tables, parcel indexes and street map ship with the app. Live checks and rental photos need a network connection. No map key, account, database or geocoding service is required.
 
-Direct links for a county address or a pair of county parcels do not request any rental photos. When you open rentals, images come from the property managers’ image hosts without sending a referrer. Selecting a county, state or school link opens that agency’s site.
+Direct links for a county address or a pair of county parcels do not request any rental photos. The initial search renders only homes in the map view. On phones, the rental list defers photos until the list opens. Rental images come from the property managers’ image hosts without sending a referrer. Selecting a county, state or school link opens that agency’s site.
 
 ```sh
 npm ci

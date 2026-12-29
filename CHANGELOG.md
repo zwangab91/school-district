@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.35.0 · 2026-12-29
+
+- Wait for the opening map bounds before building rental cards. In the 1440 × 900 Campbell test, the first render creates 14 cards instead of all 216.
+- Load the map preview photo on phones and defer the hidden list images until the user opens the list. Verify image requests and detect cards discarded during startup in a browser test.
+
 ## 0.34.0 · 2026-12-29
 
 - Let families choose a school year for a county boundary request. Include its exact start and end dates, ask for approved changes and reset the copy confirmation when the year changes. Keep this choice in the draft only.

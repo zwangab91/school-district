@@ -463,12 +463,17 @@ export function App() {
         : empty,
     [checkedHomes, filters, mode, checks.ledger],
   );
+  // Leaflet reports its initial bounds during layout, before first paint.
+  // Mounting every Bay Area card in the meantime would create hundreds of
+  // photo elements and queue requests for homes outside the opening view.
   const visible = useMemo(
     () =>
-      sorted(
-        view ? filtered.filter((h) => inside(h.point, view.bounds)) : filtered,
-        search.sort,
-      ),
+      view
+        ? sorted(
+            filtered.filter((h) => inside(h.point, view.bounds)),
+            search.sort,
+          )
+        : empty,
     [view, filtered, search.sort],
   );
   // Count only missing records in this window and the relevant counties.
@@ -707,21 +712,23 @@ export function App() {
           }
         >
           <div className="scroll" ref={scroller} hidden={!!selection}>
-            <Results
-              search={current}
-              homes={visible}
-              unconfirmed={unconfirmed}
-              onMapRentals={() =>
-                filterCurrentArea({ ...filters, district: "" }, true)
-              }
-              districtView={districtView}
-              actions={actions}
-              onReset={clear}
-              onShowAll={showAll}
-              onShowDistricts={showDistricts}
-              onAllLevels={() => setSearch({ ...search, levels: allLevels })}
-              onSort={(sort) => setSearch({ ...search, sort })}
-            />
+            {view && (
+              <Results
+                search={current}
+                homes={visible}
+                unconfirmed={unconfirmed}
+                onMapRentals={() =>
+                  filterCurrentArea({ ...filters, district: "" }, true)
+                }
+                districtView={districtView}
+                actions={actions}
+                onReset={clear}
+                onShowAll={showAll}
+                onShowDistricts={showDistricts}
+                onAllLevels={() => setSearch({ ...search, levels: allLevels })}
+                onSort={(sort) => setSearch({ ...search, sort })}
+              />
+            )}
           </div>
           {compared && (
             <Comparison
@@ -781,6 +788,8 @@ export function App() {
               </button>
             ) : deferRentalPhotos ? (
               <span>Opening property…</span>
+            ) : !view ? (
+              <span>Loading map…</span>
             ) : mode === "rent" && first ? (
               <button
                 className="preview-card"

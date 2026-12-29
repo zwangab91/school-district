@@ -4,6 +4,42 @@ test.beforeEach(async ({ page }) => {
   await page.route(/^https:\/\//, (r) => r.abort());
 });
 
+test("the first map skips off-screen rentals and a hidden phone grid defers its photos", async ({
+  page,
+}) => {
+  // The first layout can be reconciled before paint. Checking only the
+  // final number of cards would miss hundreds of short-lived elements.
+  await page.addInitScript(() => {
+    new MutationObserver((changes) => {
+      for (const { removedNodes } of changes)
+        for (const node of removedNodes) {
+          if (node instanceof Element && node.matches(".home-card"))
+            performance.mark("discarded-rental");
+        }
+    }).observe(document, { childList: true, subtree: true });
+  });
+  const photos = new Set<string>();
+  page.on("request", (r) => {
+    if (r.resourceType() === "image" && r.url().startsWith("https://"))
+      photos.add(r.url());
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.locator(".map-label").first()).toBeVisible();
+  await expect(
+    page.locator(".mobile-preview .photo-unavailable"),
+  ).toBeVisible();
+  expect(photos.size).toBe(1);
+  expect(
+    await page.evaluate(
+      () => performance.getEntriesByName("discarded-rental").length,
+    ),
+  ).toBe(0);
+  await page.getByRole("button", { name: /List \(/ }).click();
+  await expect(page.locator(".grid")).toBeVisible();
+  await expect.poll(() => photos.size).toBeGreaterThan(1);
+});
+
 test("in-view home counts match pins without covering map or list controls", async ({
   page,
 }) => {
