@@ -171,7 +171,12 @@ export function App() {
   }
   function changeOutlines(next: BoundarySource) {
     if (next === outlines) return;
-    setSearch((s) => ({ ...s, outlines: next }));
+    // A joint district's education outline can be much larger than its
+    // local tax area. Refit the selected district when changing editions.
+    const district = districts[filters.district];
+    const nextArea = district ? districtArea(district, next) : area;
+    setSearch((s) => ({ ...s, outlines: next, area: nextArea }));
+    if (district && !selection) setTarget(nextArea.target);
     setDistrictView(undefined);
     setCopied(false);
     if (selection)

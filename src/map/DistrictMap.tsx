@@ -459,6 +459,7 @@ export function DistrictMap(props: MapProps) {
                   className={
                     "map-label" +
                     (props.overview || comparison ? " overview" : "") +
+                    (anchor ? " callout" : "") +
                     (r.dashed ? " upper" : "") +
                     (emphasis.length && !emphasis.includes(r.district.cds)
                       ? " dim"

@@ -81,7 +81,7 @@ function project(shape: Shape) {
   return rings;
 }
 
-// Label anchors are inside the displayed BOE polygon. A scan line through all
+// Label anchors are inside the displayed polygon. A scan line through all
 // shells and holes yields candidate interior spans without changing the
 // underlying geometry or moving a label across a district boundary.
 function spans(shape: Shape, map: L.Map, exact = false) {
@@ -118,8 +118,10 @@ function spans(shape: Shape, map: L.Map, exact = false) {
     return runs;
   };
 }
-function labelLines(d: District) {
-  const short = d.name.replace(/ Union Elementary$/, " Union");
+function labelLines(d: District, focused: boolean) {
+  const short = focused
+    ? d.name
+    : d.name.replace(/ Union Elementary$/, " Union");
   if (short.length <= 17) return [short];
   const words = short.split(" ");
   let result = [short];
@@ -220,7 +222,7 @@ function smallAnchor(map: L.Map, r: Drawing, blocked: Box[]) {
   return anchor;
 }
 // Small districts may not have room for their own name next to a parcel pin.
-// In a fitted view or comparison, keep a leader to an interior anchor.
+// Keep a leader to an interior anchor for selected districts.
 function callout(map: L.Map, r: Drawing, blocked: Box[], w: number, h: number) {
   const anchor =
     findLabel(map, r, blocked, 8, 7) ?? smallAnchor(map, r, blocked);
@@ -273,17 +275,26 @@ export function positionLabels(
     const d = r.district;
     if (seen.has(d.cds)) continue;
     if (overview && !focus.includes(d.cds)) continue;
-    const lines = labelLines(d);
+    const focused = focus.includes(d.cds);
+    const lines = labelLines(d, focused);
     const grades =
       propertyGrades[d.cds] ??
       (showGrades && d.ranges.length === 1 ? span(d.ranges[0]) : undefined);
-    const h = lines.length * 17 + 10 + (grades ? 16 : 0) + (overview ? 7 : 0);
-    const w =
-      Math.max(...lines.map((t) => t.length)) * (overview ? 8 : 7.2) +
-      (overview ? 47 : 25);
+    const length = Math.max(...lines.map((t) => t.length));
+    const height = lines.length * 17 + 10 + (grades ? 16 : 0);
+    let h = height + (overview ? 7 : 0);
+    let w = overview
+      ? length * 8 + 47
+      : focused
+        ? length * 8 + 32
+        : length * 7.2 + 25;
     let p = findLabel(map, r, blocked, w, h);
     let anchor: Slot | undefined;
-    if (!p && overview) {
+    if (!p && focused) {
+      // A long name can be wider than a narrow district, especially on a
+      // phone. Reserve a solid backdrop so the leader stays behind the text.
+      h = height + 7;
+      w = length * 8 + 47;
       const off = callout(map, r, blocked, w, h);
       if (off) {
         p = off;

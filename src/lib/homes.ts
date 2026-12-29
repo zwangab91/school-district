@@ -167,7 +167,7 @@ export function districtArea(
     label: d.name,
     title: d.name + " rentals",
     county: districtGroup(d).records.length === 1 ? d.county : undefined,
-    target: { bounds },
+    target: { bounds, frame: true },
   };
 }
 // A manual TRA can frame agencies without acquiring a property or pin.

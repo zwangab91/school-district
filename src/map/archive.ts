@@ -1,4 +1,31 @@
-import { EtagMismatch, type Source, type RangeResponse } from "pmtiles";
+import {
+  EtagMismatch,
+  PMTiles,
+  type Source,
+  type RangeResponse,
+} from "pmtiles";
+import type { Extent } from "../lib/districts.ts";
+
+// These limits constrain map movement only. The low-zoom surroundings are
+// wider than the pan limits so a wide viewport can still show the coast.
+export const regionalBounds: Extent = [-124, 36.05, -120.29, 39.39];
+export const overviewBounds: Extent = [-131, 30, -113, 45];
+
+// Serve all original Bay Area tiles first. The second archive contains
+// context for joint districts and wide views, with the urban core omitted.
+// PMTiles reads its header on first use. Neither lookup geocodes a home.
+export class RegionalStreets extends PMTiles {
+  private context: PMTiles;
+  constructor(bay: Source, context: Source) {
+    super(bay);
+    this.context = new PMTiles(context);
+  }
+  override async getZxy(z: number, x: number, y: number, signal?: AbortSignal) {
+    const tile = await super.getZxy(z, x, y, signal);
+    if (tile || signal?.aborted) return tile;
+    return this.context.getZxy(z, x, y, signal);
+  }
+}
 
 // Request only the map bytes needed for this view. Chromium can merge
 // overlapping 206s from a shared cache entry into an invalid gzip stream.

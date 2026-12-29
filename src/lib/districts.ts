@@ -58,7 +58,9 @@ export const districtOptions = Array.from(agencies.values(), (records) => {
     records
       .map((d) => counties[d.county].name)
       .sort()
-      .join(" & ") + (records.length === 1 ? " County" : " counties");
+      .join(" & ") +
+    (records.length === 1 ? " County" : " counties") +
+    (Object.hasOwn(counties, district.cds.slice(0, 2)) ? "" : " portion");
   return { district, countyNames, records };
 });
 const agencyDirectory = new Map(

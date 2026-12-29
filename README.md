@@ -58,6 +58,7 @@ Street-guide shortcuts open the original district PDFs. A page link alone cannot
 ## Explore Nestline
 
 - Open a district name on the education map to check its California boundary record. Six districts have records in two Bay Area counties. Try **Shoreline Unified** and choose Marin or Sonoma under **County of the property** for the corresponding office, board, maps and tax district number.
+- For districts headquartered outside the region, the education map can show the full district across county lines. Grade coverage and tax areas refer to the indicated Bay Area portion. Select **Point Arena Joint Union High**, **Patterson Joint Unified** or **San Benito High** and switch map sources to see the difference. Selecting a district or recentering fits the chosen edition.
 - Start near Campbell. Zoom or pan to update the rentals. Switch **For rent** to **Districts only** to browse the boundary layer without prices.
 - Turn on K–5, 6–8 and 9–12 together or separately. Shared districts have one outline. A separate upper district uses a dashed outline when combined with a lower layer. Open **Map key** for details. The source selector and the map key both let you switch between California’s education and tax outlines. Grade settings stay in place. Saved searches, property and comparison links keep the map source. Searches saved before v0.22 open the original tax layer.
 - Rental cards follow the selected grades. Hover or focus a card or a single price pin to highlight its outlines for its recorded districts. Choose the district name on a card to review all grades, including any split within a grade band.
@@ -87,7 +88,7 @@ npm run preview
 
 To use an existing Chromium installation, set `CHROMIUM_PATH` to its executable. Browser tests build the app, start a private test server on port 4173 and exercise real data with third-party images blocked. They include keyboard navigation, 320-pixel phone layout checks and axe scans on mobile and desktop. Automated checks cover only a subset of accessibility needs.
 
-To host `dist/`, use a static HTTP server with byte-range responses for PMTiles and correct handling of gzip files. Deploy all assets together. For servers that ignore byte ranges, the app can read the entire 46.5 MB local archive once in memory. Byte-range support greatly reduces the initial download.
+To host `dist/`, use a static HTTP server with byte-range responses for PMTiles and correct handling of gzip files. Deploy all assets together. Byte ranges allow the map to load just the tiles in view. If a server ignores byte ranges the app can read an entire archive once in memory. The Bay Area archive is 46.5 MB. The surrounding area archive is 37.2 MB and loads only for views with tiles beyond the core map.
 
 Contra Costa's county bill page does not permit cross-origin browser reads. The [bill handler](scripts/county-bill.ts) runs under `npm run dev` and `npm run preview`. For production, mount it under the app base path on a Node server before the static file fallback. A static-only host can still serve the address search, public bill link and manual TRA lookup. The in-app bill check will show as unavailable.
 
@@ -105,11 +106,16 @@ Eight Marin and 32 Contra Costa rentals have an address and APN only in the ship
 
 Search can move the map to 101 Bay Area cities and towns, 121 other communities and 302 ZIP Code Tabulation Areas. A ZIP search shows a region around a reference point, and may include neighboring ZIP codes. The [2025 Census Gazetteer](https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2025.html) and [county cartographic files](https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.2025.html) supply navigation data. A selected place can suggest a county contact. These reference points never select a parcel, establish a district or draw a district boundary. Run `.venv/bin/python scripts/records/navigation.py` to rebuild the search table using the source files and digests in the script.
 
-The basemap uses [Protomaps](https://protomaps.com) and [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Street data is independent of tax districts. To reproduce the regional archive, use [go-pmtiles](https://docs.protomaps.com/pmtiles/cli) 1.31.2 and the published daily build while available.
+The basemap uses [Protomaps](https://protomaps.com) and [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Street data is independent of tax districts. A second file provides low-zoom context and higher-zoom streets around the [edges of the region](scripts/records/street-context.geojson). To reproduce the archives, use [go-pmtiles](https://docs.protomaps.com/pmtiles/cli) 1.31.2 and the published daily build while available.
 
 ```sh
 pmtiles extract https://build.protomaps.com/20261224.pmtiles public/maps/bay.pmtiles --bbox=-123.67,36.83,-121.17,38.96 --minzoom=6 --maxzoom=13
+staging=$(mktemp -d)
+pmtiles extract https://build.protomaps.com/20261224.pmtiles "$staging/overview.pmtiles" --bbox=-131,30,-113,45 --minzoom=6 --maxzoom=9
+pmtiles extract https://build.protomaps.com/20261224.pmtiles "$staging/edges.pmtiles" --region=scripts/records/street-context.geojson --minzoom=10 --maxzoom=13
+pmtiles merge "$staging/overview.pmtiles" "$staging/edges.pmtiles" public/maps/context.pmtiles
 pmtiles verify public/maps/bay.pmtiles
+pmtiles verify public/maps/context.pmtiles
 ```
 
 ## District data

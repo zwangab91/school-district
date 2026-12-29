@@ -148,7 +148,22 @@ test("a narrow Marin district search separates unknown addresses from matches", 
     "County records",
   ]);
   await page.getByRole("button", { name: "Map", exact: true }).click();
-  await expect(page.locator(".price-pin")).toHaveCount(3);
+  // A district-wide frame can group close homes. Each listing must still
+  // be represented, and a group must zoom to the individual prices.
+  await expect
+    .poll(() =>
+      page
+        .locator(".price-pin")
+        .evaluateAll((pins) =>
+          pins.reduce((n, p) => n + Number(p.getAttribute("data-count")), 0),
+        ),
+    )
+    .toBe(3);
+  const group = page.getByRole("button", { name: "Explore 2 homes" });
+  if (await group.count()) {
+    await group.click();
+    await expect(page.locator(".price-pin:not(.many)")).toHaveCount(2);
+  }
   await expect(
     page.getByRole("button", { name: "School district", exact: true }),
   ).toBeVisible();

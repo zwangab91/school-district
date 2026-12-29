@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.28.0 · 2026-12-29
+
+- Show full education outlines for joint districts that extend beyond the Bay Area. Load surrounding streets on demand, keeping the original Campbell map requests unchanged.
+- Refit the selected district when changing editions. Identify the Bay Area portion covered by the grade and tax records for the eight districts based outside the region.
+- Keep selected district names visible on narrow phones. When a name cannot fit inside its outline, point to an interior location with a short line. Test both archives, all district extents and mobile district selection.
+
 ## 0.27.0 · 2026-12-29
 
 - Link to the nine education offices’ records instructions, forms or contacts alongside the county board records. Include the San Mateo territory transfer archive and Sonoma committee meetings. Update both sets of links when changing counties in a joint district.

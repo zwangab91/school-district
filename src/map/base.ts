@@ -1,6 +1,10 @@
 import { roads, streetLabels } from "./roads.ts";
-import { PMTiles } from "pmtiles";
-import { StreetArchive } from "./archive.ts";
+import {
+  overviewBounds,
+  regionalBounds,
+  RegionalStreets,
+  StreetArchive,
+} from "./archive.ts";
 import L from "leaflet";
 import {
   leafletLayer,
@@ -15,13 +19,14 @@ import type { Target, View } from "../lib/homes.ts";
 export const latLng = ([lng, lat]: Point): L.LatLngTuple => [lat, lng];
 export const bounds = ([w, s, e, n]: Extent): L.LatLngBounds =>
   L.latLngBounds([s, w], [n, e]);
-export const region: Extent = [-123.66, 36.84, -121.18, 38.95];
-const archive = new PMTiles(
+const streetFile = (name: string) =>
   new StreetArchive(
-    new URL(import.meta.env.BASE_URL + "maps/bay.pmtiles", document.baseURI)
-      .href,
-  ),
-);
+    new URL(
+      import.meta.env.BASE_URL + "maps/" + name + ".pmtiles",
+      document.baseURI,
+    ).href,
+  );
+const archive = new RegionalStreets(streetFile("bay"), streetFile("context"));
 
 export function openMap(node: HTMLElement) {
   // The Leaflet adapter of protomaps-leaflet extends the browser's L.GridLayer.
@@ -37,7 +42,7 @@ export function openMap(node: HTMLElement) {
     zoomAnimation: false,
     fadeAnimation: false,
     markerZoomAnimation: false,
-    maxBounds: bounds(region),
+    maxBounds: bounds(regionalBounds),
     maxBoundsViscosity: 0.88,
     wheelPxPerZoomLevel: 100,
     keyboardPanDelta: 110,
@@ -94,7 +99,7 @@ export function openMap(node: HTMLElement) {
     devicePixelRatio: Math.max(1.5, window.devicePixelRatio),
     tileDelay: 0,
     noWrap: true,
-    bounds: bounds(region),
+    bounds: bounds(overviewBounds),
   }) as unknown as L.GridLayer & { labelers: Labelers };
   // At the archive's native detail, every visible 256px tile has its own
   // label index entry. If a visible tile is evicted, adjacent road labels
@@ -128,7 +133,7 @@ export function moveTo(map: L.Map, target: Target) {
         maxZoom: 15,
         paddingTopLeft: [side, Math.min(86, size.y * 0.24)],
         paddingBottomRight: [
-          Math.min(size.x * 0.16, 73),
+          Math.min(size.x * 0.2, 73),
           Math.min(87, size.y * 0.23),
         ],
       });

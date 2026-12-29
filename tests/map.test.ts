@@ -1,11 +1,90 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { open } from "node:fs/promises";
 import { EtagMismatch } from "pmtiles";
 import { packPins, box, touches } from "../src/map/packing.ts";
-import { StreetArchive } from "../src/map/archive.ts";
+import {
+  regionalBounds,
+  RegionalStreets,
+  StreetArchive,
+} from "../src/map/archive.ts";
 import { inViewport } from "../src/map/viewport.ts";
-import { allLevels } from "../src/lib/districts.ts";
-import { districtFrame, homesById, inside } from "../src/lib/homes.ts";
+import {
+  allLevels,
+  districtOptions,
+  type Point,
+} from "../src/lib/districts.ts";
+import {
+  districtArea,
+  districtFrame,
+  homesById,
+  inside,
+} from "../src/lib/homes.ts";
+
+test("all selected districts fit the street map, including joint agencies outside the nine counties", () => {
+  for (const { district } of districtOptions) {
+    for (const source of ["education", "tax"] as const) {
+      const { target } = districtArea(district, source);
+      assert.ok("bounds" in target && target.frame);
+      const [w, s, e, n] = target.bounds;
+      assert.ok(
+        inside([w, s], regionalBounds) && inside([e, n], regionalBounds),
+        district.name + " " + source,
+      );
+    }
+  }
+});
+
+test("Campbell streets come from the core archive and outlying districts use the surrounding tiles on demand", async () => {
+  function source(name: string) {
+    return {
+      reads: 0,
+      getKey: () => name,
+      async getBytes(offset: number, length: number) {
+        this.reads++;
+        const file = await open("public/maps/" + name + ".pmtiles", "r");
+        try {
+          const data = new ArrayBuffer(length);
+          const { bytesRead } = await file.read(
+            new Uint8Array(data),
+            0,
+            length,
+            offset,
+          );
+          assert.equal(bytesRead, length);
+          return { data };
+        } finally {
+          await file.close();
+        }
+      },
+    };
+  }
+  const bay = source("bay"),
+    context = source("context");
+  const map = new RegionalStreets(bay, context);
+  async function check([lng, lat]: Point, zoom = 13) {
+    const n = 2 ** zoom;
+    const x = Math.floor(((lng + 180) / 360) * n);
+    const y = Math.floor(
+      ((1 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / Math.PI) * n) / 2,
+    );
+    const tile = await map.getZxy(zoom, x, y);
+    assert.ok(tile?.data.byteLength, [zoom, x, y].join("/"));
+  }
+  await check(homesById.get("west")!.point);
+  assert.ok(bay.reads > 0);
+  assert.equal(context.reads, 0);
+  for (const p of [
+    [-121.06, 37.5],
+    [-123.52, 39.04],
+    [-121.1, 36.65],
+  ] as Point[]) {
+    const before: number = context.reads;
+    await check(p);
+    assert.ok(context.reads > before);
+  }
+  await check([-119.05, 37.25], 9);
+});
 
 test("map windows respect holes, small islands and thin crossings", () => {
   const shape: GeoJSON.Polygon = {

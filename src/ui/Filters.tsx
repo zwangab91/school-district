@@ -525,6 +525,7 @@ export function FiltersBar({
                   {list.map(({ district: d, countyNames }) => (
                     <button
                       key={d.code}
+                      data-district={d.cds}
                       onClick={() => {
                         onDistrict(d);
                         close();

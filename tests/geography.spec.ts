@@ -180,3 +180,50 @@ test("both choices stay on screen on a small phone", async ({ page }) => {
   await page.locator(".level-toggle").first().click();
   await expect(page.locator(".source-popover")).toHaveCount(0);
 });
+
+test("joint districts beyond the original street map fit on a narrow phone", async ({
+  page,
+}) => {
+  const extra: number[] = [];
+  page.on("response", (r) => {
+    if (r.url().endsWith("/maps/context.pmtiles")) extra.push(r.status());
+  });
+  await page.setViewportSize({ width: 320, height: 675 });
+  await page.goto("/");
+  await expect(page.locator(".map-label").first()).toBeVisible();
+  await page.locator("[data-filter=mode]").click();
+  await page.getByRole("button", { name: /Districts only/ }).click();
+  await expect(page.locator(".price-pin")).toHaveCount(0);
+  expect(extra).toEqual([]);
+  for (const [id, name] of [
+    ["2365599", "Point Arena Joint Union High"],
+    ["5071217", "Patterson Joint Unified"],
+    ["3567538", "San Benito High"],
+  ]) {
+    const selector = '[data-district="' + id + '"]';
+    await page.locator("[data-filter=district]").click();
+    await page.getByLabel("Find a district or county").fill(name);
+    const result = page.locator(".district-menu button" + selector);
+    await expect(result).toContainText("County portion");
+    await result.click();
+    const label = page.locator(".map-label" + selector);
+    await expect(label).toBeInViewport({ ratio: 1 });
+    await expect(label).toHaveAttribute("title", new RegExp("^" + name));
+    await label.click();
+    await expect(page.getByRole("dialog")).toContainText("County portion");
+    await page.keyboard.press("Escape");
+  }
+  await expect.poll(() => extra.length).toBeGreaterThan(0);
+  expect(extra.every((code) => code === 206)).toBe(true);
+  for (const edition of ["2026", "2025–26"]) {
+    await page.locator(".layer-name").click();
+    await page
+      .locator(".source-options button")
+      .filter({ hasText: edition })
+      .click();
+    await page.getByRole("button", { name: "Recenter map" }).click();
+    await expect(
+      page.locator('.map-label[data-district="3567538"]'),
+    ).toBeInViewport({ ratio: 1 });
+  }
+});
