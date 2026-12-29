@@ -99,6 +99,12 @@ export function Property({
             {counties[p.county].name} County · {rolls[p.county].year} tax
             records
           </p>
+          {h?.unit && (
+            <p className="summary-note">
+              The county record covers {p.street} and doesn’t list unit {h.unit}{" "}
+              separately.
+            </p>
+          )}
           {problem ? (
             <p className="conflict-note">
               The agency records differ. Confirm this parcel with the county.
@@ -134,7 +140,7 @@ export function Property({
               rel="noreferrer"
               className="solid wide"
             >
-              {h.waitlist ? "Check the waitlist" : "Check availability"}
+              Check availability
               <ArrowUpRight size={17} />
             </a>
             <p>

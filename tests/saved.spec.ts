@@ -7,7 +7,7 @@ const saved = (page: Page) =>
   page.getByRole("button", { name: /^Saved (?:\d+ )?homes? and searches$/ });
 
 test.beforeEach(async ({ context, page }) => {
-  await context.route("https://**", (r) => r.abort());
+  await context.route(/^https:\/\//, (r) => r.abort());
   page.on("pageerror", (e) => {
     throw e;
   });

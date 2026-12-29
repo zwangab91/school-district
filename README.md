@@ -55,11 +55,11 @@ To host `dist/`, use a static HTTP server with byte-range responses for PMTiles 
 
 ## Rental snapshots
 
-The initial release features 130 rentals from property managers’ public listings and community floor plans, reviewed December 28, 2026. This is a sample, separate from the parcel database. Each listing links to the manager. A plus after a price means a starting rent. Pricing, terms, fees and availability can change. The app does not take applications or guarantee availability.
+The sample covers 170 rentals on 160 county parcels across 34 Bay Area communities. It comes from property managers’ public listings and community floor plans reviewed December 28, 2026. Each listing links to the manager. A plus after a price means a starting rent. A date over a photo is the manager's advertised start date at collection. Pricing, terms, fees and availability can change. The app does not take applications or guarantee availability.
 
 [Rental metadata](src/data/rentals.json) contains rental facts and references to the managers’ photo URLs. Images may show model units, virtual staging, common areas or floor plans. Third parties retain their rights. No third-party rental photos are stored in the repository. The development server requests only images listed in that file from an allowlist of hosts. Production builds use the original URLs. Before a commercial launch, arrange authorized listing and image feeds and set a refresh schedule.
 
-The reviewed street, city, county and APN are checked against the published index by `npm run index`. This generates the [listing parcel subset](src/data/listing-parcels.json) and refuses changed, ambiguous or missing matches. Apartment buildings sometimes have one assessor parcel for multiple units. A listing’s source is never used for a district assignment.
+The manager's address, unit, city and ZIP are checked against the reviewed address with `npm run index`. The script looks up the exact county situs, compares the ZIP where recorded and requires the reviewed APN. It generates the [listing parcel subset](src/data/listing-parcels.json) and refuses changed, ambiguous or missing matches. An apartment building can have one assessor parcel for multiple units. The property page says when the unit is missing from the county record. A building-level match is refused if the index includes separate units at the property. A listing’s source is never used for a district assignment.
 
 ## Map data
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.0 · 2026-12-29
+
+- Refresh the rental sample from property managers. Remove expired and inconsistent entries and add homes in 12 more communities. Check 160 distinct rental parcels and six other examples against the live government records.
+- Preserve the manager's address for comparison, reject common building rows where the county also lists unit parcels and flag unit numbers missing from county records.
+- Show advertised start dates, add more manager photos and support horizontal swipes inside the full gallery. Exercise the missing-photo state with third-party traffic blocked.
+
 ## 0.13.0 · 2026-12-29
 
 - Add street references and caution notes from district-published PDFs. Point to the printed page and keep overlapping, ambiguous and incomplete rows out of the range preview. No campus assignments enter the index.

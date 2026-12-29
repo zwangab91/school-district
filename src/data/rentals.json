@@ -24,8 +24,9 @@
         "https://capi.myleasestar.com/v2/dimg-crop/161733001/0x1200/161733001.jpg",
         "https://capi.myleasestar.com/v2/dimg-crop/174301394/0x1200/174301394.jpg",
         "https://capi.myleasestar.com/v2/dimg-crop/161733000/0x1200/161733000.jpg",
-        "https://capi.myleasestar.com/v2/dimg-crop/174301371/0x1200/174301371.jpg"
-      ]
+        "https://capi.myleasestar.com/v2/dimg-crop/145066201/0x1200/145066201.jpg"
+      ],
+      "listingAddress": "200 Hollis Avenue, Campbell, CA 95008"
     },
     {
       "id": "west",
@@ -50,7 +51,8 @@
         "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_510/s3/2/206706/wc%20(9%20of%2078)(1).jpg",
         "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_510/s3/2/206706/p1703212_campbell%20west_148414446_photo%20gallery.jpg",
         "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_510/s3/2/206706/p1703212_campbell%20west_148414501_photo%20gallery.jpg"
-      ]
+      ],
+      "listingAddress": "831 Gale Drive, Campbell, CA 95008"
     },
     {
       "id": "510ae261-1",
@@ -73,7 +75,8 @@
         "https://images.cdn.appfolio.com/vmg/images/2e0de4bc-69f6-4ca1-bd16-71f6c5c04d4c/large.jpg",
         "https://images.cdn.appfolio.com/vmg/images/733f1ce2-d33d-47dc-b136-505edd809b26/large.jpg",
         "https://images.cdn.appfolio.com/vmg/images/ecd489e2-8344-4ddb-ba9d-e40c8079738b/large.jpg"
-      ]
+      ],
+      "listingAddress": "2162 Tamie Ln, San Jose, CA 95130"
     },
     {
       "id": "woodleaf",
@@ -99,7 +102,8 @@
         "https://media.equityapartments.com/images/c_crop,x_0,y_0,w_1920,h_1080/c_fill,w_1920,h_1080/q_auto,f_auto/1725-36/woodleaf-apartments-leasing-office",
         "https://media.equityapartments.com/images/c_crop,x_0,y_0,w_1920,h_1080/c_fill,w_1920,h_1080/q_auto,f_auto/1725-37/woodleaf-apartments-fitness-center",
         "https://media.equityapartments.com/images/c_crop,x_0,y_0,w_1920,h_1080/c_fill,w_1920,h_1080/q_auto,f_auto/1725-101/woodleaf-apartments-bathroom"
-      ]
+      ],
+      "listingAddress": "325 Union Avenue, Campbell, CA 95008"
     },
     {
       "id": "73034b4f-8",
@@ -122,32 +126,8 @@
         "https://images.cdn.appfolio.com/cornerstone/images/ca34cc59-1940-49c1-af2b-cb890c4affbd/large.jpg",
         "https://images.cdn.appfolio.com/cornerstone/images/3640b3d4-00da-4e34-a992-cb18f52de4d2/large.jpg",
         "https://images.cdn.appfolio.com/cornerstone/images/5d2f4452-6b29-4bd3-8fbd-dfc2efda75a4/large.jpg"
-      ]
-    },
-    {
-      "id": "hamilton",
-      "name": "Hacienda Hamilton",
-      "apn": "30520001",
-      "county": "43",
-      "street": "160 W HAMILTON AV",
-      "city": "CAMPBELL",
-      "zip": "95008",
-      "type": "Apartment",
-      "price": 2795,
-      "beds": 1,
-      "baths": 1,
-      "sqft": 600,
-      "starting": true,
-      "url": "https://www.haciendahamilton.com/campbell/hacienda-hamilton/conventional/",
-      "photos": [
-        "https://medialibrarycfo.entrata.com/16505/MLv3/3/27/2026/02/17/115006/6994b85de4dde9.77836003373.jpg",
-        "https://medialibrarycfo.entrata.com/16505/MLv3/3/27/2026/02/17/115816/6994ba48729982.80652400149.jpg",
-        "https://medialibrarycfo.entrata.com/16505/MLv3/3/27/2026/02/17/115411/6994b9535753e0.55151230778.jpg",
-        "https://medialibrarycfo.entrata.com/16505/MLv3/3/27/2026/08/06/045318/6a75105ebc68b9.02842045874.jpg",
-        "https://medialibrarycfo.entrata.com/16505/MLv3/3/27/2026/04/20/032130/69e698da6d19f2.91611341450.jpg",
-        "https://medialibrarycfo.entrata.com/16505/MLv3/3/27/2026/08/06/045628/6a75111c34e287.60454811948.jpg"
       ],
-      "waitlist": true
+      "listingAddress": "2924 Manda Dr, San Jose, CA 95124"
     },
     {
       "id": "ecf48804-5",
@@ -163,8 +143,14 @@
       "sqft": 4270,
       "url": "https://referralrealty.appfolio.com/listings/detail/ecf48804-579e-4474-b68c-02036476c2d0",
       "photos": [
-        "https://images.cdn.appfolio.com/referralrealty/images/39cad7c1-9cbb-4b00-b730-0945f2848082/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/referralrealty/images/39cad7c1-9cbb-4b00-b730-0945f2848082/medium.jpg",
+        "https://images.cdn.appfolio.com/referralrealty/images/896d7ada-549c-44bd-a0d7-af77d3d862e7/large.jpg",
+        "https://images.cdn.appfolio.com/referralrealty/images/89cac6fc-5c5d-4939-a0d1-c478dc37b164/large.jpg",
+        "https://images.cdn.appfolio.com/referralrealty/images/75bfab90-9f68-4aa3-a3d6-f27613bc9210/large.jpg",
+        "https://images.cdn.appfolio.com/referralrealty/images/ae711d78-1bbf-4b79-a993-28f7dab7e52b/large.jpg",
+        "https://images.cdn.appfolio.com/referralrealty/images/f9a67d1f-5ce7-4c57-a082-9266fd856898/large.jpg"
+      ],
+      "listingAddress": "573 More Ave, Los Gatos, CA 95032"
     },
     {
       "id": "d8a062af-9",
@@ -186,7 +172,8 @@
         "https://images.cdn.appfolio.com/calwestern/images/930d0a7b-5041-4fe0-97a8-6c3e373c9d17/large.jpg",
         "https://images.cdn.appfolio.com/calwestern/images/58cbe469-152e-4075-aa5a-45d5ee0c86a3/large.jpg"
       ],
-      "unit": "2"
+      "unit": "2",
+      "listingAddress": "665 Nido Drive #2, Campbell, CA 95008"
     },
     {
       "id": "59ab6a4d-5",
@@ -202,8 +189,14 @@
       "sqft": 1388,
       "url": "https://cornerstone.appfolio.com/listings/detail/59ab6a4d-505d-4181-9acd-10e129b567f3",
       "photos": [
-        "https://images.cdn.appfolio.com/cornerstone/images/8448751e-2951-48ff-8b0d-49f296ecb56b/medium.jpeg"
-      ]
+        "https://images.cdn.appfolio.com/cornerstone/images/8448751e-2951-48ff-8b0d-49f296ecb56b/medium.jpeg",
+        "https://images.cdn.appfolio.com/cornerstone/images/2aa95762-7d27-4407-abac-66bca057e151/large.jpeg",
+        "https://images.cdn.appfolio.com/cornerstone/images/72d881c8-f04a-4238-98e1-6e7188380a5a/large.jpeg",
+        "https://images.cdn.appfolio.com/cornerstone/images/15840c06-bb31-483b-b4bb-da38c72312dc/large.jpeg",
+        "https://images.cdn.appfolio.com/cornerstone/images/f5bb4a30-cebb-42d9-8152-44dfc9aa2664/large.jpeg",
+        "https://images.cdn.appfolio.com/cornerstone/images/eff84d23-1cec-4f58-ba05-ae626f051a7c/large.jpeg"
+      ],
+      "listingAddress": "1034 Polk Ln, San Jose, CA 95117"
     },
     {
       "id": "union",
@@ -226,7 +219,8 @@
         "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_510/s3/2/2770/pictures%2016g.jpg",
         "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_510/s3/2/2770/pictures16%20m.jpg",
         "https://resource.rentcafe.com/image/upload/q_auto,f_auto,c_limit,w_510/s3/2/2770/pictures16%20o.jpg"
-      ]
+      ],
+      "listingAddress": "100 Union Ave, Campbell, CA 95008"
     },
     {
       "id": "eef5dbdf-1",
@@ -242,8 +236,14 @@
       "sqft": 2029,
       "url": "https://calwestern.appfolio.com/listings/detail/eef5dbdf-1325-451d-a3e1-dc2c5f69e4cd",
       "photos": [
-        "https://images.cdn.appfolio.com/calwestern/images/0f1ec770-e285-42f4-a51b-a1b649f0c6be/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/calwestern/images/0f1ec770-e285-42f4-a51b-a1b649f0c6be/medium.jpg",
+        "https://images.cdn.appfolio.com/calwestern/images/a8f2b060-b4de-44d9-963f-54cad9eeb117/large.jpeg",
+        "https://images.cdn.appfolio.com/calwestern/images/a47048f0-eca7-40a3-b300-0126f83042c5/large.jpeg",
+        "https://images.cdn.appfolio.com/calwestern/images/f5abbc63-03ba-4826-a7bb-0728b4f64987/large.jpeg",
+        "https://images.cdn.appfolio.com/calwestern/images/a615ca1f-8459-4b3b-b282-baf01fa9a9b9/large.jpeg",
+        "https://images.cdn.appfolio.com/calwestern/images/25f4f6dc-af72-426d-8462-e42e6e39d8d6/large.jpeg"
+      ],
+      "listingAddress": "1743 Fabian Drive, San Jose, CA 95124"
     },
     {
       "id": "83f36589-c",
@@ -259,9 +259,16 @@
       "sqft": 640,
       "url": "https://cornerstone.appfolio.com/listings/detail/83f36589-c6f0-4888-86a7-2116739aa5b5",
       "photos": [
-        "https://images.cdn.appfolio.com/cornerstone/images/9bb1846b-fa7b-4778-bc5b-94e5501a00ea/medium.jpeg"
+        "https://images.cdn.appfolio.com/cornerstone/images/9bb1846b-fa7b-4778-bc5b-94e5501a00ea/medium.jpeg",
+        "https://images.cdn.appfolio.com/cornerstone/images/8292b2b1-9379-43c9-a58e-b8ae2331062d/large.jpeg",
+        "https://images.cdn.appfolio.com/cornerstone/images/bb26e596-d771-4cc1-aa3b-b6870d937e15/large.jpeg",
+        "https://images.cdn.appfolio.com/cornerstone/images/3f3d785c-9052-4831-b330-3cf7084c94d6/large.jpeg",
+        "https://images.cdn.appfolio.com/cornerstone/images/809c01ef-8b61-438f-85d4-c17f2a8df5d9/large.jpeg",
+        "https://images.cdn.appfolio.com/cornerstone/images/b8d1b1d7-8b77-4bc5-86cb-ac83a904368f/large.jpeg"
       ],
-      "unit": "11"
+      "unit": "11",
+      "listingAddress": "4004 Williams Rd - #11, San Jose, CA 95117",
+      "availableFrom": "2027-01-02"
     },
     {
       "id": "ca3d1d81-f",
@@ -277,25 +284,14 @@
       "sqft": 1000,
       "url": "https://cmpm.appfolio.com/listings/detail/ca3d1d81-faf4-4302-903a-9566aae68641",
       "photos": [
-        "https://images.cdn.appfolio.com/cmpm/images/064735b0-9534-4640-9187-7bb4c405d829/medium.jpeg"
-      ]
-    },
-    {
-      "id": "4239f718-5",
-      "county": "43",
-      "apn": "41933007",
-      "street": "1952 ROSSWOOD DR",
-      "city": "SAN JOSE",
-      "zip": "95124",
-      "type": "House",
-      "price": 4200,
-      "beds": 3,
-      "baths": 2.0,
-      "sqft": 1467,
-      "url": "https://calwestam.appfolio.com/listings/detail/4239f718-572a-4876-8aee-8d24eb4575f2",
-      "photos": [
-        "https://images.cdn.appfolio.com/calwestam/images/7e7788a7-7887-49ff-a99a-7fb8d382410b/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/cmpm/images/064735b0-9534-4640-9187-7bb4c405d829/medium.jpeg",
+        "https://images.cdn.appfolio.com/cmpm/images/9bc9cef2-40fc-424f-9bda-20a599bbb3f2/large.jpeg",
+        "https://images.cdn.appfolio.com/cmpm/images/600ccf89-cc68-41fd-aa8c-50b739edf736/large.jpeg",
+        "https://images.cdn.appfolio.com/cmpm/images/26edb234-fb2b-4c49-9a57-bb6374b22966/large.jpeg",
+        "https://images.cdn.appfolio.com/cmpm/images/18369ce6-4109-4c05-888f-59f59598070a/large.jpeg",
+        "https://images.cdn.appfolio.com/cmpm/images/cc8d03bd-fc35-4102-a9dd-2484283b3b6b/large.jpeg"
+      ],
+      "listingAddress": "2803 Leigh Ave, San Jose, CA 95124"
     },
     {
       "id": "3983d15b-6",
@@ -311,8 +307,14 @@
       "sqft": 1496,
       "url": "https://goldenstate.appfolio.com/listings/detail/3983d15b-69c8-4f13-9426-6531093f55df",
       "photos": [
-        "https://images.cdn.appfolio.com/goldenstate/images/753c766e-8395-4f24-a97d-599686b30ff8/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/goldenstate/images/753c766e-8395-4f24-a97d-599686b30ff8/medium.jpg",
+        "https://images.cdn.appfolio.com/goldenstate/images/f521c621-1a04-400b-b60a-0211bd85c392/large.jpg",
+        "https://images.cdn.appfolio.com/goldenstate/images/45c3b004-47bb-432b-bce3-68739ba79e22/large.jpg",
+        "https://images.cdn.appfolio.com/goldenstate/images/7badba4d-891a-403c-9229-ece1f5e32146/large.jpg",
+        "https://images.cdn.appfolio.com/goldenstate/images/9ce5a537-61c1-4b13-8c41-ad92377002f2/large.jpg",
+        "https://images.cdn.appfolio.com/goldenstate/images/a06b7704-4a2a-4f35-b335-bbd6826079de/large.jpg"
+      ],
+      "listingAddress": "4777 La Cresta Way, San Jose, CA 95129"
     },
     {
       "id": "b7e239e4-4",
@@ -328,9 +330,15 @@
       "sqft": 750,
       "url": "https://goldenstate.appfolio.com/listings/detail/b7e239e4-4e23-4698-b7c8-46860403d073",
       "photos": [
-        "https://images.cdn.appfolio.com/goldenstate/images/48cf9ba2-63f8-4f6d-b24f-6db6f38a7daf/medium.jpg"
+        "https://images.cdn.appfolio.com/goldenstate/images/48cf9ba2-63f8-4f6d-b24f-6db6f38a7daf/medium.jpg",
+        "https://images.cdn.appfolio.com/goldenstate/images/8c49fb72-5c77-40ff-b6a0-c3b2720a95a5/large.jpg",
+        "https://images.cdn.appfolio.com/goldenstate/images/9ed82a9a-3178-42dd-b94b-a85b2e06afa2/large.jpg",
+        "https://images.cdn.appfolio.com/goldenstate/images/2fa9261c-716f-46ef-bf28-5624cc316383/large.jpg",
+        "https://images.cdn.appfolio.com/goldenstate/images/971d17d4-e526-4efc-984f-d8d17322a8a7/large.jpg",
+        "https://images.cdn.appfolio.com/goldenstate/images/f6b98434-85ce-4a09-aa8f-6f00416ae8f5/large.jpg"
       ],
-      "unit": "19"
+      "unit": "19",
+      "listingAddress": "1230 Pedro Street - Unit 19, San Jose, CA 95126"
     },
     {
       "id": "30bf2808-6",
@@ -346,8 +354,15 @@
       "sqft": 3300,
       "url": "https://cmpm.appfolio.com/listings/detail/30bf2808-6192-4272-b5d4-29b372ddf193",
       "photos": [
-        "https://images.cdn.appfolio.com/cmpm/images/327467de-143a-4f0b-a289-0da8d4df69b8/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/cmpm/images/327467de-143a-4f0b-a289-0da8d4df69b8/medium.jpg",
+        "https://images.cdn.appfolio.com/cmpm/images/3b16c90b-8bbe-43b4-83c7-69bf0ff46ca3/large.jpg",
+        "https://images.cdn.appfolio.com/cmpm/images/058c17cc-3d41-45f3-b086-a754dde8ebe0/large.jpg",
+        "https://images.cdn.appfolio.com/cmpm/images/a0ef9830-98ea-488d-954a-57e14f1445f9/large.jpg",
+        "https://images.cdn.appfolio.com/cmpm/images/3a126d6f-c8b5-4820-b71c-87d3b7377905/large.jpg",
+        "https://images.cdn.appfolio.com/cmpm/images/3a5763d0-e743-4498-85b6-2e0e921ec6ed/large.jpg"
+      ],
+      "listingAddress": "16425 W. La Chiquita Ave, Los Gatos, CA 95032",
+      "availableFrom": "2027-01-22"
     },
     {
       "id": "59000a49-5",
@@ -369,7 +384,9 @@
         "https://images.cdn.appfolio.com/vmg/images/daaa96ec-5a3b-4bb8-ab1e-cc6612aa4ca5/large.jpg",
         "https://images.cdn.appfolio.com/vmg/images/30dc8806-923f-48fd-b365-5a92fdd009c9/large.jpg",
         "https://images.cdn.appfolio.com/vmg/images/552c5c36-baf4-4143-8ab6-e560b1349d7c/large.jpg"
-      ]
+      ],
+      "listingAddress": "321 Belblossom Wy, Los Gatos, CA 95032",
+      "availableFrom": "2027-01-18"
     },
     {
       "id": "8a1b5a67-6",
@@ -385,8 +402,14 @@
       "sqft": 903,
       "url": "https://vmg.appfolio.com/listings/detail/8a1b5a67-6def-4c0f-8dfb-3b47582d65c2",
       "photos": [
-        "https://images.cdn.appfolio.com/vmg/images/0470e4ae-0933-4df4-985d-27694e79a6ac/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/vmg/images/0470e4ae-0933-4df4-985d-27694e79a6ac/medium.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/7bb98efa-ef1c-4337-bc6b-82def1da62fa/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/c8bd0948-8686-4dcc-a1b6-3d942967cefc/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/73e08b27-49f6-4a0a-ae25-5187d5c86a2c/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/d85c4aae-151d-4455-ba30-7dce69991bde/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/1605259b-a425-400b-a3dd-3797ee9adb91/large.jpg"
+      ],
+      "listingAddress": "4735 Capay Dr #2, San Jose, CA 95118"
     },
     {
       "id": "3bcd351b-a",
@@ -402,8 +425,15 @@
       "sqft": 1340,
       "url": "https://vmg.appfolio.com/listings/detail/3bcd351b-a50f-4a56-9b51-a0fc6d970bfa",
       "photos": [
-        "https://images.cdn.appfolio.com/vmg/images/f06f9f9f-1c56-4e59-bdcc-f622d1b22020/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/vmg/images/f06f9f9f-1c56-4e59-bdcc-f622d1b22020/medium.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/2239e090-ae8e-471d-a703-47daa5c9ec28/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/42bebedc-4339-4bc4-8778-613b66287af3/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/e3b92f3c-7884-41b5-9364-594b31da0a35/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/c167154d-e13d-4ef1-9a26-b5bff1b49d12/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/303cb360-c6b5-4c8b-9689-27e38e6d678d/large.jpg"
+      ],
+      "listingAddress": "2136 Lindsey Ct, San Jose, CA 95125",
+      "availableFrom": "2027-01-04"
     },
     {
       "id": "8c635385-8",
@@ -419,8 +449,14 @@
       "sqft": 1302,
       "url": "https://atlantis.appfolio.com/listings/detail/8c635385-8051-406c-aa66-637dd2354853",
       "photos": [
-        "https://images.cdn.appfolio.com/atlantis/images/15aac5da-de7b-4996-bec5-b413c94f4130/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/atlantis/images/15aac5da-de7b-4996-bec5-b413c94f4130/medium.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/3ac47cff-907b-48a6-90e5-cd47217c5d17/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/251db419-f115-48ea-96dc-29487d67c7c1/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/1a28d0d6-3079-4eda-8f16-6ae99a3687eb/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/bdf675a1-0d1e-48da-b2e4-08b4c1c7bc98/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/4b236255-c2f1-4f38-8b03-4932d77a939b/large.jpg"
+      ],
+      "listingAddress": "504 Hickory Place, Santa Clara, CA 95051"
     },
     {
       "id": "cbfde5a4-c",
@@ -436,8 +472,15 @@
       "sqft": 1662,
       "url": "https://cornerstone.appfolio.com/listings/detail/cbfde5a4-c48c-4b32-894f-835e9497680a",
       "photos": [
-        "https://images.cdn.appfolio.com/cornerstone/images/d5548ffd-17aa-47b2-b9f7-6c22303e29ef/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/cornerstone/images/d5548ffd-17aa-47b2-b9f7-6c22303e29ef/medium.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/ac724f5a-a09e-4cb5-ad63-b4d4ff53e235/large.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/21399f80-a107-4e50-888d-f09858c64568/large.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/18e76848-debb-43e5-bb87-702047ba8d34/large.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/1f3a30d7-34fb-4e99-9dc7-d65c9c6ede0d/large.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/bbb59650-b709-4836-959e-dc5483906402/large.jpg"
+      ],
+      "listingAddress": "130 E San Fernando St.  #407, San Jose, CA 95112",
+      "availableFrom": "2027-01-02"
     },
     {
       "id": "9bbac573-0",
@@ -453,8 +496,14 @@
       "sqft": 1104,
       "url": "https://vmg.appfolio.com/listings/detail/9bbac573-0bef-49c5-bb9d-9b07236153d3",
       "photos": [
-        "https://images.cdn.appfolio.com/vmg/images/f5970e6a-8d04-44fa-9ef6-cf9d297edce4/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/vmg/images/f5970e6a-8d04-44fa-9ef6-cf9d297edce4/medium.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/f989adb4-298f-4693-870e-1794d3af001b/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/ed67c50c-1148-4e5f-93ff-eacef4f636c5/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/0f5fa8be-cc0c-4e16-90d7-4cb4f64a4ef7/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/b846349b-3d79-4c27-9dcd-ef60cee77963/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/8abec61c-385c-4e06-a544-d8ea5ce6a8de/large.jpg"
+      ],
+      "listingAddress": "1343 W Hedding St, San Jose, CA 95126"
     },
     {
       "id": "327a6e99-d",
@@ -470,8 +519,15 @@
       "sqft": 5000,
       "url": "https://cornerstone.appfolio.com/listings/detail/327a6e99-d95a-42d9-bb46-f37d6e9fd889",
       "photos": [
-        "https://images.cdn.appfolio.com/cornerstone/images/fea28ef6-3347-4870-819f-b88d41834e8d/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/cornerstone/images/fea28ef6-3347-4870-819f-b88d41834e8d/medium.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/24aacd8a-bb90-4384-bb22-0ebceb071bb0/large.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/0d0c2ab2-8814-4b95-a122-f967885c3f69/large.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/775b7eee-7775-4aa2-bc51-cfdad28b549b/large.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/dde3cfa9-1edb-4ebb-96bb-fc9c0b13993c/large.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/0d2e3e6c-ad7b-4ed3-8222-d76f876bf354/large.jpg"
+      ],
+      "listingAddress": "5662 Country Club Pkwy, San Jose, CA 95138",
+      "availableFrom": "2027-01-01"
     },
     {
       "id": "58076159-0",
@@ -487,8 +543,15 @@
       "sqft": 1926,
       "url": "https://vmg.appfolio.com/listings/detail/58076159-0b5f-48a4-a60a-f6561744c3c5",
       "photos": [
-        "https://images.cdn.appfolio.com/vmg/images/afe7ba0c-17ba-4b6b-b64f-64bd346a33a9/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/vmg/images/afe7ba0c-17ba-4b6b-b64f-64bd346a33a9/medium.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/4ced3944-df83-4e24-85af-96d5e9bedceb/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/0ecf62f2-249b-449b-a9ea-64a34be10080/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/4594eebc-58cb-4dfe-ab2b-d410c26381c2/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/95040b5a-693d-4197-a365-2a06dce1d8ee/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/fedbf660-a02e-44b4-99a6-3318d2de68fb/large.jpg"
+      ],
+      "listingAddress": "6164 Glider Dr, San Jose, CA 95123",
+      "availableFrom": "2027-01-01"
     },
     {
       "id": "7c52bc20-7",
@@ -504,8 +567,14 @@
       "sqft": 1502,
       "url": "https://ccpmgmt.appfolio.com/listings/detail/7c52bc20-7b4d-40d7-8c2a-d437bf30fa9d",
       "photos": [
-        "https://images.cdn.appfolio.com/ccpmgmt/images/3c5b081f-59f7-429d-8e41-5056bae873a5/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/ccpmgmt/images/3c5b081f-59f7-429d-8e41-5056bae873a5/medium.jpg",
+        "https://images.cdn.appfolio.com/ccpmgmt/images/a0e70fe7-a84f-4e03-a03b-62ca9f95f300/large.jpg",
+        "https://images.cdn.appfolio.com/ccpmgmt/images/4b9fce93-758a-4579-8ec3-446bf2962022/large.jpg",
+        "https://images.cdn.appfolio.com/ccpmgmt/images/7ac9e85b-185a-4363-9458-101a276733f9/large.jpg",
+        "https://images.cdn.appfolio.com/ccpmgmt/images/6d1c528b-a55a-49b8-98a9-4728f87fe821/large.jpg",
+        "https://images.cdn.appfolio.com/ccpmgmt/images/739aa4c7-77ad-48fa-9307-dffa98508431/large.jpg"
+      ],
+      "listingAddress": "1320 Shelby Creek Ln, San Jose, CA 95120"
     },
     {
       "id": "a458cd6e-d",
@@ -521,8 +590,14 @@
       "sqft": 1072,
       "url": "https://calwestam.appfolio.com/listings/detail/a458cd6e-dce6-4100-9137-109edcca8f55",
       "photos": [
-        "https://images.cdn.appfolio.com/calwestam/images/01de3738-c4c6-491b-a76c-1665f715785a/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/calwestam/images/01de3738-c4c6-491b-a76c-1665f715785a/medium.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/57e3b397-dea5-40dc-be30-7e850a743bb3/large.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/37edf183-9704-45c7-894f-c6dca0595591/large.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/67a0b36d-fd3f-4e0b-b086-3c820dfe9dfd/large.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/eeffbd4a-3a3a-43c7-b9bc-e6a98f54a608/large.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/9447aa8d-2563-4086-89f6-66743384b29e/large.jpg"
+      ],
+      "listingAddress": "5945 Cabral Avenue, San Jose, CA 95123"
     },
     {
       "id": "60580424-a",
@@ -538,25 +613,14 @@
       "sqft": 1396,
       "url": "https://cornerstone.appfolio.com/listings/detail/60580424-a533-4ed1-a603-2b88d33aa33d",
       "photos": [
-        "https://images.cdn.appfolio.com/cornerstone/images/68ce9023-7f05-4638-83fc-6b40cb7e879c/medium.jpg"
-      ]
-    },
-    {
-      "id": "c21184e4-2",
-      "county": "43",
-      "apn": "64916012",
-      "street": "3101 NORWOOD AV",
-      "city": "SAN JOSE",
-      "zip": "95148",
-      "type": "House",
-      "price": 4500,
-      "beds": 3,
-      "baths": 2.0,
-      "sqft": 1475,
-      "url": "https://atlantis.appfolio.com/listings/detail/c21184e4-2eeb-4d53-89e9-46b7d0a79d0f",
-      "photos": [
-        "https://images.cdn.appfolio.com/atlantis/images/64879717-080f-4255-8d86-3755b8eda24d/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/cornerstone/images/68ce9023-7f05-4638-83fc-6b40cb7e879c/medium.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/2ab643f8-208d-4b26-a4fb-b1af30990767/large.jpeg",
+        "https://images.cdn.appfolio.com/cornerstone/images/bf77f7cb-1a7a-4205-9473-47b0b537a176/large.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/1b87f131-739e-4da8-82f4-105cd1a8d513/large.jpeg",
+        "https://images.cdn.appfolio.com/cornerstone/images/3df358ab-dacb-49c4-93e5-4ec5729ce00d/large.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/114f0679-8568-46b0-b65c-f957b35f379a/large.jpeg"
+      ],
+      "listingAddress": "105 Esfahan Dr, San Jose, CA 95111"
     },
     {
       "id": "d3311647-0",
@@ -572,9 +636,15 @@
       "sqft": 470,
       "url": "https://twobliving.appfolio.com/listings/detail/d3311647-0ee8-462b-82a1-899fcd2633e1",
       "photos": [
-        "https://images.cdn.appfolio.com/twobliving/images/79b7e862-90b6-4b6e-94af-8d6f20e767f6/medium.jpg"
+        "https://images.cdn.appfolio.com/twobliving/images/79b7e862-90b6-4b6e-94af-8d6f20e767f6/medium.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/1b304200-007f-40c2-8da1-ade8b3ba5a97/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/24938fa3-c48b-45c3-b258-6c637ac7b912/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/bc0860a7-7df3-435a-9f0d-7ec895440c41/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/81c741ec-bd71-4e32-b69a-e6db9f704d67/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/9d7db65f-f67d-45f0-8eaf-68cff77ed168/large.jpg"
       ],
-      "unit": "03"
+      "unit": "03",
+      "listingAddress": "4350 Kirkham Street, Unit 03, San Francisco, CA 94122"
     },
     {
       "id": "dfde1891-6",
@@ -590,9 +660,15 @@
       "sqft": 363,
       "url": "https://twobliving.appfolio.com/listings/detail/dfde1891-6309-44c6-821c-166431237f9c",
       "photos": [
-        "https://images.cdn.appfolio.com/twobliving/images/96de8ee8-a7b8-417c-b10f-3372b076efe7/medium.jpg"
+        "https://images.cdn.appfolio.com/twobliving/images/96de8ee8-a7b8-417c-b10f-3372b076efe7/medium.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/1174707c-7625-4dfd-ae58-65381a744cde/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/b978bf7b-b070-438f-a6e0-194c157084c2/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/81faca7c-44dc-4bfa-a847-6b8ae4fd558a/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/2a5177ec-48d9-4d3a-84da-26cb77295364/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/b2aa1be4-ea62-48cc-9a8b-e1afe349a25d/large.jpg"
       ],
-      "unit": "219"
+      "unit": "219",
+      "listingAddress": "825 Post Street, Unit 219, San Francisco, CA 94109"
     },
     {
       "id": "0bee7ee1-f",
@@ -608,9 +684,14 @@
       "sqft": 452,
       "url": "https://hampshire.appfolio.com/listings/detail/0bee7ee1-fdd3-408e-bd0b-c3e3a7b53c13",
       "photos": [
-        "https://images.cdn.appfolio.com/hampshire/images/652a0375-4eae-456c-88b9-4854995b0f81/medium.jpg"
+        "https://images.cdn.appfolio.com/hampshire/images/652a0375-4eae-456c-88b9-4854995b0f81/medium.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/73499de6-6380-4703-b199-e265f262f3a3/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/f665d444-3596-46c6-a3dc-60d028ce8e0d/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/50a20c1e-f2e6-4f23-9876-721c3fb257e2/large.jpg"
       ],
-      "unit": "202"
+      "unit": "202",
+      "listingAddress": "1155 Jones Street #202, San Francisco, CA 94109",
+      "availableFrom": "2027-02-14"
     },
     {
       "id": "b8c479aa-f",
@@ -626,9 +707,15 @@
       "sqft": 958,
       "url": "https://twobliving.appfolio.com/listings/detail/b8c479aa-f642-4535-b282-589ea113e5a5",
       "photos": [
-        "https://images.cdn.appfolio.com/twobliving/images/f5c44d9f-2fbc-4449-a46d-32f935c24ed9/medium.jpg"
+        "https://images.cdn.appfolio.com/twobliving/images/f5c44d9f-2fbc-4449-a46d-32f935c24ed9/medium.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/4da3345d-0d8e-4853-a523-c0d0766a59b6/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/080838fc-b7dc-4129-a01e-8627e8d0bc54/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/4b145c4d-3d27-4add-a266-f404279f553b/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/370fa7a2-d540-4743-946f-e369932e692a/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/4e919505-0540-4999-b6e8-7b531637e00c/large.jpg"
       ],
-      "unit": "10"
+      "unit": "10",
+      "listingAddress": "1225 Clay Street, Unit 10, San Francisco, CA 94108"
     },
     {
       "id": "8d7a9b42-b",
@@ -644,9 +731,15 @@
       "sqft": 850,
       "url": "https://vestaassetmgmt.appfolio.com/listings/detail/8d7a9b42-b55f-41dd-9f88-3cf38ac63ef0",
       "photos": [
-        "https://images.cdn.appfolio.com/vestaassetmgmt/images/afd006d3-aee8-4e4a-a078-007fdf980154/medium.jpg"
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/afd006d3-aee8-4e4a-a078-007fdf980154/medium.jpg",
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/03d0b743-2dca-436b-86e9-86ee15f28365/large.jpg",
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/6309a4ab-0f03-4936-90e6-72f2d044d73b/large.jpg",
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/ca5535c5-87d6-4361-abf5-0cce62baee9e/large.jpg",
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/298047b8-e0cc-494d-9dce-308bc9c8d8f2/large.jpg",
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/e0076adc-dcea-4d39-9786-867c19bbd314/large.jpg"
       ],
-      "unit": "6"
+      "unit": "6",
+      "listingAddress": "1811 Castro Street - #6, San Francisco, CA 94131"
     },
     {
       "id": "8d4b5b8d-3",
@@ -662,26 +755,14 @@
       "sqft": 2203,
       "url": "https://progressivesf.appfolio.com/listings/detail/8d4b5b8d-35c4-4229-bdf2-662f2f6e9eae",
       "photos": [
-        "https://images.cdn.appfolio.com/progressivesf/images/73ab974c-ef9c-4b29-b2ee-a894a504beed/medium.jpeg"
-      ]
-    },
-    {
-      "id": "8460a679-8",
-      "county": "38",
-      "apn": "0998001",
-      "street": "3201 WASHINGTON ST",
-      "city": "SAN FRANCISCO",
-      "zip": "94115",
-      "type": "Apartment",
-      "price": 5830,
-      "beds": 2,
-      "baths": 1.0,
-      "sqft": 700,
-      "url": "https://hampshire.appfolio.com/listings/detail/8460a679-83ce-4ee1-ac7e-83726e527175",
-      "photos": [
-        "https://images.cdn.appfolio.com/hampshire/images/2ba590de-b285-43ba-afc2-0ebf5b04081a/medium.jpg"
+        "https://images.cdn.appfolio.com/progressivesf/images/73ab974c-ef9c-4b29-b2ee-a894a504beed/medium.jpeg",
+        "https://images.cdn.appfolio.com/progressivesf/images/9dd0ecab-4be7-46a6-a88b-063a5f7e5b06/large.jpeg",
+        "https://images.cdn.appfolio.com/progressivesf/images/b988f3a2-f763-4fff-8933-0ea3f18912b6/large.jpeg",
+        "https://images.cdn.appfolio.com/progressivesf/images/075be042-7e08-4c77-a05c-0780216b49fc/large.jpeg",
+        "https://images.cdn.appfolio.com/progressivesf/images/defd516d-1252-49ec-8a96-e20414e9e59c/large.jpeg",
+        "https://images.cdn.appfolio.com/progressivesf/images/3bc0c64d-e8cf-494f-a9ca-c84e1fc4fdb2/large.jpeg"
       ],
-      "unit": "09"
+      "listingAddress": "350 Mayflower Street, San Francisco, CA 94110"
     },
     {
       "id": "80414923-f",
@@ -697,8 +778,13 @@
       "sqft": 483,
       "url": "https://hampshire.appfolio.com/listings/detail/80414923-f3e0-4181-90a4-7d580ba3b6be",
       "photos": [
-        "https://images.cdn.appfolio.com/hampshire/images/16088515-58f9-492b-bf47-5dd4c8f07146/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/hampshire/images/16088515-58f9-492b-bf47-5dd4c8f07146/medium.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/3e415e00-ba06-4fc9-9203-385f91f9e947/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/80ff7947-1f84-4079-91ba-8531eeb92ea3/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/8a65253c-74f1-4b45-b10e-74ff4930afd0/large.jpg"
+      ],
+      "listingAddress": "30 Dore Street #410, San Francisco, CA 94103",
+      "availableFrom": "2027-01-14"
     },
     {
       "id": "010e585b-f",
@@ -714,9 +800,15 @@
       "sqft": 900,
       "url": "https://twobliving.appfolio.com/listings/detail/010e585b-fd6d-4520-8c1a-f6be9b4c5678",
       "photos": [
-        "https://images.cdn.appfolio.com/twobliving/images/0d2fcab9-ce5a-467e-8bc7-d8309584fae3/medium.jpg"
+        "https://images.cdn.appfolio.com/twobliving/images/0d2fcab9-ce5a-467e-8bc7-d8309584fae3/medium.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/c6864fee-3b51-4106-a31f-9b06331e90fa/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/636b181b-50d9-4e76-9ac9-b48d883a874b/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/73731696-9cad-4f97-ba22-6df2f8b0983c/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/f58dbdaf-2dee-4859-876b-afcaeb529dae/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/97a89ba6-9e3d-4523-9aa8-da590405c774/large.jpg"
       ],
-      "unit": "04"
+      "unit": "04",
+      "listingAddress": "566 Estudillo Avenue, Unit 04, San Leandro, CA 94577"
     },
     {
       "id": "69ad00aa-b",
@@ -732,9 +824,16 @@
       "sqft": 415,
       "url": "https://sgrealestate.appfolio.com/listings/detail/69ad00aa-b7ef-4133-9a9d-6f9ae29529b0",
       "photos": [
-        "https://images.cdn.appfolio.com/sgrealestate/images/e8c5cab4-c2af-449e-9ebf-bea13bd447bd/medium.jpg"
+        "https://images.cdn.appfolio.com/sgrealestate/images/e8c5cab4-c2af-449e-9ebf-bea13bd447bd/medium.jpg",
+        "https://images.cdn.appfolio.com/sgrealestate/images/8929db27-45c1-4794-a52f-4bd5e7e2b204/large.jpg",
+        "https://images.cdn.appfolio.com/sgrealestate/images/d0979457-bf5a-4be6-a3b3-c38cf66c3018/large.jpg",
+        "https://images.cdn.appfolio.com/sgrealestate/images/e57d5c18-0f54-4e14-859d-484dc5280b34/large.jpg",
+        "https://images.cdn.appfolio.com/sgrealestate/images/e5100dca-50bf-4335-8380-6f700aad38a1/large.jpg",
+        "https://images.cdn.appfolio.com/sgrealestate/images/9e1eb7d5-3800-4fd5-80eb-4204f1717e1e/large.jpg"
       ],
-      "unit": "402"
+      "unit": "402",
+      "listingAddress": "2067 University Ave - 402, Berkeley, CA 94704",
+      "availableFrom": "2027-06-01"
     },
     {
       "id": "e65d94e5-5",
@@ -750,9 +849,15 @@
       "sqft": 864,
       "url": "https://twobliving.appfolio.com/listings/detail/e65d94e5-50b7-4bcc-814c-e80889f140ad",
       "photos": [
-        "https://images.cdn.appfolio.com/twobliving/images/a03695b0-9f2d-4270-9467-d9a323437a1f/medium.jpg"
+        "https://images.cdn.appfolio.com/twobliving/images/a03695b0-9f2d-4270-9467-d9a323437a1f/medium.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/ff3fe451-f912-4e2e-a423-3d843d820458/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/311102e7-5dfe-4350-a2fb-b99529a39e8d/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/c834e97c-9fea-441c-88da-66ce21b17fca/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/34ff89d8-64c9-4e48-8beb-2f54a7eb8d4d/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/1a953536-f2ee-4d03-95b8-f67a3140517a/large.jpg"
       ],
-      "unit": "11"
+      "unit": "11",
+      "listingAddress": "2601 Marina Boulevard, Unit 11, San Leandro, CA 94577"
     },
     {
       "id": "ca7656cf-6",
@@ -768,9 +873,15 @@
       "sqft": 1025,
       "url": "https://twobliving.appfolio.com/listings/detail/ca7656cf-638f-474b-abde-69b4e42d0f03",
       "photos": [
-        "https://images.cdn.appfolio.com/twobliving/images/b332eb77-3ad2-4310-9eb1-4f5d5650ebda/medium.jpg"
+        "https://images.cdn.appfolio.com/twobliving/images/b332eb77-3ad2-4310-9eb1-4f5d5650ebda/medium.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/7041788c-0a9b-4020-abcf-e0086ecd7171/large.jpeg",
+        "https://images.cdn.appfolio.com/twobliving/images/f908de34-b434-4cd6-92d9-c17f49e704a9/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/e59e62b4-e890-461e-9c32-a405e640cc6f/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/d1c35bdc-3b32-4133-abbe-2a7c66d24684/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/30e3bb88-22d8-4931-9728-86a58d868e6f/large.jpg"
       ],
-      "unit": "04"
+      "unit": "04",
+      "listingAddress": "1534 Arch Street, Unit 04, Berkeley, CA 94708"
     },
     {
       "id": "39def81a-b",
@@ -786,9 +897,16 @@
       "sqft": 984,
       "url": "https://hampshire.appfolio.com/listings/detail/39def81a-b76c-4c70-9859-f2f892994d26",
       "photos": [
-        "https://images.cdn.appfolio.com/hampshire/images/54349bdc-5830-4223-a22d-819f78f25034/medium.jpg"
+        "https://images.cdn.appfolio.com/hampshire/images/54349bdc-5830-4223-a22d-819f78f25034/medium.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/a03b4ff3-7cce-47e6-955a-b6c9632b687b/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/540fe8e5-77c9-41db-b2d1-92b7c898379b/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/f5f73e15-a985-4b63-a06e-e640eaf65d65/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/83eeb73a-c192-4fbc-bbbd-1cd10a65974c/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/cfcdcdd5-dfc3-4bfb-9f6c-14fd830040ec/large.jpg"
       ],
-      "unit": "103"
+      "unit": "103",
+      "listingAddress": "270 Perkins Street, Apartment #103, Oakland, CA 94610",
+      "availableFrom": "2027-02-10"
     },
     {
       "id": "ae8dde50-2",
@@ -804,9 +922,15 @@
       "sqft": 868,
       "url": "https://twobliving.appfolio.com/listings/detail/ae8dde50-2983-47c1-952b-b4e43ea7c31b",
       "photos": [
-        "https://images.cdn.appfolio.com/twobliving/images/3c5d0b3d-13af-40a0-afe5-c33a37041c66/medium.jpg"
+        "https://images.cdn.appfolio.com/twobliving/images/3c5d0b3d-13af-40a0-afe5-c33a37041c66/medium.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/b8d37103-54b0-436f-96cd-219afac8f624/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/80653507-c2c2-4791-b3eb-9569bb1e1614/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/9ed6c806-b3a0-49ff-ab16-57f132fd7990/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/51e794ba-7b27-4cfc-8ee4-77d793e0ca7c/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/87fc69f5-b5d3-4513-924f-3c6692ed22ed/large.jpg"
       ],
-      "unit": "205"
+      "unit": "205",
+      "listingAddress": "950 63rd Street, Unit 205, Oakland, CA 94608"
     },
     {
       "id": "944b627c-4",
@@ -824,7 +948,8 @@
       "photos": [
         "https://images.cdn.appfolio.com/twobliving/images/24e6a195-8f5d-4a0c-b130-502fe1772fb4/medium.png"
       ],
-      "unit": "04"
+      "unit": "04",
+      "listingAddress": "20054 Anita Avenue, Unit 04, Castro Valley, CA 94546"
     },
     {
       "id": "29c879ee-b",
@@ -840,9 +965,15 @@
       "sqft": 650,
       "url": "https://twobliving.appfolio.com/listings/detail/29c879ee-bad1-4244-a4de-d5f29fb41994",
       "photos": [
-        "https://images.cdn.appfolio.com/twobliving/images/e16c48d1-f265-4f47-b070-840a8abce0c0/medium.jpg"
+        "https://images.cdn.appfolio.com/twobliving/images/e16c48d1-f265-4f47-b070-840a8abce0c0/medium.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/94717a44-eca8-4c71-8029-0884276fc6b0/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/4ca75c22-39c0-46df-9db6-be0f7d6d941c/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/0f4b8833-e96d-4c11-8693-adce0c0fc341/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/3e6078ab-9861-4930-9463-08ad4f9dadd3/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/4306d966-ea8d-4399-aabc-1351ca61c9b2/large.jpg"
       ],
-      "unit": "12"
+      "unit": "12",
+      "listingAddress": "1200 Davis Street, Unit 12, San Leandro, CA 94577"
     },
     {
       "id": "58cecab6-a",
@@ -859,7 +990,9 @@
       "url": "https://sonoma.appfolio.com/listings/detail/58cecab6-a0f2-4f6c-b956-2a5a0fdce1a8",
       "photos": [
         "https://images.cdn.appfolio.com/sonoma/images/bb880cef-7144-4ad0-bf1f-32570f80aabc/medium.jpg"
-      ]
+      ],
+      "listingAddress": "1224 Rutledge Ave, Santa Rosa, CA 95404",
+      "availableFrom": "2027-01-15"
     },
     {
       "id": "98ef09c0-5",
@@ -875,8 +1008,14 @@
       "sqft": 1100,
       "url": "https://redwoodrpm.appfolio.com/listings/detail/98ef09c0-5dc9-497b-b670-1fe475caeb88",
       "photos": [
-        "https://images.cdn.appfolio.com/redwoodrpm/images/68d9f954-4648-467a-8c15-5a8014d97517/medium.jpeg"
-      ]
+        "https://images.cdn.appfolio.com/redwoodrpm/images/68d9f954-4648-467a-8c15-5a8014d97517/medium.jpeg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/3250fad0-b046-4646-ae0a-7b7f768ca0c6/large.jpeg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/ce0d9476-cab0-4070-8618-6590ecf1fdc0/large.jpeg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/5804a3de-75d5-4b6c-9213-a46d2526a9c7/large.jpeg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/c13c59bb-c5b9-43e1-a1f6-f04c61ab0323/large.jpeg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/5568d3bb-9b31-457d-85c3-39c26b34847a/large.jpeg"
+      ],
+      "listingAddress": "1011 Ventana Drive, Windsor, CA 95492"
     },
     {
       "id": "4139ea0b-a",
@@ -892,8 +1031,14 @@
       "sqft": 1800,
       "url": "https://redwoodrpm.appfolio.com/listings/detail/4139ea0b-aa73-4089-bbff-b347f5e5869d",
       "photos": [
-        "https://images.cdn.appfolio.com/redwoodrpm/images/a4f5550a-5416-4c2a-8727-7fb5c181ef77/medium.jpeg"
-      ]
+        "https://images.cdn.appfolio.com/redwoodrpm/images/a4f5550a-5416-4c2a-8727-7fb5c181ef77/medium.jpeg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/f81cf329-ceb5-41b3-84e6-6871c52af0c0/large.jpg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/90a535ba-b991-4444-9e41-25a8e2dc2d66/large.jpg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/65087812-a402-4a90-bcf5-a969b2d08b2e/large.jpg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/910f865e-1c7e-454e-9c80-c7aab2083871/large.jpg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/33b09fbc-331d-479d-8b45-95185f13a97e/large.jpg"
+      ],
+      "listingAddress": "509 Oak Lake Avenue , Santa Rosa, CA 95409"
     },
     {
       "id": "a1d36818-3",
@@ -909,8 +1054,16 @@
       "sqft": 1149,
       "url": "https://hampshire.appfolio.com/listings/detail/a1d36818-36de-4c57-a76d-510a7a9c56dc",
       "photos": [
-        "https://images.cdn.appfolio.com/hampshire/images/34b73d80-26e3-4e11-9b65-f85faa9deea0/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/hampshire/images/34b73d80-26e3-4e11-9b65-f85faa9deea0/medium.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/8e2ef561-3fa3-4d36-9b92-8a577c9cab50/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/ef1ae4a9-4ca4-4c2f-b454-bc0f121c58f9/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/206f6b4d-6bb6-4a01-9a55-b0a09811a5e9/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/afd13f3d-f0f1-4fe9-aada-825848205d47/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/8125797b-e2c1-4743-9791-449037dd6ffb/large.jpg"
+      ],
+      "listingAddress": "3080 Soscol Avenue - 3080, Napa, CA 94558",
+      "unit": "3080",
+      "availableFrom": "2027-02-10"
     },
     {
       "id": "d29ed496-e",
@@ -926,8 +1079,16 @@
       "sqft": 777,
       "url": "https://hampshire.appfolio.com/listings/detail/d29ed496-e88c-4351-9747-13c9ec4b949b",
       "photos": [
-        "https://images.cdn.appfolio.com/hampshire/images/8a9182bc-44e0-4473-9100-d2410a836228/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/hampshire/images/8a9182bc-44e0-4473-9100-d2410a836228/medium.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/e2c15251-18c3-4d09-9186-5a85538bbd35/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/46fe8039-c8d1-49e7-afc5-785e87462b2a/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/b0b8871c-b987-43eb-a054-463405286c26/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/ff2c3c43-d15a-4f06-b52d-c335eb85b478/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/e3ce797a-1dfd-4197-aa5b-df3ac1686065/large.jpg"
+      ],
+      "listingAddress": "3076 Soscol Avenue - 3076, Napa, CA 94558",
+      "unit": "3076",
+      "availableFrom": "2027-02-10"
     },
     {
       "id": "c271ae97-6",
@@ -943,8 +1104,14 @@
       "sqft": 1639,
       "url": "https://solanopm.appfolio.com/listings/detail/c271ae97-67df-4449-bd71-82efc8c298f1",
       "photos": [
-        "https://images.cdn.appfolio.com/solanopm/images/46aa94c1-75c0-45df-8d05-77d2fbe34b5b/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/solanopm/images/46aa94c1-75c0-45df-8d05-77d2fbe34b5b/medium.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/1e3953dc-8e51-4d67-901a-4eea7f32acba/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/548c085b-abe7-4bb4-9151-dcc7a214e9d7/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/a2c22fe2-1c49-4413-9b4a-01d9f3430512/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/a443a1d8-15e7-492c-a8c9-3da6706a1421/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/bbe05888-adff-408b-a786-1e13374e9ed3/large.jpg"
+      ],
+      "listingAddress": "567 Datura Dr, Vacaville, CA 95687"
     },
     {
       "id": "3fc330fb-7",
@@ -960,25 +1127,14 @@
       "sqft": 1700,
       "url": "https://kappels.appfolio.com/listings/detail/3fc330fb-79bc-4b24-907f-95270e5efb33",
       "photos": [
-        "https://images.cdn.appfolio.com/kappels/images/59cd59f2-e89e-458f-be91-48041a86648b/medium.jpg"
-      ]
-    },
-    {
-      "id": "7b5d6117-3",
-      "county": "43",
-      "apn": "84103053",
-      "street": "7680 FOREST ST",
-      "city": "GILROY",
-      "zip": "95020",
-      "type": "House",
-      "price": 3050,
-      "beds": 3,
-      "baths": 1.5,
-      "sqft": 1200,
-      "url": "https://referralrealty.appfolio.com/listings/detail/7b5d6117-39e6-439a-86fe-da865c246714",
-      "photos": [
-        "https://images.cdn.appfolio.com/referralrealty/images/862e5d99-2649-4dd8-b774-f9399ddc1e61/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/kappels/images/59cd59f2-e89e-458f-be91-48041a86648b/medium.jpg",
+        "https://images.cdn.appfolio.com/kappels/images/d18ea5b3-2844-46b7-bb55-4b1d138a9490/large.jpg",
+        "https://images.cdn.appfolio.com/kappels/images/ab491df2-2158-422d-8578-cdc15dcf2d87/large.jpg",
+        "https://images.cdn.appfolio.com/kappels/images/370495b3-de49-4b96-b4e3-74bc75b44463/large.jpg",
+        "https://images.cdn.appfolio.com/kappels/images/77f7e583-a07f-431d-b2b1-9c6beab7b704/large.jpg",
+        "https://images.cdn.appfolio.com/kappels/images/5e6a8692-b8e7-40ac-b3b7-a572e8b38d37/large.jpg"
+      ],
+      "listingAddress": "1205 Valley Glen Drive, Dixon, CA 95620"
     },
     {
       "id": "d559a23b-f",
@@ -994,8 +1150,14 @@
       "sqft": 1160,
       "url": "https://cmpm.appfolio.com/listings/detail/d559a23b-f033-4cc4-a5e8-f9a05c20bec3",
       "photos": [
-        "https://images.cdn.appfolio.com/cmpm/images/095fa8fe-bafe-4e82-9362-cbcf58b213d7/medium.jpeg"
-      ]
+        "https://images.cdn.appfolio.com/cmpm/images/095fa8fe-bafe-4e82-9362-cbcf58b213d7/medium.jpeg",
+        "https://images.cdn.appfolio.com/cmpm/images/0ffd4e3b-7eda-452c-bbac-5705735c68c3/large.jpeg",
+        "https://images.cdn.appfolio.com/cmpm/images/0b77e62c-b80b-4361-9688-c25b7c478e83/large.jpeg",
+        "https://images.cdn.appfolio.com/cmpm/images/a39c1a3f-b5aa-4e23-aa9e-76656dba9872/large.jpeg",
+        "https://images.cdn.appfolio.com/cmpm/images/21e7d3a9-f5bc-4d7e-a1a9-a91a8694deb6/large.jpeg",
+        "https://images.cdn.appfolio.com/cmpm/images/fef91ad7-d128-46cb-bd11-9c8c180765d8/large.jpeg"
+      ],
+      "listingAddress": "1992 Bowers Ave, Santa Clara, CA 95051"
     },
     {
       "id": "ef07452b-c",
@@ -1011,8 +1173,14 @@
       "sqft": 2912,
       "url": "https://vmg.appfolio.com/listings/detail/ef07452b-c10e-4038-a442-0f9a84314f2c",
       "photos": [
-        "https://images.cdn.appfolio.com/vmg/images/f751083d-873f-4133-8de7-3b8df7318c94/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/vmg/images/f751083d-873f-4133-8de7-3b8df7318c94/medium.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/64a4ed08-3c10-454f-ab1f-4b396cbc6ceb/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/085e40fb-823a-4584-8f37-2cc4e643c35a/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/61b71d9e-bb69-47a5-ac29-00f0cbf52a1b/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/45330f58-b8ac-4696-96c2-9fad9a0b9eec/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/2ee03ed0-e682-46e7-8131-b41d7ce3bd83/large.jpg"
+      ],
+      "listingAddress": "3515 Feller Ave, San Jose, CA 95127"
     },
     {
       "id": "59375611-b",
@@ -1028,8 +1196,14 @@
       "sqft": 1750,
       "url": "https://vmg.appfolio.com/listings/detail/59375611-b26b-4582-bf08-80251339e467",
       "photos": [
-        "https://images.cdn.appfolio.com/vmg/images/579a5311-5645-4f3c-8783-cb74828aa406/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/vmg/images/579a5311-5645-4f3c-8783-cb74828aa406/medium.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/1fadca1a-60f2-4673-a0ae-b7add4e4d55d/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/8de7a016-671e-498b-9de2-e34e2c73f5c3/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/bccfc2d5-aa89-4ca1-b585-44b7d9d9ad85/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/65e21c61-7f28-4b78-8af4-7d8036402466/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/5902030e-de8e-42d0-a0db-7e424f76ea69/large.jpg"
+      ],
+      "listingAddress": "131 N. 11th Street, San Jose, CA 95112"
     },
     {
       "id": "0e62ed17-2",
@@ -1045,8 +1219,14 @@
       "sqft": 1167,
       "url": "https://calwestern.appfolio.com/listings/detail/0e62ed17-2403-485c-8e9a-de174fff29af",
       "photos": [
-        "https://images.cdn.appfolio.com/calwestern/images/b59e9942-459a-4ea6-86a8-1ed153349ac5/medium.jpeg"
-      ]
+        "https://images.cdn.appfolio.com/calwestern/images/b59e9942-459a-4ea6-86a8-1ed153349ac5/medium.jpeg",
+        "https://images.cdn.appfolio.com/calwestern/images/e6d6e059-2e62-4508-a1a0-d26d0ec25049/large.jpeg",
+        "https://images.cdn.appfolio.com/calwestern/images/28fde341-c264-4c78-a00e-3d3c485e7348/large.jpeg",
+        "https://images.cdn.appfolio.com/calwestern/images/a4ad3f71-05ac-4a7c-8b29-c26794a279a1/large.jpeg",
+        "https://images.cdn.appfolio.com/calwestern/images/16ad95bf-c496-4eba-817f-6ed23c1f8e01/large.jpeg",
+        "https://images.cdn.appfolio.com/calwestern/images/93fb4678-5dc4-45ce-b5d3-f69d9c0f75f6/large.jpg"
+      ],
+      "listingAddress": "2774 Wallace Street, Santa Clara, CA 95051"
     },
     {
       "id": "0eb418ff-2",
@@ -1062,8 +1242,14 @@
       "sqft": 1170,
       "url": "https://calwestern.appfolio.com/listings/detail/0eb418ff-24ec-418a-a0e7-0835b23eb4ee",
       "photos": [
-        "https://images.cdn.appfolio.com/calwestern/images/f3f976e0-b30b-4049-8cbe-691d2ce8bcee/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/calwestern/images/f3f976e0-b30b-4049-8cbe-691d2ce8bcee/medium.jpg",
+        "https://images.cdn.appfolio.com/calwestern/images/1efd1484-867a-44bf-996a-4963ac421912/large.jpg",
+        "https://images.cdn.appfolio.com/calwestern/images/cb83ffa6-14fc-49e0-a9d8-a5cea157e3f1/large.jpg",
+        "https://images.cdn.appfolio.com/calwestern/images/5c0e254f-7db4-433f-ab5b-bebf17a20bc1/large.jpg",
+        "https://images.cdn.appfolio.com/calwestern/images/9d773291-e3a3-4399-ad66-828c5f041a6f/large.jpg",
+        "https://images.cdn.appfolio.com/calwestern/images/98513d54-29cb-4417-8370-4ff328ec7d59/large.jpg"
+      ],
+      "listingAddress": "528 Chapman Court, Santa Clara, CA 95050"
     },
     {
       "id": "0899e5cb-7",
@@ -1079,8 +1265,14 @@
       "sqft": 1267,
       "url": "https://calwestern.appfolio.com/listings/detail/0899e5cb-7b25-45c7-a697-b8f27d637cfd",
       "photos": [
-        "https://images.cdn.appfolio.com/calwestern/images/2948d2ee-cd42-4504-b037-1862af752c61/medium.jpeg"
-      ]
+        "https://images.cdn.appfolio.com/calwestern/images/2948d2ee-cd42-4504-b037-1862af752c61/medium.jpeg",
+        "https://images.cdn.appfolio.com/calwestern/images/0121daf4-8706-483e-afc9-e45bc2ea5ef6/large.jpg",
+        "https://images.cdn.appfolio.com/calwestern/images/2608df07-be63-469d-b430-bc87c4d8e303/large.jpeg",
+        "https://images.cdn.appfolio.com/calwestern/images/79954192-a754-464f-8e52-a3e8b5b4354b/large.jpeg",
+        "https://images.cdn.appfolio.com/calwestern/images/73db59d0-6727-4025-816b-81fc01babc4e/large.jpeg",
+        "https://images.cdn.appfolio.com/calwestern/images/7fde980f-88ac-44cd-85c9-676af3be5388/large.jpeg"
+      ],
+      "listingAddress": "1428 Piedmont Road, San Jose, CA 95132"
     },
     {
       "id": "8f63d28d-5",
@@ -1096,8 +1288,14 @@
       "sqft": 2948,
       "url": "https://calwestam.appfolio.com/listings/detail/8f63d28d-587e-4805-8159-e3dca55ac6b6",
       "photos": [
-        "https://images.cdn.appfolio.com/calwestam/images/17997fc5-69c1-4240-bf51-8700c20c2b9c/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/calwestam/images/17997fc5-69c1-4240-bf51-8700c20c2b9c/medium.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/cb0cd725-8996-43d8-871a-101f90df6d9e/large.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/0249bf5c-02ee-4fb7-83ab-37c3cfe0f913/large.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/0e24ce9e-139e-46c1-bf01-e4e85bfc75e4/large.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/4870aa59-edd1-49ab-9c0c-f137097a7c77/large.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/d31b0e7b-2374-42b5-978f-6edc0bda11c9/large.jpg"
+      ],
+      "listingAddress": "6479 Barron Place, Gilroy, CA 95020"
     },
     {
       "id": "1d9c1534-9",
@@ -1113,8 +1311,14 @@
       "sqft": 2060,
       "url": "https://ccpmgmt.appfolio.com/listings/detail/1d9c1534-9d93-4c56-a98f-2e26fa05cec9",
       "photos": [
-        "https://images.cdn.appfolio.com/ccpmgmt/images/83ef39ad-1a77-484d-a741-bd7c6b55688c/medium.png"
-      ]
+        "https://images.cdn.appfolio.com/ccpmgmt/images/83ef39ad-1a77-484d-a741-bd7c6b55688c/medium.png",
+        "https://images.cdn.appfolio.com/ccpmgmt/images/03aaaeb3-0d10-40d2-9be8-d3ec4ed67fa4/large.png",
+        "https://images.cdn.appfolio.com/ccpmgmt/images/c1ae4ab9-ac74-4f72-a6a7-a451f5a621bf/large.png",
+        "https://images.cdn.appfolio.com/ccpmgmt/images/27f20c6e-b1f6-45b6-b7b6-85e95bd41afb/large.png",
+        "https://images.cdn.appfolio.com/ccpmgmt/images/df76234c-2a0a-49f7-b070-4462bb8d9ff0/large.png",
+        "https://images.cdn.appfolio.com/ccpmgmt/images/a8897db0-702c-4705-b762-abbf5e06ccdf/large.png"
+      ],
+      "listingAddress": "7451 Miller Ave, Gilroy, CA 95020"
     },
     {
       "id": "ca7fa7fa-d",
@@ -1130,8 +1334,14 @@
       "sqft": 1496,
       "url": "https://atlantis.appfolio.com/listings/detail/ca7fa7fa-d615-4a75-a130-526ab3e46410",
       "photos": [
-        "https://images.cdn.appfolio.com/atlantis/images/1a8b86f2-7e76-44de-a552-9a27d5ce0307/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/atlantis/images/1a8b86f2-7e76-44de-a552-9a27d5ce0307/medium.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/04b22b34-200b-4436-8f88-5065062ed78d/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/1a441039-07c1-49fa-a93a-67b7ce29ddd7/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/f17fed66-5bcb-40e7-8747-542d2f38948f/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/eff236c7-2738-444c-b8cf-a40b016ebd89/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/e6fecf46-c6dd-42ac-b1cb-6351f0d58105/large.jpg"
+      ],
+      "listingAddress": "16265 Church Street, Morgan Hill, CA 95037"
     },
     {
       "id": "8b9da81f-1",
@@ -1147,9 +1357,16 @@
       "sqft": 1600,
       "url": "https://solanopm.appfolio.com/listings/detail/8b9da81f-188f-48b8-bfa0-744ced5acbbd",
       "photos": [
-        "https://images.cdn.appfolio.com/solanopm/images/ea6da1f4-71f2-4ba9-af48-591cb15f1618/medium.jpeg"
+        "https://images.cdn.appfolio.com/solanopm/images/ea6da1f4-71f2-4ba9-af48-591cb15f1618/medium.jpeg",
+        "https://images.cdn.appfolio.com/solanopm/images/d28127ee-015a-45f3-882e-0b3fcc62537f/large.png",
+        "https://images.cdn.appfolio.com/solanopm/images/c6b30697-f08f-4c72-8380-7fe86247a4d8/large.png",
+        "https://images.cdn.appfolio.com/solanopm/images/9a72f278-d45b-4541-9431-ed55cddecf0c/large.png",
+        "https://images.cdn.appfolio.com/solanopm/images/9c84f63a-7821-47b3-ba1e-1861e2f78060/large.png",
+        "https://images.cdn.appfolio.com/solanopm/images/56b83c62-d7df-4b0a-99af-fe5fe84c8758/large.png"
       ],
-      "unit": "1"
+      "unit": "1",
+      "listingAddress": "849 Ohio Street, 1, Fairfield, CA 94533",
+      "availableFrom": "2027-01-10"
     },
     {
       "id": "819b23ef-6",
@@ -1165,8 +1382,14 @@
       "sqft": 1438,
       "url": "https://solanopm.appfolio.com/listings/detail/819b23ef-6204-44aa-8282-109a4518ac4c",
       "photos": [
-        "https://images.cdn.appfolio.com/solanopm/images/49cae964-ac7b-45bd-9b98-b25e69f0b963/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/solanopm/images/49cae964-ac7b-45bd-9b98-b25e69f0b963/medium.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/9ecfd3c1-2a0b-4018-8155-ae7f2852ef1f/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/19fe1c2c-413e-4a81-937f-d8cb46b6136e/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/f1869125-d4f0-45c6-89b7-68ac604bd595/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/3dcb5fe8-7f47-49fe-b6f0-e9f2c831a642/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/c9a9b24f-df23-4910-a69c-f43f853609e5/large.jpg"
+      ],
+      "listingAddress": "1361 Ives Ct., Fairfield, CA 94533"
     },
     {
       "id": "dbc33f52-0",
@@ -1182,8 +1405,14 @@
       "sqft": 1584,
       "url": "https://solanopm.appfolio.com/listings/detail/dbc33f52-01c3-41c1-b1b2-1123e6bed45e",
       "photos": [
-        "https://images.cdn.appfolio.com/solanopm/images/4b045fb4-7ae0-441c-831c-0ac9f0d011e6/medium.jpeg"
-      ]
+        "https://images.cdn.appfolio.com/solanopm/images/4b045fb4-7ae0-441c-831c-0ac9f0d011e6/medium.jpeg",
+        "https://images.cdn.appfolio.com/solanopm/images/6a431875-a13c-4a84-8d14-1f7f14ba26ec/large.jpeg",
+        "https://images.cdn.appfolio.com/solanopm/images/59129f0d-46a3-4359-b673-39b4a3d51ae2/large.jpeg",
+        "https://images.cdn.appfolio.com/solanopm/images/7d9cd6e1-af2e-4ea9-9194-7becf745892e/large.jpeg",
+        "https://images.cdn.appfolio.com/solanopm/images/f11dd323-797c-4487-a070-22dea0e24983/large.jpeg",
+        "https://images.cdn.appfolio.com/solanopm/images/2ca5bc8c-391d-44b8-997b-dc181a317e5c/large.jpeg"
+      ],
+      "listingAddress": "2101 Falcon Dr, Fairfield, CA 94533"
     },
     {
       "id": "ff0cb039-7",
@@ -1199,8 +1428,14 @@
       "sqft": 1492,
       "url": "https://solanopm.appfolio.com/listings/detail/ff0cb039-7d1d-4c5a-916d-fdfc3ac3812d",
       "photos": [
-        "https://images.cdn.appfolio.com/solanopm/images/f2004d46-5543-4859-a759-0508fdc9b562/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/solanopm/images/f2004d46-5543-4859-a759-0508fdc9b562/medium.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/994eea48-6604-4099-ab20-7afea8b77d79/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/225b17bc-4290-452e-9960-00e30d4b19dd/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/ddcbd8de-8341-444b-8e25-1cff19212625/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/724dfd85-d06e-441e-acd7-fe3413b43e99/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/634c5a13-50cc-4d5a-a50c-3208e0ff757c/large.jpg"
+      ],
+      "listingAddress": "553 Refosco Ct, Fairfield, CA 94534"
     },
     {
       "id": "7fc07dee-6",
@@ -1216,8 +1451,15 @@
       "sqft": 600,
       "url": "https://cmpm.appfolio.com/listings/detail/7fc07dee-6eaf-4427-80e5-b37cb463ca5a",
       "photos": [
-        "https://images.cdn.appfolio.com/cmpm/images/1c87f555-bcb6-418f-a3c6-59ced97daeb4/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/cmpm/images/1c87f555-bcb6-418f-a3c6-59ced97daeb4/medium.jpg",
+        "https://images.cdn.appfolio.com/cmpm/images/bf309259-e956-44b0-a7bd-52df4892894f/large.jpg",
+        "https://images.cdn.appfolio.com/cmpm/images/d07b1f13-43a2-4873-a747-0d9aedbab64d/large.jpg",
+        "https://images.cdn.appfolio.com/cmpm/images/359d4e67-5ee5-4fdc-aa77-a04cc3222e56/large.jpg",
+        "https://images.cdn.appfolio.com/cmpm/images/bb2c15cb-f608-42be-9477-7ad984e057f9/large.jpg",
+        "https://images.cdn.appfolio.com/cmpm/images/0d7e3c52-92d4-4345-8993-f7b6ed85d054/large.jpg"
+      ],
+      "listingAddress": "344 E Julian St, San Jose, CA 95112",
+      "availableFrom": "2027-01-01"
     },
     {
       "id": "550511ca-0",
@@ -1233,9 +1475,14 @@
       "sqft": 750,
       "url": "https://cmpm.appfolio.com/listings/detail/550511ca-0e17-4087-b01d-020b0ea73e02",
       "photos": [
-        "https://images.cdn.appfolio.com/cmpm/images/18ec59e8-ca79-4983-b67b-a9d3fb328fc6/medium.jpeg"
+        "https://images.cdn.appfolio.com/cmpm/images/18ec59e8-ca79-4983-b67b-a9d3fb328fc6/medium.jpeg",
+        "https://images.cdn.appfolio.com/cmpm/images/beabe9d8-976b-4685-aa24-de0ae90da2a4/large.jpeg",
+        "https://images.cdn.appfolio.com/cmpm/images/f713d482-4f20-4fae-87c6-92b6aacf0e82/large.jpeg",
+        "https://images.cdn.appfolio.com/cmpm/images/312445d2-70e5-4992-a1b1-a80bc6090fd0/large.jpeg",
+        "https://images.cdn.appfolio.com/cmpm/images/f9f822b4-91fa-48b9-bc5f-071879e9ce92/large.jpeg"
       ],
-      "unit": "1"
+      "unit": "1",
+      "listingAddress": "2339 Monroe St. - 1, Santa Clara, CA 95050"
     },
     {
       "id": "2ff0c306-b",
@@ -1251,9 +1498,15 @@
       "sqft": 300,
       "url": "https://vmg.appfolio.com/listings/detail/2ff0c306-b135-4634-a49c-e00b48493686",
       "photos": [
-        "https://images.cdn.appfolio.com/vmg/images/e4207c11-0675-4c67-8b4f-c01968b54f3f/medium.jpg"
+        "https://images.cdn.appfolio.com/vmg/images/e4207c11-0675-4c67-8b4f-c01968b54f3f/medium.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/78a6e376-167b-43d5-9cdf-f48bd80916f9/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/7df08873-8652-4810-85db-5e2947a35814/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/a1c7ccad-d967-4358-b89f-55402681a85a/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/fba4d1e9-4d64-47ab-8835-44345901843f/large.jpg",
+        "https://images.cdn.appfolio.com/vmg/images/dced784a-649a-42c8-8c71-330e74061370/large.jpg"
       ],
-      "unit": "8"
+      "unit": "8",
+      "listingAddress": "30 S. 8th St #8, San Jose, CA 95112"
     },
     {
       "id": "a50b9642-4",
@@ -1269,9 +1522,15 @@
       "sqft": 585,
       "url": "https://calwestern.appfolio.com/listings/detail/a50b9642-468b-4e05-905a-28efea4af250",
       "photos": [
-        "https://images.cdn.appfolio.com/calwestern/images/29e90931-e3f4-4f09-bbd3-d487c267b7a5/medium.jpg"
+        "https://images.cdn.appfolio.com/calwestern/images/29e90931-e3f4-4f09-bbd3-d487c267b7a5/medium.jpg",
+        "https://images.cdn.appfolio.com/calwestern/images/60565404-3fb0-43e8-a58d-9d21565ddc0a/large.jpg",
+        "https://images.cdn.appfolio.com/calwestern/images/cc162a1b-a061-4f13-b934-d3a0c95177a5/large.jpg",
+        "https://images.cdn.appfolio.com/calwestern/images/17ecab6d-8cf0-491b-93b9-b81875945caf/large.jpg",
+        "https://images.cdn.appfolio.com/calwestern/images/e70b9a1b-79ff-414f-8ce3-2ea65f7ce5f9/large.jpg",
+        "https://images.cdn.appfolio.com/calwestern/images/b44623ec-c2fb-4401-8cef-f262136a8037/large.jpg"
       ],
-      "unit": "2"
+      "unit": "2",
+      "listingAddress": "330 N. 4th Street - 2, San Jose, CA 95112"
     },
     {
       "id": "20979862-5",
@@ -1287,26 +1546,15 @@
       "sqft": 900,
       "url": "https://calwestam.appfolio.com/listings/detail/20979862-563e-46da-b59c-3038f30acb18",
       "photos": [
-        "https://images.cdn.appfolio.com/calwestam/images/7b14fa8d-e3f9-46d8-83b2-3f7ab2b711e8/medium.jpg"
+        "https://images.cdn.appfolio.com/calwestam/images/7b14fa8d-e3f9-46d8-83b2-3f7ab2b711e8/medium.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/74d10a2d-ecf0-45d6-9090-5c7729480ba9/large.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/88e1ad03-40fa-42e3-9ab5-223247df2198/large.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/ba936a33-ed35-421c-88dd-067eb87805f2/large.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/a6c177cb-0c87-447c-9db2-e5a90f744bb6/large.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/6ac1cc59-3499-4eb2-9db9-f2f8a0ce54bf/large.jpg"
       ],
-      "unit": "14"
-    },
-    {
-      "id": "7f682421-f",
-      "county": "43",
-      "apn": "26103054",
-      "street": "790 LENZEN AV",
-      "city": "SAN JOSE",
-      "zip": "95126",
-      "type": "Apartment",
-      "price": 1997,
-      "beds": 0,
-      "baths": 1.0,
-      "sqft": 482,
-      "url": "https://arrowheadpm.appfolio.com/listings/detail/7f682421-f3f8-4cb5-b638-d87bd01f9163",
-      "photos": [
-        "https://images.cdn.appfolio.com/arrowheadpm/images/2e57cdea-74c3-400c-b350-13d23e624bbc/medium.jpg"
-      ]
+      "unit": "14",
+      "listingAddress": "16800 Barnell Avenue #14, Morgan Hill, CA 95037"
     },
     {
       "id": "d4cf1c04-0",
@@ -1322,9 +1570,15 @@
       "sqft": 975,
       "url": "https://goldenstate.appfolio.com/listings/detail/d4cf1c04-015a-40d9-a944-fdf246da39a7",
       "photos": [
-        "https://images.cdn.appfolio.com/goldenstate/images/9ed49ebd-88b8-4f42-a59d-d8c1dce52966/medium.jpg"
+        "https://images.cdn.appfolio.com/goldenstate/images/9ed49ebd-88b8-4f42-a59d-d8c1dce52966/medium.jpg",
+        "https://images.cdn.appfolio.com/goldenstate/images/c8873450-5895-4985-9fd8-7d72582f6e57/large.jpg",
+        "https://images.cdn.appfolio.com/goldenstate/images/c41dbaf2-3669-4393-97c2-ef0739860efe/large.jpg",
+        "https://images.cdn.appfolio.com/goldenstate/images/c1dce8f6-730b-4c36-828f-ddd93ec9fed2/large.jpg",
+        "https://images.cdn.appfolio.com/goldenstate/images/a44c5911-b030-4f81-bc47-e224294250e2/large.jpg",
+        "https://images.cdn.appfolio.com/goldenstate/images/ceb7a741-b7fe-4ff5-84ff-5f55dfe18e94/large.jpg"
       ],
-      "unit": "4"
+      "unit": "4",
+      "listingAddress": "247 North 8th Street - Unit 4, San Jose, CA 95112"
     },
     {
       "id": "64fdd2a1-a",
@@ -1340,9 +1594,16 @@
       "sqft": 450,
       "url": "https://atlantis.appfolio.com/listings/detail/64fdd2a1-a698-4b44-9a67-204cba36020e",
       "photos": [
-        "https://images.cdn.appfolio.com/atlantis/images/770ecf34-b92e-48cf-99a6-c56253779887/medium.jpg"
+        "https://images.cdn.appfolio.com/atlantis/images/770ecf34-b92e-48cf-99a6-c56253779887/medium.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/11523504-6b39-4755-bc4f-e5c1768b32c5/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/0d18b0b2-9891-4962-a52c-018d2b3733e4/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/d6e0a737-7915-4fb8-a232-3f3fb47c4a22/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/79c622fd-cc19-4c9f-872b-82c8ecfff527/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/f33e71d2-ef8a-41fe-a310-b52fe04f8b39/large.jpg"
       ],
-      "unit": "06"
+      "unit": "06",
+      "listingAddress": "85 E. Taylor Street - #06, San Jose, CA 95112",
+      "availableFrom": "2026-12-30"
     },
     {
       "id": "0cde0046-c",
@@ -1358,9 +1619,15 @@
       "sqft": 900,
       "url": "https://atlantis.appfolio.com/listings/detail/0cde0046-cf8c-4f4f-9c76-0a8fe20dd2ed",
       "photos": [
-        "https://images.cdn.appfolio.com/atlantis/images/a18243b4-5296-4d0b-9e1b-55bedce09619/medium.jpg"
+        "https://images.cdn.appfolio.com/atlantis/images/a18243b4-5296-4d0b-9e1b-55bedce09619/medium.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/95d6ff5e-28c8-47df-bfb9-ad73f9249b8b/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/e5d00814-4139-41bd-913f-a1b7b72b4825/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/0c245629-2b88-441e-9b63-e2a34b76cf95/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/cee73664-5fc8-44fc-9684-8ad8ec584b66/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/6f1de2d2-1503-4462-a59b-55fb382909ba/large.jpg"
       ],
-      "unit": "04"
+      "unit": "04",
+      "listingAddress": "251 Washington Street - #04, Santa Clara, CA 95050"
     },
     {
       "id": "4f3410f6-0",
@@ -1376,9 +1643,15 @@
       "sqft": 848,
       "url": "https://atlantis.appfolio.com/listings/detail/4f3410f6-0b0a-4a51-ba91-ab8f7d1d1523",
       "photos": [
-        "https://images.cdn.appfolio.com/atlantis/images/e48bb00e-d019-420a-828a-1557623fabec/medium.jpg"
+        "https://images.cdn.appfolio.com/atlantis/images/e48bb00e-d019-420a-828a-1557623fabec/medium.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/b9806552-2353-4649-b362-89da4c491f2c/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/0c7fdb66-568e-4252-a99a-5fb4d973f005/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/7645b18e-2d69-49b6-8639-a7e986e2e35d/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/bc14426f-dd69-42d6-af72-bb00d8f2f4c5/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/b52c6f0f-28da-478e-b0ba-0d8c8b36c723/large.jpg"
       ],
-      "unit": "02"
+      "unit": "02",
+      "listingAddress": "555 S. 10th Street - #02, San Jose, CA 95112"
     },
     {
       "id": "5be4be0f-a",
@@ -1394,9 +1667,15 @@
       "sqft": 748,
       "url": "https://atlantis.appfolio.com/listings/detail/5be4be0f-abb5-4933-b369-5aa9807435e0",
       "photos": [
-        "https://images.cdn.appfolio.com/atlantis/images/3f53666c-913a-4bd4-a53d-904f23440eb4/medium.jpg"
+        "https://images.cdn.appfolio.com/atlantis/images/3f53666c-913a-4bd4-a53d-904f23440eb4/medium.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/94f58e02-31a5-4600-bd63-802c036552a5/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/d5684a1b-8a2c-40aa-a8d5-4108bdd3d689/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/b9174579-689b-49e9-a5bc-d5fb500fd2c7/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/fdb528af-8539-45d3-9ba2-dcdd3824bd92/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/2323136c-359a-4085-8637-7b2b154b6fb9/large.jpg"
       ],
-      "unit": "02"
+      "unit": "02",
+      "listingAddress": "804 Jeanne Ave - #02, San Jose, CA 95116"
     },
     {
       "id": "1ab23871-7",
@@ -1412,9 +1691,15 @@
       "sqft": 400,
       "url": "https://twobliving.appfolio.com/listings/detail/1ab23871-7579-4eb6-a9b5-fc80542f17c3",
       "photos": [
-        "https://images.cdn.appfolio.com/twobliving/images/f322d902-5467-48ed-98b5-e94ab5196745/medium.jpg"
+        "https://images.cdn.appfolio.com/twobliving/images/f322d902-5467-48ed-98b5-e94ab5196745/medium.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/cdb4ba9a-5101-41d4-999b-bfad9a436d11/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/105f12f8-18a8-4207-bbdd-1e8a73323790/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/27f65860-4625-4022-aef0-b59f337e895a/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/9d0721e8-deac-44ec-b20e-c602fb94b9ca/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/c48b3697-75c9-4fa6-844e-66c6f287fb94/large.jpg"
       ],
-      "unit": "201"
+      "unit": "201",
+      "listingAddress": "1035 Pine Street, Unit 201, San Francisco, CA 94109"
     },
     {
       "id": "c34b517f-5",
@@ -1430,9 +1715,15 @@
       "sqft": 592,
       "url": "https://twobliving.appfolio.com/listings/detail/c34b517f-505f-4c1c-a0f4-7960f4f40563",
       "photos": [
-        "https://images.cdn.appfolio.com/twobliving/images/541a203a-7471-4273-9aba-35fb0efb9863/medium.jpeg"
+        "https://images.cdn.appfolio.com/twobliving/images/541a203a-7471-4273-9aba-35fb0efb9863/medium.jpeg",
+        "https://images.cdn.appfolio.com/twobliving/images/aafdc468-b473-4a82-a27d-98cfe4eab2e9/large.jpeg",
+        "https://images.cdn.appfolio.com/twobliving/images/ba06e1b6-355e-44eb-8598-2ef82147320f/large.jpeg",
+        "https://images.cdn.appfolio.com/twobliving/images/fccc5246-73c9-4160-bb23-2fa7fb045f33/large.jpeg",
+        "https://images.cdn.appfolio.com/twobliving/images/390e1244-7323-4611-9642-bac909759310/large.jpeg",
+        "https://images.cdn.appfolio.com/twobliving/images/404463ed-df71-4ad9-a4ca-05cb5a9e72ae/large.jpeg"
       ],
-      "unit": "108"
+      "unit": "108",
+      "listingAddress": "825 Post Street, Unit 108, San Francisco, CA 94109"
     },
     {
       "id": "ca0e2e69-b",
@@ -1448,9 +1739,15 @@
       "sqft": 710,
       "url": "https://twobliving.appfolio.com/listings/detail/ca0e2e69-b0fe-4ba7-bdf7-167000a2a11e",
       "photos": [
-        "https://images.cdn.appfolio.com/twobliving/images/46db39b1-707d-43ff-9bed-6dc8f9d98c0d/medium.jpg"
+        "https://images.cdn.appfolio.com/twobliving/images/46db39b1-707d-43ff-9bed-6dc8f9d98c0d/medium.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/71a598a7-f074-42a3-a3f0-0552f3cc65ae/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/6cec53f4-1ff0-4b11-aadf-d492da771d9b/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/b698a31f-2dd8-4ba3-ab78-3ef03fadf17b/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/b0772140-ab1d-4199-af3c-de4a6841cd93/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/83dc8555-242b-4adc-9078-9d902f42dba3/large.jpg"
       ],
-      "unit": "110"
+      "unit": "110",
+      "listingAddress": "750 O’Farrell Street, Unit 110, San Francisco, CA 94109"
     },
     {
       "id": "5c28ea82-4",
@@ -1466,9 +1763,15 @@
       "sqft": 253,
       "url": "https://twobliving.appfolio.com/listings/detail/5c28ea82-4a12-4538-95b0-0534913dbd03",
       "photos": [
-        "https://images.cdn.appfolio.com/twobliving/images/cf00f476-f6fc-4e65-bb27-7c118c818027/medium.jpg"
+        "https://images.cdn.appfolio.com/twobliving/images/cf00f476-f6fc-4e65-bb27-7c118c818027/medium.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/8a5b395a-e26f-48bc-b870-818ca4da630c/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/47508433-49e3-4023-8f71-9c1bae554027/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/f6b116ae-dc0a-4ca2-b750-970f8ebe75cf/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/c5675f42-cc29-4fdf-bf9e-16a1326722c7/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/13fcffb4-1281-49c4-b6bb-78657ee51409/large.jpeg"
       ],
-      "unit": "106"
+      "unit": "106",
+      "listingAddress": "825 Post Street, Unit 106, San Francisco, CA 94109"
     },
     {
       "id": "b9b54af0-f",
@@ -1484,9 +1787,15 @@
       "sqft": 377,
       "url": "https://twobliving.appfolio.com/listings/detail/b9b54af0-f55c-451d-936e-9ce1d6de7c7e",
       "photos": [
-        "https://images.cdn.appfolio.com/twobliving/images/2dc33b62-5460-4966-a9ff-eaf75c2033a7/medium.jpg"
+        "https://images.cdn.appfolio.com/twobliving/images/2dc33b62-5460-4966-a9ff-eaf75c2033a7/medium.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/840a0fea-a0c3-45fb-b4df-af5020462989/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/65d52ca8-4186-418c-98ed-ab75496ded77/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/dc741a6d-14e9-4776-af77-5b594025d30e/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/674d3547-e660-4475-85e6-8557616f0680/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/7cc8d7a2-0670-4d19-8078-c13735b44815/large.jpg"
       ],
-      "unit": "26"
+      "unit": "26",
+      "listingAddress": "970 Post Street, Unit 26, San Francisco, CA 94109"
     },
     {
       "id": "25ffc10d-1",
@@ -1502,9 +1811,15 @@
       "sqft": 398,
       "url": "https://twobliving.appfolio.com/listings/detail/25ffc10d-1108-472e-9ba9-90f8b30d24ed",
       "photos": [
-        "https://images.cdn.appfolio.com/twobliving/images/3a1e0a29-c18c-4fcc-b036-3588b597c841/medium.jpg"
+        "https://images.cdn.appfolio.com/twobliving/images/3a1e0a29-c18c-4fcc-b036-3588b597c841/medium.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/9d336272-fe1b-45f4-9667-ed69a8777d1c/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/6ba5f420-846a-446f-be75-069235c07e70/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/a0161bb7-e8ef-454f-b062-7e2c81a2cce9/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/7037b811-05b5-4284-b8b4-67e6cca513c5/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/6dece3f5-4946-4f25-86d1-c446d68232d9/large.jpg"
       ],
-      "unit": "71"
+      "unit": "71",
+      "listingAddress": "536 Leavenworth Street, Unit 71, San Francisco, CA 94109"
     },
     {
       "id": "a8f8afaa-5",
@@ -1520,9 +1835,15 @@
       "sqft": 339,
       "url": "https://twobliving.appfolio.com/listings/detail/a8f8afaa-58d5-4ee6-9475-816c46ebc7dd",
       "photos": [
-        "https://images.cdn.appfolio.com/twobliving/images/fe035286-17cc-4a5f-8b28-c49cb505b39c/medium.jpg"
+        "https://images.cdn.appfolio.com/twobliving/images/fe035286-17cc-4a5f-8b28-c49cb505b39c/medium.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/8dbe3225-f0d4-4bae-b4fd-6c414b08dea2/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/a755c38a-a6f5-4574-9872-30cb3db0ab62/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/374ef5a8-33a8-4cc2-b244-766a7030a83f/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/dcbec2e4-ea92-4969-918f-d14d4b304619/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/b5cee691-3361-40c3-8e18-d5afa61f4892/large.jpg"
       ],
-      "unit": "308"
+      "unit": "308",
+      "listingAddress": "839 Leavenworth Street, Unit 308, San Francisco, CA 94109"
     },
     {
       "id": "91c1fa4f-8",
@@ -1538,9 +1859,15 @@
       "sqft": 910,
       "url": "https://twobliving.appfolio.com/listings/detail/91c1fa4f-89eb-456b-82c0-2d786af4ab8d",
       "photos": [
-        "https://images.cdn.appfolio.com/twobliving/images/09d339ca-692a-42a0-a7fe-e66dc1d70ece/medium.jpg"
+        "https://images.cdn.appfolio.com/twobliving/images/09d339ca-692a-42a0-a7fe-e66dc1d70ece/medium.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/7d6f3927-a6c6-4a82-b150-a8bf0a9840e5/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/2e7832ce-7883-45fa-b19f-24e6ae2d24d3/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/d8efcc90-9460-4bd2-b7a6-79a4836667b2/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/493189fb-8c0b-4399-b8b7-31421dbaf8a6/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/4558f317-bde4-40f7-84aa-4a43f6eeaa8d/large.jpg"
       ],
-      "unit": "01"
+      "unit": "01",
+      "listingAddress": "535 Leavenworth Street, Unit 01, San Francisco, CA 94109"
     },
     {
       "id": "4db3ebdf-4",
@@ -1556,9 +1883,15 @@
       "sqft": 555,
       "url": "https://twobliving.appfolio.com/listings/detail/4db3ebdf-4c68-4bfe-b19c-2d09b2846d84",
       "photos": [
-        "https://images.cdn.appfolio.com/twobliving/images/87e75177-14cf-4e37-8241-8a92f0ef5b7d/medium.jpg"
+        "https://images.cdn.appfolio.com/twobliving/images/87e75177-14cf-4e37-8241-8a92f0ef5b7d/medium.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/04a62241-351d-427d-9278-27e3e147808e/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/7a70c2a8-6353-43cd-b7dc-0f2b35688f83/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/8f169a68-b57a-4df0-b2d9-b7a87ff406b9/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/ff322595-f98d-4712-883c-2a99fddc77f2/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/c46f58ab-2271-4c7a-b1d9-f12cf33a586d/large.jpg"
       ],
-      "unit": "105"
+      "unit": "105",
+      "listingAddress": "295 Buchanan Street, Unit 105, San Francisco, CA 94102"
     },
     {
       "id": "d3191915-7",
@@ -1574,9 +1907,15 @@
       "sqft": 600,
       "url": "https://vestaassetmgmt.appfolio.com/listings/detail/d3191915-793a-408a-baf3-deb7f79d2d30",
       "photos": [
-        "https://images.cdn.appfolio.com/vestaassetmgmt/images/5ec61c08-cc5a-4fa0-8db2-6cf29f587ce1/medium.jpg"
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/5ec61c08-cc5a-4fa0-8db2-6cf29f587ce1/medium.jpg",
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/1788b82a-7b41-4f53-aa91-08a3adea3866/large.jpg",
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/e8096c8d-3325-46f2-91ea-f71b2340b8bc/large.jpg",
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/7eb8df95-3ae3-4d21-a7ef-683513e827c2/large.jpg",
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/75f855e7-3767-48e9-8a88-0e3bb6972b01/large.jpg",
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/e03c2b62-88fb-4a99-aa84-2fcaed1ae9b5/large.jpg"
       ],
-      "unit": "103"
+      "unit": "103",
+      "listingAddress": "3146 Divisadero Street - #103, San Francisco, CA 94123"
     },
     {
       "id": "9100eb12-6",
@@ -1592,9 +1931,15 @@
       "sqft": 900,
       "url": "https://solanopm.appfolio.com/listings/detail/9100eb12-6672-4e05-903b-14d5a37bd50d",
       "photos": [
-        "https://images.cdn.appfolio.com/solanopm/images/6fb9e2d2-e400-4fa6-a9e1-ebe82ec007ca/medium.jpeg"
+        "https://images.cdn.appfolio.com/solanopm/images/6fb9e2d2-e400-4fa6-a9e1-ebe82ec007ca/medium.jpeg",
+        "https://images.cdn.appfolio.com/solanopm/images/e48b4ea7-0c62-4a70-bb69-7f55b772ef61/large.jpeg",
+        "https://images.cdn.appfolio.com/solanopm/images/2f234710-1a3c-4624-9ad9-241d8078f88d/large.jpeg",
+        "https://images.cdn.appfolio.com/solanopm/images/a9767f32-573b-4955-8a68-e79af0d094cb/large.jpeg",
+        "https://images.cdn.appfolio.com/solanopm/images/f9f611c3-f426-4cb9-bbe3-7366cc584b4f/large.jpeg",
+        "https://images.cdn.appfolio.com/solanopm/images/9a0d4049-6c78-4639-8668-e2336a392cc5/large.jpeg"
       ],
-      "unit": "5"
+      "unit": "5",
+      "listingAddress": "409 Taylor St.,  #5, Fairfield, CA 94533"
     },
     {
       "id": "adadb247-5",
@@ -1610,9 +1955,15 @@
       "sqft": 740,
       "url": "https://solanopm.appfolio.com/listings/detail/adadb247-546d-4127-ac44-7085f375e583",
       "photos": [
-        "https://images.cdn.appfolio.com/solanopm/images/2df237b3-9332-49cc-bc1d-2c3737eb3d5e/medium.jpg"
+        "https://images.cdn.appfolio.com/solanopm/images/2df237b3-9332-49cc-bc1d-2c3737eb3d5e/medium.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/7b021b5c-c0ad-41e6-9f6a-de030d2c90ee/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/b52a58e4-4d73-4ee8-b6af-31198581541f/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/a4c56b1c-2090-492d-a0c6-956ef960cabf/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/1bb66e08-59a7-479c-b2a4-251b69f14398/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/86fca184-481a-4c10-8b76-53a241bd9a5d/large.jpg"
       ],
-      "unit": "A"
+      "unit": "A",
+      "listingAddress": "426 Vine Street - A, Vacaville, CA 95688"
     },
     {
       "id": "9483f28f-4",
@@ -1628,9 +1979,15 @@
       "sqft": 1628,
       "url": "https://solanopm.appfolio.com/listings/detail/9483f28f-4f8b-4001-8e82-a283225715e2",
       "photos": [
-        "https://images.cdn.appfolio.com/solanopm/images/2c183abf-fa3f-4de3-ab4a-fad793de1649/medium.jpg"
+        "https://images.cdn.appfolio.com/solanopm/images/2c183abf-fa3f-4de3-ab4a-fad793de1649/medium.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/382626b1-0d15-47ca-bd1b-87617cdfd92a/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/5141e841-de91-4857-916d-ac0c094e2e27/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/96d0e1d1-7829-429b-9626-5c830d58d251/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/8c48fa6c-3a20-4767-99d0-3256304216c5/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/040d0e46-1f27-4002-bb0e-a5a942882f59/large.jpg"
       ],
-      "unit": "B"
+      "unit": "B",
+      "listingAddress": "426 Vine Street - B, Vacaville, CA 95688"
     },
     {
       "id": "1e3b3ca6-1",
@@ -1646,27 +2003,15 @@
       "sqft": 1100,
       "url": "https://solanopm.appfolio.com/listings/detail/1e3b3ca6-1b91-4088-b375-f047a2c47dc3",
       "photos": [
-        "https://images.cdn.appfolio.com/solanopm/images/bcd99b2d-2754-446d-aca1-0f4e225d44b1/medium.jpg"
+        "https://images.cdn.appfolio.com/solanopm/images/bcd99b2d-2754-446d-aca1-0f4e225d44b1/medium.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/95542673-1471-4264-b3c0-36fff3708978/large.jpeg",
+        "https://images.cdn.appfolio.com/solanopm/images/1d4aca66-4caa-4370-855a-26996eb9d8c4/large.jpeg",
+        "https://images.cdn.appfolio.com/solanopm/images/830a04e3-6662-474d-ace6-1f9328b07cde/large.jpeg",
+        "https://images.cdn.appfolio.com/solanopm/images/d136cf49-f19b-4f53-8231-a2f2d1aff59c/large.jpeg",
+        "https://images.cdn.appfolio.com/solanopm/images/a78831dd-cb3a-405a-bc68-82ac826d516b/large.jpeg"
       ],
-      "unit": "10"
-    },
-    {
-      "id": "9f71a1b8-d",
-      "county": "48",
-      "apn": "0034110350",
-      "street": "237 ALASKA AVENUE",
-      "city": "FAIRFIELD",
-      "zip": "94533",
-      "type": "Apartment",
-      "price": 1600,
-      "beds": 2,
-      "baths": 1.0,
-      "sqft": 800,
-      "url": "https://solanopm.appfolio.com/listings/detail/9f71a1b8-de86-4418-ba32-29524b019a7f",
-      "photos": [
-        "https://images.cdn.appfolio.com/solanopm/images/ac229fc5-d90f-4f1d-be92-c4c2de793b16/medium.jpg"
-      ],
-      "unit": "6"
+      "unit": "10",
+      "listingAddress": "516 Pacific Ave., # 10, Fairfield, CA 94533"
     },
     {
       "id": "a6e0d204-9",
@@ -1682,8 +2027,14 @@
       "sqft": 825,
       "url": "https://solanopm.appfolio.com/listings/detail/a6e0d204-97a0-4cb5-9196-fa25f8bc8d58",
       "photos": [
-        "https://images.cdn.appfolio.com/solanopm/images/c8661e23-69ba-49e7-82a9-d38ba37a6a2f/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/solanopm/images/c8661e23-69ba-49e7-82a9-d38ba37a6a2f/medium.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/1965274a-3c70-4eac-b8ff-571c9c766357/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/d05fff2a-7cc7-44d1-ab4b-f2bd1fcd6edb/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/9ab8714a-a8b5-4090-bf25-57b6fb72fbe0/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/602a72ad-6f89-4b0f-81e1-d619a1d044ba/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/bbd66c37-7f92-4041-9867-f00f46240b16/large.jpg"
+      ],
+      "listingAddress": "1239 Ohio St , A, Fairfield, CA 94533"
     },
     {
       "id": "f45d6da2-9",
@@ -1699,9 +2050,13 @@
       "sqft": 675,
       "url": "https://hampshire.appfolio.com/listings/detail/f45d6da2-9af6-40e9-b8ab-db2e0fa6af06",
       "photos": [
-        "https://images.cdn.appfolio.com/hampshire/images/977f7326-a255-45d3-8599-964797a5b027/medium.jpg"
+        "https://images.cdn.appfolio.com/hampshire/images/977f7326-a255-45d3-8599-964797a5b027/medium.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/3cfbedbd-fb14-4c81-a59f-bf74c5309d1f/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/3abb2912-b58a-436f-9b10-364b17857083/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/2990fa7b-c3f5-41a4-a038-0e0bf6e31c81/large.jpg"
       ],
-      "unit": "1209"
+      "unit": "1209",
+      "listingAddress": "899 Pine Street #1209, San Francisco, CA 94108"
     },
     {
       "id": "70743060-6",
@@ -1717,8 +2072,16 @@
       "sqft": 1149,
       "url": "https://hampshire.appfolio.com/listings/detail/70743060-6f1e-4348-be7f-880518f0eb69",
       "photos": [
-        "https://images.cdn.appfolio.com/hampshire/images/34b73d80-26e3-4e11-9b65-f85faa9deea0/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/hampshire/images/34b73d80-26e3-4e11-9b65-f85faa9deea0/medium.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/8e2ef561-3fa3-4d36-9b92-8a577c9cab50/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/ef1ae4a9-4ca4-4c2f-b454-bc0f121c58f9/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/206f6b4d-6bb6-4a01-9a55-b0a09811a5e9/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/afd13f3d-f0f1-4fe9-aada-825848205d47/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/8125797b-e2c1-4743-9791-449037dd6ffb/large.jpg"
+      ],
+      "listingAddress": "3030 Soscol Avenue - 3030, Napa, CA 94558",
+      "unit": "3030",
+      "availableFrom": "2027-02-10"
     },
     {
       "id": "e035f04d-1",
@@ -1734,9 +2097,15 @@
       "sqft": 603,
       "url": "https://gaetanirealestate.appfolio.com/listings/detail/e035f04d-1cba-40e6-8f36-25ac84ab505c",
       "photos": [
-        "https://images.cdn.appfolio.com/gaetanirealestate/images/0051bf3c-9281-4eb0-ab24-afdb0762cd58/medium.jpg"
+        "https://images.cdn.appfolio.com/gaetanirealestate/images/0051bf3c-9281-4eb0-ab24-afdb0762cd58/medium.jpg",
+        "https://images.cdn.appfolio.com/gaetanirealestate/images/ebaa0547-82f8-4803-a4e5-a45e0bf45fbf/large.jpg",
+        "https://images.cdn.appfolio.com/gaetanirealestate/images/34914e01-5e0c-4d9c-b412-981d395fdeba/large.jpg",
+        "https://images.cdn.appfolio.com/gaetanirealestate/images/d318b12c-7740-48aa-b9e5-5ab454358d5f/large.jpg",
+        "https://images.cdn.appfolio.com/gaetanirealestate/images/96b144c8-7963-4ce6-945a-17e7e65ce026/large.jpg",
+        "https://images.cdn.appfolio.com/gaetanirealestate/images/85b1f388-4f21-4a7f-8750-5ca7e06188ab/large.jpg"
       ],
-      "unit": "03"
+      "unit": "03",
+      "listingAddress": "1555 Oak Street, 03, San Francisco, CA 94117"
     },
     {
       "id": "60129a61-8",
@@ -1752,8 +2121,14 @@
       "sqft": 629,
       "url": "https://redwoodrpm.appfolio.com/listings/detail/60129a61-8cd7-494c-94a2-6e8b95a3b4cb",
       "photos": [
-        "https://images.cdn.appfolio.com/redwoodrpm/images/97e2fb67-8aad-40a2-bea5-e61265ad6dd5/medium.jpeg"
-      ]
+        "https://images.cdn.appfolio.com/redwoodrpm/images/97e2fb67-8aad-40a2-bea5-e61265ad6dd5/medium.jpeg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/65e14ce6-7049-4fe5-ae4e-5cc96b1af37c/large.jpeg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/50ec23fa-7bf9-4afd-b71f-b17bc5958c4b/large.jpeg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/8551d656-114c-4695-a0a0-e64e029a64af/large.jpeg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/07f81057-a0be-4bb6-8552-fe424da25e11/large.jpeg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/ec6c9199-c837-42d7-9e90-3b09c155f8c8/large.jpeg"
+      ],
+      "listingAddress": "710 Stewart St, Santa Rosa, CA 95404"
     },
     {
       "id": "342cf6c8-2",
@@ -1769,9 +2144,15 @@
       "sqft": 560,
       "url": "https://redwoodrpm.appfolio.com/listings/detail/342cf6c8-28f0-40ce-ab01-3bdf44bbdff6",
       "photos": [
-        "https://images.cdn.appfolio.com/redwoodrpm/images/48ea17da-b67d-4e4f-801e-686fea86d4f3/medium.jpeg"
+        "https://images.cdn.appfolio.com/redwoodrpm/images/48ea17da-b67d-4e4f-801e-686fea86d4f3/medium.jpeg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/5e30f5d7-28c4-413a-aa25-06f7293f82df/large.jpeg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/be057f5a-9f43-4587-b55f-56ce009fc12b/large.jpeg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/8ec150a9-0284-452f-a8b2-2fd67a19b163/large.jpeg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/a3877979-8b92-4597-9249-7256a32ace41/large.jpeg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/8c83531c-dbeb-4e70-82a3-62158631a7c0/large.jpeg"
       ],
-      "unit": "Y"
+      "unit": "Y",
+      "listingAddress": "900 Edwards Avenue #Y, Santa Rosa, CA 95401"
     },
     {
       "id": "a759b545-1",
@@ -1787,9 +2168,15 @@
       "sqft": 670,
       "url": "https://orvick.appfolio.com/listings/detail/a759b545-1c78-4671-916f-effccf0ae4fc",
       "photos": [
-        "https://images.cdn.appfolio.com/orvick/images/d1919411-2c27-4b5b-ad07-ee34923d36b1/medium.png"
+        "https://images.cdn.appfolio.com/orvick/images/d1919411-2c27-4b5b-ad07-ee34923d36b1/medium.png",
+        "https://images.cdn.appfolio.com/orvick/images/c63f380e-3d4f-4a91-992a-fc19225ab674/large.png",
+        "https://images.cdn.appfolio.com/orvick/images/a8a4b2e7-360b-4d3b-9640-1e722f041013/large.png",
+        "https://images.cdn.appfolio.com/orvick/images/6139d47d-bc7a-4559-9a66-4b61598be842/large.png",
+        "https://images.cdn.appfolio.com/orvick/images/1a07aa51-0d35-4dc2-b87e-9f46cc3411f4/large.png",
+        "https://images.cdn.appfolio.com/orvick/images/3fe879e3-4a19-4433-931d-10dbc8f35b1a/large.jpg"
       ],
-      "unit": "F"
+      "unit": "F",
+      "listingAddress": "6437 Baine Avenue #F, Newark, CA 94560"
     },
     {
       "id": "7b4c2057-5",
@@ -1805,9 +2192,14 @@
       "sqft": 600,
       "url": "https://orvick.appfolio.com/listings/detail/7b4c2057-5298-4a02-a3c2-430d2fa68c2b",
       "photos": [
-        "https://images.cdn.appfolio.com/orvick/images/c4595cf8-f1a1-440c-b777-a6029d4e4428/medium.jpeg"
+        "https://images.cdn.appfolio.com/orvick/images/c4595cf8-f1a1-440c-b777-a6029d4e4428/medium.jpeg",
+        "https://images.cdn.appfolio.com/orvick/images/4ac5d399-e5d9-45d0-aad2-5db6b4b80aa4/large.jpeg",
+        "https://images.cdn.appfolio.com/orvick/images/876d67d2-6bb2-40ac-a009-38246aae17b3/large.jpeg",
+        "https://images.cdn.appfolio.com/orvick/images/bbb18987-cee0-475c-98da-3c9223ce918f/large.jpeg",
+        "https://images.cdn.appfolio.com/orvick/images/8817a0b4-b7fa-459e-9f17-a353f2c49b49/large.jpeg"
       ],
-      "unit": "5"
+      "unit": "5",
+      "listingAddress": "224 Callan Ave #5, San Leandro, CA 94577"
     },
     {
       "id": "564b6c2d-d",
@@ -1823,9 +2215,15 @@
       "sqft": 529,
       "url": "https://twobliving.appfolio.com/listings/detail/564b6c2d-db80-413a-a4dc-1f1d77df13c7",
       "photos": [
-        "https://images.cdn.appfolio.com/twobliving/images/b166ef58-0804-41b2-b266-3c108a6690d9/medium.png"
+        "https://images.cdn.appfolio.com/twobliving/images/aff5a2f9-1f05-4528-80af-5690238f36e5/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/2dba4f75-ca13-4f6a-8a96-81ee740ab91b/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/a1f8323a-11ea-481b-aba8-dc9717d20a3e/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/f9f18f4b-8f07-4b18-8243-ac41710533ac/large.jpeg",
+        "https://images.cdn.appfolio.com/twobliving/images/252c6c8f-edf6-48f1-a66e-a05ee38e66ad/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/29b00c51-3600-4a17-b9aa-4e5f5b10e399/large.jpeg"
       ],
-      "unit": "06"
+      "unit": "06",
+      "listingAddress": "1413 Portola Avenue, Unit 06, Livermore, CA 94551"
     },
     {
       "id": "c7835379-8",
@@ -1841,9 +2239,15 @@
       "sqft": 472,
       "url": "https://twobliving.appfolio.com/listings/detail/c7835379-8c13-4155-b880-bd6eb5016d5b",
       "photos": [
-        "https://images.cdn.appfolio.com/twobliving/images/b7eeb5a3-2a93-4361-bc0c-ca765d6b6d52/medium.jpeg"
+        "https://images.cdn.appfolio.com/twobliving/images/b7eeb5a3-2a93-4361-bc0c-ca765d6b6d52/medium.jpeg",
+        "https://images.cdn.appfolio.com/twobliving/images/89cde374-4b02-4671-a60c-486098431312/large.jpeg",
+        "https://images.cdn.appfolio.com/twobliving/images/ffa1f8a3-89a6-402c-a09d-602500843454/large.jpeg",
+        "https://images.cdn.appfolio.com/twobliving/images/5154a003-c989-442f-b2bf-e362679d9964/large.jpeg",
+        "https://images.cdn.appfolio.com/twobliving/images/46551df6-aa80-44b4-9361-e3a315087ba3/large.jpeg",
+        "https://images.cdn.appfolio.com/twobliving/images/06ac72c2-be8f-4e7a-b985-474e892d66af/large.jpeg"
       ],
-      "unit": "301"
+      "unit": "301",
+      "listingAddress": "4801 Shattuck Avenue, Unit 301, Oakland, CA 94609"
     },
     {
       "id": "33266a17-5",
@@ -1859,9 +2263,13 @@
       "sqft": 650,
       "url": "https://twobliving.appfolio.com/listings/detail/33266a17-54f9-42cb-9f8c-21bafe673377",
       "photos": [
-        "https://images.cdn.appfolio.com/twobliving/images/625e6237-b302-4b82-b9d3-fc3d3f691645/medium.jpg"
+        "https://images.cdn.appfolio.com/twobliving/images/625e6237-b302-4b82-b9d3-fc3d3f691645/medium.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/1464f1ee-0647-42da-a078-02b271cee98d/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/da607bcb-1c4a-4b14-8974-8e1ad76e83d3/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/e755ff23-267f-4c15-8caa-7ab9e57fa70e/large.png"
       ],
-      "unit": "49"
+      "unit": "49",
+      "listingAddress": "1200 Davis Street, Unit 49, San Leandro, CA 94577"
     },
     {
       "id": "6cef924c-2",
@@ -1877,9 +2285,15 @@
       "sqft": 1122,
       "url": "https://twobliving.appfolio.com/listings/detail/6cef924c-2f1b-4155-a4ff-283f24f75b46",
       "photos": [
-        "https://images.cdn.appfolio.com/twobliving/images/fe0b12aa-6835-4c43-90b6-f9f8ac2f43f9/medium.png"
+        "https://images.cdn.appfolio.com/twobliving/images/fe0b12aa-6835-4c43-90b6-f9f8ac2f43f9/medium.png",
+        "https://images.cdn.appfolio.com/twobliving/images/55effe99-c73c-4118-8550-d4f3da4d7c9a/large.png",
+        "https://images.cdn.appfolio.com/twobliving/images/6a7facc3-8d99-41bd-8d7e-ed85b816126a/large.png",
+        "https://images.cdn.appfolio.com/twobliving/images/f7bd0afe-dc0c-4d50-840e-4468674ad0c8/large.png",
+        "https://images.cdn.appfolio.com/twobliving/images/52f4d1f5-c955-454c-949d-17873011c922/large.png",
+        "https://images.cdn.appfolio.com/twobliving/images/d70d03cf-5d7f-4dde-8945-00a41ee45655/large.png"
       ],
-      "unit": "215"
+      "unit": "215",
+      "listingAddress": "25836 Hayward Boulevard, Unit 215, Hayward, CA 94542"
     },
     {
       "id": "925e5fd0-7",
@@ -1895,9 +2309,15 @@
       "sqft": 870,
       "url": "https://twobliving.appfolio.com/listings/detail/925e5fd0-753b-4230-8ce0-1366956e445b",
       "photos": [
-        "https://images.cdn.appfolio.com/twobliving/images/1b53afdc-6893-4a54-a581-2b3bf8ca316a/medium.png"
+        "https://images.cdn.appfolio.com/twobliving/images/09f754e4-4f31-4a9d-b718-5bfd1faf0ef1/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/e0f24112-743b-45aa-b38d-000976fb8378/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/73cadd63-5beb-405e-a596-66d1537b7fbb/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/bd2778da-fd29-4d5a-9d72-d8aa1ba74dc9/large.jpeg",
+        "https://images.cdn.appfolio.com/twobliving/images/e4624df8-f53d-4ebc-bf7d-1d9a808501a0/large.jpeg",
+        "https://images.cdn.appfolio.com/twobliving/images/66661127-8fbe-41df-a397-91197f20cd40/large.jpg"
       ],
-      "unit": "03"
+      "unit": "03",
+      "listingAddress": "20117 Forest Avenue, Unit 03, Castro Valley, CA 94546"
     },
     {
       "id": "0e7e899a-1",
@@ -1913,9 +2333,15 @@
       "sqft": 400,
       "url": "https://twobliving.appfolio.com/listings/detail/0e7e899a-1dd5-461f-be6e-c8e2a2eea46f",
       "photos": [
-        "https://images.cdn.appfolio.com/twobliving/images/207c95bb-60f5-422e-ade0-62decdc6fed8/medium.jpeg"
+        "https://images.cdn.appfolio.com/twobliving/images/207c95bb-60f5-422e-ade0-62decdc6fed8/medium.jpeg",
+        "https://images.cdn.appfolio.com/twobliving/images/506e629f-e19b-425b-ab5e-337287d4b6a9/large.jpeg",
+        "https://images.cdn.appfolio.com/twobliving/images/bd1d068b-41fe-4ea5-bbf8-473641a45634/large.jpeg",
+        "https://images.cdn.appfolio.com/twobliving/images/91f54d72-2b6c-4e33-8840-8ce652f50ea0/large.jpeg",
+        "https://images.cdn.appfolio.com/twobliving/images/ddaceae6-564f-4b8a-8c0b-a9317c4b880c/large.jpeg",
+        "https://images.cdn.appfolio.com/twobliving/images/98983a30-a013-4931-95f3-0025927a759a/large.jpeg"
       ],
-      "unit": "102"
+      "unit": "102",
+      "listingAddress": "149 Montecito Avenue, Unit 102, Oakland, CA 94610"
     },
     {
       "id": "a25ba4ec-b",
@@ -1931,9 +2357,16 @@
       "sqft": 916,
       "url": "https://twobliving.appfolio.com/listings/detail/a25ba4ec-b64f-4447-b47d-88ffeec58212",
       "photos": [
-        "https://images.cdn.appfolio.com/twobliving/images/6603dee0-02ed-45e4-bb9f-42848ecc53cc/medium.png"
+        "https://images.cdn.appfolio.com/twobliving/images/6603dee0-02ed-45e4-bb9f-42848ecc53cc/medium.png",
+        "https://images.cdn.appfolio.com/twobliving/images/95b15f83-fa87-49c6-930c-c37ebf37a368/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/0e5bc691-3dcf-4924-b38f-c8870a2c3d77/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/6d97f8dc-bc6e-4738-822b-f0d49d584d34/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/21a5cff1-ab37-4a88-b163-b729b2050aea/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/5ec77812-25e0-4170-a492-3f6961f5ad40/large.jpg"
       ],
-      "unit": "306"
+      "unit": "306",
+      "listingAddress": "25355 Cypress Avenue, Unit 306, Hayward, CA 94544",
+      "availableFrom": "2027-01-15"
     },
     {
       "id": "5628fa27-e",
@@ -1949,9 +2382,15 @@
       "sqft": 1025,
       "url": "https://twobliving.appfolio.com/listings/detail/5628fa27-efae-4372-a3b7-011f60ff4857",
       "photos": [
-        "https://images.cdn.appfolio.com/twobliving/images/e358e68a-27b4-41f1-be80-d080fa44bf93/medium.jpg"
+        "https://images.cdn.appfolio.com/twobliving/images/e358e68a-27b4-41f1-be80-d080fa44bf93/medium.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/669ffa5e-5ee0-4280-9080-073e263430a7/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/3a58e9f1-7bca-48e7-b4e9-399d958359a6/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/d5ca7363-3ab9-4c3c-8369-7d9de1ddd5a3/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/32bdefe8-ddf9-4af7-beaf-064e46f82992/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/b026d154-ee21-4843-8198-ee106b5e1c22/large.jpg"
       ],
-      "unit": "05"
+      "unit": "05",
+      "listingAddress": "1534 Arch Street, Unit 05, Berkeley, CA 94708"
     },
     {
       "id": "96f24601-9",
@@ -1967,9 +2406,15 @@
       "sqft": 603,
       "url": "https://sgrealestate.appfolio.com/listings/detail/96f24601-9999-4828-9901-42fbd27d4a08",
       "photos": [
-        "https://images.cdn.appfolio.com/sgrealestate/images/6060f2a4-9c8e-4f0f-951d-45775f6362dd/medium.jpg"
+        "https://images.cdn.appfolio.com/sgrealestate/images/6060f2a4-9c8e-4f0f-951d-45775f6362dd/medium.jpg",
+        "https://images.cdn.appfolio.com/sgrealestate/images/dd3c6945-07dc-4196-837b-4239ff819d59/large.jpg",
+        "https://images.cdn.appfolio.com/sgrealestate/images/a04b0989-691d-4e89-a998-9c4de239aa66/large.jpg",
+        "https://images.cdn.appfolio.com/sgrealestate/images/8f8c928a-7946-42a0-b42c-8593dd8e805f/large.jpg",
+        "https://images.cdn.appfolio.com/sgrealestate/images/f80c2456-e112-4b0f-bc07-eb945ae81616/large.jpg",
+        "https://images.cdn.appfolio.com/sgrealestate/images/b6a1f775-9071-488f-a048-6873e152739c/large.jpg"
       ],
-      "unit": "C"
+      "unit": "C",
+      "listingAddress": "2215 San Jose Ave - C, Alameda, CA 94501"
     },
     {
       "id": "66412634-9",
@@ -1985,9 +2430,15 @@
       "sqft": 787,
       "url": "https://sgrealestate.appfolio.com/listings/detail/66412634-9079-4d59-a26f-0797d01ab274",
       "photos": [
-        "https://images.cdn.appfolio.com/sgrealestate/images/f6f0256e-ed8c-4877-b2f2-14f34133b044/medium.png"
+        "https://images.cdn.appfolio.com/sgrealestate/images/f6f0256e-ed8c-4877-b2f2-14f34133b044/medium.png",
+        "https://images.cdn.appfolio.com/sgrealestate/images/b3fe7791-1369-41c0-b66e-f3603e2fd591/large.png",
+        "https://images.cdn.appfolio.com/sgrealestate/images/8ceca158-4448-4589-a863-4614bd9c8176/large.png",
+        "https://images.cdn.appfolio.com/sgrealestate/images/9e3ec18f-3c5b-45c8-ba50-f5bc4f50f962/large.png",
+        "https://images.cdn.appfolio.com/sgrealestate/images/15ed2e65-9cc1-4ead-b9ed-f38abc19a096/large.png"
       ],
-      "unit": "424"
+      "unit": "424",
+      "listingAddress": "3015 San Pablo Ave., 424, Berkeley, CA 94702",
+      "availableFrom": "2027-01-06"
     },
     {
       "id": "99229008-8",
@@ -2003,9 +2454,15 @@
       "sqft": 1016,
       "url": "https://sgrealestate.appfolio.com/listings/detail/99229008-88d5-4467-b92b-8643f6ab1b30",
       "photos": [
-        "https://images.cdn.appfolio.com/sgrealestate/images/2e6e55c1-c5d8-40dc-8e82-0145a99e299b/medium.jpeg"
+        "https://images.cdn.appfolio.com/sgrealestate/images/2e6e55c1-c5d8-40dc-8e82-0145a99e299b/medium.jpeg",
+        "https://images.cdn.appfolio.com/sgrealestate/images/b583f054-3248-49d4-816c-2feeea788249/large.jpg",
+        "https://images.cdn.appfolio.com/sgrealestate/images/8683d8d2-a4bd-4ee6-a6fa-598a8f81135a/large.jpg",
+        "https://images.cdn.appfolio.com/sgrealestate/images/34f0bd4a-92fd-477e-837f-35901efc68a8/large.jpeg",
+        "https://images.cdn.appfolio.com/sgrealestate/images/19d98da9-7337-450a-ac9a-f0a61fb8a203/large.jpg",
+        "https://images.cdn.appfolio.com/sgrealestate/images/5bc94506-5316-466b-8d53-2ea744bac0df/large.jpg"
       ],
-      "unit": "201"
+      "unit": "201",
+      "listingAddress": "365 Euclid Ave. - 201, Oakland, CA 94610"
     },
     {
       "id": "b82fc774-c",
@@ -2021,9 +2478,15 @@
       "sqft": 1155,
       "url": "https://sgrealestate.appfolio.com/listings/detail/b82fc774-cee5-459f-9e9f-c44c10de7221",
       "photos": [
-        "https://images.cdn.appfolio.com/sgrealestate/images/e346ed4e-2018-4f8a-9f3e-ea9fcabbacee/medium.png"
+        "https://images.cdn.appfolio.com/sgrealestate/images/e346ed4e-2018-4f8a-9f3e-ea9fcabbacee/medium.png",
+        "https://images.cdn.appfolio.com/sgrealestate/images/2b00f490-5071-469c-91ff-4f6ebcd0e7be/large.png",
+        "https://images.cdn.appfolio.com/sgrealestate/images/d28c671d-c507-4ef0-9833-f4c775f3bda8/large.png",
+        "https://images.cdn.appfolio.com/sgrealestate/images/179a1a94-9a34-4402-b874-a5d44f42082d/large.png",
+        "https://images.cdn.appfolio.com/sgrealestate/images/0eb8074c-5a2b-46d9-9ac4-b7bbfad78065/large.png",
+        "https://images.cdn.appfolio.com/sgrealestate/images/c53a164a-8d0e-48e9-9ada-e67df9681812/large.png"
       ],
-      "unit": "318"
+      "unit": "318",
+      "listingAddress": "3015 San Pablo Ave., 318, Berkeley, CA 94702"
     },
     {
       "id": "0ebe2fee-d",
@@ -2039,9 +2502,15 @@
       "sqft": 504,
       "url": "https://sgrealestate.appfolio.com/listings/detail/0ebe2fee-da1b-4a96-961c-f1c8466cffff",
       "photos": [
-        "https://images.cdn.appfolio.com/sgrealestate/images/ebb2ec93-a1fa-46aa-aef5-9d179b00dc82/medium.jpg"
+        "https://images.cdn.appfolio.com/sgrealestate/images/ebb2ec93-a1fa-46aa-aef5-9d179b00dc82/medium.jpg",
+        "https://images.cdn.appfolio.com/sgrealestate/images/86e52b33-a7b1-4a22-b41d-92e5899e336e/large.jpg",
+        "https://images.cdn.appfolio.com/sgrealestate/images/07f66d03-5468-46d2-b3bd-c689a881ec61/large.jpg",
+        "https://images.cdn.appfolio.com/sgrealestate/images/01d87e9a-6c69-4678-b10d-db26a202d199/large.jpg",
+        "https://images.cdn.appfolio.com/sgrealestate/images/99b0f0a3-676c-4fdc-9c44-8392055833ec/large.jpg",
+        "https://images.cdn.appfolio.com/sgrealestate/images/349258c7-dff6-4584-aa88-96c33712bb01/large.jpg"
       ],
-      "unit": "14"
+      "unit": "14",
+      "listingAddress": "412 Monte Vista Avenue - 14, Oakland, CA 94611"
     },
     {
       "id": "04580ca5-3",
@@ -2057,9 +2526,15 @@
       "sqft": 1315,
       "url": "https://sgrealestate.appfolio.com/listings/detail/04580ca5-3298-42ef-b072-fb95b2b27847",
       "photos": [
-        "https://images.cdn.appfolio.com/sgrealestate/images/8716568e-b8bf-44d0-956c-e8c006412d94/medium.jpg"
+        "https://images.cdn.appfolio.com/sgrealestate/images/8716568e-b8bf-44d0-956c-e8c006412d94/medium.jpg",
+        "https://images.cdn.appfolio.com/sgrealestate/images/3821d71a-32cc-4834-be6f-d74a7f1573b5/large.jpeg",
+        "https://images.cdn.appfolio.com/sgrealestate/images/92e080c5-ab25-4ed7-97f2-3e952962ddc8/large.jpg",
+        "https://images.cdn.appfolio.com/sgrealestate/images/0862e35c-70da-48a4-bdbd-bb1779d12509/large.jpg",
+        "https://images.cdn.appfolio.com/sgrealestate/images/775995ed-f311-415f-ad80-2a0f742a16a9/large.jpg",
+        "https://images.cdn.appfolio.com/sgrealestate/images/b5f75e07-b91a-4df1-aee9-7a55ec53a676/large.jpg"
       ],
-      "unit": "01"
+      "unit": "01",
+      "listingAddress": "2233 Channing Way - 01, Berkeley, CA 94704"
     },
     {
       "id": "92c7dd83-2",
@@ -2075,9 +2550,15 @@
       "sqft": 900,
       "url": "https://vestaassetmgmt.appfolio.com/listings/detail/92c7dd83-2a3b-48ae-9c9d-fd0c50abdf5e",
       "photos": [
-        "https://images.cdn.appfolio.com/vestaassetmgmt/images/d360c2ff-d414-49fb-a0d2-9b41e4a8c67d/medium.jpg"
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/d360c2ff-d414-49fb-a0d2-9b41e4a8c67d/medium.jpg",
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/a5f2ee17-eff1-44ba-977c-91c9f84d53e4/large.jpg",
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/ad750cce-7524-47c2-88b8-2d948b944176/large.jpg",
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/40ab1f15-1dd0-4075-87c5-92e4b0b4763a/large.jpg",
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/7aa1d213-19b7-4bf0-b132-21427c0d2ea0/large.jpg",
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/efb806bc-3461-40bb-b6e0-2e1cae4c7e82/large.jpg"
       ],
-      "unit": "103"
+      "unit": "103",
+      "listingAddress": "225 Clifton Street - 103, Oakland, CA 94618"
     },
     {
       "id": "b5ec8a41-d",
@@ -2093,9 +2574,15 @@
       "sqft": 750,
       "url": "https://vestaassetmgmt.appfolio.com/listings/detail/b5ec8a41-d37e-41ae-a713-8800e355e73c",
       "photos": [
-        "https://images.cdn.appfolio.com/vestaassetmgmt/images/065b73a3-df19-4d6f-843b-2d1d211fed05/medium.jpg"
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/065b73a3-df19-4d6f-843b-2d1d211fed05/medium.jpg",
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/86fc7ad2-f991-4834-a78b-b8d58b9f93b2/large.jpg",
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/c8d0ae0e-f9e4-45e9-ad79-4cf5febfbd93/large.jpg",
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/3ab9aeac-f399-4832-9dd0-afcb765f7f6d/large.jpg",
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/765e2bc0-65e9-4c50-aaaf-6fc34936305b/large.jpg",
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/4cd8b37f-e5e6-4bfd-a23f-317e2d1bcb57/large.jpg"
       ],
-      "unit": "101"
+      "unit": "101",
+      "listingAddress": "225 Clifton Street - 101, Oakland, CA 94618"
     },
     {
       "id": "5df47d1d-c",
@@ -2111,9 +2598,15 @@
       "sqft": 650,
       "url": "https://hampshire.appfolio.com/listings/detail/5df47d1d-c17c-43a4-b231-664d2d769bc4",
       "photos": [
-        "https://images.cdn.appfolio.com/hampshire/images/28ffa6db-7855-464a-b548-cbecd0bb0ff9/medium.jpg"
+        "https://images.cdn.appfolio.com/hampshire/images/28ffa6db-7855-464a-b548-cbecd0bb0ff9/medium.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/a4368563-c426-446d-9c87-5a4cb3112dae/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/47b7e5af-8859-45ea-8534-6484135f41bb/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/b077309a-611c-4c30-b030-c57264fe1e67/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/0f3820d5-5b17-4e34-8277-cbbe19fa27da/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/5d5f104b-370f-4994-aa96-905d09792a3d/large.jpg"
       ],
-      "unit": "511"
+      "unit": "511",
+      "listingAddress": "1100 Pacific Marina #511, Alameda, CA 94501"
     },
     {
       "id": "8637fc73-d",
@@ -2129,9 +2622,15 @@
       "sqft": 751,
       "url": "https://hampshire.appfolio.com/listings/detail/8637fc73-dfce-4d12-8940-182b5119ba5a",
       "photos": [
-        "https://images.cdn.appfolio.com/hampshire/images/e58ffb81-8321-47c3-b2c4-8bd737f8ddbe/medium.jpg"
+        "https://images.cdn.appfolio.com/hampshire/images/e58ffb81-8321-47c3-b2c4-8bd737f8ddbe/medium.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/3d6115e4-6fed-4fee-88e2-31510cf27bfa/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/8066b90c-9c16-4dac-b74d-60cda74a4925/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/490bd62d-4372-42ee-a050-1480c61590e3/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/a414bee5-684a-49d7-a8a5-89c48226d6f2/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/dde56ff4-0946-4395-830e-efc6a00bb51a/large.jpg"
       ],
-      "unit": "B163"
+      "unit": "B163",
+      "listingAddress": "25200 Santa Clara Street #B163, Hayward, CA 94544"
     },
     {
       "id": "4547cf04-0",
@@ -2147,9 +2646,15 @@
       "sqft": 1200,
       "url": "https://hampshire.appfolio.com/listings/detail/4547cf04-041b-4fd7-a285-b066a1975cf6",
       "photos": [
-        "https://images.cdn.appfolio.com/hampshire/images/2936d5be-78ee-4522-889f-4b14096d4263/medium.jpg"
+        "https://images.cdn.appfolio.com/hampshire/images/2936d5be-78ee-4522-889f-4b14096d4263/medium.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/510aaf99-ec5a-43fe-a38c-35a6a43dd0e4/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/1019233f-2956-4bf1-a36d-ecbdb2380a89/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/77463709-1b61-4e9a-b922-a7f0472004f9/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/2c63b2fc-4ce3-4a21-87dd-46f1364c16d7/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/fd2ff367-1ab9-4fbb-9168-6256faef46e8/large.jpg"
       ],
-      "unit": "104"
+      "unit": "104",
+      "listingAddress": "270 Perkins Street, Apartment #104, Oakland, CA 94610"
     },
     {
       "id": "bdd7c8eb-3",
@@ -2165,9 +2670,15 @@
       "sqft": 620,
       "url": "https://hampshire.appfolio.com/listings/detail/bdd7c8eb-3ce4-404b-96aa-61f6f53c632c",
       "photos": [
-        "https://images.cdn.appfolio.com/hampshire/images/10b76095-3bcf-49ea-a218-9487a591d4c7/medium.jpg"
+        "https://images.cdn.appfolio.com/hampshire/images/10b76095-3bcf-49ea-a218-9487a591d4c7/medium.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/6c6b7816-53b7-44cb-84bf-4230493a1e14/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/383ee3e7-4bf6-4a8a-bbfd-0c4c24cd7087/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/a2598bfe-b8da-45fd-bcb1-474938eb582c/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/be376f8f-bbe0-403d-9b78-f1ee00935e69/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/a93ed6d3-4698-4c73-afa0-cbfa2f558ecc/large.jpg"
       ],
-      "unit": "28"
+      "unit": "28",
+      "listingAddress": "14377 BANCROFT AVENUE, APT. 28, SAN LEANDRO, CA 94578"
     },
     {
       "id": "8ca693fb-c",
@@ -2183,8 +2694,14 @@
       "sqft": 1284,
       "url": "https://cornerstone.appfolio.com/listings/detail/8ca693fb-c23a-4d15-a416-d7a48632c531",
       "photos": [
-        "https://images.cdn.appfolio.com/cornerstone/images/91935b41-e9fb-451e-a91f-ebf04104b255/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/cornerstone/images/91935b41-e9fb-451e-a91f-ebf04104b255/medium.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/751ee8f2-dfca-4ac1-bee0-4858d1ab2b5e/large.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/67c7a7e6-71c8-4d62-8b3f-f2785529fd3f/large.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/89fb9714-b6c0-4604-805a-b1c53b5561f3/large.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/265de482-8011-43bc-a3ef-8430b5a5491a/large.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/4f2fdc37-6237-4186-b25f-5c36e0711bec/large.jpg"
+      ],
+      "listingAddress": "99 Bassett St, San Jose, CA 95110"
     },
     {
       "id": "7695e86a-e",
@@ -2200,8 +2717,14 @@
       "sqft": 1032,
       "url": "https://cornerstone.appfolio.com/listings/detail/7695e86a-e8f2-4e6f-83e8-f5977cc9718b",
       "photos": [
-        "https://images.cdn.appfolio.com/cornerstone/images/0831edbe-db8d-440f-b2de-131ecc54ef8d/medium.jpeg"
-      ]
+        "https://images.cdn.appfolio.com/cornerstone/images/0831edbe-db8d-440f-b2de-131ecc54ef8d/medium.jpeg",
+        "https://images.cdn.appfolio.com/cornerstone/images/30ab13da-acfb-42bd-b888-3b6ed9d4ef9f/large.jpeg",
+        "https://images.cdn.appfolio.com/cornerstone/images/e310d8cb-d38a-4f57-8d68-c60095cac478/large.jpeg",
+        "https://images.cdn.appfolio.com/cornerstone/images/dd19fd9a-6138-464a-a210-7a87df5f311c/large.jpeg",
+        "https://images.cdn.appfolio.com/cornerstone/images/f7af850b-1fc0-4ca0-91e7-a702b409e81d/large.jpeg",
+        "https://images.cdn.appfolio.com/cornerstone/images/c823cb04-adb6-4ff1-84b5-7c3a14434cbb/large.jpeg"
+      ],
+      "listingAddress": "215 N 6th St, San Jose, CA 95112"
     },
     {
       "id": "64255f7f-3",
@@ -2217,8 +2740,14 @@
       "sqft": 1150,
       "url": "https://calwestam.appfolio.com/listings/detail/64255f7f-3507-4e55-bfb3-dfc6c1918242",
       "photos": [
-        "https://images.cdn.appfolio.com/calwestam/images/bb4d2889-2334-4d90-b871-778beffd037f/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/calwestam/images/bb4d2889-2334-4d90-b871-778beffd037f/medium.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/aaedfad9-c241-4e31-819d-6f2b3a5bfa4c/large.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/04e3f604-5a44-4d88-a660-464cd0fd9bc1/large.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/b519d9a9-930e-4b5e-8735-081f6c16bef7/large.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/74dddf44-a16a-455b-9428-74a94f023d71/large.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/45f48c70-d070-4466-97eb-38bbd21b6b83/large.jpg"
+      ],
+      "listingAddress": "959 Pavilion Loop , San Jose, CA 95112"
     },
     {
       "id": "acfb9f04-e",
@@ -2234,8 +2763,14 @@
       "sqft": 1400,
       "url": "https://redwoodrpm.appfolio.com/listings/detail/acfb9f04-ee7b-425a-ae1e-dffed3dc43b8",
       "photos": [
-        "https://images.cdn.appfolio.com/redwoodrpm/images/6baf6365-d307-41cc-a44b-b22d827b7a64/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/redwoodrpm/images/6baf6365-d307-41cc-a44b-b22d827b7a64/medium.jpg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/9f3fa0af-2c6c-4bf8-9070-cdcaa050af51/large.jpg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/ddf8c349-5721-4b91-9cae-7cf1eaaae1ec/large.jpg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/4840ffcc-cd91-4751-bc12-8bdaec8d5af3/large.jpg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/61a5426d-c837-43ad-a5e6-7f60e87b1e77/large.jpg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/a49a4c22-d22f-4dca-9ef6-b5a654b55aa6/large.jpg"
+      ],
+      "listingAddress": "349 N. Main St., Sebastopol, CA 95472"
     },
     {
       "id": "5d0638cd-0",
@@ -2251,8 +2786,14 @@
       "sqft": 620,
       "url": "https://calwestern.appfolio.com/listings/detail/5d0638cd-0157-4e99-a13f-3660e1d21efa",
       "photos": [
-        "https://images.cdn.appfolio.com/calwestern/images/ac202b7d-2ba1-4199-aa6c-a94755ff58bf/medium.jpeg"
-      ]
+        "https://images.cdn.appfolio.com/calwestern/images/ac202b7d-2ba1-4199-aa6c-a94755ff58bf/medium.jpeg",
+        "https://images.cdn.appfolio.com/calwestern/images/5b73e177-cccc-4669-a0e4-c80bf290768c/large.jpeg",
+        "https://images.cdn.appfolio.com/calwestern/images/98700b8c-0a37-464b-942b-fff4c6e0594a/large.jpeg",
+        "https://images.cdn.appfolio.com/calwestern/images/6e6a05ea-d15c-41e8-8ce6-80645371c97c/large.jpeg",
+        "https://images.cdn.appfolio.com/calwestern/images/6ebdd03f-c0cd-41bb-b587-540e372a0d0c/large.jpeg",
+        "https://images.cdn.appfolio.com/calwestern/images/68789bf3-ac6c-4020-b9df-5fdbac8701b4/large.jpeg"
+      ],
+      "listingAddress": "779 Villa Avenue, San Jose, CA 95126"
     },
     {
       "id": "f0757ec1-7",
@@ -2268,8 +2809,14 @@
       "sqft": 1050,
       "url": "https://calwestam.appfolio.com/listings/detail/f0757ec1-792e-4ff1-8f7b-57ed5878108d",
       "photos": [
-        "https://images.cdn.appfolio.com/calwestam/images/419b5fa8-47c6-44d3-9b5a-3257b39ede9f/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/calwestam/images/419b5fa8-47c6-44d3-9b5a-3257b39ede9f/medium.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/f59bfa01-3ec4-40bc-b905-61362d203d41/large.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/a65685fd-da10-46b8-ae09-b9e1e768221f/large.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/36046eb0-d5ff-4068-99d9-d9146bd25475/large.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/e9bb76c1-ba55-4bfe-982e-cfb5417e1ae5/large.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/efe31634-271a-48b9-bfc8-1c613b8e7db0/large.jpg"
+      ],
+      "listingAddress": "601 Fairview Drive, Gilroy, CA 95020"
     },
     {
       "id": "72846fa9-d",
@@ -2285,8 +2832,14 @@
       "sqft": 972,
       "url": "https://atlantis.appfolio.com/listings/detail/72846fa9-dfe7-4513-9ecc-63e47c53d30c",
       "photos": [
-        "https://images.cdn.appfolio.com/atlantis/images/67be0bf8-88a7-484c-b803-5c38ec2e40a8/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/atlantis/images/67be0bf8-88a7-484c-b803-5c38ec2e40a8/medium.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/dbdd19d2-6f04-452c-a90f-43e1d0b7011e/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/a122f4ff-6a5a-4054-938f-9b095bd263d8/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/bc10ccd3-f9ae-454e-8f42-82968486bdc7/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/dce3e778-8d80-48b5-8351-0f14b3784732/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/a62b7b53-a307-4c25-8af6-bbc59c168d27/large.jpg"
+      ],
+      "listingAddress": "600 S. Sunset Ave, San Jose, CA 95116"
     },
     {
       "id": "604fe8cc-d",
@@ -2302,8 +2855,14 @@
       "sqft": 726,
       "url": "https://cornerstone.appfolio.com/listings/detail/604fe8cc-d1bc-4f4c-981d-5642c4ac529b",
       "photos": [
-        "https://images.cdn.appfolio.com/cornerstone/images/5617907e-2179-4510-89a0-98d072e43a13/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/cornerstone/images/5617907e-2179-4510-89a0-98d072e43a13/medium.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/1e3dbd3d-6a67-411b-9a10-fcb24cc8091a/large.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/56fe9d57-b51b-4b78-8594-ba5c211d0fc8/large.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/7dccf66c-09d0-412b-acc1-86caf5a30cd5/large.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/89a9489e-820c-43be-8885-def9a66f3755/large.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/520e4cf6-9407-4f2d-b155-4f6e17d95822/large.jpg"
+      ],
+      "listingAddress": "20 S 2nd St #323, San Jose, CA 95113"
     },
     {
       "id": "bfa53226-2",
@@ -2319,8 +2878,14 @@
       "sqft": 1662,
       "url": "https://cornerstone.appfolio.com/listings/detail/bfa53226-255b-40d9-b7cf-623352e00c88",
       "photos": [
-        "https://images.cdn.appfolio.com/cornerstone/images/b695fc04-9903-48f6-beaa-5a928ac66489/medium.jpg"
-      ]
+        "https://images.cdn.appfolio.com/cornerstone/images/b695fc04-9903-48f6-beaa-5a928ac66489/medium.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/f94826b0-680c-4d60-be10-4e7a0036674b/large.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/d220ba79-6135-4e37-86e9-291396e08600/large.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/88762863-f611-47b3-8841-7c078f2fa836/large.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/a79ce088-849e-4cee-943e-fe3cb8f1c8f5/large.jpg",
+        "https://images.cdn.appfolio.com/cornerstone/images/7e3723b5-1fc9-4403-8c5d-13d593189c9a/large.jpg"
+      ],
+      "listingAddress": "130 E San Fernando St #405, San Jose, CA 95112"
     },
     {
       "id": "c32c37d8-c",
@@ -2336,8 +2901,1115 @@
       "sqft": 869,
       "url": "https://vestaassetmgmt.appfolio.com/listings/detail/c32c37d8-c125-45c9-8641-19f37153442b",
       "photos": [
-        "https://images.cdn.appfolio.com/vestaassetmgmt/images/37c7264d-86e5-459a-bd20-34e681d5bbcb/medium.png"
-      ]
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/37c7264d-86e5-459a-bd20-34e681d5bbcb/medium.png",
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/ed5541d9-92b5-4b2a-a054-053df9538eae/large.png",
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/aec3b27e-b2f9-44e8-99dc-dadfc6f66719/large.png",
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/45bd49a8-6366-4bd6-9940-86f0002c7787/large.png",
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/02d853b2-5ed1-4ce6-b768-db789844ed85/large.png",
+        "https://images.cdn.appfolio.com/vestaassetmgmt/images/ae8c070a-0bef-49b1-8ef2-9112e95216ee/large.png"
+      ],
+      "listingAddress": "901 Tennessee Street - 301, San Francisco, CA 94107"
+    },
+    {
+      "id": "5df2ac68-7",
+      "county": "43",
+      "apn": "16116020",
+      "street": "1233 CORONADO DR",
+      "city": "SUNNYVALE",
+      "zip": "94086",
+      "type": "Apartment",
+      "price": 2995,
+      "beds": 2,
+      "baths": 1.0,
+      "sqft": 850,
+      "url": "https://cmpm.appfolio.com/listings/detail/5df2ac68-7d60-4892-8ad6-281775664841",
+      "photos": [
+        "https://images.cdn.appfolio.com/cmpm/images/88d555eb-0432-4344-804e-f99924a6abe4/large.jpeg",
+        "https://images.cdn.appfolio.com/cmpm/images/ecb7e9ff-52cf-4d65-99bc-57b81ff7f699/large.jpeg",
+        "https://images.cdn.appfolio.com/cmpm/images/6b8a6151-bf2b-4d96-92c1-7ef54f4cb415/large.jpeg",
+        "https://images.cdn.appfolio.com/cmpm/images/38d1959c-12d6-493b-8491-e6164a2485d4/large.jpeg",
+        "https://images.cdn.appfolio.com/cmpm/images/b8f2a2a7-6aab-4a3c-af8d-bb87f3bbecb2/large.jpeg",
+        "https://images.cdn.appfolio.com/cmpm/images/b3bb1c49-5c34-4bc8-b303-105360bfb10f/large.jpeg"
+      ],
+      "unit": "4",
+      "listingAddress": "1233 Coronado Drive - UNIT 4, Sunnyvale, CA 94086"
+    },
+    {
+      "id": "ad7d21d1-5",
+      "county": "43",
+      "apn": "16116020",
+      "street": "1233 CORONADO DR",
+      "city": "SUNNYVALE",
+      "zip": "94086",
+      "type": "Apartment",
+      "price": 3075,
+      "beds": 2,
+      "baths": 1.0,
+      "sqft": 850,
+      "url": "https://cmpm.appfolio.com/listings/detail/ad7d21d1-5136-4ce3-afce-b4228f2bfc55",
+      "photos": [
+        "https://images.cdn.appfolio.com/cmpm/images/b9f42d5b-f7c8-4d19-b980-ef279d1d02df/large.jpeg",
+        "https://images.cdn.appfolio.com/cmpm/images/731cc0f7-d6e9-4017-b4f4-64ae671050f7/large.jpeg",
+        "https://images.cdn.appfolio.com/cmpm/images/4d2c9d0e-0a26-40a3-ba96-ff404a00c949/large.jpeg",
+        "https://images.cdn.appfolio.com/cmpm/images/3cf2d9cd-3bcc-45dd-97a3-55087bf73f86/large.jpeg",
+        "https://images.cdn.appfolio.com/cmpm/images/5edde505-c942-484f-aa5e-6c982e924788/large.jpeg",
+        "https://images.cdn.appfolio.com/cmpm/images/7ca0e4f1-dd3f-4ae2-a953-5e4cdeb98bfd/large.jpeg"
+      ],
+      "unit": "2",
+      "listingAddress": "1233 Coronado Drive - UNIT 2, Sunnyvale, CA 94086"
+    },
+    {
+      "id": "98fb6a91-7",
+      "county": "43",
+      "apn": "14709030",
+      "street": "2489 WHITNEY DR",
+      "city": "MOUNTAIN VIEW",
+      "zip": "94043",
+      "type": "Apartment",
+      "price": 3595,
+      "beds": 2,
+      "baths": 1.0,
+      "sqft": 875,
+      "url": "https://cmpm.appfolio.com/listings/detail/98fb6a91-79b3-449c-9507-e52a03085de7",
+      "photos": [
+        "https://images.cdn.appfolio.com/cmpm/images/90794c4e-39c3-4ce8-9857-caeb7dc53333/large.jpeg",
+        "https://images.cdn.appfolio.com/cmpm/images/cc3a3b9a-3288-4b36-93e5-dc822d02021f/large.jpg",
+        "https://images.cdn.appfolio.com/cmpm/images/b26c775f-8b5e-4403-881e-e9944b9ceb15/large.jpg",
+        "https://images.cdn.appfolio.com/cmpm/images/5e6adf8d-63f8-49bc-aa2d-ad6f4b5d238c/large.jpg",
+        "https://images.cdn.appfolio.com/cmpm/images/18404f22-9792-44c8-b862-207512a6c4d0/large.jpg"
+      ],
+      "unit": "4",
+      "listingAddress": "2489 Whitney Drive - UNIT #4, Mountain View, CA 94043"
+    },
+    {
+      "id": "73852328-4",
+      "county": "43",
+      "apn": "12024009",
+      "street": "129 HAWTHORNE AV",
+      "city": "PALO ALTO",
+      "zip": "94301",
+      "type": "Apartment",
+      "price": 2500,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 651,
+      "url": "https://calwestern.appfolio.com/listings/detail/73852328-4f8d-400b-b648-d8a997be8bef",
+      "photos": [
+        "https://images.cdn.appfolio.com/calwestern/images/d7ecdcfe-c321-4b8b-97d2-8a151c870ebd/large.jpeg",
+        "https://images.cdn.appfolio.com/calwestern/images/10c96418-1ab5-47d6-a418-122db6ff325c/large.jpeg",
+        "https://images.cdn.appfolio.com/calwestern/images/1fe2e5aa-d5f0-4604-99a6-f14072e65480/large.jpeg",
+        "https://images.cdn.appfolio.com/calwestern/images/ce9bd9b4-12ba-41a1-a27b-c9b86ce0cb16/large.jpeg",
+        "https://images.cdn.appfolio.com/calwestern/images/f6583914-f2e6-4ac7-bc85-d0ac2e0308d5/large.jpeg",
+        "https://images.cdn.appfolio.com/calwestern/images/7779d2a2-ba8e-47ae-a738-e23460dcc334/large.jpeg"
+      ],
+      "listingAddress": "129 Hawthorne Avenue, Palo Alto, CA 94301"
+    },
+    {
+      "id": "a00766b8-d",
+      "county": "43",
+      "apn": "19815014",
+      "street": "1240 BROOKFIELD AV #1",
+      "city": "SUNNYVALE",
+      "zip": "94087",
+      "type": "Apartment",
+      "price": 2595,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 650,
+      "url": "https://atlantis.appfolio.com/listings/detail/a00766b8-dd52-4f30-baa5-dbe559937a60",
+      "photos": [
+        "https://images.cdn.appfolio.com/atlantis/images/fd138130-3680-478b-bdb4-4b2e140d81cb/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/9e608eae-6e69-4052-9055-f5d60fa029aa/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/86d525f8-c2ce-41e0-bd8f-bd1fc1917ff7/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/5d6b347d-50aa-4eeb-83f2-a30e4264fcb3/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/f7c80ce5-feb2-4202-8a85-2d4e429cee8d/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/92326d87-76ad-44cb-b555-cb00196d2916/large.jpg"
+      ],
+      "listingAddress": "1240 Brookfield Ave - #01, Sunnyvale, CA 94087"
+    },
+    {
+      "id": "fb0c8250-2",
+      "county": "43",
+      "apn": "20501003",
+      "street": "642 BLYTHE CT",
+      "city": "SUNNYVALE",
+      "zip": "94085",
+      "type": "Apartment",
+      "price": 2395,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 675,
+      "url": "https://atlantis.appfolio.com/listings/detail/fb0c8250-2b13-419b-b608-5949b783a25a",
+      "photos": [
+        "https://images.cdn.appfolio.com/atlantis/images/a41c0bad-c255-459b-a408-f05f0bf9ffda/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/5018cfa4-d782-45d1-b74b-a9429df23a41/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/4e01fb4e-3832-4590-9b4d-5a88dbe8695e/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/5845b82b-535c-4663-a457-4cedc45eea1e/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/e1b9d598-677c-4aee-80ac-f4838532eeac/large.jpg",
+        "https://images.cdn.appfolio.com/atlantis/images/b87384d9-95d6-49ea-8009-1c9b08f11813/large.jpg"
+      ],
+      "unit": "15",
+      "listingAddress": "642 Blythe Court - #15, Sunnyvale, CA 94085"
+    },
+    {
+      "id": "fc5eeb1f-a",
+      "county": "43",
+      "apn": "30946064",
+      "street": "731 E HOMESTEAD RD",
+      "city": "SUNNYVALE",
+      "zip": "94087",
+      "type": "Apartment",
+      "price": 2195,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 486,
+      "url": "https://twobliving.appfolio.com/listings/detail/fc5eeb1f-ac32-4b8f-991e-e7d7e6204916",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/c2f9fc50-4c45-425d-b039-a27ce7bd4290/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/208c93f5-b6b5-41aa-8d4a-a7b37990b3e6/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/5f7b69e3-f865-4f32-93ae-3897f2b933af/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/67a3a833-32ae-45b8-b730-f0a2f29e3dfc/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/91994da5-867e-4bcf-980e-55e8827e8dfa/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/a7a61cdd-ef4e-4d77-9fbe-2f77db511920/large.jpg"
+      ],
+      "unit": "05",
+      "listingAddress": "731 E Homestead Road, Unit 05, Sunnyvale, CA 94087"
+    },
+    {
+      "id": "b9e13752-6",
+      "county": "48",
+      "apn": "0056082380",
+      "street": "729 ALABAMA STREET",
+      "city": "VALLEJO",
+      "zip": "94590",
+      "type": "Apartment",
+      "price": 2400,
+      "beds": 2,
+      "baths": 1.0,
+      "sqft": 1100,
+      "url": "https://solanopm.appfolio.com/listings/detail/b9e13752-6e8f-4294-93ad-248bec202c8a",
+      "photos": [
+        "https://images.cdn.appfolio.com/solanopm/images/3c595677-a1a9-4da0-8f66-a14e22f0d091/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/9526df1c-a9bc-4694-b3d3-9497f0466c50/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/2f9b067f-c0d1-4b3d-955b-2aaf68e45fe2/large.jpeg",
+        "https://images.cdn.appfolio.com/solanopm/images/aaf519d1-cbe3-426c-a145-d066055b273c/large.jpeg",
+        "https://images.cdn.appfolio.com/solanopm/images/74b877e1-ba90-4a37-a473-3b7757000034/large.jpeg",
+        "https://images.cdn.appfolio.com/solanopm/images/2a50ac03-adce-4b96-9422-c0da0460835b/large.jpeg"
+      ],
+      "unit": "A",
+      "listingAddress": "729 Alabama St.  -,  A, Vallejo, CA 94590"
+    },
+    {
+      "id": "5c7db5dd-e",
+      "county": "01",
+      "apn": "74-1340-5",
+      "street": "1100 PACIFIC MARINA",
+      "city": "ALAMEDA",
+      "zip": "94501",
+      "type": "Apartment",
+      "price": 3772,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 650,
+      "url": "https://hampshire.appfolio.com/listings/detail/5c7db5dd-e494-4e66-a1e2-cbbd5eaff4c5",
+      "photos": [
+        "https://images.cdn.appfolio.com/hampshire/images/28ffa6db-7855-464a-b548-cbecd0bb0ff9/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/a4368563-c426-446d-9c87-5a4cb3112dae/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/47b7e5af-8859-45ea-8534-6484135f41bb/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/b077309a-611c-4c30-b030-c57264fe1e67/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/0f3820d5-5b17-4e34-8277-cbbe19fa27da/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/5d5f104b-370f-4994-aa96-905d09792a3d/large.jpg"
+      ],
+      "unit": "411",
+      "listingAddress": "1100 Pacific Marina #411, Alameda, CA 94501",
+      "availableFrom": "2027-02-15"
+    },
+    {
+      "id": "b98d64fa-5",
+      "county": "28",
+      "apn": "044170006000",
+      "street": "2902 SOSCOL AVE",
+      "city": "NAPA",
+      "zip": "94558",
+      "type": "Apartment",
+      "price": 2670,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 720,
+      "url": "https://hampshire.appfolio.com/listings/detail/b98d64fa-5e4d-417b-911e-a45fbd666024",
+      "photos": [
+        "https://images.cdn.appfolio.com/hampshire/images/f65cb6ef-38e8-4537-b9a2-49c98d2d0fc5/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/6a52ffcd-d8c1-41f9-9285-07ae9c1e7092/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/78aa3e73-077a-4823-9612-ac8f09865a65/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/7331f2cd-7ece-41ba-a287-555eb3cf0a68/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/d5bba3d8-6b1c-453c-a31f-7f12323d8e66/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/67c1735c-6e20-4328-a7f5-72f161a52d2c/large.jpg"
+      ],
+      "unit": "4",
+      "listingAddress": "2902 Soscol Avenue - 4, Napa, CA 94558",
+      "availableFrom": "2027-04-01"
+    },
+    {
+      "id": "72e2dd22-7",
+      "county": "28",
+      "apn": "044370027000",
+      "street": "3064 SOSCOL AVE",
+      "city": "NAPA",
+      "zip": "94558",
+      "type": "Apartment",
+      "price": 3315,
+      "beds": 2,
+      "baths": 2.0,
+      "sqft": 1149,
+      "url": "https://hampshire.appfolio.com/listings/detail/72e2dd22-7f1f-4c0a-86eb-721d8a5590d6",
+      "photos": [
+        "https://images.cdn.appfolio.com/hampshire/images/34b73d80-26e3-4e11-9b65-f85faa9deea0/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/8e2ef561-3fa3-4d36-9b92-8a577c9cab50/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/ef1ae4a9-4ca4-4c2f-b454-bc0f121c58f9/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/206f6b4d-6bb6-4a01-9a55-b0a09811a5e9/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/afd13f3d-f0f1-4fe9-aada-825848205d47/large.jpg",
+        "https://images.cdn.appfolio.com/hampshire/images/8125797b-e2c1-4743-9791-449037dd6ffb/large.jpg"
+      ],
+      "listingAddress": "3064 Soscol Avenue - 3064, Napa, CA 94558",
+      "unit": "3064",
+      "availableFrom": "2027-02-10"
+    },
+    {
+      "id": "b01ef92a-f",
+      "county": "49",
+      "apn": "182-310-024",
+      "street": "1700 MISSION BLVD",
+      "city": "SANTA ROSA",
+      "zip": "95409",
+      "type": "Apartment",
+      "price": 2350,
+      "beds": 2,
+      "baths": 1.5,
+      "sqft": 1100,
+      "url": "https://redwoodrpm.appfolio.com/listings/detail/b01ef92a-f09d-47ed-a453-8e3c4745e4b4",
+      "photos": [
+        "https://images.cdn.appfolio.com/redwoodrpm/images/326831bc-3d7f-4694-bc58-1f6167f8aba3/large.jpg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/e1bee978-55b7-49cd-a612-34938e6d5bf5/large.jpg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/c545aeac-0eb0-4acf-96c1-d1d506d7c30b/large.jpg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/a40013e7-627b-4af0-9f35-da643a280f37/large.jpg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/ff137be6-d9d8-4e9f-acb1-24561e1b9c04/large.jpg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/e20696d8-6277-4ac3-9468-0e63c5fdc3bb/large.jpg"
+      ],
+      "unit": "4",
+      "listingAddress": "1700 Mission Blvd. - Unit 4, Santa Rosa, CA 95409"
+    },
+    {
+      "id": "c2f060e2-4",
+      "county": "43",
+      "apn": "20105054",
+      "street": "715 W KNICKERBOCKER DR",
+      "city": "SUNNYVALE",
+      "zip": "94087",
+      "type": "House",
+      "price": 5295,
+      "beds": 3,
+      "baths": 2.0,
+      "sqft": 1188,
+      "url": "https://calwestam.appfolio.com/listings/detail/c2f060e2-45f3-4495-9936-ef272d08dc29",
+      "photos": [
+        "https://images.cdn.appfolio.com/calwestam/images/a9988da3-acb1-4782-bf76-5bb5dc69552f/large.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/e1b2ee09-4504-4ef3-aa60-dc4075e44091/large.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/98eb0b5b-0d82-4f9f-a750-b2019e4813c8/large.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/4247b33a-a805-43ae-bf66-1f898ea385cc/large.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/e48bab92-9aa5-4781-b9a7-feba7bd839bd/large.jpg",
+        "https://images.cdn.appfolio.com/calwestam/images/4a5d8a2a-ebdb-47c9-9108-141a49a44123/large.jpg"
+      ],
+      "listingAddress": "715 W Knickerbocker Drive, Sunnyvale, CA 94087"
+    },
+    {
+      "id": "4db60541-7",
+      "county": "01",
+      "apn": "74-1319-50",
+      "street": "115 KEIL BAY",
+      "city": "ALAMEDA",
+      "zip": "94502",
+      "type": "House",
+      "price": 6500,
+      "beds": 3,
+      "baths": 3.0,
+      "sqft": 2083,
+      "url": "https://drysdalepropertymgmt.appfolio.com/listings/detail/4db60541-7fac-44b3-8616-ca764c4ad728",
+      "photos": [
+        "https://images.cdn.appfolio.com/drysdalepropertymgmt/images/f141dcfa-12dd-47a4-b419-ae0c7e7b12ea/large.jpg",
+        "https://images.cdn.appfolio.com/drysdalepropertymgmt/images/d5723c1b-4e3a-4c64-b827-c8d7f4719dac/large.jpg",
+        "https://images.cdn.appfolio.com/drysdalepropertymgmt/images/1d21a69b-f689-402d-aaa2-34406636a04c/large.jpg",
+        "https://images.cdn.appfolio.com/drysdalepropertymgmt/images/befa3d9a-610c-4330-9c00-19b370115b31/large.jpg",
+        "https://images.cdn.appfolio.com/drysdalepropertymgmt/images/00644d9a-6c65-4bbe-8408-b7d9d2ddda97/large.jpg",
+        "https://images.cdn.appfolio.com/drysdalepropertymgmt/images/f278a32b-cc12-4932-accc-8f14887e4a2b/large.jpg"
+      ],
+      "listingAddress": "115 Keil Bay, Alameda, CA 94502"
+    },
+    {
+      "id": "9360504d-7",
+      "county": "48",
+      "apn": "0173731080",
+      "street": "228 CLOVERLEAF CIRCLE",
+      "city": "SUISUN CITY",
+      "zip": "94585",
+      "type": "House",
+      "price": 2500,
+      "beds": 3,
+      "baths": 2.5,
+      "sqft": 1158,
+      "url": "https://solanopm.appfolio.com/listings/detail/9360504d-7b8e-4075-836d-69913dbe3be2",
+      "photos": [
+        "https://images.cdn.appfolio.com/solanopm/images/1b243829-79b5-427a-aa09-d66dd3226356/large.jpeg",
+        "https://images.cdn.appfolio.com/solanopm/images/f3c41522-117e-4061-8738-504698caca43/large.jpeg",
+        "https://images.cdn.appfolio.com/solanopm/images/97bf3733-9838-4580-a0fa-bdb86998a241/large.jpeg",
+        "https://images.cdn.appfolio.com/solanopm/images/cc723f5c-b8bb-4c85-ae74-027bf9f2f8e2/large.jpeg",
+        "https://images.cdn.appfolio.com/solanopm/images/da6ef242-0e9f-46b0-bfe4-30b550032fff/large.jpeg",
+        "https://images.cdn.appfolio.com/solanopm/images/2e991fcb-b038-418b-9f92-8256ab6cfd53/large.jpeg"
+      ],
+      "listingAddress": "228 Cloverleaf Circle, Suisun City, CA 94585"
+    },
+    {
+      "id": "e2052495-9",
+      "county": "49",
+      "apn": "152-310-014",
+      "street": "1668 LEVI LN",
+      "city": "SANTA ROSA",
+      "zip": "95403",
+      "type": "House",
+      "price": 3000,
+      "beds": 3,
+      "baths": 2.5,
+      "sqft": 1335,
+      "url": "https://redwoodrpm.appfolio.com/listings/detail/e2052495-9c9f-4866-a353-e14b755c97c4",
+      "photos": [
+        "https://images.cdn.appfolio.com/redwoodrpm/images/a178b10b-91b1-4376-b6b9-70a31a305da7/large.jpeg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/a3c0ec2d-4e59-4048-bb6b-62cc9aa43532/large.jpeg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/182285a6-b96f-4d50-8802-dfd93b38ae1c/large.jpeg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/2a846878-a416-477a-b95f-c824922eb043/large.jpeg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/6e5fd686-69e0-409e-b18e-396eb631f354/large.jpeg",
+        "https://images.cdn.appfolio.com/redwoodrpm/images/55b7eb9a-bf05-42b1-bbc0-d186981bb84d/large.jpeg"
+      ],
+      "listingAddress": "1668 Levi Lane, Santa Rosa, CA 95403"
+    },
+    {
+      "id": "2996bd1e-8",
+      "county": "43",
+      "apn": "15338008",
+      "street": "2071 PLYMOUTH ST #H",
+      "city": "MOUNTAIN VIEW",
+      "zip": "94043",
+      "type": "Townhouse",
+      "price": 4350,
+      "beds": 2,
+      "baths": 2.5,
+      "sqft": 1078,
+      "url": "https://goldenstate.appfolio.com/listings/detail/2996bd1e-8889-4931-b31a-9b296e76844d",
+      "photos": [
+        "https://images.cdn.appfolio.com/goldenstate/images/82df5e8d-2a3a-49cf-b89a-42d7efe63de7/large.jpg",
+        "https://images.cdn.appfolio.com/goldenstate/images/f3e092ee-c0b3-404c-aa9a-52c31c02abef/large.jpg",
+        "https://images.cdn.appfolio.com/goldenstate/images/b11ddafa-97ce-4e96-8144-a813d0efe4e4/large.jpg",
+        "https://images.cdn.appfolio.com/goldenstate/images/ae7b3f75-5c6c-4296-a353-14f2e5aa4350/large.jpg",
+        "https://images.cdn.appfolio.com/goldenstate/images/6e702f9c-5f3d-4498-96ac-624a3b858201/large.jpg",
+        "https://images.cdn.appfolio.com/goldenstate/images/a0e970f1-f43c-4134-8039-96b3ba6ad240/large.jpg"
+      ],
+      "listingAddress": "2071 Plymouth Street, Unit H, Mountain View, CA 94043"
+    },
+    {
+      "id": "5a5617fe-d",
+      "county": "43",
+      "apn": "32334019",
+      "street": "1654 HOLLENBECK AV",
+      "city": "SUNNYVALE",
+      "zip": "94087",
+      "type": "Townhouse",
+      "price": 3995,
+      "beds": 2,
+      "baths": 2.0,
+      "sqft": 1050,
+      "url": "https://twobliving.appfolio.com/listings/detail/5a5617fe-dccd-4ad7-9321-2e1af40655cc",
+      "photos": [
+        "https://images.cdn.appfolio.com/twobliving/images/24df8933-0bae-4d57-bcf2-33fba361a047/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/8aa76497-8b0b-4e0f-b8bb-a9f1d9ff53a7/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/9da1b35e-8c80-436d-ae6b-43121a054858/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/66e7a7f6-dd0b-4aeb-b12a-877eb52c2f9b/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/3577b568-80c5-4664-8825-3eb6baa8e371/large.jpg",
+        "https://images.cdn.appfolio.com/twobliving/images/aa35ae01-460e-427a-a79d-9b23f374b9b9/large.jpg"
+      ],
+      "unit": "15",
+      "listingAddress": "1654 Hollenbeck Avenue, Unit 15, Sunnyvale, CA 94087"
+    },
+    {
+      "id": "532985fd-d",
+      "county": "48",
+      "apn": "0080360250",
+      "street": "378 EAST E STREET",
+      "city": "BENICIA",
+      "zip": "94510",
+      "type": "Townhouse",
+      "price": 3550,
+      "beds": 3,
+      "baths": 2.5,
+      "sqft": 1442,
+      "url": "https://solanopm.appfolio.com/listings/detail/532985fd-d3cf-4e2b-8caa-4caa1cb62c5d",
+      "photos": [
+        "https://images.cdn.appfolio.com/solanopm/images/9ec12bf4-d966-437f-9a61-52d53a0f0254/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/312fbb90-a93b-4b99-9044-8ed5760e8311/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/c8b6d5f7-6a2d-4260-a000-a836a248943d/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/c399de9b-53dd-410c-9c55-ff6bee717e9f/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/cd4e5244-9586-4004-8ac3-0f298796b436/large.jpg",
+        "https://images.cdn.appfolio.com/solanopm/images/71a0429b-376f-419d-be32-bcd12a0b83e4/large.jpg"
+      ],
+      "listingAddress": "378 East E St, Benicia, CA 94510"
+    },
+    {
+      "id": "98e63170-8",
+      "county": "01",
+      "apn": "525-641-22",
+      "street": "41035 LINCOLN ST",
+      "city": "FREMONT",
+      "zip": "94538",
+      "type": "Duplex",
+      "price": 2750,
+      "beds": 2,
+      "baths": 1.0,
+      "sqft": 700,
+      "url": "https://ccpmgmt.appfolio.com/listings/detail/98e63170-891d-4279-b7f5-d9f75dd731be",
+      "photos": [
+        "https://images.cdn.appfolio.com/ccpmgmt/images/fd882f64-4a0e-49ad-9ff2-989235de3de5/large.jpg",
+        "https://images.cdn.appfolio.com/ccpmgmt/images/0b1efbfe-8e9c-4230-bff7-b382c054f325/large.jpg",
+        "https://images.cdn.appfolio.com/ccpmgmt/images/ae794794-1b01-40a1-8151-a507ea4f5e1e/large.jpg",
+        "https://images.cdn.appfolio.com/ccpmgmt/images/3387cbad-d2be-4739-9ff2-efa7051b6068/large.jpg",
+        "https://images.cdn.appfolio.com/ccpmgmt/images/a3522496-f2d4-488c-878b-d60cfe658e88/large.jpg",
+        "https://images.cdn.appfolio.com/ccpmgmt/images/6feb2645-032f-4a65-93b6-6d347f329e4a/large.jpg"
+      ],
+      "listingAddress": "41035 Lincoln St , Fremont, CA 94538"
+    },
+    {
+      "id": "0152c127-4",
+      "county": "43",
+      "apn": "15830044",
+      "street": "260 LORETO ST",
+      "city": "MOUNTAIN VIEW",
+      "zip": "94041",
+      "type": "Apartment",
+      "price": 2650,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 496,
+      "url": "https://utopiamanagement.appfolio.com/listings/detail/0152c127-4508-40b8-a7d4-fd9721efa3b8",
+      "photos": [
+        "https://images.cdn.appfolio.com/utopiamanagement/images/b82e5238-dd8f-4b79-8f58-446728cabf80/large.jpg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/13469ad9-8023-4873-97ab-ee230f0a3724/large.jpg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/9cf616b8-8870-437b-aec2-928298153d73/large.jpg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/e9f88af9-0e0f-45ea-878c-5efc5809a9d3/large.jpg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/c8017256-e922-47e8-b43f-ae388620f41b/large.jpg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/0f1a2ff8-ec4f-47bf-9166-31e81b803216/large.jpg"
+      ],
+      "unit": "4",
+      "listingAddress": "260 Loreto St - #4, Mountain View, CA 94041"
+    },
+    {
+      "id": "3a2a945c-0",
+      "county": "01",
+      "apn": "986-47-101",
+      "street": "7017 ATLAS PEAK DR",
+      "city": "DUBLIN",
+      "zip": "94568",
+      "type": "House",
+      "price": 5500,
+      "beds": 4,
+      "baths": 3.0,
+      "sqft": 2944,
+      "url": "https://bestproperty.appfolio.com/listings/detail/3a2a945c-0a34-4dd1-afaf-449e9a66f73c",
+      "photos": [
+        "https://images.cdn.appfolio.com/bestproperty/images/72fc8e7c-cec2-4a91-97d7-48af7a021bce/large.jpeg",
+        "https://images.cdn.appfolio.com/bestproperty/images/73e03181-99d2-42a2-acec-1dd0bd5ccae4/large.jpeg",
+        "https://images.cdn.appfolio.com/bestproperty/images/4ff0cc29-cec8-4f2c-a8d2-0207e62a33db/large.jpeg",
+        "https://images.cdn.appfolio.com/bestproperty/images/e1cbe930-16d9-4ae1-89a4-56f49100b699/large.jpeg",
+        "https://images.cdn.appfolio.com/bestproperty/images/735e1ca3-887c-482c-ab00-77bd5b3b4185/large.jpeg",
+        "https://images.cdn.appfolio.com/bestproperty/images/27d48dd6-d9db-46c4-97ce-ca0ca0793560/large.jpeg"
+      ],
+      "listingAddress": "7017 Atlas Peak Dr. , Dublin, CA 94568"
+    },
+    {
+      "id": "e2749386-9",
+      "county": "43",
+      "apn": "08828141",
+      "street": "1684 GRAND TETON DR",
+      "city": "MILPITAS",
+      "zip": "95035",
+      "type": "House",
+      "price": 5000,
+      "beds": 4,
+      "baths": 2.0,
+      "sqft": 1451,
+      "url": "https://bestproperty.appfolio.com/listings/detail/e2749386-9998-4b35-b3cc-853d45326bfb",
+      "photos": [
+        "https://images.cdn.appfolio.com/bestproperty/images/7d9c55b9-e7b4-4765-93d0-d13f2ccf4dc6/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/c8ff12fc-3c9b-443b-ab88-a89bf51496a3/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/a2ec9ca0-0354-4d29-bff9-0cdd1f58f951/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/87a56779-0dcb-4342-97e9-503279a6702c/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/84283622-7102-4b93-8064-ff5de6f80f1c/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/15ddc4e1-9882-495f-af81-95e6b51d0c6d/large.png"
+      ],
+      "listingAddress": "1684 Grand Teton Dr , Milpitas, CA 95035"
+    },
+    {
+      "id": "8095f64a-f",
+      "county": "01",
+      "apn": "525-1646-76",
+      "street": "42665 ROBERTS AVE",
+      "city": "FREMONT",
+      "zip": "94538",
+      "type": "House",
+      "price": 4200,
+      "beds": 3,
+      "baths": 2.0,
+      "sqft": 1151,
+      "url": "https://bestproperty.appfolio.com/listings/detail/8095f64a-fc79-468b-8d1e-6399c338073a",
+      "photos": [
+        "https://images.cdn.appfolio.com/bestproperty/images/d01faaac-76c7-45fa-88de-7661899be5fb/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/4b5fc090-d940-450f-871f-399fdc272947/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/2cbef132-03ec-4307-8ea8-919316df6d8c/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/d8c01a01-75d5-4926-a380-c9649b2c323e/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/4b59311a-3b03-410e-963c-c013377f3ae1/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/72b1f978-32a2-4a90-8797-fc640e7d94d3/large.png"
+      ],
+      "listingAddress": "42665 Roberts Ave, Fremont, CA 94538-5553"
+    },
+    {
+      "id": "11c93f6e-a",
+      "county": "01",
+      "apn": "531-22-28",
+      "street": "39628 BANYAN TREE RD",
+      "city": "FREMONT",
+      "zip": "94538",
+      "type": "House",
+      "price": 4000,
+      "beds": 3,
+      "baths": 1.0,
+      "sqft": 1293,
+      "url": "https://bestproperty.appfolio.com/listings/detail/11c93f6e-acf8-4975-b608-28bb15931db8",
+      "photos": [
+        "https://images.cdn.appfolio.com/bestproperty/images/62b3b127-c428-459e-9877-00d891a4a653/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/f66e5466-8870-49f6-bc34-bdca080a0804/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/9651daf2-1a9f-4ab1-b7ad-99d4c2e202b1/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/bd4ec712-1e2c-4e92-a298-7656add89ac8/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/842e36a5-451b-4fef-b084-71dd63630e7a/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/c6b7d99e-da53-4312-943b-159aa95fc3c0/large.png"
+      ],
+      "listingAddress": "39628 Banyan Tree Rd, Fremont, CA 94538"
+    },
+    {
+      "id": "f9736c4f-a",
+      "county": "01",
+      "apn": "525-3-67",
+      "street": "40161 SAN CARLOS PL",
+      "city": "FREMONT",
+      "zip": "94539",
+      "type": "House",
+      "price": 5200,
+      "beds": 4,
+      "baths": 3.0,
+      "sqft": 1914,
+      "url": "https://bestproperty.appfolio.com/listings/detail/f9736c4f-af16-49b5-8479-95d586c8ccaa",
+      "photos": [
+        "https://images.cdn.appfolio.com/bestproperty/images/628c2dd3-bb44-4235-a243-f71c7185b7e8/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/a53f5bbe-33a4-4fa0-ae07-ce9fb815ca7b/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/3cb7b0b3-4c85-4bcc-8ba8-7a2b059f65dd/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/475ee91b-70c6-4273-a54b-a6b6ee565282/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/f21a702a-59dd-41c5-8bab-00c5f7aed771/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/b06452a4-bc23-4e7f-bde9-64baaafe639c/large.png"
+      ],
+      "listingAddress": "40161 San Carlos Place, Fremont, CA 94539"
+    },
+    {
+      "id": "3203fa5c-2",
+      "county": "48",
+      "apn": "0136681160",
+      "street": "1019 BARKWOOD COURT",
+      "city": "VACAVILLE",
+      "zip": "95687",
+      "type": "House",
+      "price": 4200,
+      "beds": 4,
+      "baths": 2.0,
+      "sqft": 2441,
+      "url": "https://nomadlabs.appfolio.com/listings/detail/3203fa5c-26f7-40d1-b4b6-0ec639266bd6",
+      "photos": [
+        "https://images.cdn.appfolio.com/nomadlabs/images/6f2d590d-0370-4abf-b301-4c1a24e87aae/large.jpg",
+        "https://images.cdn.appfolio.com/nomadlabs/images/86055249-a912-4f65-8f2e-cbd29cafd3f6/large.jpg",
+        "https://images.cdn.appfolio.com/nomadlabs/images/7eb0fbe2-ffd8-43c8-9c28-fa9b6c39f469/large.jpg",
+        "https://images.cdn.appfolio.com/nomadlabs/images/396816ba-b946-429f-b5a8-721b4073e8da/large.jpg",
+        "https://images.cdn.appfolio.com/nomadlabs/images/2eef3dd1-5468-4362-82ae-861d06ae7f1d/large.jpg",
+        "https://images.cdn.appfolio.com/nomadlabs/images/fedef972-c620-4b11-8474-38323576a614/large.jpg"
+      ],
+      "listingAddress": "1019 Barkwood Ct, Vacaville, CA 95687",
+      "availableFrom": "2027-02-01"
+    },
+    {
+      "id": "fb9ba006-1",
+      "county": "01",
+      "apn": "48D-7282-7",
+      "street": "6163 GIRVIN DR",
+      "city": "OAKLAND",
+      "zip": "94611",
+      "type": "House",
+      "price": 11995,
+      "beds": 5,
+      "baths": 3.5,
+      "sqft": 3985,
+      "url": "https://legacypg.appfolio.com/listings/detail/fb9ba006-1070-48a7-b49e-99689700b270",
+      "photos": [
+        "https://images.cdn.appfolio.com/legacypg/images/550313ff-0727-4b24-af7c-3bd16a16dbf7/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/c88602c3-77fe-4526-9a2c-8518dad1aec2/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/72ac4532-6dc1-46fa-998a-94a53226ce73/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/ce598226-a8c1-4ca3-b2d6-dd98ab4b7e59/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/1187aed5-fb09-44a7-8ff6-cb09a7462716/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/12fe2227-d264-4149-96a8-93904177d629/large.jpg"
+      ],
+      "listingAddress": "6163 Girvin Drive, Oakland, CA 94611",
+      "availableFrom": "2027-01-01"
+    },
+    {
+      "id": "a220951e-f",
+      "county": "43",
+      "apn": "69624014",
+      "street": "1058 FLEETWOOD DR",
+      "city": "SAN JOSE",
+      "zip": "95120",
+      "type": "House",
+      "price": 4500,
+      "beds": 2,
+      "baths": 2.0,
+      "sqft": 1472,
+      "url": "https://legacypg.appfolio.com/listings/detail/a220951e-f798-4a05-bc23-6b483f2e2fa1",
+      "photos": [
+        "https://images.cdn.appfolio.com/legacypg/images/62286527-e2de-4b89-aa81-7dfbaec325bf/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/8ebeca8f-01c1-4705-aeb8-2535b3e0c3f3/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/430f9e40-ba04-496d-ac69-6c762863a3b4/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/646532be-6df0-4e92-89f3-070489140da8/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/fd8b9206-186c-4c61-bd14-302f86da36da/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/51ba6cf0-77d2-45d4-a4ef-ac446255987e/large.jpg"
+      ],
+      "listingAddress": "1058 Fleetwood Drive, San Jose, CA 95120"
+    },
+    {
+      "id": "05f5044c-f",
+      "county": "43",
+      "apn": "00317037",
+      "street": "2053 SANDALWOOD CT",
+      "city": "PALO ALTO",
+      "zip": "94303",
+      "type": "House",
+      "price": 11950,
+      "beds": 3,
+      "baths": 3.0,
+      "sqft": 2000,
+      "url": "https://legacypg.appfolio.com/listings/detail/05f5044c-f21f-4ce9-a4cd-72dcbcac4112",
+      "photos": [
+        "https://images.cdn.appfolio.com/legacypg/images/01350c9e-8f7a-4e7d-9136-f76ab354b0c0/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/fe8760d2-f987-4235-b748-0449216e2bae/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/f4b54d02-0db4-4c46-ac78-ff8e359de1cd/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/ff2906fd-d6be-4116-93f9-ebda0407c680/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/af8d96f5-a8c9-4b36-8d4b-e61c3ad7f73a/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/541c3d61-0173-4f5e-a91e-46f4ec381d55/large.jpg"
+      ],
+      "listingAddress": "2053 Sandalwood Court, Palo Alto, CA 94303",
+      "availableFrom": "2027-01-01"
+    },
+    {
+      "id": "abe87348-4",
+      "county": "43",
+      "apn": "41022004",
+      "street": "15943 VIEWFIELD RD",
+      "city": "MONTE SERENO",
+      "zip": "95030",
+      "type": "House",
+      "price": 23000,
+      "beds": 6,
+      "baths": 6.5,
+      "sqft": 6092,
+      "url": "https://legacypg.appfolio.com/listings/detail/abe87348-4bd7-44df-993e-3e2a25258147",
+      "photos": [
+        "https://images.cdn.appfolio.com/legacypg/images/2059b00c-21af-45e8-8130-044f2fe09c83/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/5d725325-f418-401c-a24c-baf0cdca6f6e/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/50b9179b-6ae3-4c9a-afbe-f0a1a9aefbd2/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/a935677c-0c3e-4ae0-b9af-7be67e232a2b/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/26048380-3348-4bcd-b670-0bf5c90cca1a/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/828a6bf8-d271-4589-b9d1-216c49e57288/large.jpg"
+      ],
+      "listingAddress": "15943 Viewfield Road, Monte Sereno, CA 95030"
+    },
+    {
+      "id": "fdd8d2df-e",
+      "county": "48",
+      "apn": "0071310110",
+      "street": "3215 HAZELWOOD STREET",
+      "city": "VALLEJO",
+      "zip": "94591",
+      "type": "House",
+      "price": 2599,
+      "beds": 3,
+      "baths": 2.0,
+      "sqft": 1272,
+      "url": "https://utopiamanagement.appfolio.com/listings/detail/fdd8d2df-e8a1-49bf-91e8-d51e23f3ea22",
+      "photos": [
+        "https://images.cdn.appfolio.com/utopiamanagement/images/e4f7338a-73d1-429b-8c38-6c3befb0e868/large.jpg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/2860155b-fe16-4594-8fc6-a15b3da3f74b/large.png",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/e8331fca-be46-4fc0-8cea-3854d06a9190/large.jpg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/f5be2b43-f6c3-4aae-8adb-391ee284ce45/large.jpg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/a6fd605e-fd38-40ac-8389-d25933bdc535/large.jpg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/2ff972b2-1af3-4d91-8a7d-f05e8b6e9ef9/large.jpg"
+      ],
+      "listingAddress": "3215 Hazelwood Street, Vallejo, CA 94591",
+      "availableFrom": "2027-01-04"
+    },
+    {
+      "id": "7a5be212-b",
+      "county": "49",
+      "apn": "153-054-012",
+      "street": "202 CALISTOGA RD",
+      "city": "SANTA ROSA",
+      "zip": "95409",
+      "type": "House",
+      "price": 3499,
+      "beds": 3,
+      "baths": 2.0,
+      "sqft": 1350,
+      "url": "https://utopiamanagement.appfolio.com/listings/detail/7a5be212-b618-4f34-8fb3-b45084562d2a",
+      "photos": [
+        "https://images.cdn.appfolio.com/utopiamanagement/images/7dd071e1-c9c1-420d-81ad-8489aadddcdb/large.jpeg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/600e2be1-c2af-436c-bd69-c1ba310e35dc/large.png",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/134bc516-2019-4397-9fdf-f909ce5b9973/large.jpeg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/dc1460e9-5be6-4cf4-904d-9ccad883bc6a/large.jpeg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/c0983af0-3909-47d2-821a-d5474fd77cf2/large.jpeg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/3ad3fb3d-40fb-49b5-9c76-f3a781b4a7d3/large.jpeg"
+      ],
+      "listingAddress": "202 Calistoga Road, Santa Rosa, CA 95409"
+    },
+    {
+      "id": "4457d6f4-a",
+      "county": "38",
+      "apn": "7151020",
+      "street": "271 SAINT CHARLES AV",
+      "city": "SAN FRANCISCO",
+      "zip": "94132",
+      "type": "House",
+      "price": 5795,
+      "beds": 4,
+      "baths": 2.0,
+      "sqft": 2100,
+      "url": "https://utopiamanagement.appfolio.com/listings/detail/4457d6f4-a8be-4197-9821-10ca2f4713ea",
+      "photos": [
+        "https://images.cdn.appfolio.com/utopiamanagement/images/2e5be7a5-f5f4-428b-84b0-2be05c08bfd9/large.jpeg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/4a435c56-5bb1-4d3d-b39a-0a25935a9e28/large.jpeg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/a05a989b-41b3-4901-9ead-11870e657d2a/large.jpeg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/e6f72454-adf7-4aec-b630-b9394d1c5529/large.jpeg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/b0c9ea16-38a8-4c80-8d71-b849f303ea63/large.jpeg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/1c86c3b2-8f9c-463f-8a07-c33f24a99707/large.jpeg"
+      ],
+      "listingAddress": "271 Saint Charles Ave, San francisco, CA 94132"
+    },
+    {
+      "id": "09b0218c-2",
+      "county": "28",
+      "apn": "007073030000",
+      "street": "4570 STILLSON ST",
+      "city": "NAPA",
+      "zip": "94558",
+      "type": "House",
+      "price": 3800,
+      "beds": 3,
+      "baths": 2.5,
+      "sqft": 1850,
+      "url": "https://utopiamanagement.appfolio.com/listings/detail/09b0218c-2c74-4335-bf83-43306d7bda5c",
+      "photos": [
+        "https://images.cdn.appfolio.com/utopiamanagement/images/a2875efe-ecd7-42be-bcc2-0ef388574e1d/large.jpeg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/cdd13df7-93d1-4e83-b702-6d743d3db70e/large.jpg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/e4a626f2-0947-4e60-91bd-d91ebc28b1b1/large.jpg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/7b2480a7-ff1f-4d9a-ae3e-d01ec83d4609/large.jpg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/cf27f40f-16e4-4c89-897f-b7fba2b4a4ad/large.jpeg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/911fdb07-3b31-49fe-a147-d6aa6b215c68/large.jpeg"
+      ],
+      "listingAddress": "4570 Stillson St, Napa, CA 94558"
+    },
+    {
+      "id": "45dd0e67-8",
+      "county": "48",
+      "apn": "0051112010",
+      "street": "151 DANIELS AVENUE",
+      "city": "VALLEJO",
+      "zip": "94590",
+      "type": "House",
+      "price": 2799,
+      "beds": 3,
+      "baths": 2.0,
+      "sqft": 1368,
+      "url": "https://utopiamanagement.appfolio.com/listings/detail/45dd0e67-87f8-4f52-8d44-5a7350c3bca2",
+      "photos": [
+        "https://images.cdn.appfolio.com/utopiamanagement/images/5c07c455-065d-4e6b-b543-479368b7def9/large.jpeg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/7be1d3bb-794e-482c-99ae-d56fa4257eff/large.jpeg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/f84f71a1-6c59-4315-a8df-2f76702644d6/large.jpeg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/71793c0d-f622-4685-9033-9ebf6f7b9a2f/large.jpeg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/2035e084-2823-4243-9a5c-d4c5dcd2ef9e/large.jpeg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/9170cd52-da4c-44be-9ce5-48fee4db1c66/large.jpeg"
+      ],
+      "listingAddress": "151 Daniels Ave, Vallejo, CA 94590"
+    },
+    {
+      "id": "502354fd-1",
+      "county": "48",
+      "apn": "0071301170",
+      "street": "140 GEORGE CIRCLE",
+      "city": "VALLEJO",
+      "zip": "94590",
+      "type": "House",
+      "price": 2699,
+      "beds": 4,
+      "baths": 2.0,
+      "sqft": 1657,
+      "url": "https://utopiamanagement.appfolio.com/listings/detail/502354fd-1cd7-4c47-8c55-310d3945c300",
+      "photos": [
+        "https://images.cdn.appfolio.com/utopiamanagement/images/22f852a9-31f0-4018-a4c2-65330799d618/large.jpg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/6ecba859-9d61-406b-8521-9d514d79831e/large.png",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/7f5ef441-3ef9-4883-81b3-f3a1457d813b/large.jpg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/f2f52396-4ade-4548-9122-fcc7b1857aa4/large.jpg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/ed80655d-24d3-45c7-88b6-c4b68d98b5a4/large.jpg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/fa53ddd6-03ab-4328-8d7a-eabe430e15d2/large.jpg"
+      ],
+      "listingAddress": "140 George Circle, Vallejo, CA 94590"
+    },
+    {
+      "id": "0e666530-3",
+      "county": "49",
+      "apn": "152-240-057",
+      "street": "2365 GAMBELS WAY",
+      "city": "SANTA ROSA",
+      "zip": "95403",
+      "type": "House",
+      "price": 3199,
+      "beds": 3,
+      "baths": 2.5,
+      "sqft": 1451,
+      "url": "https://utopiamanagement.appfolio.com/listings/detail/0e666530-3722-4981-a571-33bcf24f1ab4",
+      "photos": [
+        "https://images.cdn.appfolio.com/utopiamanagement/images/a16a3966-d714-44b6-96a5-b352c12a12fa/large.jpg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/efdf7e63-c32a-4dcc-89a2-5bfcc2db0d61/large.png",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/c84b8523-54a9-4e18-96b8-fcffab52b230/large.jpeg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/4a89237e-ac39-4c26-8787-55b0b3e131c2/large.jpeg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/33882f9f-1192-4b52-a3e2-53d91c2e74cc/large.jpeg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/0e3e2f8f-978e-4b01-a2b9-09042c015312/large.jpeg"
+      ],
+      "listingAddress": "2365 Gambels Way, Santa Rosa, CA 95403"
+    },
+    {
+      "id": "5f02ac44-1",
+      "county": "01",
+      "apn": "525-1283-90",
+      "street": "4346 BORA BORA AVE",
+      "city": "FREMONT",
+      "zip": "94538",
+      "type": "House",
+      "price": 4500,
+      "beds": 4,
+      "baths": 2.0,
+      "sqft": 1520,
+      "url": "https://ebpmgmt.appfolio.com/listings/detail/5f02ac44-145d-4e82-9671-8c42738a20d8",
+      "photos": [
+        "https://images.cdn.appfolio.com/ebpmgmt/images/5543e735-8ebf-4949-8b52-12e02a45ee71/large.jpg",
+        "https://images.cdn.appfolio.com/ebpmgmt/images/9613ca7c-8bd0-46e4-b15e-eb5e0d1188bd/large.jpeg",
+        "https://images.cdn.appfolio.com/ebpmgmt/images/94b8c236-dcc1-4bb8-ac97-4aab89aa8917/large.jpeg",
+        "https://images.cdn.appfolio.com/ebpmgmt/images/5f65723a-21d4-4424-bc5e-c0709491573d/large.jpeg",
+        "https://images.cdn.appfolio.com/ebpmgmt/images/f65af7c0-445e-46e5-b282-dba39675a02d/large.jpeg",
+        "https://images.cdn.appfolio.com/ebpmgmt/images/f15a6196-6eb0-4996-8875-e79c84f1d31f/large.jpeg"
+      ],
+      "listingAddress": "4346 Bora Bora Ave. , Fremont, CA 94538"
+    },
+    {
+      "id": "b1d94461-8",
+      "county": "01",
+      "apn": "98-412-42",
+      "street": "1746 PEDROZZI CMN",
+      "city": "LIVERMORE",
+      "zip": "94551",
+      "type": "Townhouse",
+      "price": 3995,
+      "beds": 4,
+      "baths": 3.5,
+      "sqft": 1929,
+      "url": "https://bestproperty.appfolio.com/listings/detail/b1d94461-8ff4-40e5-a038-15f6e56dc21b",
+      "photos": [
+        "https://images.cdn.appfolio.com/bestproperty/images/cf7a0479-6e60-497d-ac4f-3b9579af7c2a/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/74ae38e7-c3c8-4ebd-a012-bca3103059e2/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/35bc9951-d05f-4f46-b6f7-68f0cfaef0b2/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/1f30a92d-b394-43c2-85d8-ce8c6952503a/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/a1a0f4c1-ad2a-401b-9606-d5e2f4c01fdd/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/33ac383d-7032-49d6-84fe-97fddb588aeb/large.png"
+      ],
+      "listingAddress": "1746 Pedrozzi Cmn, Livermore, CA 94551"
+    },
+    {
+      "id": "474ce0ce-8",
+      "county": "43",
+      "apn": "46261022",
+      "street": "130 BARONI AV #22",
+      "city": "SAN JOSE",
+      "zip": "95136",
+      "type": "Townhouse",
+      "price": 3650,
+      "beds": 2,
+      "baths": 2.5,
+      "sqft": 1432,
+      "url": "https://nomadlabs.appfolio.com/listings/detail/474ce0ce-8e11-4e78-bfbc-15ef0209f208",
+      "photos": [
+        "https://images.cdn.appfolio.com/nomadlabs/images/43972fd9-5c82-4343-b5a4-003af84e9a6c/large.jpg",
+        "https://images.cdn.appfolio.com/nomadlabs/images/4d8dd541-d6ef-473c-af17-f79b1b3bab2e/large.jpg",
+        "https://images.cdn.appfolio.com/nomadlabs/images/256ffaa9-6629-4017-82fe-a9840e2ab8c5/large.jpg",
+        "https://images.cdn.appfolio.com/nomadlabs/images/879233bd-eec9-4d74-8ff9-a5dc3b22c4b3/large.jpg",
+        "https://images.cdn.appfolio.com/nomadlabs/images/c1ffe426-c718-4d1a-b2be-44f627065600/large.jpg",
+        "https://images.cdn.appfolio.com/nomadlabs/images/9ae37dbe-8422-4645-9c83-263d9863bc7e/large.jpg"
+      ],
+      "listingAddress": "130 Baroni Ave, #22, San Jose, CA 95136",
+      "availableFrom": "2027-01-11"
+    },
+    {
+      "id": "b1720c52-f",
+      "county": "01",
+      "apn": "483-103-15",
+      "street": "4295 POLARIS AVE",
+      "city": "UNION CITY",
+      "zip": "94587",
+      "type": "Townhouse",
+      "price": 3500,
+      "beds": 3,
+      "baths": 1.5,
+      "sqft": 1255,
+      "url": "https://ebpmgmt.appfolio.com/listings/detail/b1720c52-f1d8-4398-965e-97118284cb11",
+      "photos": [
+        "https://images.cdn.appfolio.com/ebpmgmt/images/ec7952c5-c5b6-4fe4-84fa-b12b04c3e52e/large.jpeg",
+        "https://images.cdn.appfolio.com/ebpmgmt/images/fc850c8d-125b-4b75-b9bd-4c63cdd07340/large.png",
+        "https://images.cdn.appfolio.com/ebpmgmt/images/14168313-f28e-4ad0-a2ae-3510bddc5516/large.jpeg",
+        "https://images.cdn.appfolio.com/ebpmgmt/images/584afe46-7645-4576-992f-ed468410f31e/large.jpeg",
+        "https://images.cdn.appfolio.com/ebpmgmt/images/482327aa-9d1e-48c8-a4ff-1fe847ceebdd/large.jpeg",
+        "https://images.cdn.appfolio.com/ebpmgmt/images/f08f4ca6-f930-40ce-8018-2baabfc68a4b/large.jpeg"
+      ],
+      "listingAddress": "4295 Polaris Avenue, Union City, CA 94587"
+    },
+    {
+      "id": "277c056f-6",
+      "county": "43",
+      "apn": "09770136",
+      "street": "709 APPLAUSE PL",
+      "city": "SAN JOSE",
+      "zip": "95134",
+      "type": "Condo",
+      "price": 4000,
+      "beds": 2,
+      "baths": 2.0,
+      "sqft": 925,
+      "url": "https://bestproperty.appfolio.com/listings/detail/277c056f-6538-4a0d-a396-a661c6e119c1",
+      "photos": [
+        "https://images.cdn.appfolio.com/bestproperty/images/d61e4a78-b9a2-4b3b-83c8-6d7f44abaaec/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/c485ae30-c5fe-434f-bd0d-d50c5cf70fa2/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/b5d9f45d-2139-4041-bdb8-cffabd7ec18c/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/28f1fcda-f8e7-4f1f-8c7f-4df9e145845e/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/a421162f-6f11-4d8f-bef5-2805ec73c461/large.png",
+        "https://images.cdn.appfolio.com/bestproperty/images/5a0108e7-8dea-4d81-83a8-93182ab116f1/large.png"
+      ],
+      "listingAddress": "709 Applause Place, San Jose, CA 95134"
+    },
+    {
+      "id": "3ba80ef2-1",
+      "county": "01",
+      "apn": "519-1759-1",
+      "street": "45188 TOM BLALOCK ST #102",
+      "city": "FREMONT",
+      "zip": "94539",
+      "type": "Condo",
+      "price": 5600,
+      "beds": 4,
+      "baths": 4.0,
+      "sqft": 2700,
+      "url": "https://legacypg.appfolio.com/listings/detail/3ba80ef2-1cc6-4f92-9fe5-c9f3d93eb944",
+      "photos": [
+        "https://images.cdn.appfolio.com/legacypg/images/bac16d22-4286-466d-a354-529d3b10aa98/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/785f58e1-d763-4f0e-9cce-3d5fe9af4d6c/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/c97fa587-03d9-4139-b888-d48529e8a552/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/34320772-b50c-48c7-95f7-fce250119c7f/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/9d7aadee-4c9b-4185-9774-7a2744de0f6f/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/b28150e4-f8f4-481f-9070-bfc30881719f/large.jpg"
+      ],
+      "listingAddress": "45188 Tom Blalock St, # 102, Fremont, CA 94539"
+    },
+    {
+      "id": "f3becfcb-5",
+      "county": "01",
+      "apn": "49-1531-320",
+      "street": "6363 CHRISTIE AVE #1714",
+      "city": "EMERYVILLE",
+      "zip": "94608",
+      "type": "Condo",
+      "price": 2695,
+      "beds": 1,
+      "baths": 1.0,
+      "sqft": 768,
+      "url": "https://utopiamanagement.appfolio.com/listings/detail/f3becfcb-54ed-4192-94b2-2c6a8f34095e",
+      "photos": [
+        "https://images.cdn.appfolio.com/utopiamanagement/images/ed90e490-e201-4b20-8406-2e4b33a0766b/large.jpg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/b1340932-ccb0-4bb6-9f47-6fe3763f6e83/large.jpg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/a23d9ea9-adef-4581-9641-3553557f8004/large.jpg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/9f15d5f6-4fcc-4371-8c59-fe706d1e5496/large.jpg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/20fc6b38-a9de-413a-8e38-0ebca0859585/large.jpg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/e52d8b2f-f60f-4145-b3cb-a7e5a2e88ffa/large.jpg"
+      ],
+      "listingAddress": "6363 Christie Ave #1714, Emeryville, CA 94608",
+      "availableFrom": "2027-02-02"
+    },
+    {
+      "id": "9b66bc72-0",
+      "county": "43",
+      "apn": "22473021",
+      "street": "2250 MONROE ST #109",
+      "city": "SANTA CLARA",
+      "zip": "95050",
+      "type": "Condo",
+      "price": 3550,
+      "beds": 2,
+      "baths": 2.0,
+      "sqft": 913,
+      "url": "https://utopiamanagement.appfolio.com/listings/detail/9b66bc72-0458-485a-aa67-c833ba9f5fef",
+      "photos": [
+        "https://images.cdn.appfolio.com/utopiamanagement/images/a7e93232-140d-4d74-be8b-eda7f0bdf799/large.jpeg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/7c084369-b9b9-4e9f-b634-9d322e7a4c17/large.jpg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/bdd36b43-7429-489c-8cb2-c45f7bda7d62/large.jpeg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/c57a1020-31ba-4e69-b073-b17c5e68b4b1/large.jpeg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/fce9f74b-6d1f-4cba-8514-1428a0c91afc/large.jpeg",
+        "https://images.cdn.appfolio.com/utopiamanagement/images/8597e80d-f291-4527-afa7-8fdf6bda4043/large.jpeg"
+      ],
+      "listingAddress": "2250 Monroe St #109, Santa Clara, CA 95050"
+    },
+    {
+      "id": "ae6c05ea-5",
+      "county": "43",
+      "apn": "22430015",
+      "street": "1893 STARDUST CT",
+      "city": "SANTA CLARA",
+      "zip": "95050",
+      "type": "Duplex",
+      "price": 3600,
+      "beds": 2,
+      "baths": 1.0,
+      "sqft": 1100,
+      "url": "https://legacypg.appfolio.com/listings/detail/ae6c05ea-5536-4662-873d-f4032193ae04",
+      "photos": [
+        "https://images.cdn.appfolio.com/legacypg/images/68136e4d-2831-4ab7-9fb0-682183f0cfd6/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/9ce92ffb-0ad2-4426-8d69-2628575ff5eb/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/0303dc00-fd1f-46e6-be9c-e12c4da26baa/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/ca62b771-c3e1-4066-b792-918c27e56793/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/d6cc98b3-2be0-413c-93bf-701d3c9f445a/large.jpg",
+        "https://images.cdn.appfolio.com/legacypg/images/5b3d1157-aed2-4b7b-916c-eb1a68c260c2/large.jpg"
+      ],
+      "listingAddress": "1893 Stardust Ct, Santa Clara, CA 95050"
     }
   ]
 }

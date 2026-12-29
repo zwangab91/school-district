@@ -4,6 +4,7 @@ import { unpackData } from "../src/lib/data.ts";
 import { addressShard, type ParcelRow } from "../src/lib/parcels.ts";
 import { assignments } from "../src/lib/districts.ts";
 import inventory from "../src/data/rentals.json" with { type: "json" };
+import { listingParcel } from "./listing-parcel.ts";
 
 // Generate the small index used by map pins. Use the same public shard and
 // TRA as a typed address search. A drifted listing must be reviewed again.
@@ -21,22 +22,10 @@ for (const home of inventory.items) {
   );
   const group = home.county === "49" ? "sonoma" : "addresses";
   const bytes = await readFile("public/records/" + group + "/" + shard + ".gz");
-  const candidates = (
-    await unpackData<ParcelRow[]>(Uint8Array.from(bytes).buffer)
-  ).filter(
-    (p) =>
-      p[0] === home.county &&
-      p[3] === home.street &&
-      p[4] === home.city &&
-      (!p[5] || home.zip === p[5]),
+  const parcel = listingParcel(
+    home,
+    await unpackData<ParcelRow[]>(Uint8Array.from(bytes).buffer),
   );
-  assert.equal(
-    candidates.length,
-    1,
-    "Ambiguous or missing parcel for " + home.street,
-  );
-  const [parcel] = candidates;
-  assert.equal(parcel[1], home.apn, home.street);
   assert(assignments(parcel[0], parcel[2]).length > 0);
   rows[home.county + ":" + home.apn] = parcel;
 }

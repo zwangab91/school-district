@@ -8,7 +8,7 @@ const button = (page: Page, name: string) =>
 const link = "/?compare=west&compare=cielo";
 
 test.beforeEach(async ({ page }) => {
-  await page.route("https://**", (r) => r.abort());
+  await page.route(/^https:\/\//, (r) => r.abort());
   page.on("pageerror", (e) => {
     throw e;
   });

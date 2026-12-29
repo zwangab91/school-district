@@ -14,6 +14,9 @@ import cameras from "../src/data/navigation.json" with { type: "json" };
 import { zipArea } from "../src/lib/navigation.ts";
 import { parcelRecord, stateRecord } from "../src/lib/sources.ts";
 import { rolls } from "../src/lib/parcels.ts";
+import { listingParcel } from "../scripts/listing-parcel.ts";
+import type { ParcelRow } from "../src/lib/parcels.ts";
+import inventory from "../src/data/rentals.json" with { type: "json" };
 
 test("cities, towns, communities and postal navigation have distinct search labels", () => {
   assert.equal(places.length, 223);
@@ -45,7 +48,9 @@ test("cities, towns, communities and postal navigation have distinct search labe
 });
 
 test("every rental has an identifiable source and district records independent of listing claims", () => {
-  assert.equal(homes.length, 130);
+  assert.equal(homes.length, 170);
+  assert.equal(new Set(homes.map((h) => h.parcel.id)).size, 160);
+  assert.equal(new Set(homes.map((h) => h.county + ":" + h.city)).size, 34);
   assert.equal(new Set(homes.map((h) => h.id)).size, homes.length);
   for (const h of homes) {
     assert.equal(h.parcel.apn, h.apn);
@@ -53,6 +58,14 @@ test("every rental has an identifiable source and district records independent o
     assert(h.parcel.assignments.length >= 1);
     assert(homeTypes.includes(h.type));
     assert.equal(new URL(h.url).protocol, "https:");
+    assert.equal(new Set(h.photos).size, h.photos.length);
+    if (h.availableFrom) {
+      assert.equal(
+        new Date(h.availableFrom).toISOString().slice(0, 10),
+        h.availableFrom,
+      );
+      assert(h.availableFrom > inventory.captured);
+    }
     assert(
       h.photos.length > 0 &&
         h.photos.every((url) => new URL(url).protocol === "https:"),
@@ -64,6 +77,54 @@ test("every rental has an identifiable source and district records independent o
     );
     assert(h.price > 0 && h.sqft > 0 && h.baths > 0 && h.beds >= 0);
   }
+});
+
+test("rental links reject conflicting addresses, building rows alongside condos and changed APNs", () => {
+  const home = {
+    listingAddress: "123 Main Street, Apt 9, Oakland, CA 94607",
+    county: "01",
+    apn: "10-5",
+    street: "123 MAIN ST",
+    city: "OAKLAND",
+    zip: "94607",
+    unit: "9",
+  };
+  const building: ParcelRow = [
+    home.county,
+    home.apn,
+    "001000",
+    home.street,
+    home.city,
+    home.zip,
+    0,
+    0,
+    0,
+  ];
+  const condo: ParcelRow = [...building];
+  condo[1] = "10-6";
+  condo[3] += " #8";
+  assert.equal(listingParcel(home, [building]), building);
+  assert.throws(() => listingParcel(home, [building, condo]), /separate unit/);
+  assert.throws(
+    () => listingParcel({ ...home, unit: "8" }, [building]),
+    /address changed/,
+  );
+  assert.throws(() => listingParcel({ ...home, zip: "94608" }, [building]));
+  assert.throws(() => listingParcel({ ...home, apn: "10-4" }, [building]));
+  assert.throws(() =>
+    listingParcel(
+      { ...home, street: condo[3], unit: undefined, apn: condo[1] },
+      [building, condo],
+    ),
+  );
+  condo[3] = "123 MAIN ST #9";
+  assert.equal(
+    listingParcel(
+      { ...home, street: condo[3], unit: undefined, apn: condo[1] },
+      [building, condo],
+    ),
+    condo,
+  );
 });
 
 test("multiple grade combinations and inclusive filter endpoints", () => {

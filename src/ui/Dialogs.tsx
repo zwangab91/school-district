@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { levels, type District, type Level } from "../lib/districts.ts";
 import { type Modal, type SavedSearch, type Home } from "../lib/homes.ts";
-import { Photo, type HomeActions } from "./Results.tsx";
+import { Photo, usePhotoSwipe, type HomeActions } from "./Results.tsx";
 import { AreaLookup, DistrictProfile, Record, Sources } from "./Records.tsx";
 import { officials } from "../lib/sources.ts";
 import type { Pair } from "../lib/comparison.ts";
@@ -184,6 +184,7 @@ function Gallery({ home, first }: { home: Home; first: number }) {
   const total = home.photos.length;
   const prev = () => change((n) => (n - 1 + total) % total),
     next = () => change((n) => (n + 1) % total);
+  const swipe = usePhotoSwipe((delta) => (delta > 0 ? next() : prev()));
   useLayoutEffect(() => {
     const handle = (e: KeyboardEvent) => {
       if (e.key === "ArrowRight") next();
@@ -193,7 +194,7 @@ function Gallery({ home, first }: { home: Home; first: number }) {
     return () => window.removeEventListener("keydown", handle);
   });
   return (
-    <div className="gallery-photos">
+    <div className="gallery-photos" {...swipe}>
       <Photo home={home} index={index} key={index} eager />
       {total > 1 && (
         <>

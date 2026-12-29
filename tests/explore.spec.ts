@@ -14,7 +14,7 @@ async function search(page: Page, q: string) {
 test.beforeEach(async ({ page }) => {
   // Even with the property manager CDNs unavailable all records, map streets,
   // filters and saved items should work from the production build.
-  await page.route("https://**", (request) => request.abort());
+  await page.route(/^https:\/\//, (request) => request.abort());
   page.on("pageerror", (e) => {
     throw e;
   });
@@ -128,6 +128,44 @@ test("a price pin, property details, direct records and stable back navigation",
   await button(page, "Back to results").click();
   await expect(page.locator(".price-pin")).toHaveCount(before);
   await expect(page).toHaveURL(/\/$/);
+});
+
+test("rental dates, unit evidence and mobile galleries survive unavailable photos", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 680 });
+  await page.goto("/?home=83f36589-c");
+  await expect(page.locator(".detail .rental-date")).toHaveText(
+    "From Jan 2, 2027",
+  );
+  await expect(page.locator(".detail .district-summary")).toContainText(
+    "doesn’t list unit 11 separately",
+  );
+  await expect(page.locator(".detail .trail")).toContainText("29917021");
+  const cover = button(page, "Open photo gallery, 1 / 6");
+  await cover.click();
+  const photos = page.locator(".gallery-photos");
+  const progress = photos.locator('[aria-live="polite"]');
+  await expect(photos.locator(".photo-unavailable")).toBeVisible();
+  await expect(progress).toHaveText("1 of 6");
+  const swipe = async (x: number, y: number) => {
+    await photos.dispatchEvent("touchstart", {
+      touches: [{ identifier: 1, clientX: 230, clientY: 260 }],
+    });
+    await photos.dispatchEvent("touchend", {
+      changedTouches: [{ identifier: 1, clientX: x, clientY: y }],
+    });
+  };
+  await swipe(155, 375);
+  await expect(progress).toHaveText("1 of 6");
+  await swipe(85, 279);
+  await expect(progress).toHaveText("2 of 6");
+  await page.keyboard.press("ArrowLeft");
+  await expect(progress).toHaveText("1 of 6");
+  await photos.getByRole("button", { name: "Previous photo" }).click();
+  await expect(progress).toHaveText("6 of 6");
+  await page.keyboard.press("Escape");
+  await expect(cover).toBeFocused();
 });
 
 test("address or APN lookup resolves a county record, never a nearby match", async ({

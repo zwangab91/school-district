@@ -601,13 +601,23 @@ button.wide {
   right: 14px;
   margin: 0;
 }
-.gallery-photos > img {
+.gallery-photos,
+.carousel {
+  touch-action: pan-y pinch-zoom;
+}
+.gallery-photos > img,
+.gallery-photos > .photo-unavailable {
   width: 100%;
   height: min(72dvh, 750px);
   object-fit: contain;
+  color: #e1eeef;
+}
+.gallery-photos > div:last-child span {
+  white-space: nowrap;
 }
 .gallery-photos > div:last-child {
   padding: 18px 24px;
+  gap: 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;

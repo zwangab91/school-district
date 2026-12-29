@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
-  await page.route("https://**", (r) => r.abort());
+  await page.route(/^https:\/\//, (r) => r.abort());
 });
 
 test("in-view home counts match pins without covering map or list controls", async ({

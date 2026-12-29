@@ -13,7 +13,7 @@ async function scan(page: Page) {
 }
 
 test.beforeEach(async ({ page }) => {
-  await page.route("https://**", (route) => route.abort());
+  await page.route(/^https:\/\//, (route) => route.abort());
   await page.goto("/");
   await expect(page.locator(".map-label").first()).toBeVisible();
 });

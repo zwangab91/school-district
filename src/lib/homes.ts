@@ -13,14 +13,15 @@ import {
   type Level,
 } from "./districts.ts";
 
-export const snapshot = new Date(
-  inventory.captured + "T12:00:00Z",
-).toLocaleDateString("en-US", {
-  year: "numeric",
-  month: "short",
-  day: "numeric",
-  timeZone: "UTC",
-});
+export function rentalDate(date: string) {
+  return new Date(date + "T12:00:00Z").toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+export const snapshot = rentalDate(inventory.captured);
 export const homeTypes = ["Apartment", "House", "Townhouse", "Condo", "Duplex"];
 const parcels = records as unknown as Record<string, ParcelRow>;
 

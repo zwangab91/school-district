@@ -719,9 +719,23 @@ span.price {
   align-content: center;
   justify-items: center;
   gap: 9px;
-  color: #62747b;
+  color: #485c69;
   font-size: 13px;
   font-weight: 500;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.saved-home .photo-unavailable,
+.preview-card .photo-unavailable {
+  background: #eef1f0;
+}
+.saved-home .photo-unavailable span,
+.preview-card .photo-unavailable span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 .carousel .save-heart {
   position: absolute;
@@ -747,8 +761,9 @@ span.price {
 .save-heart:hover {
   background: white;
 }
-.waitlist {
+.rental-date {
   position: absolute;
+  pointer-events: none;
   top: 13px;
   left: 11px;
   font-size: 12px;

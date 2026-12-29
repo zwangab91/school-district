@@ -1,4 +1,10 @@
-import { useEffect, useState, useRef, type ReactNode } from "react";
+import {
+  useEffect,
+  useState,
+  useRef,
+  type ReactNode,
+  type TouchEvent,
+} from "react";
 import {
   ArrowDownUp,
   ChevronDown,
@@ -24,6 +30,7 @@ import {
 import {
   money,
   count,
+  rentalDate,
   snapshot,
   sorts,
   hasFilters,
@@ -101,6 +108,31 @@ export function SaveHeart({
     </button>
   );
 }
+export function usePhotoSwipe(step: (delta: number) => void) {
+  const start = useRef<{ x: number; y: number } | null>(null);
+  return {
+    onTouchStart(e: TouchEvent) {
+      const first = e.touches[0];
+      start.current =
+        e.touches.length === 1 ? { x: first.clientX, y: first.clientY } : null;
+    },
+    onTouchCancel() {
+      start.current = null;
+    },
+    onTouchEnd(e: TouchEvent) {
+      const first = start.current;
+      start.current = null;
+      if (!first || e.touches.length || !e.changedTouches.length) return;
+      const end = e.changedTouches[0];
+      const distance = end.clientX - first.x;
+      if (
+        Math.abs(distance) > Math.max(45, Math.abs(end.clientY - first.y) * 1.4)
+      ) {
+        step(distance > 0 ? -1 : 1);
+      }
+    },
+  };
+}
 export function Carousel({
   home,
   actions,
@@ -115,19 +147,9 @@ export function Carousel({
   const [index, setIndex] = useState(0);
   const n = home.photos.length;
   const step = (delta: number) => setIndex((i) => (i + delta + n) % n);
-  const touch = useRef<number | undefined>(undefined);
+  const swipe = usePhotoSwipe(step);
   return (
-    <div
-      className={"carousel" + (detail ? " detailed" : "")}
-      onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
-      onTouchEnd={(e) => {
-        if (touch.current !== undefined) {
-          const distance = e.changedTouches[0].clientX - touch.current;
-          if (Math.abs(distance) > 45) step(distance > 0 ? -1 : 1);
-          touch.current = undefined;
-        }
-      }}
-    >
+    <div className={"carousel" + (detail ? " detailed" : "")} {...swipe}>
       <Photo home={home} key={index} index={index} eager={detail || eager} />
       {detail ? (
         <button
@@ -151,7 +173,11 @@ export function Carousel({
           <SaveHeart home={home} actions={actions} />
         </>
       )}
-      {home.waitlist && <span className="waitlist">Waitlist</span>}
+      {home.availableFrom && (
+        <time className="rental-date" dateTime={home.availableFrom}>
+          From {rentalDate(home.availableFrom)}
+        </time>
+      )}
       {n > 1 && (
         <>
           <button
