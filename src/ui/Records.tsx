@@ -49,6 +49,7 @@ import {
 } from "../lib/sources.ts";
 import { districtColor } from "../map/areas.ts";
 import { conflict, RecordCheck, type Checks } from "./RecordCheck.tsx";
+import type { StreetExcerpt } from "../lib/streetGuides.ts";
 
 export function Link({
   url,
@@ -189,6 +190,27 @@ function EnrollmentLink({ d }: { d: District }) {
     </Link>
   );
 }
+export function GuideLink({
+  url,
+  label,
+  excerpt,
+}: {
+  url: string;
+  label: string;
+  excerpt?: StreetExcerpt;
+}) {
+  const link = <Link url={url}>{label}</Link>;
+  if (!excerpt) return link;
+  return (
+    <div className={"guide-reference" + (excerpt.caution ? " caution" : "")}>
+      {link}
+      <span>
+        {excerpt.caution ? "Guide exception" : "Printed range"} · {excerpt.zip}
+      </span>
+      <strong>{excerpt.text}</strong>
+    </div>
+  );
+}
 function SchoolLinks({
   district,
   parcel,
@@ -196,10 +218,8 @@ function SchoolLinks({
   district: District;
   parcel?: Parcel;
 }) {
-  return schoolTools(district, parcel).map(({ url, label }) => (
-    <Link key={url} url={url}>
-      {label}
-    </Link>
+  return schoolTools(district, parcel).map((tool) => (
+    <GuideLink key={tool.url} {...tool} />
   ));
 }
 export function GradeRows({ rows }: { rows: Assignment[] }) {

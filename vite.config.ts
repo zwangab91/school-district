@@ -85,7 +85,16 @@ export default defineConfig({
               name: "cartography",
               test: /node_modules\/(leaflet|protomaps-leaflet|pmtiles|@protomaps)/,
             },
-            { name: "records", test: /src\/data\// },
+            // A new rental snapshot should not invalidate the much larger
+            // county and district tables in the browser cache.
+            {
+              name: "rentals",
+              test: /src\/data\/(?:rentals|listing-parcels)\.json/,
+            },
+            {
+              name: "records",
+              test: /src\/data\/(?!rentals\.json|listing-parcels\.json)/,
+            },
           ],
         },
       },

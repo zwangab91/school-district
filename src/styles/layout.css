@@ -133,12 +133,23 @@
   overscroll-behavior: contain;
 }
 .suggest-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
   font-size: 12px;
   color: var(--muted);
   font-weight: 700;
   letter-spacing: 0.055em;
   text-transform: uppercase;
   margin: 11px 12px 7px;
+}
+.suggest-heading .text-link {
+  font-size: 13px;
+  letter-spacing: normal;
+  text-transform: none;
+  min-height: 26px;
 }
 .suggestion,
 .mode-options button,

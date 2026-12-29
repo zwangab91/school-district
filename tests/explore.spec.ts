@@ -147,7 +147,7 @@ test("address or APN lookup resolves a county record, never a nearby match", asy
   await page.getByRole("option").filter({ hasText: "200 Hollis Ave" }).click();
   await expect(page.locator(".parcel-info")).toContainText("30539002");
   await search(page, "831 Not A Known Street, San Mateo");
-  await expect(page.getByText("No matching records")).toBeVisible();
+  await expect(page.getByText("Check with San Mateo County")).toBeVisible();
   await expect(page.getByRole("option")).toHaveCount(0);
   await expect(
     page.getByRole("link", { name: /School district locator/ }),
@@ -161,6 +161,49 @@ test("address or APN lookup resolves a county record, never a nearby match", asy
     .getByText("Look up a tax rate area")
     .click();
   await expect(page.locator("dialog select")).toHaveValue("41");
+});
+
+test("district guide excerpts point to the original pages without proposing a property", async ({
+  page,
+  context,
+}) => {
+  await page.setViewportSize({ width: 320, height: 650 });
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  const address = "8 Brumiss Terrace, Daly City, CA 94014";
+  await search(page, address);
+  const excerpt = page.locator(".search-note .guide-reference");
+  await expect(excerpt).toContainText("1 THROUGH 7 ODD (#8 IS SFUSD)");
+  await expect(excerpt.getByRole("link")).toHaveAttribute(
+    "href",
+    /www\.jsd\.k12\.ca\.us.*\.pdf#page=5$/,
+  );
+  await expect(page.getByRole("option")).toHaveCount(0);
+  await expect(excerpt).toBeInViewport();
+  await button(page, "Copy address").click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toEqual(
+    address,
+  );
+  await search(page, "499 Abbot Avenue, Daly City CA 94014");
+  await expect(excerpt).toContainText("NOT ACCOUNTED FOR");
+  await search(page, "225 Abbot Avenue, Daly City CA 94014");
+  await expect(excerpt).toContainText("1 THRU 489");
+  await expect(excerpt).not.toContainText("NOT ACCOUNTED FOR");
+  await search(page, "225 Abbot Avenue, Daly City CA 94015");
+  await expect(page.getByText("Check with San Mateo County")).toBeVisible();
+  await expect(page.locator(".search-note .guide-reference")).toHaveCount(0);
+  await page.goto("/?home=72846fa9-d");
+  const addressRange = page.locator(".detail .guide-reference");
+  await expect(addressRange).toContainText(
+    "S Sunset Ave · 472–677 · side code B",
+  );
+  await addressRange.scrollIntoViewIfNeeded();
+  await expect(addressRange.getByRole("link")).toHaveAttribute(
+    "href",
+    /\.pdf#page=23$/,
+  );
+  expect(
+    await addressRange.evaluate((d) => d.scrollWidth <= d.clientWidth),
+  ).toBe(true);
 });
 
 test("a pasted query waits for its own result and discloses an unavailable ZIP", async ({

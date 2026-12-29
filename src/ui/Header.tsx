@@ -13,6 +13,8 @@ import {
   Compass,
   Bookmark,
   BookOpenText,
+  Copy,
+  Check,
 } from "lucide-react";
 import { counties, districtOptions, type District } from "../lib/districts.ts";
 import {
@@ -31,12 +33,13 @@ import {
   isParcelQuery,
   addressMatch,
   addressQuery,
+  rolls,
   type Parcel,
 } from "../lib/parcels.ts";
 import { authorityHint } from "../lib/enrollment.ts";
 import { zipArea } from "../lib/navigation.ts";
 import { agency, education } from "../lib/sources.ts";
-import { Link } from "./Records.tsx";
+import { GuideLink, Link } from "./Records.tsx";
 
 export interface Navigation {
   area: (area: SearchArea) => void;
@@ -67,6 +70,7 @@ function Search({ name, go }: { name: string; go: Navigation }) {
   const submitted = useRef("");
   const [limit, setLimit] = useState(8);
   const [retry, setRetry] = useState(0);
+  const [copiedQuery, setCopiedQuery] = useState("");
   const container = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const q = query.trim(),
@@ -82,6 +86,7 @@ function Search({ name, go }: { name: string; go: Navigation }) {
 
   function close() {
     setOpen(false);
+    setCopiedQuery("");
     setQuery("");
     setIndex(-1);
     submitted.current = "";
@@ -229,6 +234,18 @@ function Search({ name, go }: { name: string; go: Navigation }) {
     go.modal({ kind: "area", county: hint?.county });
   }
   const visible = options.slice(0, limit);
+  const manualCounty = hint && !rolls[hint.county];
+  async function copyAddress() {
+    try {
+      await navigator.clipboard.writeText(q);
+      setCopiedQuery(q);
+    } catch {
+      if (input.current?.value.trim() === q) {
+        input.current.focus();
+        input.current.select();
+      }
+    }
+  }
   function submitLookup() {
     if (status === "loading") {
       submitted.current = q;
@@ -336,6 +353,14 @@ function Search({ name, go }: { name: string; go: Navigation }) {
         >
           <div className="suggest-heading">
             {q ? "Search results" : "Explore the Bay Area"}
+            {status === "ready" && !visible.length && hint && (
+              <button className="text-link" onClick={copyAddress}>
+                {copiedQuery === q ? <Check size={14} /> : <Copy size={14} />}
+                <span aria-live="polite">
+                  {copiedQuery === q ? "Address copied" : "Copy address"}
+                </span>
+              </button>
+            )}
           </div>
           <div
             id="search-options"
@@ -391,15 +416,28 @@ function Search({ name, go }: { name: string; go: Navigation }) {
             )}
             {status === "ready" && !visible.length && (
               <div className="search-note">
-                <b>No matching records</b>
+                <b>
+                  {manualCounty
+                    ? "Check with " + counties[hint.county].name + " County"
+                    : "No matching records"}
+                </b>
                 {hint ? (
                   <>
                     <p>
-                      For {counties[hint.county].name} County, check the
-                      official resources below or use a tax rate area from the
-                      county.
+                      {hint.guide ? (
+                        "This county’s parcels aren’t in Nestline. Check the 2026–27 guide and confirm residence with the county."
+                      ) : manualCounty ? (
+                        "This county’s parcels aren’t in Nestline. Use a county lookup or enter the tax rate area from your tax bill."
+                      ) : (
+                        <>
+                          For {counties[hint.county].name} County, check the
+                          official resources below or use a tax rate area from
+                          the county.
+                        </>
+                      )}
                     </p>
                     <div className="link-stack">
+                      {hint.guide && <GuideLink {...hint.guide} />}
                       {education[hint.county].tool && (
                         <Link url={education[hint.county].tool!.url}>
                           {education[hint.county].tool!.label}
@@ -411,16 +449,7 @@ function Search({ name, go }: { name: string; go: Navigation }) {
                       <Link url={agency[hint.county].url}>
                         County property records
                       </Link>
-                      {hint.guide && (
-                        <Link url={hint.guide.url}>{hint.guide.label}</Link>
-                      )}
                     </div>
-                    {hint.guide && (
-                      <p>
-                        Street reference only. Check the number range and side
-                        of the street.
-                      </p>
-                    )}
                   </>
                 ) : byAddress && parsed.unit ? (
                   <p>

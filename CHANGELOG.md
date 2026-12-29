@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.0 · 2026-12-29
+
+- Add street references and caution notes from district-published PDFs. Point to the printed page and keep overlapping, ambiguous and incomplete rows out of the range preview. No campus assignments enter the index.
+- Explain when a county lookup is required, offer local address copying and show an appropriate San Mateo County tool from unsupported address searches.
+- Split rental data from the public record tables in the production build.
+
 ## 0.12.0 · 2026-12-29
 
 - Link all 166 agencies to a local enrollment, residency, schools or contact page. Label county directory entries separately and give 45 districts a direct path to a school tool.

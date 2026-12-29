@@ -3,11 +3,17 @@ import locators from "../data/locators.json" with { type: "json" };
 import pages from "../data/guide-pages.json" with { type: "json" };
 import { localities } from "./navigation.ts";
 import { counties, type District } from "./districts.ts";
-import { key, type Parcel } from "./parcels.ts";
+import { addressQuery, key, type Parcel } from "./parcels.ts";
+import {
+  alumReference,
+  jeffersonReference,
+  type StreetExcerpt,
+} from "./streetGuides.ts";
 
 interface SchoolTool {
   label: string;
   url: string;
+  excerpt?: StreetExcerpt;
 }
 
 // The same education agency may have different tax codes across counties.
@@ -67,12 +73,6 @@ const byCity = [
     token: key(data.name + " County"),
   })),
 ].sort((a, b) => b.token.length - a.token.length);
-const jefferson = new Map(
-  Object.entries(guides["4168916"]).map(([street, page]) => [
-    key(street),
-    page,
-  ]),
-);
 export function authorityHint(input: string) {
   if (!/^\d+\S*\s+/.test(input)) return;
   const text = key(input).replace(/ \d{5}(?: \d{4})?$/, "");
@@ -80,16 +80,18 @@ export function authorityHint(input: string) {
   if (!hint) return;
   const street = text.slice(0, -hint.token.length - 1).replace(/^\d+ /, "");
   if (!street || !/\D/.test(street)) return;
-  const page =
+  const query = addressQuery(input);
+  const ref =
     hint.name === "Daly City" || hint.name === "Colma"
-      ? jefferson.get(street)
+      ? jeffersonReference(street, query.number, query.zip)
       : undefined;
   return {
     county: hint.county,
-    guide: page
+    guide: ref
       ? {
-          label: "Jefferson Elementary street guide · p. " + page,
-          url: tools["4168916"][0].url + "#page=" + page,
+          label: "Jefferson Elementary street guide · p. " + ref.page,
+          url: tools["4168916"][0].url + "#page=" + ref.page,
+          excerpt: ref.excerpt,
         }
       : undefined,
   };
@@ -114,10 +116,12 @@ function guidePage(d: District, p: Parcel) {
 export function schoolTools(d: District, p?: Parcel): SchoolTool[] {
   const links = tools[d.cds] ?? [];
   if (!p || !guides[d.cds]) return links;
-  const page = guidePage(d, p);
+  const ref = d.cds === "4369369" ? alumReference(p) : undefined;
+  const page = ref?.page ?? guidePage(d, p);
   if (!page) return links;
   return links.map(({ url, label }) => ({
     url: url + "#page=" + page,
     label: label + " · p. " + page,
+    excerpt: ref?.excerpt,
   }));
 }
