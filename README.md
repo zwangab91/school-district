@@ -33,7 +33,7 @@ npm run dev
 - Include the unit and city when searching an address. County files can omit ZIP codes. For example, **1969 California St, San Francisco, CA 94109** requires selecting a candidate after reviewing a ZIP notice. A conflicting recorded ZIP is rejected. **0649 016** finds this property by its San Francisco block and lot.
 - **Check tax records** is optional. It sends the parcel number to the county’s data service and the TRA to the state. It compares the recorded address and parcel identifiers, roll and active status where available, and the complete set of matching parent districts by type, code and name. On disagreement the affected results are hidden for the session until a successful check. An outage is shown separately. No request to an education office is sent.
 - Open **Data sources** to check coverage by county or enter a TRA from a tax bill. Try **San Mateo, 001-001** or **Sonoma, 138-000**. The latter splits grades 6–8 across two districts.
-- Hearts and saved searches persist in the current browser. Property links can be shared. The map does not send addresses to an external geocoder.
+- Heart a rental or a county property record to save it on this browser. Only a listing ID or a county and APN is saved for each home. Opening **Saved** reads that parcel again from the local snapshot. A failed read can be retried and a missing parcel can be removed. Saved searches keep the chosen area, map view, filters and grades. Property links can be shared. The map does not send addresses to an external geocoder.
 
 ## Build and test
 

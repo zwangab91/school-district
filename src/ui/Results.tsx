@@ -86,7 +86,7 @@ export function SaveHeart({
   home,
   actions,
 }: {
-  home: Home;
+  home: Pick<Home, "id" | "street">;
   actions: HomeActions;
 }) {
   const active = actions.saved.includes(home.id);

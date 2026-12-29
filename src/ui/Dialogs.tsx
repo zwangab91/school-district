@@ -5,30 +5,18 @@ import {
   ChevronLeft,
   ChevronRight,
   GraduationCap,
-  Heart,
   Layers,
-  Trash2,
   X,
 } from "lucide-react";
 import { levels, type District, type Level } from "../lib/districts.ts";
-import {
-  homesById,
-  type Modal,
-  type SavedSearch,
-  type Home,
-} from "../lib/homes.ts";
-import {
-  Photo,
-  Stats,
-  Price,
-  SaveHeart,
-  Empty,
-  type HomeActions,
-} from "./Results.tsx";
+import { type Modal, type SavedSearch, type Home } from "../lib/homes.ts";
+import { Photo, type HomeActions } from "./Results.tsx";
 import { AreaLookup, DistrictProfile, Record, Sources } from "./Records.tsx";
 import { officials } from "../lib/sources.ts";
 
-interface DialogProps {
+import { Saved } from "./Saved.tsx";
+
+export interface DialogProps {
   modal: Modal;
   close: () => void;
   actions: HomeActions;
@@ -275,118 +263,5 @@ function SaveSearch({
         Save search
       </button>
     </form>
-  );
-}
-function Saved({ searches, actions, onRestore, onRemove, close }: DialogProps) {
-  const [tab, choose] = useState(
-    actions.saved.length || !searches.length ? "homes" : "searches",
-  );
-  const [remove, ask] = useState("");
-  const stored = actions.saved
-    .map((id) => homesById.get(id))
-    .filter((h): h is Home => !!h);
-  return (
-    <div className="saved-items">
-      <h2 id="dialog-title">Saved</h2>
-      <div className="saved-tabs">
-        <button aria-pressed={tab === "homes"} onClick={() => choose("homes")}>
-          Homes ({stored.length})
-        </button>
-        <button
-          aria-pressed={tab === "searches"}
-          onClick={() => choose("searches")}
-        >
-          Searches ({searches.length})
-        </button>
-      </div>
-      {tab === "homes" &&
-        (stored.length ? (
-          stored.map((h) => (
-            <div key={h.id} className="saved-home">
-              <button
-                onClick={() => actions.inspect({ home: h, parcel: h.parcel })}
-              >
-                <Photo home={h} />
-                <div>
-                  <Price home={h} />
-                  <Stats home={h} />
-                  <span>
-                    {h.street}, {h.city}
-                  </span>
-                </div>
-              </button>
-              <SaveHeart home={h} actions={actions} />
-            </div>
-          ))
-        ) : (
-          <Empty
-            icon={<Heart />}
-            title="No saved homes yet"
-            message="Use the heart on a rental to save it here."
-          >
-            <button className="solid" onClick={close}>
-              Explore rentals
-            </button>
-          </Empty>
-        ))}
-      {tab === "searches" &&
-        (searches.length ? (
-          searches.map((s) => (
-            <div className="saved-query" key={s.id}>
-              <button onClick={() => onRestore(s)}>
-                <span className="large-icon">
-                  <Bookmark size={19} />
-                </span>
-                <span>
-                  {s.name}
-                  <small>
-                    {s.area.label} ·{" "}
-                    {s.levels.length
-                      ? s.levels
-                          .map((l) => levels.find((v) => v.id === l)?.grades)
-                          .join(", ")
-                      : "Boundaries off"}
-                  </small>
-                </span>
-              </button>
-              {remove === s.id ? (
-                <div>
-                  <button className="text-link" onClick={() => ask("")}>
-                    Keep
-                  </button>
-                  <button
-                    className="remove"
-                    onClick={() => {
-                      onRemove(s.id);
-                      ask("");
-                    }}
-                  >
-                    Remove
-                  </button>
-                </div>
-              ) : (
-                <button
-                  className="icon-control"
-                  aria-label={"Remove " + s.name}
-                  onClick={() => ask(s.id)}
-                >
-                  <Trash2 size={17} />
-                </button>
-              )}
-            </div>
-          ))
-        ) : (
-          <Empty
-            icon={<Bookmark />}
-            title="No saved searches"
-            message="Save a search to come back to the same map area and filters."
-          >
-            <button className="solid" onClick={close}>
-              Explore the map
-            </button>
-          </Empty>
-        ))}
-      <p className="fine-print">Saved on this device.</p>
-    </div>
   );
 }

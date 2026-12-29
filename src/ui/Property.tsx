@@ -55,7 +55,7 @@ export function Property({
             {copied ? <Check size={17} /> : <Link2 size={17} />}
             {copied ? "Copied" : "Copy link"}
           </button>
-          {h && <SaveHeart home={h} actions={actions} />}
+          <SaveHeart home={h ?? p} actions={actions} />
         </div>
       </div>
       <div className="detail-wrap">

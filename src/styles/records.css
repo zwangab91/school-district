@@ -640,11 +640,33 @@ button.wide {
   overflow-wrap: anywhere;
 }
 .saved-home img,
-.saved-home .photo-unavailable {
+.saved-home .photo-unavailable,
+.saved-home .parcel-icon {
   width: 110px;
   height: 84px;
+  flex: none;
   border-radius: 10px;
   object-fit: cover;
+}
+.saved-home .parcel-icon {
+  display: grid;
+  place-items: center;
+  color: var(--green);
+  background: var(--pale);
+}
+.saved-place small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 4px 0;
+}
+.saved-home.unavailable > div {
+  margin-right: auto;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.saved-home.unavailable .text-link {
+  font-size: 14px;
 }
 .saved-home span.price {
   font-size: 19px;

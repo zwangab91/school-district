@@ -16,7 +16,6 @@ import {
 } from "./lib/districts.ts";
 import {
   homes,
-  homesById,
   hasFilters,
   initialState,
   initialFilters,
@@ -31,30 +30,18 @@ import {
   type Modal,
   type SearchState,
   type View,
-  type SavedSearch,
   type Target,
 } from "./lib/homes.ts";
-import { findAPN } from "./lib/parcels.ts";
+import {
+  readSavedIds,
+  readSavedSearches,
+  resolveDetail,
+  stored,
+  store,
+} from "./lib/saved.ts";
 import "./styles/layout.css";
 import "./styles/records.css";
 import "./styles/mobile.css";
-
-function stored<T>(key: string) {
-  try {
-    const value = JSON.parse(localStorage.getItem("nestline." + key) ?? "[]");
-    return Array.isArray(value) ? (value as T[]) : [];
-  } catch {
-    return [];
-  }
-}
-function store(key: string, value: unknown) {
-  try {
-    localStorage.setItem("nestline." + key, JSON.stringify(value));
-    return true;
-  } catch {
-    return false;
-  }
-}
 
 function locationURL(detail: Detail | null) {
   const url = new URL(window.location.href);
@@ -80,14 +67,21 @@ export function App() {
   const [overview, setOverview] = useState(false);
   const [list, setList] = useState(false);
   const [hover, setHover] = useState("");
-  const [saved, setSaved] = useState(() =>
-    stored<string>("homes").filter((id) => homesById.has(id)),
-  );
+  const [saved, setSaved] = useState(() => readSavedIds(stored("homes")));
   const [searches, setSearches] = useState(() =>
-    stored<SavedSearch>("searches").filter(
-      (s) => s?.area?.target && s.filters && s.levels,
-    ),
+    readSavedSearches(stored("searches")),
   );
+  const routeRevision = useRef(0);
+  useEffect(() => {
+    function refresh(event: StorageEvent) {
+      if (event.key === null || event.key === "nestline.homes")
+        setSaved(readSavedIds(stored("homes")));
+      if (event.key === null || event.key === "nestline.searches")
+        setSearches(readSavedSearches(stored("searches")));
+    }
+    window.addEventListener("storage", refresh);
+    return () => window.removeEventListener("storage", refresh);
+  }, []);
   const [toast, setToast] = useState("");
   const returnTo = useRef<{
     camera: Target;
@@ -117,6 +111,7 @@ export function App() {
   useEffect(() => () => clearTimeout(noticeTimer.current), []);
 
   function resetUI() {
+    routeRevision.current++;
     setOverview(false);
     setExpanded(false);
     setList(false);
@@ -124,7 +119,8 @@ export function App() {
     setPopup(null);
     setHover("");
     returnTo.current = { camera: area.target, list: false };
-    if (detail) history.replaceState(null, "", locationURL(null));
+    if (detail || window.location.search)
+      history.replaceState(null, "", locationURL(null));
     scroller.current?.scrollTo(0, 0);
   }
   function start(s: SearchState, camera?: Target) {
@@ -154,6 +150,7 @@ export function App() {
     );
   }
   function inspect(d: Detail) {
+    routeRevision.current++;
     setOverview(false);
     if (!detail) {
       const focus = document.activeElement;
@@ -210,28 +207,43 @@ export function App() {
   }
 
   useEffect(() => {
-    let revision = 0;
     async function route() {
-      const ticket = ++revision;
+      const ticket = ++routeRevision.current;
       setPopup(null);
-      const { searchParams: params } = new URL(window.location.href);
-      const h = homesById.get(params.get("home") ?? "");
+      const params = new URLSearchParams(window.location.search);
       const county = params.get("county"),
-        apn = params.get("apn");
-      let d: Detail | undefined = h ? { home: h, parcel: h.parcel } : undefined;
-      if (!h && apn && county) {
-        try {
-          const found = (await findAPN(apn)).find(
-            (p) => p.county === county && p.apn === apn,
-          );
-          if (found) d = { parcel: found };
-        } catch {
-          if (ticket === revision)
-            notify("Could not load this parcel. Please try again.");
-          return;
+        apn = params.get("apn"),
+        home = params.get("home");
+      const single = ["home", "county", "apn"].every(
+        (k) => params.getAll(k).length <= 1,
+      );
+      const requested = home !== null || apn !== null || county !== null;
+      let d: Detail | undefined;
+      try {
+        if (
+          single &&
+          home &&
+          county === null &&
+          apn === null &&
+          !home.includes(":")
+        )
+          d = await resolveDetail(home);
+        else if (
+          single &&
+          county &&
+          apn &&
+          !county.includes(":") &&
+          home === null
+        )
+          d = await resolveDetail(county + ":" + apn);
+      } catch {
+        if (ticket === routeRevision.current) {
+          closeDetail();
+          notify("Could not load this parcel. Please try again.");
         }
+        return;
       }
-      if (ticket !== revision) return;
+      if (ticket !== routeRevision.current) return;
       if (d) {
         setOverview(false);
         setDetail(d);
@@ -239,15 +251,14 @@ export function App() {
         setList(true);
         setCopied(false);
       } else {
-        if (apn || params.has("home"))
-          notify("This property is outside the current snapshot.");
+        if (requested) notify("This property is outside the current snapshot.");
         closeDetail();
       }
     }
     void route();
     window.addEventListener("popstate", route);
     return () => {
-      revision++;
+      routeRevision.current++;
       window.removeEventListener("popstate", route);
     };
   }, [notify]);
@@ -299,7 +310,9 @@ export function App() {
         ? prev
           ? "Removed from saved homes"
           : "Home saved"
-        : "Saved for this session only",
+        : prev
+          ? "Removed for this session only"
+          : "Saved for this session only",
     );
   }
   function saveSearch(name: string) {
@@ -314,15 +327,20 @@ export function App() {
     ];
     setSearches(next);
     notify(
-      store("searches", next) ? "Search saved" : "Saved for this session only",
+      store("searches", next)
+        ? "Search saved"
+        : "Saved for this session only",
     );
     setPopup(null);
   }
   function removeSearch(id: string) {
     const next = searches.filter((s) => s.id !== id);
     setSearches(next);
-    store("searches", next);
-    notify("Search removed");
+    notify(
+      store("searches", next)
+        ? "Search removed"
+        : "Removed for this session only",
+    );
   }
   const onView = useCallback(
     (v: View) => {

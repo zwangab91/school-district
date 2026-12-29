@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.0 · 2026-12-29
+
+- Save any indexed county parcel alongside rentals. Store only the identifying key and read the current property record on demand.
+- Synchronize saved homes and searches across tabs. Handle unavailable parcels, failed reads, invalid stored searches and delayed parcel links.
+
 ## 0.9.0 · 2026-12-29
 
 - Connect every county to the board clerk or records process. Add direct links to 17 Marin County boundary descriptions and 17 corresponding reference maps. Check their publications before rebuilding.

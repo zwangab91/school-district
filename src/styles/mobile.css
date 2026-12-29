@@ -640,7 +640,9 @@
   .gallery-photos > div:last-child {
     padding-inline: 15px;
   }
-  .saved-home img {
+  .saved-home img,
+  .saved-home .photo-unavailable,
+  .saved-home .parcel-icon {
     width: 76px;
     height: 74px;
   }
