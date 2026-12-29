@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.0 · 2026-12-29
+
+- Expand the rental snapshot to 216 listings on 206 parcels in 54 communities across all nine Bay Area counties. Require the same primary county property record as address search. Keep the 40 new rentals free of stored district assignments.
+- Check both Marin County address sources on request. A mismatch hides any address-specific district guide. For Contra Costa rentals, update the card, grade rows, district filters and comparison only after both the bill and state check succeed.
+- Add local enrollment guidance for the two Campbell districts and Tamalpais Union High. Extend the opt-in live audit to Marin addresses and Contra Costa rental bills.
+
 ## 0.23.0 · 2026-12-29
 
 - Link 8,152 unique Marin primary addresses to exact pages in Ross Valley School District’s 2024 residence list. Show the registration guidance and county education office documents alongside the records. Leave school placement and tax areas independent of this reference.

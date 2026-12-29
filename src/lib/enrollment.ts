@@ -76,8 +76,14 @@ const placementNotes: Partial<Record<keyof typeof locators, string>> = {
     "Fremont may place students at another school if a grade is full. Some new developments have no designated school.",
   "0175093":
     "If the neighborhood school is full, Dublin may offer a place at another school.",
+  "2165482":
+    "Tamalpais Union High lists an exception for Larkspur Landing. Confirm your full address with the district.",
   "3868478":
     "Elementary attendance areas can affect placement. San Francisco has no geographic attendance areas for middle or high school.",
+  "4369393":
+    "Campbell Union has special enrollment conditions for TK–8 schools. Ask enrollment staff to confirm eligibility.",
+  "4369401":
+    "Campbell Union High identifies its own school locator as the only official source for a student’s school of residence.",
   "4369468":
     "Before buying or renting, Fremont Union High recommends checking the Santa Clara County Office of Education’s district locator.",
 };

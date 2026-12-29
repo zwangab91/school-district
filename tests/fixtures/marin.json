@@ -1,0 +1,64 @@
+{
+  "006-121-19": {
+    "street": "25 BUENA VISTA",
+    "city": "SAN ANSELMO",
+    "postal": "94960",
+    "address": {
+      "features": [
+        {
+          "attributes": {
+            "Parcel": "00612119",
+            "PropID": "006-121-19",
+            "Formatted": "25 BUENA VISTA ",
+            "PrimaryID": "Y",
+            "MailCity": "SAN ANSELMO",
+            "ZipCode": "94960",
+            "Unit": " ",
+            "UnitCode": null
+          }
+        }
+      ]
+    },
+    "parcel": {
+      "features": [
+        {
+          "attributes": {
+            "Parcel": "00612119",
+            "Prop_ID": "006-121-19"
+          }
+        }
+      ]
+    }
+  },
+  "155-251-90": {
+    "street": "10 NORTH AVE #1A",
+    "city": "SAN RAFAEL",
+    "postal": "94903",
+    "address": {
+      "features": [
+        {
+          "attributes": {
+            "Parcel": "15525190",
+            "PropID": "155-251-90",
+            "Formatted": "10 NORTH AVE APT 1A",
+            "PrimaryID": "Y",
+            "MailCity": "SAN RAFAEL",
+            "ZipCode": "94903",
+            "Unit": "1A",
+            "UnitCode": "APT"
+          }
+        }
+      ]
+    },
+    "parcel": {
+      "features": [
+        {
+          "attributes": {
+            "Parcel": "15525190",
+            "Prop_ID": "155-251-90"
+          }
+        }
+      ]
+    }
+  }
+}

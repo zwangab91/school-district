@@ -30,6 +30,7 @@ export const siteSources: Record<
   {
     name: string;
     url: string;
+    group: string;
     directory: string;
     parcelUrl?: string;
     parcelDirectory?: string;

@@ -2,7 +2,7 @@ import solano from "../data/solano.json" with { type: "json" };
 import { areaCode, assignments, year } from "./districts.ts";
 import { billPath, type Bill } from "./bill.ts";
 import { rolls, type Parcel } from "./parcels.ts";
-import { parcelRecord, stateRecord } from "./sources.ts";
+import { marinAddress, parcelRecord, stateRecord } from "./sources.ts";
 
 // Compare a dated snapshot with the same county and state records a person
 // can inspect. No geocoder, school finder or boundary inference on this path.
@@ -230,6 +230,48 @@ async function fromCountyFile(url: string, apn: string) {
     worker.terminate();
   }
 }
+// Marin publishes the address and parcel in separate tables. Check both
+// primary IDs and the complete formatted situs. Neither file supplies a TRA.
+export async function checkMarinAddress(
+  p: Parcel,
+  get: Reader = read,
+): Promise<"match" | "county" | "unavailable"> {
+  if (p.county !== "21" || p.area || !/^\d{3}-\d{3}-\d{2}$/.test(p.apn))
+    return "unavailable";
+  try {
+    const [sites, parcels] = await Promise.all([
+      get(marinAddress(p.apn)).then((data) => rows(data)),
+      get(parcelRecord(p)).then((data) => rows(data)),
+    ]);
+    if (sites.length !== 1 || parcels.length !== 1) return "county";
+    const [site] = sites;
+    const key = p.apn.replaceAll("-", "");
+    const number = clean(site.Unit);
+    const code = clean(site.UnitCode);
+    const [street, apartment = "", extra] = p.situs.street.split(" #");
+    if (
+      parcels[0].Parcel !== key ||
+      parcels[0].Prop_ID !== p.apn ||
+      site.Parcel !== key ||
+      site.PropID !== p.apn ||
+      site.PrimaryID !== "Y" ||
+      clean(site.MailCity) !== p.situs.city ||
+      clean(site.ZipCode) !== p.zip ||
+      !Object.hasOwn(site, "Unit") ||
+      !Object.hasOwn(site, "UnitCode") ||
+      !["", "UNIT", "U", "APT"].includes(code) ||
+      (code && !number) ||
+      extra !== undefined ||
+      number !== apartment ||
+      clean(site.Formatted) !== [street, code, number].filter(Boolean).join(" ")
+    )
+      return "county";
+    return "match";
+  } catch {
+    return "unavailable";
+  }
+}
+
 // Exposed to the CLI audit and deterministic tests as well as the opt-in UI.
 export async function compareRecords(
   p: Parcel,

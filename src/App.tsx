@@ -414,10 +414,20 @@ export function App() {
     },
     [selection],
   );
+  // A county bill check is session-only. It must update result cards,
+  // highlight, filters and counts without mutating the rental snapshot.
+  const checkedHomes = useMemo(
+    () =>
+      homes.map((h) => {
+        const parcel = checkedParcel(checks.ledger, h.parcel);
+        return parcel === h.parcel ? h : { ...h, parcel };
+      }),
+    [checks.ledger],
+  );
   const counts = useMemo(() => {
     const byAgency = new Map<string, number>();
     const other = { ...filters, district: "" };
-    for (const h of homes) {
+    for (const h of checkedHomes) {
       if (
         (mode === "rent" && !matches(h, other)) ||
         conflict(checks.ledger, h.parcel)
@@ -428,17 +438,17 @@ export function App() {
       }
     }
     return byAgency;
-  }, [checks.ledger, filters, mode]);
+  }, [checkedHomes, checks.ledger, filters, mode]);
   const filtered = useMemo(
     () =>
       mode === "rent"
-        ? homes.filter(
+        ? checkedHomes.filter(
             (h) =>
               matches(h, filters) &&
               (!filters.district || !conflict(checks.ledger, h.parcel)),
           )
         : empty,
-    [filters, mode, checks.ledger],
+    [checkedHomes, filters, mode, checks.ledger],
   );
   const visible = useMemo(
     () =>

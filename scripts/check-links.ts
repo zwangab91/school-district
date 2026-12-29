@@ -127,6 +127,18 @@ const redirects = new Map([
 ]);
 const referrals = new Map<string, string>();
 referrals.set(educationMap.source, educationMap.item + "_0");
+referrals.set(
+  districtResource("4369393")!.url,
+  "https://campbell-union.schoolexplorerapp.com",
+);
+referrals.set(
+  districtResource("4369401")!.url,
+  "https://campbell-union-high.schoolexplorerapp.com/",
+);
+referrals.set(
+  districtResource("4369575")!.url,
+  "locator.decisioninsite.com/?StudyID=162014",
+);
 
 // A revised street guide can move a residence to another page, even if the
 // published URL stays the same. Check each original document in full.

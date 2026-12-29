@@ -13,7 +13,7 @@ import {
 import cameras from "../src/data/navigation.json" with { type: "json" };
 import { zipArea } from "../src/lib/navigation.ts";
 import { parcelRecord, stateRecord } from "../src/lib/sources.ts";
-import { rolls } from "../src/lib/parcels.ts";
+import { rolls, siteSources } from "../src/lib/parcels.ts";
 import { listingParcel } from "../scripts/listing-parcel.ts";
 import type { ParcelRow } from "../src/lib/parcels.ts";
 import inventory from "../src/data/rentals.json" with { type: "json" };
@@ -47,15 +47,20 @@ test("cities, towns, communities and postal navigation have distinct search labe
     assert.equal(zipArea(q), undefined);
 });
 
-test("every rental has an identifiable source and district records independent of listing claims", () => {
-  assert.equal(homes.length, 176);
-  assert.equal(new Set(homes.map((h) => h.parcel.id)).size, 166);
-  assert.equal(new Set(homes.map((h) => h.county + ":" + h.city)).size, 39);
+test("rentals cover all nine counties without importing district claims", () => {
+  assert.equal(homes.length, 216);
+  assert.equal(new Set(homes.map((h) => h.parcel.id)).size, 206);
+  assert.equal(new Set(homes.map((h) => h.county + ":" + h.city)).size, 54);
+  assert.deepEqual(
+    new Set(homes.map((h) => h.county)),
+    new Set(Object.keys({ ...rolls, ...siteSources })),
+  );
+  assert.equal(homes.filter((h) => h.county === "07").length, 32);
+  assert.equal(homes.filter((h) => h.county === "21").length, 8);
   assert.equal(new Set(homes.map((h) => h.id)).size, homes.length);
   for (const h of homes) {
     assert.equal(h.parcel.apn, h.apn);
     assert.equal(h.parcel.county, h.county);
-    assert(h.parcel.assignments.length >= 1);
     assert(homeTypes.includes(h.type));
     assert.equal(new URL(h.url).protocol, "https:");
     assert.equal(new Set(h.photos).size, h.photos.length);
@@ -70,11 +75,22 @@ test("every rental has an identifiable source and district records independent o
       h.photos.length > 0 &&
         h.photos.every((url) => new URL(url).protocol === "https:"),
     );
-    assert(parcelRecord(h.parcel).startsWith(rolls[h.county].url));
-    assert.equal(
-      new URL(stateRecord(h.county, h.parcel.area)).hostname,
-      "services7.arcgis.com",
-    );
+    if (siteSources[h.county]) {
+      assert.equal(h.parcel.area, "");
+      assert.deepEqual(h.parcel.assignments, []);
+      assert.equal(h.parcel.assessed, 0);
+      assert.equal(
+        matches(h, { ...initialFilters, district: "070026" }),
+        false,
+      );
+    } else {
+      assert(h.parcel.assignments.length >= 1);
+      assert(parcelRecord(h.parcel).startsWith(rolls[h.county].url));
+      assert.equal(
+        new URL(stateRecord(h.county, h.parcel.area)).hostname,
+        "services7.arcgis.com",
+      );
+    }
     assert(h.price > 0 && h.sqft > 0 && h.baths > 0 && h.beds >= 0);
   }
 });

@@ -86,16 +86,22 @@ export function Link({
   return (
     <a className={className} target="_blank" rel="noreferrer" href={url}>
       {children}
-      {context && <span className="sr-only"> {context}</span>}
+      {context && <span className="sr"> {context}</span>}
       <ArrowUpRight size={15} aria-label="Opens in a new tab" />
     </a>
   );
 }
-export function Stamp({ className = "" }: { className?: string }) {
+export function Stamp({
+  className = "",
+  label = "County & state tax records",
+}: {
+  className?: string;
+  label?: string;
+}) {
   return (
     <div className={"stamp " + className}>
       <ShieldCheck size={17} />
-      County &amp; state tax records
+      {label}
     </div>
   );
 }
@@ -533,13 +539,22 @@ function ResidenceReference({
 export function MarinGuide({
   parcel,
   manual,
+  problem,
 }: {
   parcel: Parcel;
   manual: () => void;
+  problem: boolean;
 }) {
   return (
     <>
-      <ResidenceReference key={parcel.id} parcel={parcel} />
+      {problem ? (
+        <p className="conflict-note">
+          The county records differ. Check the address and APN with Marin
+          County.
+        </p>
+      ) : (
+        <ResidenceReference key={parcel.id} parcel={parcel} />
+      )}
       <MarinTaxLookup parcel={parcel} manual={manual} />
     </>
   );
@@ -573,18 +588,23 @@ function MarinTaxLookup({
 function MarinProof({
   parcel: p,
   manual,
+  checks,
 }: {
   parcel: Parcel;
   manual: () => void;
+  checks: Checks;
 }) {
   return (
     <div className="evidence">
-      <Stamp />
+      <Stamp label="County property records" />
       <h2 id="dialog-title">Verify Marin County records</h2>
       <p className="lead">
         {p.street}, {p.city}, CA {p.zip}
       </p>
-      <ResidenceReference key={p.id} parcel={p} details />
+      <RecordCheck parcel={p} checks={checks} />
+      {!conflict(checks.ledger, p) && (
+        <ResidenceReference key={p.id} parcel={p} details />
+      )}
       <BoundaryCheck parcel={p} />
       <h3 className="proof-heading">Trace the tax records</h3>
       <ol className="proof">
@@ -633,7 +653,7 @@ export function Record({
   manual: () => void;
 }) {
   if (parcel.county === "21")
-    return <MarinProof parcel={parcel} manual={manual} />;
+    return <MarinProof parcel={parcel} manual={manual} checks={checks} />;
   const p = checkedParcel(checks.ledger, parcel);
   const site = siteSources[p.county];
   const roll = rolls[p.county] ?? { ...site, year };
@@ -666,6 +686,11 @@ export function Record({
             <div className="record-links">
               <Link url={parcelRecord(p)}>Open county bill</Link>
               <Link url={officials.contraCostaGuide}>How to read the bill</Link>
+              {!p.area && (
+                <button className="text-link" onClick={manual}>
+                  Look up a tax rate area
+                </button>
+              )}
             </div>
             <p>
               The Assessor’s November file identifies the address and APN. Only

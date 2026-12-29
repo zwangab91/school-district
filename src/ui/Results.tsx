@@ -258,7 +258,14 @@ export function HomeCard({
     : visibleAssignments(h.parcel.assignments, levels, priority);
   const first = rows[0]?.district;
   const caption =
-    first?.name ?? (levels.length ? "Check records" : "School tax records");
+    first?.name ??
+    (h.parcel.county === "21"
+      ? "County records"
+      : h.parcel.county === "07" && !h.parcel.area
+        ? "Check county bill"
+        : levels.length
+          ? "Check records"
+          : "School tax records");
   const description = rows
     .map((r) => span(r.range) + " · " + r.district.name)
     .join(" / ");
@@ -299,14 +306,18 @@ export function HomeCard({
           aria-label={
             caption +
             (rows.length > 1 ? " +" + (rows.length - 1) : "") +
-            ", verify school tax districts for " +
+            (h.parcel.county === "21"
+              ? ", check property records for "
+              : ", verify school tax districts for ") +
             h.street
           }
           aria-description={description || undefined}
           title={
             description
               ? "Tax records · " + description
-              : "Verify school tax records"
+              : h.parcel.county === "21"
+                ? "Verify county records"
+                : "Verify school tax records"
           }
           style={{ color: first ? districtColor(first).text : undefined }}
         >

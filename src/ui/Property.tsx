@@ -90,6 +90,7 @@ export function Property({
             <p className="home-type">
               {h.name ? h.name + " · " : ""}
               {h.type} for rent
+              {h.term && " · " + h.term}
             </p>
           )}
         </div>
@@ -124,6 +125,7 @@ export function Property({
           {p.county === "21" ? (
             <MarinGuide
               parcel={p}
+              problem={!!problem}
               manual={() => actions.modal({ kind: "area", county: "21" })}
             />
           ) : !p.area ? (

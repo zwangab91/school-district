@@ -39,5 +39,31 @@
         }
       }
     ]
+  },
+  "010046": {
+    "features": [
+      {
+        "attributes": {
+          "CO": "7",
+          "TRA": "010046",
+          "DISTRICT": "BRENTWOOD UNION",
+          "DIST_TYPE": "02",
+          "DIST_CAT": "ELEM. SCHOOL",
+          "D_CODE": "0026",
+          "PARENT": "True"
+        }
+      },
+      {
+        "attributes": {
+          "CO": "7",
+          "TRA": "010046",
+          "DISTRICT": "LIBERTY UNION",
+          "DIST_TYPE": "03",
+          "DIST_CAT": "HIGH SCHOOL",
+          "D_CODE": "0050",
+          "PARENT": "True"
+        }
+      }
+    ]
   }
 }

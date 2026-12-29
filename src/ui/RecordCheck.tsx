@@ -1,6 +1,11 @@
 import { useRef, useState } from "react";
 import { CircleCheck, CircleAlert, RefreshCw } from "lucide-react";
-import { checkBill, compareRecords, type Outcome } from "../lib/verify.ts";
+import {
+  checkBill,
+  checkMarinAddress,
+  compareRecords,
+  type Outcome,
+} from "../lib/verify.ts";
 import { assignments, year } from "../lib/districts.ts";
 import type { Parcel } from "../lib/parcels.ts";
 
@@ -36,7 +41,10 @@ export function useRecordChecks() {
       },
     }));
     const bill = p.county === "07" ? await checkBill(p) : undefined;
-    const outcome = bill?.outcome ?? (await compareRecords(p));
+    const outcome =
+      p.county === "21"
+        ? await checkMarinAddress(p)
+        : (bill?.outcome ?? (await compareRecords(p)));
     const checkedAt = new Date().toLocaleTimeString("en-US", {
       hour: "numeric",
       minute: "2-digit",
@@ -91,6 +99,7 @@ export function RecordCheck({
   const unavailable = row?.outcome === "unavailable";
   const warning = problem || unavailable;
   const bill = parcel.county === "07";
+  const marin = parcel.county === "21";
   return (
     <div className={"record-check" + (warning ? " caution" : "")}>
       <div role="status">
@@ -105,19 +114,26 @@ export function RecordCheck({
                     : "Parcel record differs"
                   : "State district records differ"}
               </strong>
-              {bill
-                ? "Check the address, APN, bill year and tax rate area with the county."
-                : "We’ve hidden the districts. Check the parcel and tax area with the county."}
+              {marin
+                ? "Check the two county records below. The address or parcel identifier differs from this snapshot."
+                : bill
+                  ? "Check the address, APN, bill year and tax rate area with the county."
+                  : "We’ve hidden the districts. Check the parcel and tax area with the county."}
             </span>
           </p>
         ) : matched ? (
           <p>
             <CircleCheck size={17} />
             <span>
-              <strong>Tax records matched at {row.checkedAt}</strong>
-              {bill
-                ? "The county bill and state records agree for " + year + "."
-                : "The agency records agree with this snapshot for the roll shown."}
+              <strong>
+                {marin ? "Address and parcel" : "Tax records"} matched at{" "}
+                {row.checkedAt}
+              </strong>
+              {marin
+                ? "Both Marin County files agree. The school district still needs confirmation."
+                : bill
+                  ? "The county bill and state records agree for " + year + "."
+                  : "The agency records agree with this snapshot for the roll shown."}
             </span>
           </p>
         ) : unavailable ? (
@@ -129,6 +145,11 @@ export function RecordCheck({
                 ? "No district result. Try again or check the bill directly."
                 : "Showing the saved snapshot. Try again or use the source links below."}
             </span>
+          </p>
+        ) : marin ? (
+          <p>
+            Send the APN to Marin County to check the primary address and parcel
+            number. Neither file lists school districts.
           </p>
         ) : bill ? (
           <p>
@@ -158,9 +179,11 @@ export function RecordCheck({
           ? "Checking…"
           : row || problem
             ? "Check again"
-            : bill
-              ? "Check county bill"
-              : "Check tax records"}
+            : marin
+              ? "Check address records"
+              : bill
+                ? "Check county bill"
+                : "Check tax records"}
       </button>
     </div>
   );

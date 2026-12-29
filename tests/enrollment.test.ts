@@ -70,7 +70,11 @@ test("a district tool stays distinct from the district or county contact", () =>
 
 test("local placement caveats stay with their district sources", () => {
   assert.equal(placementNote("__proto__"), undefined);
-  assert.equal(placementNote("4369401"), undefined);
+  assert.equal(placementNote("4369575"), undefined);
+  assert.match(placementNote("4369393")!, /special enrollment/);
+  assert.match(placementNote("4369401")!, /only official source/);
+  assert.match(placementNote("2165482")!, /Larkspur Landing/);
+  assert.match(tools["2165482"][0].url, /tamdistrict.org.*cities-in-the-tuhsd/);
   assert.match(placementNote("0161143")!, /outside the district/);
   assert.match(placementNote("0175093")!, /Dublin/);
   assert.match(placementNote("4369468")!, /Santa Clara County Office/);
