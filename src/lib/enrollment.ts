@@ -13,6 +13,39 @@ interface SchoolTool {
 // The same education agency may have different tax codes across counties.
 // All school-office links use its statewide County-District identifier.
 export const districtLinks: Record<string, string> = enrollment;
+// Name the resource on the receiving page. Some smaller districts publish
+// a staff list or a transfer policy instead of online enrollment.
+const resourceNames: Partial<Record<keyof typeof enrollment, string>> = {
+  "2175002": "Enrollment & residency",
+  "2173361": "District office",
+  "2866241": "Registration help",
+  "3567504": "About the district",
+  "4168916": "District schools",
+  "4168940": "District office",
+  "4970607": "Student transfers",
+  "4970649": "Enrollment on district site",
+  "4970656": "Parent & transfer information",
+  "4970698": "Registration & enrollment",
+  "4970706": "Family enrollment forms",
+  "4970722": "County directory",
+  "4970763": "District staff",
+  "4970789": "Enrollment & residency",
+  "4970813": "County directory",
+  "4970821": "Enrollment & transfers",
+  "4971035": "Online enrollment",
+  "5772702": "Student services",
+  "0161176": "County directory",
+  "0161218": "Enrollment & residency",
+  "0761697": "Enrollment on district site",
+};
+export function districtResource(cds: string) {
+  if (!Object.hasOwn(enrollment, cds)) return;
+  return {
+    url: districtLinks[cds],
+    label:
+      resourceNames[cds as keyof typeof enrollment] ?? "Enrollment & schools",
+  };
+}
 const tools: Record<string, SchoolTool[]> = locators;
 const guides: Record<string, Record<string, number>> = pages;
 

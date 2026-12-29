@@ -13,7 +13,11 @@ import {
   School,
   ShieldCheck,
 } from "lucide-react";
-import { districtLinks, schoolTools } from "../lib/enrollment.ts";
+import {
+  districtLinks,
+  districtResource,
+  schoolTools,
+} from "../lib/enrollment.ts";
 import {
   assignments,
   byLevel,
@@ -178,15 +182,11 @@ function BoundaryCheck({ parcel: p }: { parcel: Parcel }) {
 }
 
 function EnrollmentLink({ d }: { d: District }) {
-  const url = districtLinks[d.cds];
-  const label =
-    d.cds === "4970607"
-      ? "Student transfers"
-      : d.cds === "3567504"
-        ? "About the district"
-        : "Enrollment & schools";
+  const tool = districtResource(d.cds);
   return (
-    <Link url={url ?? districtSite(d)}>{url ? label : "District website"}</Link>
+    <Link url={tool?.url ?? districtSite(d)}>
+      {tool?.label ?? "District website"}
+    </Link>
   );
 }
 function SchoolLinks({

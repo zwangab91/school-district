@@ -47,6 +47,12 @@
       "url": "https://residency.school/v2/luhsd/map"
     }
   ],
+  "0761739": [
+    {
+      "label": "School locator",
+      "url": "https://www.martinezusd.net/30742_2"
+    }
+  ],
   "0761754": [
     {
       "label": "School locator",
@@ -173,6 +179,12 @@
       "url": "https://locator.pea.powerschool.com/?StudyID=234322"
     }
   ],
+  "4369518": [
+    {
+      "label": "School locator",
+      "url": "https://www.lasdschools.org/148556_3"
+    }
+  ],
   "4369526": [
     {
       "label": "School locator",
@@ -189,6 +201,12 @@
     {
       "label": "School locator",
       "url": "https://morgan-hill-unified.schoolexplorerapp.com/"
+    }
+  ],
+  "4369609": [
+    {
+      "label": "School locator",
+      "url": "https://www.mvla.net/school-boundaries"
     }
   ],
   "4369641": [
@@ -219,6 +237,12 @@
       "url": "https://union-elementary.schoolexplorerapp.com/"
     }
   ],
+  "4373387": [
+    {
+      "label": "School locator",
+      "url": "https://www.musd.org/243159_2"
+    }
+  ],
   "4870565": [
     {
       "label": "School locator",
@@ -241,6 +265,12 @@
     {
       "label": "School locator",
       "url": "https://santa-rosa-city-schools.github.io/school-locator/"
+    }
+  ],
+  "5071217": [
+    {
+      "label": "School locator",
+      "url": "https://www.patterson.k12.ca.us/students-families/school-locator"
     }
   ]
 }

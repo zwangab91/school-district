@@ -6,12 +6,14 @@ import { homes } from "../src/lib/homes.ts";
 import {
   authorityHint,
   districtLinks,
+  districtResource,
   schoolTools,
 } from "../src/lib/enrollment.ts";
 import tools from "../src/data/locators.json" with { type: "json" };
 
 test("school tools belong to active education agencies and expose no parcel data", () => {
   const active = new Set(Object.values(districts).map((d) => d.cds));
+  assert.deepEqual(new Set(Object.keys(districtLinks)), active);
   for (const id of [...Object.keys(districtLinks), ...Object.keys(tools)])
     assert(active.has(id));
   for (const d of Object.values(districts)) {
@@ -33,6 +35,30 @@ test("school tools belong to active education agencies and expose no parcel data
     ["2026–27 locator", "2027–28 locator"],
   );
   assert.notEqual(sj[0].url, sj[1].url);
+});
+
+test("a district tool stays distinct from the district or county contact", () => {
+  assert.equal(districtResource("__proto__"), undefined);
+  for (const [id, name] of [
+    ["0161176", "acoe.org"],
+    ["4970722", "www.scoe.org"],
+    ["4970813", "www.scoe.org"],
+  ]) {
+    const link = districtResource(id)!;
+    assert.equal(link.label, "County directory");
+    assert.equal(new URL(link.url).hostname, name);
+    assert(new URL(link.url).hash);
+  }
+  for (const cds of ["0761739", "4369518", "4369609", "4373387", "5071217"]) {
+    const d = Object.values(districts).find((d) => d.cds === cds)!;
+    const [locator] = schoolTools(d);
+    assert.equal(locator.label, "School locator");
+    assert.notEqual(locator.url, districtLinks[cds]);
+    assert.equal(
+      new URL(locator.url).hostname,
+      new URL(districtLinks[cds]).hostname,
+    );
+  }
 });
 
 test("street shortcuts open the reviewed page of the original district PDF", () => {

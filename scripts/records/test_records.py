@@ -3,7 +3,7 @@ import unittest
 
 from areas import COUNTIES, crosswalk
 from colors import colors, neighbors
-from districts import grade_ranges
+from districts import EXTRA_GRADES, SOURCES, UPPER_ONLY, grade_ranges
 from download import BASE, records
 from shapely.geometry import shape
 
@@ -38,6 +38,15 @@ class DistrictTest(unittest.TestCase):
             ),
             166,
         )
+
+    def test_grade_exceptions_and_split_middle_grades_have_local_evidence(self):
+        self.assertEqual(self.catalog["gradeSources"], SOURCES)
+        reviewed = set().union(*EXTRA_GRADES.values(), *UPPER_ONLY.keys())
+        for county in self.catalog["counties"].values():
+            for row in county["districts"].values():
+                if any(low == 7 or high == 6 for low, high in row["ranges"]):
+                    reviewed.add(row["cds"])
+        self.assertFalse(reviewed - SOURCES.keys())
 
     def test_coverage(self):
         for county, mapping in self.areas.items():

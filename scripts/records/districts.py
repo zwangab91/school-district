@@ -218,19 +218,42 @@ PETALUMA = (
 SANTA_ROSA = "https://srla.srcschools.org/about-our-school/employment-opportunities"
 HUSD = "https://hjh.husd.com/"
 MOUNTAIN_HOUSE = "https://www.mtnhouse.k12.ca.us/"
+# Verified sections in the county office's directory distinguish local
+# school grades from districtwide charter and alternative offerings.
+SONOMA = "https://www.scoe.org/directory/school-districts-and-schools#fs-panel-"
 SOURCES = {
     "0161218": MOUNTAIN_HOUSE,
     "0175119": "https://www.sunol.k12.ca.us/new-student-enrollment",
+    "0761663": "https://www.byronunionschooldistrict.us/article/2369604",
     "2165342": "https://www.marinschools.org/districts-schools/districts/marin-county-school-districts#fs-panel-33530",
     "3976760": "https://mhhs.lammersvilleschooldistrict.net/apps/pages/index.jsp?uREC_ID=1260277&type=d&pREC_ID=1481123",
     "4168916": "https://www.jsd.k12.ca.us/files/user/2781/file/BOUNDARY-BOOK-2026-2027%282%29.pdf",
     "4369427": "https://www.esuhsd.org/International-Student-Program/Program-Overview/",
     "4970599": "https://alexandervalleyusd.org/about-us/",
+    "4970607": SONOMA + "11626",
+    "4970615": SONOMA + "11465",
+    "4970623": SONOMA + "11467",
+    "4970649": SONOMA + "11469",
+    "4970672": SONOMA + "11475",
+    "4970722": SONOMA + "11485",
+    "4970730": SONOMA + "11487",
+    "4970789": SONOMA + "11495",
+    "4970797": SONOMA + "11499",
+    "4970805": SONOMA + "11644",
+    "4970847": SONOMA + "11592",
     "4970854": PETALUMA,
     "4970862": PETALUMA,
+    "4970870": SONOMA + "11598",
+    "4970896": SONOMA + "11600",
+    "4970904": SONOMA + "11602",
     "4970912": SANTA_ROSA,
     "4970920": SANTA_ROSA,
+    "4970961": SONOMA + "11617",
+    "4970979": SONOMA + "11620",
+    "4970995": SONOMA + "11622",
     "4971001": "https://www.westsideusd.org/apps/spotlightmessages/13179",
+    "4971019": SONOMA + "11628",
+    "4971035": SONOMA + "11632",
     "4975390": HUSD,
 }
 

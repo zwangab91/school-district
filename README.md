@@ -10,7 +10,7 @@ A Bay Area home search with independently traceable school tax district records.
 
 **Which school can a student attend?** Use the district’s own enrollment office and school locator. A grade band in this app identifies the corresponding district in the tax data, without assigning a particular campus or promising placement.
 
-The app links to [local district resources](src/data/enrollment.json) for 149 education agencies and [district-designated tools](src/data/locators.json) for 40. These links use the statewide district ID, including for agencies operating across county lines. Some districts host their own locators on external platforms. The app links to the tool alongside the district's own instructions and does not import results from these services. No street address is submitted to a locator. Use **Copy address** to bring the parcel address to a tool yourself.
+All 166 education agencies have a [local resource](src/data/enrollment.json). Links identify enrollment instructions, district staff contacts or a county directory, as available. There are [district-designated tools](src/data/locators.json) for 45 agencies. These links use the statewide district ID, including for agencies operating across county lines. Some districts host their locators on external platforms. The app links to these tools and does not import their results. No street address is submitted to a locator. Use **Copy address** to bring the parcel address to a tool yourself.
 
 **Where can I see the written record?** Each county has a link to its board of supervisors' records, clerk or request process. Select **What to ask the county** in a parcel's verification view. The [Marin County Office of Education](https://www.marinschools.org/districts-schools/districts/marin-county-school-districts) also publishes individual descriptions and reference maps for 17 K–12 agencies. Try **Marin, 008-004** in the tax area search. The [Miller Creek document](https://www.marinschools.org/fs/resource-manager/view/34dd7bc6-ea17-47f5-94aa-b9384f4aa42e) uses the former name Dixie School District. The documents are linked only for the Marin portion of a district. Confirm later changes with the county. The app never digitizes the scans or treats them as a parcel match.
 
@@ -136,3 +136,9 @@ npm run audit:sources -- --listings
 ```
 
 The default live audit checks all nine state map pages and a sample across the six parcel sources. The second command additionally checks every unique rental parcel, reusing identical agency queries within the run. Both use the app's comparison logic. The offline tests include selected public fields from the December 2026 snapshot.
+
+## Review source links
+
+Run `npm run audit:links` to check the public pages linked for counties, district resources, locators and local grade references. Include `-- --directory` to also check the exact district ID in each state directory entry. Append `--verbose` after the separator for a list of destinations. These checks run on demand, send no property details and flag unexpected changes of host, locator destinations, missing sections and PDF responses.
+
+Reachability alone cannot validate the contents of a page. Check the responsible agency, grade ranges, effective dates and territory changes before accepting a revised source. The [Sonoma County Office of Education directory](https://www.scoe.org/directory/school-districts-and-schools) lists charter programs separately from regular schools. See the [local grade links](scripts/records/districts.py) for cases where the CDE grade span includes other programs. No listed campus is assigned to a home.

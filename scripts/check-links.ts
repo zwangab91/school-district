@@ -1,0 +1,204 @@
+// Optional reachability audit of the exact public links used by the application.
+// No property identifiers, household addresses, or locator queries are sent.
+import { setTimeout as pause } from "node:timers/promises";
+import {
+  counties,
+  districtOptions,
+  gradeSources,
+} from "../src/lib/districts.ts";
+import { districtResource, schoolTools } from "../src/lib/enrollment.ts";
+import {
+  agency,
+  boardRecords,
+  boundaryDocuments,
+  countyMap,
+  directoryRecord,
+  education,
+  officials,
+  stateMap,
+} from "../src/lib/sources.ts";
+
+interface Reference {
+  title: string;
+  fragment: string;
+  cds?: string;
+  pdf: boolean;
+}
+const sites = new Map<string, Map<string, Reference[]>>();
+function include(
+  title: string,
+  href: string | undefined,
+  cds?: string,
+  pdf = false,
+) {
+  if (!href) return;
+  const url = new URL(href);
+  if (url.protocol !== "https:") throw new Error("Insecure link for " + title);
+  const fragment = url.hash;
+  url.hash = "";
+  const pages = sites.get(url.hostname) ?? new Map<string, Reference[]>();
+  const refs = pages.get(url.href) ?? [];
+  refs.push({
+    title,
+    fragment,
+    cds,
+    pdf: pdf || url.pathname.toLowerCase().endsWith(".pdf"),
+  });
+  pages.set(url.href, refs);
+  sites.set(url.hostname, pages);
+}
+
+for (const [name, url] of Object.entries(officials)) include(name, url);
+for (const [code, { name }] of Object.entries(counties)) {
+  include(name + " assessor", agency[code].url);
+  include(name + " board", boardRecords[code]);
+  include(name + " education", education[code].url);
+  include(name + " tool", education[code].tool?.url);
+  include(name + " BOE", countyMap(code));
+  include(name + " tax areas", stateMap(code));
+}
+for (const { district: d } of districtOptions) {
+  include(d.name + " resource", districtResource(d.cds)?.url);
+  include(d.name + " grades", gradeSources[d.cds]);
+  for (const t of schoolTools(d)) include(d.name + " " + t.label, t.url);
+  if (process.argv.includes("--directory"))
+    include(d.name + " state directory", directoryRecord(d), d.cds);
+  const local = boundaryDocuments(d);
+  if (local) {
+    include(d.name + " description", local.description, undefined, true);
+    include(d.name + " boundary", local.map, undefined, true);
+    include(d.name + " office", local.office);
+  }
+}
+
+// Some districts provide a stable URL that forwards to a designated provider.
+// An unexpected change of host or locator ID needs a new source review.
+const redirects = new Map([
+  [
+    "https://www.lasdschools.org/148556_3",
+    "https://woolpertinc.maps.arcgis.com/apps/webappviewer/index.html?id=64149d5b54ac4f22b4210eb9345c066e",
+  ],
+  [
+    "https://www.mvla.net/school-boundaries",
+    "https://residency.school/v2/map/mvla/",
+  ],
+  ["https://www.musd.org/243159_2", "https://findmyschool.musd.org/"],
+  [
+    "https://www.patterson.k12.ca.us/students-families/school-locator",
+    "https://locator.pea.powerschool.com/?studyId=199181",
+  ],
+  [
+    "https://www.martinezusd.net/30742_2",
+    "https://residency.school/v2/martinez/map",
+  ],
+  [
+    "https://www.wrightesd.org/120622_2",
+    "https://wrightesd.asp.aeries.net/air/",
+  ],
+]);
+
+let count = 0,
+  failures = 0;
+async function inspect(url: string, refs: Reference[]) {
+  count++;
+  const r = await fetch(url, { signal: AbortSignal.timeout(25000) });
+  if (!r.ok) {
+    await r.body?.cancel();
+    throw new Error("HTTP " + r.status);
+  }
+  const final = new URL(r.url);
+  if (final.protocol !== "https:") throw new Error("Unexpected protocol");
+  const reader = r.body?.getReader();
+  if (!reader) throw new Error("Empty response");
+  let text = "";
+  const decoder = new TextDecoder();
+  const htmlCheck = refs.some(
+    (t) => t.cds || t.fragment.startsWith("#fs-panel-"),
+  );
+  const cap = htmlCheck ? 3_000_000 : 140_000;
+  try {
+    while (text.length < cap) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      text += decoder.decode(value, { stream: true });
+      if (text.startsWith("%PDF-")) break;
+    }
+  } finally {
+    await reader.cancel();
+  }
+  if (!text.trim()) throw new Error("Empty response");
+  const title =
+    text
+      .match(/<title\b[^>]*>([^<]{1,350})<\/title>/i)?.[1]
+      ?.replace(/\s+/g, " ")
+      .trim() ?? "";
+  if (
+    /not found|access denied|just a moment|^error$|page unavailable|^404\b|page (?:has )?moved|sign in - google accounts/i.test(
+      title,
+    )
+  )
+    throw new Error(title);
+  for (const { cds, fragment, pdf } of refs) {
+    if (cds && !text.includes(cds + "0000000"))
+      throw new Error("Missing directory ID " + cds);
+    if (pdf && !text.startsWith("%PDF-")) throw new Error("Expected PDF");
+    if (fragment.startsWith("#fs-panel-") && !text.includes(fragment.slice(1)))
+      throw new Error("Missing section " + fragment);
+  }
+  const changed =
+    final.hostname.replace(/^www\./, "") !==
+    new URL(url).hostname.replace(/^www\./, "");
+  const marinPDF =
+    url.startsWith("https://www.marinschools.org/fs/resource-manager/view/") &&
+    final.hostname === "resources.finalsite.net" &&
+    text.startsWith("%PDF-");
+  if (
+    (changed || redirects.has(url)) &&
+    !marinPDF &&
+    redirects.get(url) !== final.href
+  )
+    throw new Error("Review destination " + final.href);
+  if (process.argv.includes("--verbose"))
+    console.log(
+      changed ? "REDIRECT" : "OK",
+      refs[0].title,
+      url,
+      "→",
+      final.href,
+      title,
+    );
+}
+
+// Serialize reads from each host, even when several districts use it.
+const queue = [...sites.values()].sort((a, b) => b.size - a.size);
+async function worker() {
+  while (queue.length) {
+    const pages = queue.shift()!;
+    let first = true;
+    for (const [url, refs] of pages) {
+      if (!first) await pause(550);
+      first = false;
+      try {
+        await inspect(url, refs);
+      } catch (error) {
+        failures++;
+        console.error(
+          "REVIEW",
+          refs.map((r) => r.title).join(", "),
+          url,
+          error instanceof Error ? error.message : String(error),
+        );
+      }
+    }
+  }
+}
+await Promise.all(Array.from({ length: 4 }, worker));
+console.log(
+  count +
+    " public pages checked across " +
+    sites.size +
+    " hosts, " +
+    failures +
+    " require review.",
+);
+if (failures) process.exitCode = 1;

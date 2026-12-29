@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.0 · 2026-12-29
+
+- Link all 166 agencies to a local enrollment, residency, schools or contact page. Label county directory entries separately and give 45 districts a direct path to a school tool.
+- Add 20 local grade references. Check the evidence for grade exceptions, split middle grades and elementary districts paired with unified districts.
+- Add a manual live link audit for county offices, state agencies, district pages, PDFs and locator destinations. Check every school directory ID on request.
+
 ## 0.11.0 · 2026-12-29
 
 - Compare any two saved homes or county parcels on one map. Identify shared, different and partially shared districts grade by grade. Leave comparisons incomplete on any missing or disputed grade.
