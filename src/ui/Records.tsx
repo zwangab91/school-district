@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
+  ArrowLeft,
   ArrowUpRight,
   BookOpen,
   Building2,
@@ -9,6 +10,7 @@ import {
   FileSearch,
   GraduationCap,
   LandPlot,
+  Map as MapIcon,
   Phone,
   School,
   ShieldCheck,
@@ -20,6 +22,7 @@ import {
   schoolTools,
 } from "../lib/enrollment.ts";
 import {
+  allLevels,
   assignments,
   byLevel,
   counties,
@@ -71,6 +74,8 @@ import {
 } from "./RecordCheck.tsx";
 import type { StreetExcerpt } from "../lib/streetGuides.ts";
 import { readResidencePage } from "../lib/residence.ts";
+import { AreaMap } from "./AreaMap.tsx";
+import "../styles/area-map.css";
 
 export function Link({
   url,
@@ -317,6 +322,36 @@ export function GradeRows({ rows }: { rows: Assignment[] }) {
     </div>
   );
 }
+function ContactRows({
+  rows,
+  parcel,
+}: {
+  rows: Assignment[];
+  parcel?: Parcel;
+}) {
+  return rows.map(({ district: d, range }) => (
+    <div key={d.code} className="contact-row">
+      <span>
+        {d.name} <small>· {span(range)}</small>
+      </span>
+      <PlacementNote d={d} />
+      <div>
+        <EnrollmentLink d={d} />
+        <SchoolLinks district={d} parcel={parcel} />
+        {d.phone && (
+          <a
+            className="phone"
+            href={"tel:+1" + d.phone.replace(/\D/g, "").slice(0, 10)}
+          >
+            <Phone size={13} />
+            {d.phone}
+          </a>
+        )}
+      </div>
+    </div>
+  ));
+}
+
 export function Contacts({ parcel }: { parcel: Parcel }) {
   const rows = parcel.assignments;
   const [copied, setCopied] = useState<"initial" | "copied" | "manual">(
@@ -363,27 +398,7 @@ export function Contacts({ parcel }: { parcel: Parcel }) {
         {hasGuide &&
           " In a street guide, check the number range and side of the street."}
       </p>
-      {rows.map(({ district: d, range }) => (
-        <div key={d.code} className="contact-row">
-          <span>
-            {d.name} <small>· {span(range)}</small>
-          </span>
-          <PlacementNote d={d} />
-          <div>
-            <EnrollmentLink d={d} />
-            <SchoolLinks district={d} parcel={parcel} />
-            {d.phone && (
-              <a
-                className="phone"
-                href={"tel:+1" + d.phone.replace(/\D/g, "").slice(0, 10)}
-              >
-                <Phone size={13} />
-                {d.phone}
-              </a>
-            )}
-          </div>
-        </div>
-      ))}
+      <ContactRows rows={rows} parcel={parcel} />
     </div>
   );
 }
@@ -1131,26 +1146,82 @@ export function Sources({
 
 export function AreaLookup({
   initial = "43",
+  source,
   onDistrict,
   conflicts,
 }: {
   initial?: string;
+  source: BoundarySource;
   onDistrict: (d: District) => void;
   conflicts: Set<string>;
 }) {
   const [c, choose] = useState(initial);
   const [area, setArea] = useState("");
   const [done, submit] = useState(false);
+  const [preview, showMap] = useState(false);
+  const [profile, setProfile] = useState<District>();
+  const [mapSource, changeSource] = useState(source);
+  const [bands, changeLevels] = useState(allLevels);
+  const mapPage = useRef<HTMLDivElement>(null);
   const outcome = useRef<HTMLElement>(null);
   const code = areaCode(area);
   const problem = conflicts.has(c + ":" + code);
-  const rows = problem ? [] : assignments(c, code);
+  const rows = useMemo(
+    () => (problem ? [] : assignments(c, code)),
+    [problem, c, code],
+  );
+  const mapped = preview && done && rows.length > 0;
   useEffect(() => {
-    if (done) {
+    if (mapped) {
+      mapPage.current?.closest("dialog")?.scrollTo(0, 0);
+      mapPage.current?.querySelector("button")?.focus({ preventScroll: true });
+    } else if (done) {
       outcome.current?.focus({ preventScroll: true });
       outcome.current?.scrollIntoView({ block: "start" });
     }
-  }, [done]);
+  }, [done, mapped, profile]);
+  if (mapped)
+    return (
+      <div
+        ref={mapPage}
+        onKeyDown={(event) => {
+          if (event.key !== "Escape" || event.defaultPrevented) return;
+          event.preventDefault();
+          event.stopPropagation();
+          if (profile) setProfile(undefined);
+          else showMap(false);
+        }}
+      >
+        {profile ? (
+          <>
+            <button
+              className="text-link area-back"
+              onClick={() => setProfile(undefined)}
+            >
+              <ArrowLeft size={16} />
+              Back to area map
+            </button>
+            <DistrictProfile
+              d={profile}
+              source={mapSource}
+              onChoose={() => onDistrict(profile)}
+            />
+          </>
+        ) : (
+          <AreaMap
+            county={c}
+            area={code}
+            rows={rows}
+            levels={bands}
+            changeLevels={changeLevels}
+            source={mapSource}
+            changeSource={changeSource}
+            back={() => showMap(false)}
+            profile={setProfile}
+          />
+        )}
+      </div>
+    );
   return (
     <div className="lookup">
       <span className="large-icon">
@@ -1229,10 +1300,29 @@ export function AreaLookup({
             property.
           </p>
           <GradeRows rows={rows} />
+          <button
+            className="solid wide map-areas"
+            onClick={() => {
+              setProfile(undefined);
+              changeSource(source);
+              changeLevels(allLevels);
+              showMap(true);
+            }}
+          >
+            <MapIcon size={16} /> View district boundaries
+          </button>
           <CountyDocuments districts={rows.map((r) => r.district)} />
           <details className="grade-sources">
             <summary>Check local grade coverage</summary>
             <GradeSources rows={rows} />
+          </details>
+          <details className="grade-sources">
+            <summary>District enrollment and contacts</summary>
+            <p>
+              Check your address and enrollment year with the districts. A tax
+              area alone cannot confirm school placement.
+            </p>
+            <ContactRows rows={rows} />
           </details>
           <StateEntry county={c} area={code} />
           {rows.map(({ district: d }) => (

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.25.0 · 2026-12-29
+
+- Map the districts listed in a tax rate area together, with independent grade controls, both government map sources, district records and enrollment contacts. Keep these lookups separate from property results.
+- Preserve each half of a split middle band, including Healdsburg’s distinct grade footprints. Show an explicit message for missing grade records and a separate control for hidden grades.
+- Test the lookup with a 320-pixel phone, keyboard navigation, a screen accessibility scan and a Marin parcel with no confirmed tax area.
+
 ## 0.24.0 · 2026-12-29
 
 - Expand the rental snapshot to 216 listings on 206 parcels in 54 communities across all nine Bay Area counties. Require the same primary county property record as address search. Keep the 40 new rentals free of stored district assignments.

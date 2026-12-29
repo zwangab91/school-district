@@ -1,0 +1,88 @@
+.dialog.area:has(.area-preview) {
+  width: min(1000px, calc(100% - 36px));
+}
+.dialog.area:has(.area-preview) .dialog-inner {
+  padding: 0;
+}
+.dialog.area:has(.area-preview) .close {
+  position: absolute;
+  margin: 0;
+  right: 16px;
+  top: 16px;
+}
+.area-preview header {
+  padding: 19px 65px 18px 24px;
+}
+.area-preview header .text-link {
+  font-size: 13px;
+}
+.area-preview header h2 {
+  margin: 7px 0 0;
+  font-size: 21px;
+}
+.area-canvas {
+  position: relative;
+  height: clamp(312px, 90dvh - 162px, 660px);
+  border-block: 1px solid var(--edge);
+}
+.area-preview > p {
+  padding: 16px 22px;
+  font-size: 13px;
+}
+.area-empty {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 17px;
+  width: min(300px, 82%);
+  font-size: 14px;
+  font-weight: 650;
+  text-align: center;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 6px 24px #1c334933;
+}
+.area-empty .text-link {
+  margin: 8px auto 0;
+  display: flex;
+}
+.tax-result .map-areas {
+  margin-top: 0;
+}
+.area-back {
+  margin-bottom: 18px;
+}
+@media (max-width: 620px) {
+  .dialog.area:has(.area-preview) {
+    width: calc(100% - 12px);
+    max-height: calc(100dvh - 18px);
+  }
+  .area-preview header {
+    padding: 15px 16px 14px;
+  }
+  .area-preview header h2 {
+    margin-top: 11px;
+    font-size: 18px;
+  }
+  .dialog.area:has(.area-preview) .close {
+    top: 7px;
+    right: 9px;
+  }
+  .area-preview > p {
+    padding: 10px 15px;
+    font-size: 12px;
+  }
+  .area-canvas {
+    height: clamp(305px, 100dvh - 180px, 670px);
+  }
+  .area-preview .attribution {
+    max-width: 100%;
+  }
+}
+@media (max-width: 370px) {
+  .area-preview .layer-control {
+    scale: 0.88;
+    transform-origin: top left;
+  }
+}

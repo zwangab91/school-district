@@ -8,12 +8,15 @@ import {
   districtOptions,
   districtGroup,
   allLevels,
+  assignments,
+  visibleAssignments,
 } from "../src/lib/districts.ts";
-import { homesById, districtFrame } from "../src/lib/homes.ts";
+import { homesById, districtFrame, assignmentFrame } from "../src/lib/homes.ts";
 import {
   educationMap,
   educationRecord,
   mappedAgencies,
+  matchesAreaOutline,
   matchesEducationRecord,
   unpackRegions,
 } from "../src/lib/geography.ts";
@@ -24,6 +27,39 @@ async function asset(key: string) {
     Uint8Array.from(buffer).buffer,
   );
 }
+
+test("a manual tax area frames only the published rows, including a split within one district", async () => {
+  const split = assignments("49", "051007");
+  const full = assignments("49", "097016");
+  const missing = assignments("01", "012145");
+  for (const key of ["education-49", "boundaries-49"]) {
+    const entries = unpackRegions(key, await asset(key));
+    const outline = (rows: typeof split) =>
+      entries.filter((r) =>
+        matchesAreaOutline(r, visibleAssignments(rows, ["middle"])),
+      );
+    assert.equal(outline(split).length, 2);
+    assert.deepEqual(
+      outline(split).map((r) => r.lower),
+      [false, false],
+    );
+    assert.deepEqual(
+      outline(full)
+        .map((r) => r.lower)
+        .sort(),
+      [false, true],
+    );
+  }
+  for (const source of ["education", "tax"] as const) {
+    assert.equal(assignmentFrame(missing, ["high"], source), undefined);
+    assert.equal(assignmentFrame(split, [], source), undefined);
+    assert.ok(assignmentFrame(missing, ["middle"], source));
+    assert.deepEqual(
+      assignmentFrame(split, ["middle"], source),
+      assignmentFrame(split, allLevels, source),
+    );
+  }
+});
 
 test("joint district contacts retain each county's distinct records", () => {
   const groups = districtOptions.filter((g) => g.records.length > 1);

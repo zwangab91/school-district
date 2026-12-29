@@ -1,6 +1,7 @@
 import metadata from "../data/education.json" with { type: "json" };
 import {
   districts,
+  type Assignment,
   type District,
   type Extent,
   type Point,
@@ -78,6 +79,16 @@ export interface Region {
   feature: MapShape;
   district: District;
   lower: boolean;
+}
+
+// A tax area can list Healdsburg only for grades 7–12, even when its
+// selected "middle" band also includes grade 6 in a separate district.
+// Keep the extra K–6 footprint only for rows that include those grades.
+export function matchesAreaOutline(region: Region, rows: Assignment[]) {
+  return rows.some(
+    ({ district, range }) =>
+      district.cds === region.district.cds && (!region.lower || range[0] <= 6),
+  );
 }
 
 // Require an exact edition, an unambiguous agency ID and the full set of

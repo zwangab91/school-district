@@ -43,13 +43,19 @@ import {
   comparisonPins,
 } from "./layout.ts";
 import type { Compared } from "../lib/comparison.ts";
-import { educationMap, type BoundarySource } from "../lib/geography.ts";
+import {
+  educationMap,
+  matchesAreaOutline,
+  type BoundarySource,
+} from "../lib/geography.ts";
 import { BoundaryChoice } from "../ui/BoundaryChoice.tsx";
 import type { Box } from "./packing.ts";
 import {
   activeLevels,
+  visibleAssignments,
   levels,
   span,
+  type Assignment,
   type District,
   type DistrictView,
   type Level,
@@ -75,20 +81,21 @@ interface MapProps {
   levels: Level[];
   detail: Detail | null;
   comparison?: Compared[];
-  onCenter: (item: Compared) => void;
+  reference?: Assignment[];
+  onCenter?: (item: Compared) => void;
   hideDistrictFocus: boolean;
   district?: District;
   hover: string;
   hoverDistricts: string[];
   saved: string[];
   expanded: boolean;
-  onExpand: () => void;
+  onExpand?: () => void;
   onLevels: (value: Level[]) => void;
-  onView: (value: View) => void;
-  onHome: (value: Home) => void;
+  onView?: (value: View) => void;
+  onHome?: (value: Home) => void;
   onDistrict: (district: District) => void;
   onHover: (id: string) => void;
-  onKey: () => void;
+  onKey?: () => void;
 }
 
 export function DistrictMap(props: MapProps) {
@@ -162,7 +169,7 @@ export function DistrictMap(props: MapProps) {
     const update = () => {
       const state = camera(m);
       setView(state);
-      change.current(state);
+      change.current?.(state);
       setCluster([]);
     };
     m.on("moveend", update);
@@ -220,16 +227,24 @@ export function DistrictMap(props: MapProps) {
       mounted = false;
     };
   }, [needed, props.levels, attempt, regions]);
+  const referenceRows = useMemo(
+    () => props.reference && visibleAssignments(props.reference, props.levels),
+    [props.reference, props.levels],
+  );
   const visible = useMemo(
     () =>
       view
         ? drawings(
-            needed.flatMap((c) => regions[c] || []),
+            needed
+              .flatMap((c) => regions[c] || [])
+              .filter(
+                (r) => !referenceRows || matchesAreaOutline(r, referenceRows),
+              ),
             props.levels,
             view.bounds,
           )
         : [],
-    [view, needed, regions, props.levels],
+    [view, needed, regions, props.levels, referenceRows],
   );
   const { onDistrictView } = props;
   useEffect(() => {
@@ -254,25 +269,27 @@ export function DistrictMap(props: MapProps) {
           )
         : props.hideDistrictFocus
           ? []
-          : (detail?.parcel.assignments ?? []),
-    [detail, comparison, props.hideDistrictFocus],
+          : (detail?.parcel.assignments ?? props.reference ?? []),
+    [detail, comparison, props.hideDistrictFocus, props.reference],
   );
-  const focus = useMemo(
-    () =>
-      detail || comparison
-        ? [
-            ...new Set(
-              assignments
-                .filter((a) => activeLevels([a.range], props.levels).length)
-                .map((a) => a.district.cds),
-            ),
-          ]
-        : props.district &&
-            activeLevels(props.district.ranges, props.levels).length
-          ? [props.district.cds]
-          : [],
-    [detail, comparison, assignments, props.district, props.levels],
-  );
+  const focus = useMemo(() => {
+    if (referenceRows || detail || comparison) {
+      const rows =
+        referenceRows ?? visibleAssignments(assignments, props.levels);
+      return [...new Set(rows.map((a) => a.district.cds))];
+    }
+    return props.district &&
+      activeLevels(props.district.ranges, props.levels).length
+      ? [props.district.cds]
+      : [];
+  }, [
+    detail,
+    comparison,
+    assignments,
+    props.district,
+    props.levels,
+    referenceRows,
+  ]);
 
   const emphasis = useMemo(() => {
     if (props.hoverDistricts.length) return props.hoverDistricts;
@@ -371,7 +388,7 @@ export function DistrictMap(props: MapProps) {
 
   function openPin(items: Home[]) {
     if (items.length === 1) {
-      props.onHome(items[0]);
+      props.onHome?.(items[0]);
       return;
     }
     const bounds = extentOf(items.map((h) => h.point));
@@ -384,8 +401,8 @@ export function DistrictMap(props: MapProps) {
   }
   const recenter = () => {
     if (!map) return;
-    if (props.overview) {
-      props.onOverview?.(false);
+    if (props.overview && props.onOverview) {
+      props.onOverview(false);
       return;
     }
     if (detail) moveTo(map, { center: detail.parcel.point, zoom: 15.5 });
@@ -394,15 +411,23 @@ export function DistrictMap(props: MapProps) {
 
   return (
     <section className="map" aria-label="Interactive school district map">
-      <h1 className="sr map-title">
-        {detail
-          ? detail.parcel.street
-          : "Bay Area rentals and school districts"}
-      </h1>
+      {props.reference ? (
+        <h3 className="sr map-title">Districts in this tax area</h3>
+      ) : (
+        <h1 className="sr map-title">
+          {detail
+            ? detail.parcel.street
+            : "Bay Area rentals and school districts"}
+        </h1>
+      )}
       <div
         ref={container}
         className="map-canvas"
-        aria-label="Bay Area property map"
+        aria-label={
+          props.reference
+            ? "School districts in this tax area"
+            : "Bay Area property map"
+        }
       />
       {map &&
         layout &&
@@ -549,7 +574,7 @@ export function DistrictMap(props: MapProps) {
                     onMouseLeave={() => props.onHover("")}
                     onFocus={() => props.onHover(key)}
                     onBlur={() => props.onHover("")}
-                    onClick={() => props.onCenter(item)}
+                    onClick={() => props.onCenter?.(item)}
                   >
                     {item.label}
                   </button>
@@ -601,14 +626,16 @@ export function DistrictMap(props: MapProps) {
           );
         })}
       </div>
-      <button
-        aria-label={props.expanded ? "Exit expanded map" : "Expand map"}
-        title={props.expanded ? "Restore split view" : "Expand map"}
-        className="float expand icon-control"
-        onClick={props.onExpand}
-      >
-        {props.expanded ? <Minimize /> : <Expand />}
-      </button>
+      {props.onExpand && (
+        <button
+          aria-label={props.expanded ? "Exit expanded map" : "Expand map"}
+          title={props.expanded ? "Restore split view" : "Expand map"}
+          className="float expand icon-control"
+          onClick={props.onExpand}
+        >
+          {props.expanded ? <Minimize /> : <Expand />}
+        </button>
+      )}
       <div className="map-zoom">
         <button
           aria-label="Recenter map"
@@ -637,32 +664,34 @@ export function DistrictMap(props: MapProps) {
           </button>
         </div>
       </div>
-      <div className="float map-utilities">
-        <button className="map-key" onClick={props.onKey}>
-          <Layers3 size={17} />
-          Map key
-        </button>
-        {props.onOverview && (
-          <button
-            className="map-key"
-            onClick={() => props.onOverview?.(!props.overview)}
-            title={
-              props.overview
-                ? comparison
-                  ? "Show both homes"
-                  : "Center the map on this property"
-                : "Fit the districts in this property's records to the map"
-            }
-          >
-            {props.overview ? <House size={17} /> : <Scan size={17} />}
-            {props.overview
-              ? comparison
-                ? "Both homes"
-                : "Home"
-              : "Fit districts"}
+      {props.onKey && (
+        <div className="float map-utilities">
+          <button className="map-key" onClick={props.onKey}>
+            <Layers3 size={17} />
+            Map key
           </button>
-        )}
-      </div>
+          {props.onOverview && (
+            <button
+              className="map-key"
+              onClick={() => props.onOverview?.(!props.overview)}
+              title={
+                props.overview
+                  ? comparison
+                    ? "Show both homes"
+                    : "Center the map on this property"
+                  : "Fit the districts in this property's records to the map"
+              }
+            >
+              {props.overview ? <House size={17} /> : <Scan size={17} />}
+              {props.overview
+                ? comparison
+                  ? "Both homes"
+                  : "Home"
+                : "Fit districts"}
+            </button>
+          )}
+        </div>
+      )}
       <div className="attribution">
         <a href="https://protomaps.com" target="_blank" rel="noreferrer">
           Protomaps
@@ -715,7 +744,7 @@ export function DistrictMap(props: MapProps) {
               key={h.id}
               onClick={() => {
                 setCluster([]);
-                props.onHome(h);
+                props.onHome?.(h);
               }}
             >
               <span>

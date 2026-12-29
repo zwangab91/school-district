@@ -97,6 +97,7 @@ export function Dialogs(props: DialogProps) {
         {m.kind === "area" && (
           <AreaLookup
             initial={m.county}
+            source={props.source}
             onDistrict={onDistrict}
             conflicts={actions.checks.ledger.areas}
           />

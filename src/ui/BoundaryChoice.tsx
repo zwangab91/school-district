@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Check, ChevronDown, GraduationCap } from "lucide-react";
 import { year } from "../lib/districts.ts";
 import { educationMap, type BoundarySource } from "../lib/geography.ts";
@@ -37,6 +37,7 @@ export function BoundaryOptions({ source, onSource }: Props) {
 }
 
 export function BoundaryChoice({ source, onSource }: Props) {
+  const popover = useId();
   const [open, setOpen] = useState(false);
   const el = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -77,7 +78,7 @@ export function BoundaryChoice({ source, onSource }: Props) {
         ref={button}
         className="layer-name"
         aria-expanded={open}
-        aria-controls={open ? "source-popover" : undefined}
+        aria-controls={open ? popover : undefined}
         onClick={() => setOpen((v) => !v)}
         title="Change map boundary source"
       >
@@ -95,7 +96,7 @@ export function BoundaryChoice({ source, onSource }: Props) {
         <ChevronDown size={15} />
       </button>
       {open && (
-        <div className="source-popover float" id="source-popover">
+        <div className="source-popover float" id={popover}>
           <h2>Boundary source</h2>
           <BoundaryOptions
             source={source}
@@ -105,8 +106,8 @@ export function BoundaryChoice({ source, onSource }: Props) {
             }}
           />
           <p>
-            Changing outlines keeps the same parcel records. Confirm residence
-            with the county.
+            Changing the map leaves tax records unchanged. Confirm residence
+            with the county education office.
           </p>
           <a
             className="external"

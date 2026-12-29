@@ -8,6 +8,7 @@ import {
   allLevels,
   counties,
   districts,
+  type Assignment,
   type District,
   type Extent,
   type Point,
@@ -163,22 +164,29 @@ export function districtArea(
   const bounds = union(displayBounds(new Set([d.cds]), source));
   return { label: d.name, title: d.name + " rentals", target: { bounds } };
 }
-// Fit the property and every county part of the selected agencies. Start
-// from the TRA rows so a neighboring shape never determines which to fit.
-export function districtFrame(
-  parcel: Home["parcel"],
+// A manual TRA can frame agencies without acquiring a property or pin.
+export function assignmentFrame(
+  rows: Assignment[],
   levels: Level[],
   source: BoundarySource = "education",
+  point?: Point,
 ): Target | undefined {
   const active = new Set(
-    parcel.assignments
+    rows
       .filter((r) => activeLevels([r.range], levels).length)
       .map((r) => r.district.cds),
   );
   const extents = displayBounds(active, source);
   if (!extents.length) return;
-  const [x, y] = parcel.point;
-  return { bounds: union([...extents, [x, y, x, y]]), frame: true };
+  if (point) extents.push([...point, ...point]);
+  return { bounds: union(extents), frame: true };
+}
+export function districtFrame(
+  parcel: Home["parcel"],
+  levels: Level[],
+  source: BoundarySource = "education",
+) {
+  return assignmentFrame(parcel.assignments, levels, source, parcel.point);
 }
 export function countyArea(code: string): SearchArea {
   const name = counties[code].name + " County";
